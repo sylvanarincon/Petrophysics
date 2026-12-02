@@ -1,33 +1,47 @@
 # SCADA · Prueba de campo Rubiales
 
-Este kit agrega a `Tablero_Diario_Rubiales.pbix` dos pantallas de proceso tipo SCADA, una de **deshidratación de crudo** y otra de **tratamiento de agua**, con un tema oscuro de sala de control. Todo sale de las medidas y columnas que ya tiene tu modelo, así que no hay que cambiar las consultas ni el Excel.
+Este kit convierte `Tablero_Diario_Rubiales.pbix` en un tablero tipo SCADA:
 
-| Carpeta | Contenido |
+- **4 pantallas de proceso nuevas** al inicio del informe: Crudo, Agua, Retrolavados e Inventario de química.
+- **Las 16 hojas que ya tenías, pasadas al tema oscuro de sala de control.** Se cambiaron los fondos, bordes, títulos, encabezados de tabla, mapas de calor y semáforos, así que nada queda claro sobre claro.
+
+Todo sale de las medidas y columnas que ya tiene tu modelo, así que no hay que cambiar las consultas ni el Excel.
+
+| Archivo | Contenido |
 |---|---|
-| `powerbi/Tema_SCADA_Rubiales.json` | Tema oscuro de sala de control con el rojo HPC como acento |
-| `powerbi/Crear_medidas_SCADA.csx` | Script de Tabular Editor que crea las dos medidas en un solo paso |
-| `powerbi/SCADA_Crudo_SVG.dax`, `SCADA_Agua_SVG.dax` | Las mismas medidas en texto, por si prefieres pegarlas a mano |
-| `powerbi/captura_*.png` | Cómo se ven las pantallas con el promedio de la prueba |
-| `vista_previa/` | Página interactiva para enseñarle a tu jefe (cambia de periodo y avanza día por día) |
-| `generador/` | Código Python que genera la vista previa y el DAX desde una sola plantilla |
+| `powerbi/Tablero_Diario_Rubiales_SCADA.pbix` | Tu .pbix con el tema oscuro, las 16 hojas recoloreadas y las 4 páginas SCADA. **No se sube a GitHub** porque contiene los datos del modelo. |
+| `powerbi/Crear_medidas_SCADA.csx` | Script de Tabular Editor: crea las 4 medidas SVG y ajusta los colores de los semáforos y de los tanques SVG de Perfiles al fondo oscuro |
+| `powerbi/SCADA_*_SVG.dax` | Las 4 medidas en texto, por si prefieres pegarlas a mano |
+| `powerbi/Tema_SCADA_Rubiales.json` | El tema oscuro solo (ya viene aplicado en el .pbix) |
+| `powerbi/captura_SCADA_*.png` | Cómo se ve cada pantalla con el promedio de la prueba |
+| `vista_previa/` | Página interactiva para enseñarle a tu jefe (cambia de pantalla y de periodo, o avanza día por día) |
+| `generador/` | Código Python que genera la vista previa, el DAX, el script y el .pbix |
 
-## Instalación (unos 15 minutos)
+## Instalación (unos 10 minutos)
 
-1. **Tema.** En Vista › Temas › Examinar temas, elige `Tema_SCADA_Rubiales.json`.
-2. **Medidas.** Con el .pbix abierto, entra a Herramientas externas › Tabular Editor. Abre la pestaña *C# Script*, pega el contenido de `Crear_medidas_SCADA.csx`, ejecútalo con F5 y guarda con Ctrl+S.
-   Esto crea `SCADA Crudo SVG` en `Calidad_Crudo` y `SCADA Agua SVG` en `Calidad_Agua`, dentro de la carpeta *SCADA* y con categoría **Image URL**.
-   *Sin Tabular Editor:* crea una medida nueva, pega el contenido del .dax correspondiente y, en Herramientas de columna, pon Categoría de datos = URL de imagen.
-3. **Páginas.** Crea una página nueva, `SCADA · Crudo`, de **1600 × 900** (Formato de página › Personalizado).
-   - Inserta un objeto visual **Imagen** que ocupe toda la página. En Imagen › URL de imagen › **fx** › Valor del campo, elige `SCADA Crudo SVG`.
-   - Arriba agrega un segmentador de `Calendario[Fecha]` y otro de `Calendario[Fase]`, iguales a los de tus otras páginas.
-   - Repite los pasos para `SCADA · Agua` con `SCADA Agua SVG`.
-4. Pon estas dos páginas **al principio** del informe. Son la vista general, y las 16 páginas que ya tienes quedan como detalle.
+1. Haz una copia de seguridad de tu .pbix original y abre **`Tablero_Diario_Rubiales_SCADA.pbix`**.
+   - Si Power BI pide credenciales del Excel, apunta de nuevo a `Reporte_Tratamiento_Quimico_Rubiales.xlsm`. Se quitó el archivo interno *SecurityBindings*, como se hace siempre que se modifica un .pbix por fuera.
+   - Las 4 páginas SCADA van a mostrar un error mientras no existan sus medidas. Eso se arregla en el paso 2.
+2. Abre Herramientas externas › **Tabular Editor**, pestaña *C# Script*. Pega `Crear_medidas_SCADA.csx`, ejecútalo con F5 y guarda con Ctrl+S. El script crea:
 
-> Si el objeto Imagen no muestra la medida (pasa con algunas versiones antiguas de Desktop), usa una **Tabla** con solo esa medida. En Formato › Imagen, pon el alto en 900 y el ancho en 1600. El objeto personalizado *HTML Content* también funciona.
+   | Medida | Tabla | Pantalla |
+   |---|---|---|
+   | `SCADA Crudo SVG` | `Calidad_Crudo` | Crudo |
+   | `SCADA Agua SVG` | `Calidad_Agua` | Agua |
+   | `SCADA Retrolavados SVG` | `Retrolavados` | Retrolavados |
+   | `SCADA Inventario SVG` | `Registro_Diario` | Inventario de química |
+
+   Todas quedan en la carpeta *SCADA* con categoría Image URL. El script también pasa a tonos oscuros las medidas `Color …` (los semáforos de tablas y matrices) y los textos de `SVG tanque crudo` y `SVG tanque skim`.
+3. Vuelve a Power BI. Las páginas SCADA se dibujan solas y responden a los segmentadores de **Fecha** y **Fase**, que están sincronizados con el resto del informe.
+4. Revisa las 16 hojas. Si algún objeto quedó con un color que no te gusta, cámbialo con el pincel de formato; el tema ya pone el resto.
+
+> **Sin Tabular Editor:** crea cada medida a mano pegando el .dax y ponle Categoría de datos = URL de imagen. Los semáforos funcionan igual, pero quedan en tonos pastel hasta que cambies los colores de las medidas `Color …`. Los equivalentes están en el script (por ejemplo, `#D7EFDA` → `#1F5135`).
+>
+> **Si alguna pantalla no se ve completa en la tabla:** la de Inventario es la más pesada (unos 68.000 caracteres). En ese caso usa un objeto **Imagen** con URL de imagen › fx › la medida, o el objeto personalizado *HTML Content*.
 
 ## Qué muestra cada pantalla
 
-Las dos pantallas siguen los esquemas CPF2 ("Tratamiento crudo CPF2", "Tratamiento agua CPF2" y "Calentamiento de crudo") y los puntos de la hoja *Bombas de Inyección* del Playbook. Las tuberías usan la misma leyenda de color: rojo para BS&W > 80 %, vino para crudo en tratamiento, negro para crudo tratado < 0,5 %, gris para agua aceitosa y azul para agua tratada.
+Las pantallas siguen los esquemas CPF2 ("Tratamiento crudo CPF2", "Tratamiento agua CPF2" y "Calentamiento de crudo") y los puntos de la hoja *Bombas de Inyección* del Playbook. Las tuberías usan la misma leyenda de color: rojo para BS&W > 80 %, vino para crudo en tratamiento, negro para crudo tratado < 0,5 %, gris para agua aceitosa y azul para agua tratada.
 
 **Crudo:** Manifold 1A → Manifold 1B → **RD + AE** en la entrada de cada FWKO 300-TK-0101/0301 (×5, t. res. 20–30 h, con serpentín) → **RD** en la entrada de los TK de cabeza 300-TK-0001 (t. res. 3–6 h) → bombas Houttuin → **RD tratadores**. Antes del intercambiador se une la **recuperación de natas del Skim 400-TK-0101**, con su propia bomba RD. Luego siguen el intercambiador HE-0002/0402, calentado con vapor de caldera, los tratadores electrostáticos ET (t. res. 30–60 min) y el crudo tratado, que precalienta el FWKO por el serpentín. Después vienen la **RD de entrada a almacenamiento**, los TK 300-TK-0103/0203/0303 y la estación de bombeo Rubiales. El tiempo de residencia total es de unos 37 h.
 La barra inferior muestra el BSW en cada etapa, en escala log, contra la meta de 0,5 %. Al lado va el resumen de alarmas.
@@ -49,6 +63,10 @@ La barra inferior muestra el BSW en cada etapa, en escala log, contra la meta de
 **Referencias de proceso propuestas, para validar con operaciones:** BSW de salida de FWKO ≤ 25 %, de TK de cabeza ≤ 8 % y de tratadores ≤ 1,5 %; O/W de salida de FWKO ≤ 400 ppm, de skim ≤ 150 ppm y de trenes ≤ 30 ppm; NTU de filtros ≤ 25.
 Para cambiarlas, edita los valores en `generador/screens.py` (diccionario `REF` y las llamadas `sp.c(...)`) y vuelve a correr el generador:
 `python3 generador/gen.py <carpeta_csv_del_modelo> <carpeta_salida>`.
+
+**Retrolavados:** la franja de arriba muestra el circuito: WEMCO → bombas Griswold → filtros → piscina de inyección. El retrolavado va con química de remojo → decantador → piscina de retrolavado → Moyno/sumidero. Debajo hay una matriz de los **24 filtros** (A/B/C de los trenes 14–21). Cada filtro tiene un medidor de ΔP antes (ámbar) y después (verde) contra el setpoint de 15 psi y el lecho limpio de 3 psi. El borde se colorea según la recuperación de ΔP (verde ≥ 85 %, ámbar 75–85 %, rojo < 75 %), y abajo van el NTU de salida y el número de retrolavados. Al final hay barras de carrera entre retrolavados y química de remojo por tren, más un resumen.
+
+**Inventario de química:** un tote por cada uno de los **52 puntos de inyección**, agrupados por producto con el color de los esquemas (rompedor verde, rompedor inverso morado). El nivel del tote representa los días de stock en piso, en una escala de 0 a 15 días. El borde y el número se colorean con los umbrales del tablero (≥ 5 d verde, 2–5 d ámbar, < 2 d rojo). A la derecha van las existencias en bodega por producto.
 
 ## Lo que muestra la prueba (01/10 – 05/11/2026, promedio)
 

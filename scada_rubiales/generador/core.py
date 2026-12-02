@@ -86,6 +86,11 @@ def num_py(rule, args, val, cls):
             return 0
         f = (math.log10(max(min(v, hi), lo)) - math.log10(lo)) / (math.log10(hi) - math.log10(lo))
         return int(round(px * f))
+    if rule == "linbar":                    # key, hi, px
+        v = val(args[0])
+        if not isnum(v) or v <= 0:
+            return 0
+        return int(round(args[2] * min(v, args[1]) / args[1]))
     if rule == "count":                     # lista de class-keys
         return sum(1 for k in args[0] if cls(k) == "alm") + sum(1 for k in args[0] if cls(k) == "warn")
     if rule == "countalm":
@@ -102,7 +107,7 @@ def rule_dax(rule, args):
     if rule == "dose":
         r, o = V(args[0]), V(args[1])
         return (f'IF ( ISBLANK ( {r} ) || ISBLANK ( {o} ) || {o} = 0, "nd", '
-                f'VAR d = ABS ( {r} - {o} ) / {o} RETURN IF ( d <= 0.10, "ok", IF ( d <= 0.25, "warn", "alm" ) ) )')
+                f'VAR {r}_dv = ABS ( {r} - {o} ) / {o} RETURN IF ( {r}_dv <= 0.10, "ok", IF ( {r}_dv <= 0.25, "warn", "alm" ) ) )')
     if rule == "max":
         v = V(args[0]); lim = str(args[1]) if isinstance(args[1], (int, float)) else V(args[1])
         return (f'IF ( ISBLANK ( {v} ) || ISBLANK ( {lim} ), "nd", '
@@ -121,6 +126,9 @@ def num_dax(rule, args):
         v = V(args[0]); lo, hi, px = args[1:]
         return (f'IF ( ISBLANK ( {v} ) || {v} <= 0, 0, ROUND ( {px} * ( LOG10 ( MAX ( MIN ( {v}, {hi} ), {lo} ) ) - LOG10 ( {lo} ) ) '
                 f'/ ( LOG10 ( {hi} ) - LOG10 ( {lo} ) ), 0 ) )')
+    if rule == "linbar":
+        v = V(args[0])
+        return f"IF ( ISBLANK ( {v} ) || {v} <= 0, 0, ROUND ( {args[2]} * MIN ( {v}, {args[1]} ) / {args[1]}, 0 ) )"
     if rule == "count":
         return " + ".join(f'IF ( _c_{k} IN {{ "warn", "alm" }}, 1, 0 )' for k in args[0])
     if rule == "countalm":
@@ -172,7 +180,7 @@ def build_dax(tpl, spec, name):
     need_raw, need_cls = set(used_v), set(used_c)
     for k in used_n:
         rule, args = spec.num[k]
-        if rule == "logbar":
+        if rule in ("logbar", "linbar"):
             need_raw.add(args[0])
         else:
             need_cls.update(args[0])
