@@ -1,0 +1,161 @@
+<title>SCADA Prueba Rubiales</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: operations screen shown to a field-test manager
+   IDEA a control-room HMI console: the P&ID is the page, with a period selector like an historian replay
+   PICTURE the live SVG process screen (crudo / agua) at full width, colours driven by the data
+   COLOUR fixed night palette of the HMI: ground #14191f, panel #1c222b, ink #e6ebf1, HPC red #a4262c accent, status green/amber/red
+   TYPE Inter Tight 600 for titles + Inter
+   LAYOUT laptop: title row with controls on the right, screen full width, findings in 3 columns below; phone: title, screen (scrolls sideways inside its frame), controls, findings stacked */
+:root{color-scheme:dark;--bg:#14191f;--panel:#1c222b;--line:#2e3742;--ink:#e6ebf1;--dim:#9aa6b4;--red:#a4262c;--ok:#2ea45e;--warn:#f2b62e;--alm:#e63c38}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1320px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;border-bottom:2px solid var(--red);padding-bottom:16px}
+h1{font:600 clamp(28px,4vw,42px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+.lede{color:var(--dim);margin:8px 0 0;max-width:62ch}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:transparent;color:var(--dim);border:0;font:600 15px Inter,sans-serif;padding:10px 18px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+.seg button:focus-visible,select:focus-visible,.ib:focus-visible{outline:2px solid var(--warn);outline-offset:2px}
+select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:16px Inter,sans-serif;padding:10px 12px;min-height:44px;max-width:100%}
+.ib{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-width:44px;min-height:44px;font:600 15px Inter,sans-serif;cursor:pointer;padding:0 12px}
+.ib:hover,.seg button:hover{filter:brightness(1.25)}
+.screen{margin-top:18px;border:1px solid var(--line);border-radius:10px;overflow-x:auto;background:#14191f}
+.screen svg{display:block;width:100%;height:auto;min-width:880px}
+.note{color:var(--dim);font-size:13px;margin:8px 0 0}
+h2{font:600 24px/1.15 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;margin:0 0 16px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.card h3{font:600 17px/1.3 Inter,sans-serif;margin:0 0 6px;display:flex;gap:10px;align-items:baseline}
+.card p{margin:0;color:#c9d2dc;font-size:15px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;transform:translateY(-1px)}
+.n{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+ol.steps{margin:0;padding-left:22px;display:grid;gap:8px;color:#c9d2dc;font-size:15px}
+.two{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.err{color:var(--alm)}
+@media (prefers-reduced-motion:reduce){.screen svg *{animation:none!important}}
+</style>
+
+<div class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>SCADA · Prueba de campo Rubiales</h1>
+        <p class="lede">Una pantalla de proceso para crudo y otra para agua, en tono oscuro. Cada bomba, tanque y punto de muestreo toma su color del dato: verde si está en rango, ámbar si pide atención y rojo intermitente si está en alarma.</p>
+      </div>
+      <div class="ctrl">
+        <div class="seg" role="group" aria-label="Pantalla">
+          <button id="b-crudo" aria-pressed="true">Crudo</button>
+          <button id="b-agua" aria-pressed="false">Agua</button>
+        </div>
+        <button class="ib" id="prev" aria-label="Día anterior">◀</button>
+        <select id="per" aria-label="Periodo"></select>
+        <button class="ib" id="next" aria-label="Día siguiente">▶</button>
+        <button class="ib" id="play" aria-pressed="false">Reproducir días</button>
+      </div>
+    </div>
+    <div class="screen" id="screen" role="img" aria-label="Pantalla de proceso"><p class="note" style="padding:24px">Cargando pantallas…</p></div>
+    <p class="note">Vista previa hecha con los datos de tu modelo (Tablero_Diario_Rubiales). En Power BI la misma imagen sale de una medida DAX y responde a los segmentadores de fecha y fase.</p>
+  </div>
+</div>
+
+<div class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Lo que muestra la prueba (01/10 – 05/11/2026)</h2>
+    <div class="grid">
+      <div class="card"><h3><span class="dot" style="background:var(--alm)"></span>FWKO 3 está subdosificado</h3>
+        <p>Sale con <span class="n">25,2 %</span> de BSW, contra <span class="n">19,5–19,7 %</span> en los otros cuatro. Recibe <span class="n">10,0 ppm</span> de rompedor (objetivo 12, −16 %) y <span class="n">2,6 ppm</span> de antiespumante (objetivo 3). Le quedan <span class="n">4,3 días</span> de rompedor en piso. Conviene revisar la calibración de la bomba y la línea de inyección.</p></div>
+      <div class="card"><h3><span class="dot" style="background:var(--warn)"></span>FWKO 5 recibe más de la cuenta</h3>
+        <p>Recibe <span class="n">14,1 ppm</span> (+17 %) y el BSW es el mismo que en FWKO 1, 2 y 4. Si se pasan unos 2 ppm de FWKO 5 a FWKO 3, el consumo global no cambia: hoy va en <span class="n">21,6 ppm</span> contra un objetivo de 21,5.</p></div>
+      <div class="card"><h3><span class="dot" style="background:var(--warn)"></span>TK-303 tarda en quedar listo</h3>
+        <p>Su puesta a punto promedia <span class="n">12,3 h</span>, por encima de la meta de 12 h, y su BSW de <span class="n">0,46 %</span> queda cerca del límite de 0,5 %. TK-103 y TK-203 están en 10,3–10,4 h. El BSW fiscalizado del periodo es <span class="n">0,42 %</span>.</p></div>
+      <div class="card"><h3><span class="dot" style="background:var(--ok)"></span>Agua: se remueve 98,7 % del aceite</h3>
+        <p>El O/W baja de <span class="n">1.491</span> a la entrada de los FWKO a <span class="n">1,6 ppm</span> en piscinas. Inyección cumple con margen: G&amp;A <span class="n">3,2/5</span>, SST <span class="n">9,0/15</span> y NTU <span class="n">32/50</span>.</p></div>
+      <div class="card"><h3><span class="dot" style="background:var(--warn)"></span>Vertimiento con poco margen</h3>
+        <p>Las piscinas 0002 y 0004 llevan G&amp;A de <span class="n">0,8 ppm</span> con un límite de 1 ppm, un margen del 20 %. Es el primer punto que se saldría de norma si el clarificador o los filtros bajan su desempeño.</p></div>
+      <div class="card"><h3><span class="dot" style="background:var(--ok)"></span>Filtros y retrolavados estables</h3>
+        <p><span class="n">114</span> retrolavados en el periodo, con recuperación de ΔP de <span class="n">88–92 %</span> en todos los trenes. El ΔP promedio antes de retrolavar es <span class="n">15,3 psi</span>, en el setpoint, y después queda en <span class="n">4,4 psi</span>.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="band" style="padding-top:0">
+  <div class="wrap two">
+    <div>
+      <h2>Cómo pasarlo a Power BI</h2>
+      <ol class="steps">
+        <li>Importa el tema oscuro <b>Tema_SCADA_Rubiales.json</b> (Vista › Temas › Examinar).</li>
+        <li>Crea las medidas <b>SCADA Crudo SVG</b> y <b>SCADA Agua SVG</b> con el script de Tabular Editor, o pegando los archivos .dax. Ponles la categoría de datos “URL de imagen”.</li>
+        <li>Crea una página de 1600 × 900 por pantalla y agrega un objeto visual Imagen a lienzo completo. Ve a URL de imagen › fx › Valor del campo › la medida.</li>
+        <li>Agrega los segmentadores de Fecha y Fase arriba. La pantalla se recalcula con cada filtro.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>Cómo se colorea</h2>
+      <ol class="steps">
+        <li>Bombas: se compara el ppm real con el objetivo. Hasta ±10 % es verde, de 10 a 25 % es ámbar y más de 25 % es rojo.</li>
+        <li>Calidad: se compara contra los límites de las Tablas 4 y 5 (BSW 0,5 %, G&amp;A, SST, NTU y pH). Pasa a ámbar desde el 85 % del límite.</li>
+        <li>BSW intermedio: son referencias que propuse y puedes ajustar. FWKO ≤ 25 %, TK de cabeza ≤ 8 % y tratadores ≤ 1,5 %.</li>
+        <li>Inventario: se marca cuando el stock en piso baja de 5 días y es crítico por debajo de 2 días, con los mismos umbrales del tablero actual.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+  const scr = document.getElementById('screen');
+  const sel = document.getElementById('per');
+  const playBtn = document.getElementById('play');
+  const state = { screen: 'crudo', period: 'prueba', data: null, timer: null };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const draw = () => {
+    if (!state.data) return;
+    const s = state.data.screens[state.screen];
+    const map = s.maps[state.period] || {};
+    scr.innerHTML = s.tpl.replace(/\{\{([vcn]):(\w+)\}\}/g, m => esc(map[m] ?? '—'));
+    scr.setAttribute('aria-label', 'Pantalla de ' + state.screen + ', ' + sel.options[sel.selectedIndex].text);
+  };
+  const setScreen = k => {
+    state.screen = k;
+    document.getElementById('b-crudo').setAttribute('aria-pressed', k === 'crudo');
+    document.getElementById('b-agua').setAttribute('aria-pressed', k === 'agua');
+    draw();
+  };
+  const step = d => {
+    let i = sel.selectedIndex + d;
+    const first = state.data.periods.findIndex(p => /^\d{4}-/.test(p[0]));
+    if (i < first) i = d > 0 ? first : sel.options.length - 1;
+    if (i >= sel.options.length) i = first;
+    sel.selectedIndex = i; state.period = sel.value; draw();
+  };
+  const stop = () => { clearInterval(state.timer); state.timer = null; playBtn.textContent = 'Reproducir días'; playBtn.setAttribute('aria-pressed', 'false'); };
+  document.getElementById('b-crudo').onclick = () => setScreen('crudo');
+  document.getElementById('b-agua').onclick = () => setScreen('agua');
+  document.getElementById('prev').onclick = () => { stop(); step(-1); };
+  document.getElementById('next').onclick = () => { stop(); step(1); };
+  sel.onchange = () => { stop(); state.period = sel.value; draw(); };
+  playBtn.onclick = () => {
+    if (state.timer) return stop();
+    playBtn.textContent = 'Pausa'; playBtn.setAttribute('aria-pressed', 'true');
+    step(1); state.timer = setInterval(() => step(1), 900);
+  };
+  document.addEventListener('keydown', e => {
+    if (e.target === sel || !state.data) return;
+    if (e.key === 'ArrowRight') { stop(); step(1); }
+    if (e.key === 'ArrowLeft') { stop(); step(-1); }
+  });
+  fetch('scada_data.json').then(r => r.json()).then(d => {
+    state.data = d;
+    sel.innerHTML = d.periods.map(p => '<option value="' + esc(p[0]) + '">' + esc(p[1]) + '</option>').join('');
+    sel.value = 'prueba';
+    draw();
+  }).catch(() => { scr.innerHTML = '<p class="note err" style="padding:24px">No se pudieron cargar los datos de la vista previa.</p>'; });
+}
+</script>
