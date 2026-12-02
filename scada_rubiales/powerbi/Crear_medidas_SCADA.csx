@@ -1,7 +1,7 @@
 // Tabular Editor 2 o 3 · Herramientas externas > Tabular Editor (con el .pbix abierto)
 // Pestaña C# Script > pegar > Ejecutar (F5) > Guardar (Ctrl+S). Se puede ejecutar varias veces.
 // 1) Crea/reemplaza las 4 medidas SCADA (carpeta 'SCADA', categoría Image URL).
-// 2) Ajusta los colores de las medidas de semáforo y de los tanques SVG para el tema oscuro.
+// 2) Ajusta los textos de los tanques SVG de Perfiles (SVG tanque crudo / skim) para el fondo oscuro.
 using System.Text.RegularExpressions;
 void Crear(string tabla, string nombre, string dax) {
     var t = Model.Tables[tabla];
@@ -3220,17 +3220,7 @@ VAR _s13 =
 VAR _svg = _s0 & _s1 & _s2 & _s3 & _s4 & _s5 & _s6 & _s7 & _s8 & _s9 & _s10 & _s11 & _s12 & _s13
 RETURN
     ""data:image/svg+xml;utf8,"" & SUBSTITUTE ( SUBSTITUTE ( _svg, ""%"", ""%25"" ), ""#"", ""%23"" )");
-var colores = new Dictionary<string, string> {
-    { "#D7EFDA", "#1F5135" },
-    { "#FCEFC7", "#5C4A12" },
-    { "#F6D5D2", "#6B2424" },
-    { "#E8EEF7", "#23344A" },
-    { "#FBE3CF", "#5A3A1E" },
-    { "#EEEEEE", "#2E3742" },
-    { "#86C493", "#2EA45E" },
-    { "#EBC55A", "#F2B62E" },
-    { "#E39A93", "#E63C38" }
-};
+var colores = new Dictionary<string, string>();
 int cambiadas = 0;
 foreach (var m in Model.AllMeasures.ToList()) {
     if (m.DisplayFolder == "SCADA") continue;
@@ -3245,4 +3235,4 @@ foreach (var m in Model.AllMeasures.ToList()) {
     }
     if (e != m.Expression) { m.Expression = e; cambiadas++; }
 }
-Info("Medidas SCADA creadas: 4 · medidas de color ajustadas al tema oscuro: " + cambiadas);
+Info("Medidas SCADA creadas: 4 · tanques SVG ajustados al tema oscuro: " + cambiadas);

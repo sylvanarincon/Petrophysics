@@ -1,0 +1,344 @@
+"""Páginas gerenciales con gráficas nativas de Power BI (no necesitan medidas nuevas).
+Se llama desde build_pbix.py con el diccionario de archivos del .pbix ya recoloreado."""
+import json, copy, hashlib, csv
+
+BG, PANEL, LINE, INK, DIM, RED = "#14191F", "#1C222B", "#2E3742", "#E6EBF1", "#9AA6B4", "#A4262C"
+PAL = ["#4F9BD9", "#E0A458", "#2EA45E", "#E07A5F", "#B39DDB", "#6FC3C8"]
+SCHEMA_V = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json"
+P = "Report/definition/pages/"
+
+MEAS_TABLE = {}
+
+
+def load_measures(path):
+    with open(path, newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            MEAS_TABLE[r["Name"]] = r["TableName"]
+
+
+def lit(v):
+    return {"expr": {"Literal": {"Value": v}}}
+
+
+def s(v):
+    return lit("'" + v.replace("'", "''") + "'")
+
+
+def solid(c):
+    return {"solid": {"color": lit(f"'{c}'")}}
+
+
+def M(name):
+    return {"Measure": {"Expression": {"SourceRef": {"Entity": MEAS_TABLE[name]}}, "Property": name}}
+
+
+def C(ent, col):
+    return {"Column": {"Expression": {"SourceRef": {"Entity": ent}}, "Property": col}}
+
+
+def ref(field):
+    k = "Measure" if "Measure" in field else "Column"
+    return f'{field[k]["Expression"]["SourceRef"]["Entity"]}.{field[k]["Property"]}'
+
+
+def proj(field, display=None, active=False):
+    p = {"field": field, "queryRef": ref(field), "nativeQueryRef": display or field[list(field)[0]]["Property"]}
+    if display:
+        p["displayName"] = display
+    if active:
+        p["active"] = True
+    return p
+
+
+def vid(*k):
+    return hashlib.md5("|".join(k).encode()).hexdigest()[:20]
+
+
+def container(title, show_title=True):
+    o = {"border": [{"properties": {"show": lit("true"), "color": solid(LINE), "radius": lit("8D")}}],
+         "background": [{"properties": {"show": lit("true"), "color": solid(PANEL), "transparency": lit("0D")}}],
+         "title": [{"properties": {"show": lit("true" if (show_title and title) else "false"), "text": s(title), "fontSize": lit("13D"),
+                                   "bold": lit("true"), "fontColor": solid(INK)}}]}
+    return o
+
+
+class Page:
+    def __init__(self, files, pid, display):
+        self.files, self.pid, self.display, self.z = files, pid, display, 1000
+
+    def add(self, vis, x, y, w, h, key):
+        self.z += 100
+        v = {"$schema": SCHEMA_V, "name": vid(self.pid, key),
+             "position": {"x": x, "y": y, "z": self.z, "height": h, "width": w, "tabOrder": self.z}, "visual": vis}
+        self.files[P + f"{self.pid}/visuals/{v['name']}/visual.json"] = json.dumps(v, ensure_ascii=False).encode()
+
+    def save(self):
+        page = {"$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+                "name": self.pid, "displayName": self.display, "displayOption": "FitToPage", "height": 1080, "width": 1920,
+                "objects": {"background": [{"properties": {"color": solid(BG), "transparency": lit("0D")}}]}}
+        self.files[P + f"{self.pid}/page.json"] = json.dumps(page, ensure_ascii=False).encode()
+
+
+def axes(log=False, labels=True, legend=True):
+    o = {"categoryAxis": [{"properties": {"fontSize": lit("11D"), "showAxisTitle": lit("false")}}],
+         "valueAxis": [{"properties": {"fontSize": lit("11D"), "showAxisTitle": lit("false"), "gridlineShow": lit("true")}}],
+         "legend": [{"properties": {"show": lit("true" if legend else "false"), "position": lit("'Top'"), "fontSize": lit("11D")}}]}
+    if log:
+        o["valueAxis"][0]["properties"]["axisScale"] = lit("'log'")
+    if labels:
+        o["labels"] = [{"properties": {"show": lit("true"), "fontSize": lit("10D")}}]
+    return o
+
+
+def series_colors(fields, start=0):
+    return [{"properties": {"fill": solid(PAL[(start + i) % len(PAL)])}, "selector": {"metadata": ref(f)}} for i, f in enumerate(fields)]
+
+
+def chart(vtype, title, cat, ys, y2=None, series=None, log=False, labels=True, legend=True, colors=0, sort=None, extra=None):
+    qs = {"Category": {"projections": [proj(cat[0], cat[1], True)]},
+          "Y": {"projections": [proj(f, d) for f, d in ys]}}
+    if y2:
+        qs["Y2"] = {"projections": [proj(f, d) for f, d in y2]}
+    if series:
+        qs["Series"] = {"projections": [proj(series[0], series[1])]}
+    objs = axes(log, labels, legend)
+    if not series:
+        objs["dataPoint"] = series_colors([f for f, _ in ys] + [f for f, _ in (y2 or [])], colors)
+    if vtype in ("lineChart", "lineClusteredColumnComboChart"):
+        objs["lineStyles"] = [{"properties": {"strokeWidth": lit("3D"), "showMarker": lit("true")}}]
+    if extra:
+        objs.update(extra)
+    q = {"queryState": qs}
+    if sort:
+        q["sortDefinition"] = {"sort": [{"field": sort[0], "direction": sort[1]}]}
+    return {"visualType": vtype, "query": q, "objects": objs, "visualContainerObjects": container(title), "drillFilterOtherVisuals": True}
+
+
+def gradient(field, lo, mid, hi, colors=("#E63C38", "#F2B62E", "#2EA45E")):
+    return [{"properties": {"fill": {"solid": {"color": {"expr": {"FillRule": {"Input": field, "FillRule": {"linearGradient3": {
+        "min": {"color": {"Literal": {"Value": f"'{colors[0]}'"}}, "value": {"Literal": {"Value": f"{lo}D"}}},
+        "mid": {"color": {"Literal": {"Value": f"'{colors[1]}'"}}, "value": {"Literal": {"Value": f"{mid}D"}}},
+        "max": {"color": {"Literal": {"Value": f"'{colors[2]}'"}}, "value": {"Literal": {"Value": f"{hi}D"}}},
+        "nullColoringStrategy": {"strategy": {"Literal": {"Value": "'noColor'"}}}}}}}}}}},
+        "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}]}}]
+
+
+def refline(value, label, color="#E63C38"):
+    return {"y1AxisReferenceLine": [{"properties": {"show": lit("true"), "displayName": s(label), "value": lit(f"{value}D"),
+                                                    "lineColor": solid(color), "style": lit("'dashed'"), "transparency": lit("0D")},
+                                     "selector": {"id": "1"}}]}
+
+
+ICONS = {"barrel": "barrel7624251434939235.png", "droplet": "droplet20719293212747025.svg", "droplets": "droplets8299966206047582.svg",
+         "flask": "flask-round7235289940503434.svg", "tube": "test-tube-diagonal3493289865219392.svg", "clock": "clock17041762765028967.svg",
+         "funnel": "funnel1798206448763876.svg", "container": "container2962327515046713.svg", "rotate": "rotate-ccw12497795518476484.svg",
+         "check": "circle-check-big9382220397510588.svg", "gas": "gas-station5628131815768572.png", "waves": "waves-horizontal2953712021794316.svg",
+         "trend": "trending-up-down7999506146818306.svg", "calendar": "calendar2241020685668722.svg", "thermo": "thermometer5684346013447872.svg"}
+
+
+def card(measure, label, icon):
+    f = M(measure)
+    return {"visualType": "cardVisual", "query": {"queryState": {"Data": {"projections": [proj(f, label)]}}},
+            "objects": {"layout": [{"properties": {"contentOrder": lit("'image_callout_referenceLabel'"), "calloutSize": lit("62D")}}],
+                        "divider": [{"properties": {"show": lit("false")}, "selector": {"id": "default"}}],
+                        "cardImage": [{"properties": {"show": lit("true"), "image": {"image": {
+                            "name": s(icon), "url": {"expr": {"ResourcePackageItem": {"PackageName": "RegisteredResources", "PackageType": 1, "ItemName": ICONS[icon]}}},
+                            "scaling": lit("'Fit'")}}}, "selector": {"id": "default"}}]},
+            "visualContainerObjects": container(label, False), "drillFilterOtherVisuals": True}
+
+
+def textbox(title, sub):
+    return {"visualType": "textbox", "objects": {"general": [{"properties": {"paragraphs": [
+        {"textRuns": [{"value": title, "textStyle": {"fontSize": "24pt", "fontWeight": "bold", "color": INK}}]},
+        {"textRuns": [{"value": sub, "textStyle": {"fontSize": "12pt", "color": DIM}}]}]}}]},
+        "visualContainerObjects": {"background": [{"properties": {"show": lit("false")}}], "border": [{"properties": {"show": lit("false")}}]},
+        "drillFilterOtherVisuals": True}
+
+
+def button(text, target, active):
+    return {"visualType": "actionButton",
+            "objects": {"icon": [{"properties": {"shapeType": lit("'blank'")}, "selector": {"id": "default"}}],
+                        "outline": [{"properties": {"show": lit("false")}, "selector": {"id": "default"}}],
+                        "fill": [{"properties": {"show": lit("true"), "fillColor": solid(RED if active else PANEL), "transparency": lit("0D")}, "selector": {"id": "default"}},
+                                 {"properties": {"fillColor": solid("#6E1A1F")}, "selector": {"id": "hover"}}],
+                        "text": [{"properties": {"show": lit("true"), "text": s(text), "fontColor": solid(INK), "fontSize": lit("12D"), "bold": lit("true")}, "selector": {"id": "default"}}]},
+            "visualContainerObjects": {"visualLink": [{"properties": {"show": lit("true"), "type": lit("'PageNavigation'"), "navigationSection": s(target)}}],
+                                       "border": [{"properties": {"show": lit("true"), "color": solid(LINE), "radius": lit("6D")}}]},
+            "drillFilterOtherVisuals": True}
+
+
+def clone(files, page, vname, mapping=None, title=None):
+    v = json.loads(files[P + f"{page}/visuals/{vname}/visual.json"])
+    vis = v["visual"]
+    if mapping:
+        txt = json.dumps(vis, ensure_ascii=False)
+        for a, b in mapping:
+            txt = txt.replace(a, b)
+        vis = json.loads(txt)
+    vis["visualContainerObjects"] = {**vis.get("visualContainerObjects", {}), **{k: v for k, v in container(title or "").items() if k != "title"}}
+    if title:
+        vis["visualContainerObjects"]["title"] = container(title)["title"]
+    return vis
+
+
+def find(files, page, pred):
+    for k, b in files.items():
+        if k.startswith(P + page + "/visuals/") and k.endswith("visual.json"):
+            v = json.loads(b)
+            if pred(v["visual"], json.dumps(v, ensure_ascii=False)):
+                return k.split("/")[-2]
+    raise KeyError(page)
+
+
+SECTIONS = [("gx01crudo00000000001", "1 · Crudo"), ("gx02agua000000000001", "2 · Agua"), ("gx03retrolavados0001", "3 · Retrolavados"),
+            ("gx04stockinventario1", "4 · Stock de inventarios"), ("gx05tanqueos00000001", "5 · Tanqueos")]
+NAV = [("Crudo", "gx01crudo00000000001"), ("Agua", "gx02agua000000000001"), ("Retrolavados", "gx03retrolavados0001"),
+       ("Stock de inventarios", "gx04stockinventario1"), ("Tanqueos", "gx05tanqueos00000001"), ("Pantallas SCADA", "sc01scadacrudo000001")]
+
+
+def header(pg, files, title, sub, slicers):
+    pg.add(textbox(title, sub), 20, 6, 1100, 86, "titulo")
+    for i, (txt, target) in enumerate(NAV):
+        pg.add(button(txt, target, target == pg.pid), 20 + i * 196, 100, 186, 40, "nav" + str(i))
+    for (sl, x, w, key) in [(slicers["fecha"], 1150, 470, "sfecha"), (slicers["fase"], 1640, 260, "sfase")]:
+        c = copy.deepcopy(sl)
+        pg.z += 100
+        c["name"] = vid(pg.pid, key)
+        c["position"] = {"x": x, "y": 10, "z": pg.z, "height": 82, "width": w, "tabOrder": pg.z}
+        c["visual"]["objects"].pop("general", None)
+        d = c["visual"]["objects"].get("data", [{}])[0].get("properties", {})
+        d.pop("startDate", None); d.pop("endDate", None)
+        if key == "sfase":
+            c["visual"]["objects"]["general"] = [{"properties": {"filter": {"filter": {"Version": 2, "From": [{"Name": "c", "Entity": "Calendario", "Type": 0}],
+                "Where": [{"Condition": {"In": {"Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "c"}}, "Property": "Fase"}}],
+                                                 "Values": [[{"Literal": {"Value": "'Prueba'"}}]]}}}]}}}}]
+        files[P + f"{pg.pid}/visuals/{c['name']}/visual.json"] = json.dumps(c, ensure_ascii=False).encode()
+
+
+def cards(pg, items, y=152, h=118):
+    n = len(items); w = (1880 - (n - 1) * 12) // n
+    for i, (m, lab, ic) in enumerate(items):
+        pg.add(card(m, lab, ic), 20 + i * (w + 12), y, w, h, "card" + str(i))
+
+
+def build(files, slicers):
+    # ---------------------------------------------------------------- 1 · CRUDO
+    pg = Page(files, *SECTIONS[0])
+    header(pg, files, "Deshidratación de crudo", "Producción, calidad del crudo fiscalizado y dosificación de rompedor y antiespumante", slicers)
+    cards(pg, [("Producción reportada BOPD", "Producción · BOPD", "barrel"), ("BSW fiscalizado %", "BSW fiscalizado · %", "droplet"),
+               ("PPM rompedor global", "Rompedor global · ppm", "flask"), ("Rompedor directo GPD", "Rompedor · GPD", "tube"),
+               ("Antiespumante GPD", "Antiespumante · GPD", "tube"), ("Puesta a punto h", "Puesta a punto · h", "clock")])
+    g = find(files, "e2f3a4b5c6d7e8f9a0b1", lambda v, t: v["visualType"] == "gauge")
+    pg.add(clone(files, "e2f3a4b5c6d7e8f9a0b1", g, title="BSW fiscalizado vs meta 0,5 %"), 20, 286, 440, 380, "gauge")
+    pg.add(chart("lineChart", "BSW diario: salida de tratadores y fiscalizado (%)", (C("Calendario", "Fecha"), "Fecha"),
+                 [(M("BSW salida tratadores %"), "Salida tratadores"), (M("BSW fiscalizado %"), "Fiscalizado")], labels=False,
+                 extra=refline(0.5, "Meta 0,5 %")), 476, 286, 880, 380, "bswdia")
+    pg.add(chart("clusteredColumnChart", "Perfil de deshidratación por etapa · BSW % (escala log)", (C("Etapas_Crudo", "Etapa"), "Etapa"),
+                 [(M("BSW etapa %"), "BSW %")], log=True, legend=False, sort=(C("Etapas_Crudo", "Orden"), "Ascending"), colors=1), 1372, 286, 528, 380, "etapas")
+    pg.add(chart("lineClusteredColumnComboChart", "Rompedor consumido (GPD) y ppm global vs objetivo", (C("Calendario", "Fecha"), "Fecha"),
+                 [(M("Rompedor directo GPD"), "Rompedor GPD")], y2=[(M("PPM rompedor global"), "ppm real"), (M("PPM objetivo rompedor global"), "ppm objetivo")],
+                 labels=False), 20, 682, 940, 378, "combo")
+    pg.add(chart("clusteredBarChart", "ppm real vs objetivo por punto de inyección", (C("Dim_Sistemas", "Sistema"), "Punto"),
+                 [(M("PPM real"), "ppm real"), (M("PPM objetivo promedio"), "ppm objetivo")], colors=0,
+                 sort=(C("Dim_Sistemas", "Orden sistema"), "Ascending")), 976, 682, 924, 378, "ppmpunto")
+    pg.save()
+
+    # ---------------------------------------------------------------- 2 · AGUA
+    pg = Page(files, *SECTIONS[1])
+    header(pg, files, "Tratamiento de agua", "Caudales, remoción de aceite, cumplimiento en inyección y química por producto", slicers)
+    cards(pg, [("Agua FWKO BWPD", "Agua FWKO · BWPD", "waves"), ("Agua a flotación BWPD", "A flotación · BWPD", "droplets"),
+               ("Remoción O/W %", "Remoción O/W", "funnel"), ("Rompedor inverso GPD", "Rompedor inverso · GPD", "tube"),
+               ("Coagulante GPD", "Coagulante · GPD", "flask"), ("Floculante GPD", "Floculante · GPD", "flask"), ("Clarificador GPD", "Clarificador · GPD", "flask")])
+    A = "ag01resumenagua00001"
+    for i, kw in enumerate(["Iny G&A valor", "Iny SST valor", "Iny turbidez valor"]):
+        gname = find(files, A, lambda v, t, k=kw: v["visualType"] == "gauge" and k in t)
+        vis = clone(files, A, gname)
+        vis["visualContainerObjects"]["title"] = json.loads(files[P + f"{A}/visuals/{gname}/visual.json"])["visual"]["visualContainerObjects"]["title"]
+        vis["visualContainerObjects"]["title"][0]["properties"]["fontColor"] = solid(INK)
+        pg.add(vis, 20 + i * 312, 286, 300, 380, "gauge" + str(i))
+    ow = find(files, A, lambda v, t: v["visualType"] == "clusteredColumnChart")
+    vis = clone(files, A, ow, title="Remoción de aceite por etapa · O/W ppm (escala log)")
+    vis.setdefault("objects", {}).setdefault("valueAxis", [{"properties": {}}])[0]["properties"]["axisScale"] = lit("'log'")
+    vis["objects"]["labels"] = [{"properties": {"show": lit("true"), "fontSize": lit("10D")}}]
+    vis["objects"]["dataPoint"] = [{"properties": {"fill": solid(PAL[0])}}]
+    pg.add(vis, 960, 286, 940, 380, "ow")
+    pg.add(chart("lineChart", "Calidad diaria: O/W salida FWKO y trenes (ppm) y NTU de filtros", (C("Calendario", "Fecha"), "Fecha"),
+                 [(M("O/W salida FWKO ppm"), "O/W salida FWKO"), (M("O/W salida trenes ppm"), "O/W salida trenes"), (M("NTU salida filtros"), "NTU filtros")],
+                 labels=False), 20, 682, 940, 378, "calidad")
+    pg.add(chart("clusteredColumnChart", "Química real vs requerida por producto (GPD)", (C("Dim_Sistemas_Agua", "Producto corto"), "Producto"),
+                 [(M("Consumo químico GPD (agua)"), "Real"), (M("Consumo requerido GPD (agua)"), "Requerida")], colors=1), 976, 682, 924, 378, "quimica")
+    pg.save()
+
+    # ---------------------------------------------------------------- 3 · RETROLAVADOS
+    pg = Page(files, *SECTIONS[2])
+    header(pg, files, "Retrolavados de filtros", "Frecuencia, recuperación de presión diferencial y química de remojo por tren y filtro", slicers)
+    cards(pg, [("N° retrolavados", "Retrolavados", "rotate"), ("Recuperación ΔP %", "Recuperación ΔP", "check"),
+               ("Carrera entre retrolavados h", "Carrera entre retros · h", "clock"), ("ΔP recuperado promedio psi", "ΔP recuperado · psi", "trend"),
+               ("Química por retrolavado gal", "Química por retro · gal", "flask"), ("Remojo promedio min", "Remojo · min", "clock")])
+    pg.add(chart("lineChart", "ΔP promedio antes y después del retrolavado vs setpoint (psi)", (C("Calendario", "Fecha"), "Fecha"),
+                 [(M("ΔP antes promedio psi"), "ΔP antes"), (M("ΔP después promedio psi"), "ΔP después"), (M("Setpoint (línea)"), "Setpoint"),
+                  (M("Lecho limpio (línea)"), "Lecho limpio")], labels=False, colors=1), 20, 286, 1240, 380, "dp")
+    pg.add(chart("clusteredColumnChart", "Retrolavados por día", (C("Calendario", "Fecha"), "Fecha"), [(M("N° retrolavados"), "Retrolavados")],
+                 legend=False), 1276, 286, 624, 380, "pordia")
+    pg.add(chart("clusteredBarChart", "Recuperación de ΔP por filtro (rojo < 75 %, verde ≥ 85 %)", (C("Retrolavados", "Filtro"), "Filtro"),
+                 [(M("Recuperación ΔP %"), "Recuperación")], legend=False, sort=(M("Recuperación ΔP %"), "Ascending"),
+                 extra={"dataPoint": gradient(M("Recuperación ΔP %"), 0.75, 0.85, 0.95)}), 20, 682, 620, 378, "recfiltro")
+    pg.add(chart("clusteredColumnChart", "ΔP antes vs después por tren (psi)", (C("Retrolavados", "Tren"), "Tren"),
+                 [(M("ΔP antes promedio psi"), "Antes"), (M("ΔP después promedio psi"), "Después")], colors=1,
+                 sort=(C("Retrolavados", "Tren"), "Ascending")), 656, 682, 620, 378, "dptren")
+    pg.add(chart("clusteredColumnChart", "Carrera entre retrolavados (h) y química por retro (gal) por tren", (C("Retrolavados", "Tren"), "Tren"),
+                 [(M("Carrera entre retrolavados h"), "Carrera h")], y2=None, colors=0, sort=(C("Retrolavados", "Tren"), "Ascending")), 1292, 682, 608, 186, "carrera")
+    pg.add(chart("clusteredColumnChart", "", (C("Retrolavados", "Tren"), "Tren"), [(M("Química por retrolavado gal"), "Química gal")], colors=4,
+                 sort=(C("Retrolavados", "Tren"), "Ascending")), 1292, 874, 608, 186, "quimretro")
+    pg.save()
+
+    # ---------------------------------------------------------------- 4 · STOCK DE INVENTARIOS
+    pg = Page(files, *SECTIONS[3])
+    header(pg, files, "Stock de inventarios de química", "Galones en piso y en bodega, y días de autonomía por punto de inyección", slicers)
+    cards(pg, [("Piso rompedor gal", "Piso rompedor · gal", "container"), ("Bodega rompedor gal", "Bodega rompedor · gal", "barrel"),
+               ("Piso antiespumante gal", "Piso antiespumante · gal", "container"), ("Bodega antiespumante gal", "Bodega antiespumante · gal", "barrel"),
+               ("Menor días de stock piso", "Menor stock en piso · días", "calendar"), ("Puntos en alerta", "Puntos en alerta · crudo", "funnel"),
+               ("Puntos en alerta (agua)", "Puntos en alerta · agua", "funnel")])
+    pg.add(chart("clusteredBarChart", "Días de stock en piso · crudo (rojo ≤ 2 d, ámbar ≤ 5 d)", (C("Dim_Puntos", "Punto"), "Punto"),
+                 [(M("Días de stock piso exacto"), "Días")], legend=False, sort=(M("Días de stock piso exacto"), "Ascending"),
+                 extra={"dataPoint": gradient(M("Días de stock piso exacto"), 2, 5, 10)}), 20, 286, 760, 470, "diascrudo")
+    pg.add(chart("clusteredBarChart", "Días de stock en piso · agua", (C("Dim_Puntos_Agua", "Punto"), "Punto"),
+                 [(M("Días de stock piso exacto (agua)"), "Días")], legend=False, sort=(M("Días de stock piso exacto (agua)"), "Ascending"),
+                 extra={"dataPoint": gradient(M("Días de stock piso exacto (agua)"), 2, 5, 10)}), 796, 286, 1104, 470, "diasagua")
+    pg.add(chart("clusteredColumnChart", "Bodega · crudo (gal)", (C("Dim_Puntos", "Producto"), "Producto"), [(M("Existencias bodega gal"), "Bodega gal")],
+                 legend=False, colors=2), 20, 772, 460, 288, "bodcrudo")
+    pg.add(chart("clusteredColumnChart", "Bodega · agua (gal)", (C("Dim_Puntos_Agua", "Producto"), "Producto"), [(M("Existencias bodega gal (agua)"), "Bodega gal")],
+                 legend=False, colors=4), 496, 772, 700, 288, "bodagua")
+    pg.add(chart("lineChart", "Evolución del inventario en piso por producto · crudo (gal)", (C("Calendario", "Fecha"), "Fecha"),
+                 [(M("Existencias piso gal"), "Piso gal")], series=(C("Dim_Puntos", "Producto"), "Producto"), labels=False), 1212, 772, 688, 288, "evol")
+    pg.save()
+
+    # ---------------------------------------------------------------- 5 · TANQUEOS
+    pg = Page(files, *SECTIONS[4])
+    header(pg, files, "Tanqueos de puntos de aplicación", "Galones tanqueados por semana y programa de tanqueo por punto (crudo y agua)", slicers)
+    cards(pg, [("Galones tanqueados", "Tanqueado crudo · gal", "gas"), ("Galones tanqueados (agua)", "Tanqueado agua · gal", "gas"),
+               ("Tanqueado mes gal", "Tanqueado del mes · crudo", "calendar"), ("Tanqueado mes gal (agua)", "Tanqueado del mes · agua", "calendar"),
+               ("Puntos en alerta", "Por tanquear · crudo", "funnel"), ("Puntos en alerta (agua)", "Por tanquear · agua", "funnel")])
+    INV = "f2a3b4c5d6e7f8a9b0c1"
+    wk = find(files, INV, lambda v, t: v["visualType"] == "clusteredColumnChart" and "Galones tanqueados" in t)
+    vis = clone(files, INV, wk, title="Galones tanqueados por semana · crudo")
+    vis["objects"].pop("dataPoint", None)
+    pg.add(vis, 20, 286, 940, 380, "semcrudo")
+    AG = [('"Entity": "Dim_Puntos"', '"Entity": "Dim_Puntos_Agua"'), ("Dim_Puntos.", "Dim_Puntos_Agua."),
+          ('"Entity": "Registro_Diario"', '"Entity": "Registro_Diario_Agua"'), ("Registro_Diario.", "Registro_Diario_Agua.")]
+    vis = clone(files, INV, wk, mapping=AG + [('"Property": "Galones tanqueados"', '"Property": "Galones tanqueados (agua)"'),
+                                              ("Registro_Diario_Agua.Galones tanqueados", "Registro_Diario_Agua.Galones tanqueados (agua)")],
+                title="Galones tanqueados por semana · agua")
+    vis["objects"].pop("dataPoint", None)
+    pg.add(vis, 976, 286, 924, 380, "semagua")
+    tb = find(files, INV, lambda v, t: v["visualType"] == "tableEx" and "Día próximo tanqueo" in t and "Dim_Puntos" in t and '"Punto"' in t)
+    vis = clone(files, INV, tb, title="Programa de tanqueo · crudo (ordenado por días de stock)")
+    pg.add(vis, 20, 682, 940, 378, "progcrudo")
+    MEAS_AG = ["Existencias piso gal", "Dosis programada GPD", "Días de stock piso", "Consumo real GPD", "Estado piso", "Día próximo tanqueo", "Color estado piso"]
+    mp = list(AG)
+    for m in MEAS_AG:
+        mp += [(f'"Property": "{m}"', f'"Property": "{m} (agua)"'), (f'Registro_Diario_Agua.{m}"', f'Registro_Diario_Agua.{m} (agua)"')]
+    vis = clone(files, INV, tb, mapping=mp, title="Programa de tanqueo · agua (ordenado por días de stock)")
+    pg.add(vis, 976, 682, 924, 378, "progagua")
+    pg.save()
+    return [p for p, _ in SECTIONS]

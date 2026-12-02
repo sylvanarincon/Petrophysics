@@ -4,9 +4,12 @@
 - 4 páginas SCADA nuevas al inicio (tabla con la medida SVG + segmentadores sincronizados).
 Uso: python3 build_pbix.py original.pbix tema.json salida.pbix
 """
-import sys, json, zipfile, copy, re, hashlib
+import sys, os, json, zipfile, copy, re, hashlib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sections
 
-SRC, THEME, OUT = sys.argv[1:4]
+SRC, THEME, OUT, MEASURES_CSV = sys.argv[1:5]
+sections.load_measures(MEASURES_CSV)
 zin = zipfile.ZipFile(SRC)
 files = {i.filename: zin.read(i.filename) for i in zin.infolist()}
 order = [i.filename for i in zin.infolist()]
@@ -52,15 +55,28 @@ def remap(o, path):
             remap(v, path)
 
 
+def dark_text_on_status(j):
+    for entry in j.get("visual", {}).get("objects", {}).get("values", []):
+        bc = entry.get("properties", {}).get("backColor", {})
+        if '"Measure"' in json.dumps(bc) and "FillRule" not in json.dumps(bc):
+            entry["properties"]["fontColor"] = {"solid": {"color": {"expr": {"Literal": {"Value": "'#14191F'"}}}}}
+            stats["semáforo letra oscura"] = stats.get("semáforo letra oscura", 0) + 1
+
+
 for name in order:
     if name.startswith("Report/definition/pages/") and (name.endswith("visual.json") or name.endswith("page.json")):
         j = json.loads(files[name].decode("utf-8-sig"))
         remap(j, [])
+        dark_text_on_status(j)
         files[name] = json.dumps(j, ensure_ascii=False).encode("utf-8")
 
 # Tema: se reemplaza el contenido del tema personalizado registrado (mismo nombre de archivo)
 theme_path = "Report/StaticResources/RegisteredResources/HPC_Rojo_Corporativo.json"
 files[theme_path] = open(THEME, "rb").read()
+
+for name in order:
+    if name.startswith("Report/StaticResources/RegisteredResources/") and name.endswith(".svg"):
+        files[name] = files[name].replace(b'stroke="currentColor"', b'stroke="#E0A458"')
 
 # --- Páginas SCADA
 P = "Report/definition/pages/"
@@ -120,10 +136,10 @@ for pid, title, ent, meas in SCADA:
     files[P + pid + f"/visuals/{tb['name']}/visual.json"] = json.dumps(tb, ensure_ascii=False).encode()
     # Encabezado
     tx = {"$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
-          "name": vid(pid, "titulo"), "position": {"x": 20, "y": 14, "z": 500, "height": 50, "width": 1880, "tabOrder": 500},
+          "name": vid(pid, "titulo"), "position": {"x": 20, "y": 14, "z": 500, "height": 50, "width": 720, "tabOrder": 500},
           "visual": {"visualType": "textbox", "objects": {"general": [{"properties": {"paragraphs": [{"textRuns": [
               {"value": title.upper(), "textStyle": {"fontSize": "16pt", "fontWeight": "bold", "color": INK}},
-              {"value": "   ·   pantalla de proceso · los colores salen de los datos del periodo filtrado", "textStyle": {"fontSize": "11pt", "color": "#9AA6B4"}}]}]}}]},
+              {"value": "  ·  pantalla de proceso", "textStyle": {"fontSize": "11pt", "color": "#9AA6B4"}}]}]}}]},
               "visualContainerObjects": {"background": [{"properties": {"show": lit("false")}}]}, "drillFilterOtherVisuals": True}}
     files[P + pid + f"/visuals/{tx['name']}/visual.json"] = json.dumps(tx, ensure_ascii=False).encode()
     # Segmentadores sincronizados (Fecha y Fase), columna izquierda
@@ -136,8 +152,18 @@ for pid, title, ent, meas in SCADA:
         d.pop("startDate", None); d.pop("endDate", None)
         remap(c, [])
         files[P + pid + f"/visuals/{c['name']}/visual.json"] = json.dumps(c, ensure_ascii=False).encode()
-pages_json["pageOrder"] = [p[0] for p in SCADA] + [p for p in pages_json["pageOrder"] if p not in [s[0] for s in SCADA]]
-pages_json["activePageName"] = SCADA[0][0]
+for pid, title, ent, meas in SCADA:
+    navs = [("Crudo", "gx01crudo00000000001"), ("Agua", "gx02agua000000000001"), ("Retrolavados", "gx03retrolavados0001"),
+            ("Inventarios", "gx04stockinventario1"), ("Tanqueos", "gx05tanqueos00000001")] + [(t.split("· ")[1].split(" ")[0] + " SCADA", p) for p, t, _, _ in SCADA]
+    for i, (txt, target) in enumerate(navs[:5] + [("Siguiente SCADA", SCADA[(SCADA.index((pid, title, ent, meas)) + 1) % 4][0])]):
+        v = {"$schema": sections.SCHEMA_V, "name": vid(pid, "nav" + str(i)),
+             "position": {"x": 760 + i * 190, "y": 16, "z": 3000 + i, "height": 40, "width": 180, "tabOrder": 3000 + i},
+             "visual": sections.button(txt, target, False)}
+        files[P + pid + f"/visuals/{v['name']}/visual.json"] = json.dumps(v, ensure_ascii=False).encode()
+new_sections = sections.build(files, {"fecha": fecha_slicer, "fase": fase_slicer})
+scada_ids = [p[0] for p in SCADA]
+pages_json["pageOrder"] = new_sections + scada_ids + [p for p in pages_json["pageOrder"] if p not in scada_ids + new_sections]
+pages_json["activePageName"] = new_sections[0]
 files[P + "pages.json"] = json.dumps(pages_json, ensure_ascii=False).encode()
 
 # --- Content types sin SecurityBindings (Desktop lo regenera; se elimina al modificar el informe)

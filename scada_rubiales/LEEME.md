@@ -1,45 +1,43 @@
 # SCADA · Prueba de campo Rubiales
 
-Este kit convierte `Tablero_Diario_Rubiales.pbix` en un tablero tipo SCADA:
+Este kit convierte `Tablero_Diario_Rubiales.pbix` en un tablero para gerencia y cliente. El informe queda en tres niveles:
 
-- **4 pantallas de proceso nuevas** al inicio del informe: Crudo, Agua, Retrolavados e Inventario de química.
-- **Las 16 hojas que ya tenías, pasadas al tema oscuro de sala de control.** Se cambiaron los fondos, bordes, títulos, encabezados de tabla, mapas de calor y semáforos, así que nada queda claro sobre claro.
+1. **5 secciones gerenciales con gráficas nativas de Power BI**: Crudo, Agua, Retrolavados, Stock de inventarios y Tanqueos. **Funcionan apenas abres el archivo**, sin script, porque usan solo medidas que ya existen en tu modelo. Cada una trae tarjetas KPI con ícono, gráficas, botones para ir de una sección a otra y los segmentadores de Fecha y Fase. Abren filtradas en la fase *Prueba*.
+2. **4 pantallas de proceso tipo SCADA** (Crudo, Agua, Retrolavados, Inventario). Necesitan el script de Tabular Editor.
+3. **Tus 16 hojas de detalle**, en el mismo tema oscuro.
 
-Todo sale de las medidas y columnas que ya tiene tu modelo, así que no hay que cambiar las consultas ni el Excel.
+## ¿Está conectado al Excel?
+
+Sí. El modelo lee **`Reporte Tratamiento Quimico Rubiales.xlsm`** (o .xlsx) desde el SharePoint **`halliburton.sharepoint.com/sites/ReporteDiarioCampoRubiales`**. Lo busca por nombre en todo el sitio y, si hay varios, toma el más reciente. Las hojas que usa son Histórico PPM, Producción, Datos1, Reboses, Calidad Agua, Retrolavados, Inventario General, Puntos, Bodega y niveles, además de las tablas de perfiles, interfases, skim y drenajes.
+
+Para tener datos nuevos: guarda el Excel en ese SharePoint y pulsa **Inicio › Actualizar** en Power BI. Si pide credenciales, entra con tu **cuenta de la organización** (Halliburton). Es normal la primera vez, porque al modificar el .pbix se quitó el archivo interno *SecurityBindings*. En el Servicio de Power BI, configura la actualización programada con la misma cuenta.
 
 | Archivo | Contenido |
 |---|---|
-| `powerbi/Tablero_Diario_Rubiales_SCADA.pbix` | Tu .pbix con el tema oscuro, las 16 hojas recoloreadas y las 4 páginas SCADA. **No se sube a GitHub** porque contiene los datos del modelo. |
-| `powerbi/Crear_medidas_SCADA.csx` | Script de Tabular Editor: crea las 4 medidas SVG y ajusta los colores de los semáforos y de los tanques SVG de Perfiles al fondo oscuro |
-| `powerbi/SCADA_*_SVG.dax` | Las 4 medidas en texto, por si prefieres pegarlas a mano |
-| `powerbi/Tema_SCADA_Rubiales.json` | El tema oscuro solo (ya viene aplicado en el .pbix) |
-| `powerbi/captura_SCADA_*.png` | Cómo se ve cada pantalla con el promedio de la prueba |
-| `vista_previa/` | Página interactiva para enseñarle a tu jefe (cambia de pantalla y de periodo, o avanza día por día) |
-| `generador/` | Código Python que genera la vista previa, el DAX, el script y el .pbix |
+| `powerbi/Tablero_Diario_Rubiales_SCADA.pbix` | El informe completo: 5 secciones, 4 pantallas SCADA y 16 hojas de detalle. **No se sube a GitHub** porque contiene los datos del modelo. |
+| `maquetas/Seccion_*.png` | Cómo se ven las 5 secciones con los datos de la prueba. Es una maqueta: en Power BI las gráficas son las nativas. |
+| `powerbi/Crear_medidas_SCADA.csx` | Script de Tabular Editor, solo para las 4 pantallas SCADA |
+| `powerbi/SCADA_*_SVG.dax` | Las 4 medidas SCADA en texto, por si prefieres pegarlas a mano |
+| `powerbi/Tema_SCADA_Rubiales.json` | El tema oscuro (ya viene aplicado en el .pbix) |
+| `vista_previa/` | Página interactiva de las pantallas SCADA |
+| `generador/` | Código Python que arma el .pbix, lo valida contra los esquemas oficiales de Microsoft y genera las maquetas |
 
-## Instalación (unos 10 minutos)
+## Uso
 
-1. Haz una copia de seguridad de tu .pbix original y abre **`Tablero_Diario_Rubiales_SCADA.pbix`**.
-   - Si Power BI pide credenciales del Excel, apunta de nuevo a `Reporte_Tratamiento_Quimico_Rubiales.xlsm`. Se quitó el archivo interno *SecurityBindings*, como se hace siempre que se modifica un .pbix por fuera.
-   - Las 4 páginas SCADA van a mostrar un error mientras no existan sus medidas. Eso se arregla en el paso 2.
-2. Abre Herramientas externas › **Tabular Editor**, pestaña *C# Script*. Pega `Crear_medidas_SCADA.csx`, ejecútalo con F5 y guarda con Ctrl+S. El script crea:
+1. Guarda una copia de tu .pbix original y abre **`Tablero_Diario_Rubiales_SCADA.pbix`**. El informe abre en **1 · Crudo**. Los botones de arriba llevan a cada sección y a las pantallas SCADA.
+2. *(Opcional, solo para las pantallas SCADA)* Abre Herramientas externas › **Tabular Editor**, pestaña *C# Script*. Pega `Crear_medidas_SCADA.csx`, ejecútalo con F5 y guarda con Ctrl+S. Sin este paso, las 4 páginas SCADA muestran un error y el resto funciona normal.
 
-   | Medida | Tabla | Pantalla |
-   |---|---|---|
-   | `SCADA Crudo SVG` | `Calidad_Crudo` | Crudo |
-   | `SCADA Agua SVG` | `Calidad_Agua` | Agua |
-   | `SCADA Retrolavados SVG` | `Retrolavados` | Retrolavados |
-   | `SCADA Inventario SVG` | `Registro_Diario` | Inventario de química |
+| Sección | Qué muestra |
+|---|---|
+| **1 · Crudo** | Tarjetas de producción, BSW fiscalizado, ppm global, rompedor y antiespumante (GPD) y puesta a punto. Medidor del BSW contra la meta de 0,5 %. BSW diario de tratadores y fiscalizado con la línea de meta. Perfil de BSW por etapa (escala log). Rompedor consumido contra ppm real y objetivo. ppm real contra objetivo en cada punto de inyección. |
+| **2 · Agua** | Caudales FWKO y de flotación, remoción de O/W y química por producto. Medidores de G&A, SST y NTU en inyección contra sus límites. O/W por etapa (escala log). Calidad diaria. Química real contra requerida. |
+| **3 · Retrolavados** | Número de retrolavados, recuperación de ΔP, carrera, ΔP recuperado, química y remojo. ΔP antes y después contra setpoint y lecho limpio. Retrolavados por día. Recuperación por filtro (semáforo de rojo a verde). ΔP, carrera y química por tren. |
+| **4 · Stock de inventarios** | Galones en piso y bodega, menor stock y puntos en alerta. **Días de stock por punto** para crudo y agua, en barras ordenadas que van de rojo (≤ 2 d) a verde. Bodega por producto. Evolución del inventario en piso. |
+| **5 · Tanqueos** | Galones tanqueados en el periodo y en el mes, y puntos por tanquear. Galones tanqueados por semana y producto para crudo y agua. **Programa de tanqueo** por punto, con el semáforo de alerta y la fecha del próximo tanqueo. |
 
-   Todas quedan en la carpeta *SCADA* con categoría Image URL. El script también pasa a tonos oscuros las medidas `Color …` (los semáforos de tablas y matrices) y los textos de `SVG tanque crudo` y `SVG tanque skim`.
-3. Vuelve a Power BI. Las páginas SCADA se dibujan solas y responden a los segmentadores de **Fecha** y **Fase**, que están sincronizados con el resto del informe.
-4. Revisa las 16 hojas. Si algún objeto quedó con un color que no te gusta, cámbialo con el pincel de formato; el tema ya pone el resto.
+> En las tablas con semáforo (OK, Bajo, Crítico), la letra pasa a oscura sobre la celda de color, así se leen sin correr el script.
 
-> **Sin Tabular Editor:** crea cada medida a mano pegando el .dax y ponle Categoría de datos = URL de imagen. Los semáforos funcionan igual, pero quedan en tonos pastel hasta que cambies los colores de las medidas `Color …`. Los equivalentes están en el script (por ejemplo, `#D7EFDA` → `#1F5135`).
->
-> **Si alguna pantalla no se ve completa en la tabla:** la de Inventario es la más pesada (unos 68.000 caracteres). En ese caso usa un objeto **Imagen** con URL de imagen › fx › la medida, o el objeto personalizado *HTML Content*.
-
-## Qué muestra cada pantalla
+## Pantallas SCADA: qué muestra cada una
 
 Las pantallas siguen los esquemas CPF2 ("Tratamiento crudo CPF2", "Tratamiento agua CPF2" y "Calentamiento de crudo") y los puntos de la hoja *Bombas de Inyección* del Playbook. Las tuberías usan la misma leyenda de color: rojo para BS&W > 80 %, vino para crudo en tratamiento, negro para crudo tratado < 0,5 %, gris para agua aceitosa y azul para agua tratada.
 
