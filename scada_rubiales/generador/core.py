@@ -86,11 +86,12 @@ def num_py(rule, args, val, cls):
             return 0
         f = (math.log10(max(min(v, hi), lo)) - math.log10(lo)) / (math.log10(hi) - math.log10(lo))
         return int(round(px * f))
-    if rule == "linbar":                    # key, hi, px
+    if rule == "linbar":                    # key, hi, px[, mínimo px si hay dato]
         v = val(args[0])
         if not isnum(v) or v <= 0:
             return 0
-        return int(round(args[2] * min(v, args[1]) / args[1]))
+        n = int(round(args[2] * min(v, args[1]) / args[1]))
+        return max(n, args[3]) if len(args) > 3 else n
     if rule == "count":                     # lista de class-keys
         return sum(1 for k in args[0] if cls(k) == "alm") + sum(1 for k in args[0] if cls(k) == "warn")
     if rule == "countalm":
@@ -128,7 +129,10 @@ def num_dax(rule, args):
                 f'/ ( LOG10 ( {hi} ) - LOG10 ( {lo} ) ), 0 ) )')
     if rule == "linbar":
         v = V(args[0])
-        return f"IF ( ISBLANK ( {v} ) || {v} <= 0, 0, ROUND ( {args[2]} * MIN ( {v}, {args[1]} ) / {args[1]}, 0 ) )"
+        core = f"ROUND ( {args[2]} * MIN ( {v}, {args[1]} ) / {args[1]}, 0 )"
+        if len(args) > 3:
+            core = f"MAX ( {core}, {args[3]} )"
+        return f"IF ( ISBLANK ( {v} ) || {v} <= 0, 0, {core} )"
     if rule == "count":
         return " + ".join(f'IF ( _c_{k} IN {{ "warn", "alm" }}, 1, 0 )' for k in args[0])
     if rule == "countalm":
@@ -192,7 +196,7 @@ def build_dax(tpl, spec, name):
     lines = [f"// {name} · generado automáticamente. Data category = Image URL.",
              "// Usa solo medidas y columnas que ya existen en Tablero_Diario_Rubiales."]
     for k in spec.order:
-        if k in need_raw:
+        if True:  # se emiten todas: las derivadas pueden depender de cualquier base
             lines.append(f"VAR {V(k)} = {spec.raw[k][0]}")
     for k in sorted(need_cls):
         lines.append(f"VAR _c_{k} = {rule_dax(*spec.cls[k])}")

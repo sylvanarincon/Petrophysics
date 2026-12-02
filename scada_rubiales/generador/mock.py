@@ -175,8 +175,8 @@ def table(x, y, w, h, title, cols, rows, colorcol=None):
 def header(pid, title, sub):
     s = f"<text x='20' y='48' fill='#E6EBF1' font-size='32' font-weight='700'>{esc(title)}</text><text x='20' y='80' fill='#9AA6B4' font-size='16'>{esc(sub)}</text>"
     for i, (t, target) in enumerate(sections.NAV):
-        x = 20 + i * 196
-        s += f"<rect x='{x}' y='100' width='186' height='40' rx='6' fill='{'#A4262C' if target == pid else '#1C222B'}' stroke='#2E3742'/><text x='{x+93}' y='126' fill='#E6EBF1' font-size='14' font-weight='700' text-anchor='middle'>{t}</text>"
+        x = 20 + i * 166
+        s += f"<rect x='{x}' y='100' width='158' height='40' rx='6' fill='{'#A4262C' if target == pid else '#1C222B'}' stroke='#2E3742'/><text x='{x+79}' y='126' fill='{'#FFFFFF' if target == pid else '#E6EBF1'}' font-size='14' font-weight='700' text-anchor='middle'>{t}</text>"
     for x, w, lab, val in [(1150, 470, "Fecha", "01/10/2026 – 18/11/2026"), (1640, 260, "Fase de la prueba", "Prueba")]:
         s += frame(x, 10, w, 82, "") + f"<text x='{x+14}' y='38' fill='#C9D2DC' font-size='14' font-weight='700'>{lab}</text><rect x='{x+14}' y='48' width='{w-28}' height='32' rx='4' fill='#14191F' stroke='#3A4452'/><text x='{x+24}' y='70' fill='#E6EBF1' font-size='14'>{val}</text>"
     return s
@@ -316,6 +316,71 @@ for key, st, dim, title in [("progcrudo", sc, dp, "Programa de tanqueo · crudo 
                colorcol=(3, lambda r: "#F6D5D2" if r[3].startswith("Crít") else ("#FCEFC7" if r[3].startswith("Bajo") else "#D7EFDA")))
 pages[pid] = s
 
+
+# 6 · PERFILES Y MAPA DE CALOR
+pid = sections.SECTIONS[5][0]
+pcr_ = f(L("tPerfilCrudo")); itq_ = f(L("tInterfasesTanques")); isk_ = f(L("tInterfasesSkim")); psk_ = f(L("tPerfilSkim")); dren_ = f(L("tDrenajes"))
+tks = ["TK CABEZA 1", "TK-103", "TK-203", "TK-303"]
+nv = lambda tk, n: mean(pcr_.loc[(pcr_["Tanque"] == tk) & (pcr_["Nivel muestreo"] == n), "BSW (%)"])
+vals = [(mean(pcr_.loc[pcr_["Nivel muestreo"] == "Tope", "BSW (%)"]), 2, "💧"), (mean(pcr_.loc[pcr_["Nivel muestreo"] == "Medio", "BSW (%)"]), 2, "💧"),
+        (mean(pcr_.loc[pcr_["Nivel muestreo"] == "Fondo", "BSW (%)"]), 2, "💧"), (mean(itq_["Colchón de agua (ft)"]), 2, "≈"),
+        (mean(itq_["Espesor emulsión (in)"]), 1, "⏬"), (mean(isk_["Nata total (in)"]), 1, "▣"), (None, 1, "⏱")]
+labs = ["BSW tope · %", "BSW medio · %", "BSW fondo · %", "Colchón de agua · ft", "Emulsión en tanque · in", "Nata en skim · in", "Residencia skim · h"]
+s = header(pid, "Perfiles de tanques y mapa de calor de BSW", "Interfases, BSW tope/medio/fondo, drenajes, perfil de los skim y BSW por punto del tren")
+for i, ((v, dec, ic), lab) in enumerate(zip(vals, labs)): s += card(*cardpos(pid, i), lab, v, dec, ic)
+s += vbar(*pos(pid, "bswnivel"), "BSW por nivel de muestreo (%) · TK cabeza 1 y almacenamiento", tks,
+          [(n, [nv(tk, n) for tk in tks]) for n in ["Tope", "Medio", "Fondo"]], colors=[PAL[1], PAL[2], PAL[0]])
+for tk in tks:
+    x, y, w, h = pos(pid, "svg" + tk)
+    s += frame(x, y, w, h, tk + " · interfases")
+    r = itq_[itq_["Tanque"] == tk]
+    H = 32.7 if "CABEZA" in tk else 38.1
+    bx, by, bw, bh = x + 70, y + 70, 160, 250
+    s += f"<path d='M{bx} {by+12} L{bx+40} {by-4} L{bx+bw-40} {by-4} L{bx+bw} {by+12}Z' fill='#E6E6E6' stroke='#6D6E71'/>"
+    s += f"<rect x='{bx}' y='{by+12}' width='{bw}' height='{bh}' fill='#F4F4F4' stroke='#6D6E71'/>"
+    if len(r):
+        wv, ev, ov = mean(r["Colchón de agua (ft)"]), mean(r["Espesor emulsión (ft)"]), mean(r["Columna de crudo (ft)"])
+        yb = by + 12 + bh
+        for val, col, mn in [(wv, "#2868B4", 3), (ev, "#C4964A", 4), (ov, "#784E24", 0)]:
+            hh = max(mn, bh * val / H); yb -= hh
+            s += f"<rect x='{bx+1}' y='{yb:.1f}' width='{bw-2}' height='{hh:.1f}' fill='{col}'/>"
+        s += f"<text x='{bx+bw/2}' y='{by+bh-34}' fill='#fff' font-size='13' font-weight='700' text-anchor='middle'>Nivel {fmt(mean(r['Nivel total (ft)']),1)} ft</text>"
+        s += f"<text x='{bx+bw/2}' y='{by+bh-16}' fill='#FFE7B0' font-size='12' text-anchor='middle'>Emul. {fmt(mean(r['Espesor emulsión (in)']),0)} in · Agua {fmt(wv,1)} ft</text>"
+    for j, n in enumerate(["Tope", "Medio", "Fondo"]):
+        yy = by + 40 + j * 90
+        s += f"<circle cx='{bx+bw+14}' cy='{yy}' r='6' fill='#fff' stroke='#231F20'/><text x='{bx+bw+26}' y='{yy+5}' fill='#231F20' font-size='13' font-weight='700'>{n[0]} {fmt(nv(tk, n), 2)} %</text>"
+eqs = sorted(reb["Equipo"].unique(), key=lambda e: (0 if "FWKO" in e else 1 if "CABEZA" in e else 2, e))
+dd_ = sorted(set(reb["Fecha"]))[-24:]
+x, y, w, h = pos(pid, "heatmap"); s += frame(x, y, w, h, "Mapa de calor del BSW por punto y día (%) · verde ≤ 1, ámbar 6, rojo ≥ 25")
+cw_ = (w - 190) / len(dd_); ch_ = (h - 70) / len(eqs)
+def hc(v):
+    if v is None or v != v: return "#F4F4F4"
+    import math as _m
+    t_ = max(0, min(1, (_m.log10(max(v, 1)) - 0) / _m.log10(25)))
+    return "#2E8540" if t_ < 0.35 else ("#F2A900" if t_ < 0.75 else "#CC0000")
+gb = reb.groupby(["Equipo", "Fecha"])["BSW"].mean()
+for i_, e in enumerate(eqs):
+    s += f"<text x='{x+176}' y='{y+58+i_*ch_+ch_/2:.1f}' fill='#231F20' font-size='11' text-anchor='end'>{e.replace('REBOSE ','')}</text>"
+    for j_, dte in enumerate(dd_):
+        v = gb.get((e, dte))
+        s += f"<rect x='{x+182+j_*cw_:.1f}' y='{y+46+i_*ch_:.1f}' width='{cw_-1:.1f}' height='{ch_-1:.1f}' fill='{hc(v)}'/>"
+        if v is not None and cw_ > 34: s += f"<text x='{x+182+j_*cw_+cw_/2:.1f}' y='{y+46+i_*ch_+ch_/2+4:.1f}' fill='#fff' font-size='9' text-anchor='middle'>{fmt(v,1)}</text>"
+for j_, dte in enumerate(dd_):
+    if j_ % 3 == 0: s += f"<text x='{x+182+j_*cw_+cw_/2:.1f}' y='{y+h-8}' fill='#6D6E71' font-size='10' text-anchor='middle'>{dte[8:10]}/{dte[5:7]}</text>"
+dr = dren_.groupby("Fecha")["Agua drenada (bbl)"].sum().cumsum(); cd = itq_.groupby("Fecha")["Colchón de agua (ft)"].mean(); ddd = sorted(set(dr.index) | set(cd.index))
+s += lines(*pos(pid, "colchon"), "Colchón de agua (ft) y agua drenada acumulada (bbl)", ddd, [("Colchón ft ×1000", [cd.get(d_) * 1000 if cd.get(d_) is not None else None for d_ in ddd])],
+           bars=("Drenada acumulada bbl", [dr.get(d_) for d_ in ddd]))
+sk = ["SKIM 1", "SKIM 2", "SKIM 3", "SKIM 4"]
+s += hbar(*pos(pid, "skim"), "Perfil vertical de O/W en skim tanks por nivel (ppm)", ["Tope", "Medio", "Fondo"],
+          [(k_, [mean(psk_.loc[(psk_["Skim"] == k_) & (psk_["Nivel muestreo"] == n), "O/W (ppm)"]) for n in ["Tope", "Medio", "Fondo"]]) for k_ in sk], lw=110, dec=0)
+pages[pid] = s
+
 for pid, body in pages.items():
-    open(f"{OUT}/maqueta_{pid}.svg", "w").write(f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080' width='1920' height='1080' font-family='Segoe UI,Arial,sans-serif'><rect width='1920' height='1080' fill='#14191F'/>{body}</svg>")
+    LIGHT = {"#14191F": "#F4F4F4", "#1C222B": "#FFFFFF", "#2E3742": "#D1D3D4", "#E6EBF1": "#231F20", "#9AA6B4": "#6D6E71", "#C9D2DC": "#3C3C3C",
+             "#3A4452": "#D1D3D4", "#A4262C": "#CC0000", "#E0A458": "#CC0000", "#E63C38": "#CC0000", "#F2B62E": "#F2A900", "#2EA45E": "#2E8540",
+             "#4F9BD9": "#CC0000", "#E07A5F": "#F2A900", "#B39DDB": "#4A90C2", "#6FC3C8": "#A7A9AC"}
+    import re as _re
+    body = _re.sub(r"#[0-9A-Fa-f]{6}", lambda mm: LIGHT.get(mm.group(0).upper(), mm.group(0)), body)
+    body = body.replace("fill='#231F20' font-size='14' font-weight='700' text-anchor='middle'>", "fill='#231F20' font-size='14' font-weight='700' text-anchor='middle'>")
+    open(f"{OUT}/maqueta_{pid}.svg", "w").write(f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080' width='1920' height='1080' font-family='Segoe UI,Arial,sans-serif'><rect width='1920' height='1080' fill='#F4F4F4'/>{body}</svg>")
 print("ok", list(pages))

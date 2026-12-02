@@ -2,8 +2,8 @@
 Se llama desde build_pbix.py con el diccionario de archivos del .pbix ya recoloreado."""
 import json, copy, hashlib, csv
 
-BG, PANEL, LINE, INK, DIM, RED = "#14191F", "#1C222B", "#2E3742", "#E6EBF1", "#9AA6B4", "#A4262C"
-PAL = ["#4F9BD9", "#E0A458", "#2EA45E", "#E07A5F", "#B39DDB", "#6FC3C8"]
+BG, PANEL, LINE, INK, DIM, RED = "#F4F4F4", "#FFFFFF", "#D1D3D4", "#231F20", "#6D6E71", "#CC0000"
+PAL = ["#CC0000", "#231F20", "#A7A9AC", "#F2A900", "#2E8540", "#4A90C2"]
 SCHEMA_V = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json"
 P = "Report/definition/pages/"
 
@@ -114,7 +114,7 @@ def chart(vtype, title, cat, ys, y2=None, series=None, log=False, labels=True, l
     return {"visualType": vtype, "query": q, "objects": objs, "visualContainerObjects": container(title), "drillFilterOtherVisuals": True}
 
 
-def gradient(field, lo, mid, hi, colors=("#E63C38", "#F2B62E", "#2EA45E")):
+def gradient(field, lo, mid, hi, colors=("#CC0000", "#F2A900", "#2E8540")):
     return [{"properties": {"fill": {"solid": {"color": {"expr": {"FillRule": {"Input": field, "FillRule": {"linearGradient3": {
         "min": {"color": {"Literal": {"Value": f"'{colors[0]}'"}}, "value": {"Literal": {"Value": f"{lo}D"}}},
         "mid": {"color": {"Literal": {"Value": f"'{colors[1]}'"}}, "value": {"Literal": {"Value": f"{mid}D"}}},
@@ -123,7 +123,7 @@ def gradient(field, lo, mid, hi, colors=("#E63C38", "#F2B62E", "#2EA45E")):
         "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}]}}]
 
 
-def refline(value, label, color="#E63C38"):
+def refline(value, label, color="#CC0000"):
     return {"y1AxisReferenceLine": [{"properties": {"show": lit("true"), "displayName": s(label), "value": lit(f"{value}D"),
                                                     "lineColor": solid(color), "style": lit("'dashed'"), "transparency": lit("0D")},
                                      "selector": {"id": "1"}}]}
@@ -160,8 +160,9 @@ def button(text, target, active):
             "objects": {"icon": [{"properties": {"shapeType": lit("'blank'")}, "selector": {"id": "default"}}],
                         "outline": [{"properties": {"show": lit("false")}, "selector": {"id": "default"}}],
                         "fill": [{"properties": {"show": lit("true"), "fillColor": solid(RED if active else PANEL), "transparency": lit("0D")}, "selector": {"id": "default"}},
-                                 {"properties": {"fillColor": solid("#6E1A1F")}, "selector": {"id": "hover"}}],
-                        "text": [{"properties": {"show": lit("true"), "text": s(text), "fontColor": solid(INK), "fontSize": lit("12D"), "bold": lit("true")}, "selector": {"id": "default"}}]},
+                                 {"properties": {"fillColor": solid("#7F0000")}, "selector": {"id": "hover"}}],
+                        "text": [{"properties": {"show": lit("true"), "text": s(text), "fontColor": solid("#FFFFFF" if active else INK), "fontSize": lit("12D"), "bold": lit("true")}, "selector": {"id": "default"}},
+                                 {"properties": {"fontColor": solid("#FFFFFF")}, "selector": {"id": "hover"}}]},
             "visualContainerObjects": {"visualLink": [{"properties": {"show": lit("true"), "type": lit("'PageNavigation'"), "navigationSection": s(target)}}],
                                        "border": [{"properties": {"show": lit("true"), "color": solid(LINE), "radius": lit("6D")}}]},
             "drillFilterOtherVisuals": True}
@@ -191,15 +192,17 @@ def find(files, page, pred):
 
 
 SECTIONS = [("gx01crudo00000000001", "1 · Crudo"), ("gx02agua000000000001", "2 · Agua"), ("gx03retrolavados0001", "3 · Retrolavados"),
-            ("gx04stockinventario1", "4 · Stock de inventarios"), ("gx05tanqueos00000001", "5 · Tanqueos")]
+            ("gx04stockinventario1", "4 · Stock de inventarios"), ("gx05tanqueos00000001", "5 · Tanqueos"),
+            ("gx06perfiles00000001", "6 · Perfiles y mapa de calor")]
 NAV = [("Crudo", "gx01crudo00000000001"), ("Agua", "gx02agua000000000001"), ("Retrolavados", "gx03retrolavados0001"),
-       ("Stock de inventarios", "gx04stockinventario1"), ("Tanqueos", "gx05tanqueos00000001"), ("Pantallas SCADA", "sc01scadacrudo000001")]
+       ("Inventarios", "gx04stockinventario1"), ("Tanqueos", "gx05tanqueos00000001"), ("Perfiles", "gx06perfiles00000001"),
+       ("SCADA planta", "sc00scadaplanta00001")]
 
 
 def header(pg, files, title, sub, slicers):
     pg.add(textbox(title, sub), 20, 6, 1100, 86, "titulo")
     for i, (txt, target) in enumerate(NAV):
-        pg.add(button(txt, target, target == pg.pid), 20 + i * 196, 100, 186, 40, "nav" + str(i))
+        pg.add(button(txt, target, target == pg.pid), 20 + i * 166, 100, 158, 40, "nav" + str(i))
     for (sl, x, w, key) in [(slicers["fecha"], 1150, 470, "sfecha"), (slicers["fase"], 1640, 260, "sfase")]:
         c = copy.deepcopy(sl)
         pg.z += 100
@@ -340,5 +343,53 @@ def build(files, slicers):
         mp += [(f'"Property": "{m}"', f'"Property": "{m} (agua)"'), (f'Registro_Diario_Agua.{m}"', f'Registro_Diario_Agua.{m} (agua)"')]
     vis = clone(files, INV, tb, mapping=mp, title="Programa de tanqueo · agua (ordenado por días de stock)")
     pg.add(vis, 976, 682, 924, 378, "progagua")
+    pg.save()
+
+    # ---------------------------------------------------------------- 6 · PERFILES Y MAPA DE CALOR
+    pg = Page(files, *SECTIONS[5])
+    header(pg, files, "Perfiles de tanques y mapa de calor de BSW", "Interfases, BSW tope/medio/fondo, drenajes, perfil de los skim y BSW por punto del tren", slicers)
+    cards(pg, [("BSW Tope", "BSW tope · %", "droplet"), ("BSW Medio", "BSW medio · %", "droplet"), ("BSW Fondo", "BSW fondo · %", "droplet"),
+               ("Colchon Agua ft", "Colchón de agua · ft", "waves"), ("Emulsion Tanque in", "Emulsión en tanque · in", "funnel"),
+               ("Nata Total in", "Nata en skim · in", "container"), ("Tiempo residencia skim h", "Residencia skim · h", "clock")])
+    tanques = ["TK CABEZA 1", "TK-103", "TK-203", "TK-303"]
+    filt = {"filters": [{"name": "ftanques", "field": C("Tanque", "Tanque"), "type": "Categorical", "filter": {"Version": 2,
+            "From": [{"Name": "t", "Entity": "Tanque", "Type": 0}], "Where": [{"Condition": {"In": {"Expressions": [
+                {"Column": {"Expression": {"SourceRef": {"Source": "t"}}, "Property": "Tanque"}}], "Values": [[{"Literal": {"Value": f"'{x}'"}}] for x in tanques]}}}]}}]}
+    v = chart("clusteredColumnChart", "BSW por nivel de muestreo (%) · TK cabeza 1 y almacenamiento", (C("Tanque", "Tanque"), "Tanque"),
+              [(M("BSW Tope"), "Tope"), (M("BSW Medio"), "Medio"), (M("BSW Fondo"), "Fondo")], colors=1, extra=refline(0.5, "Límite 0,5 %"))
+    pg.add(v, 20, 286, 600, 380, "bswnivel")
+    pg.files[P + f"{pg.pid}/visuals/{vid(pg.pid, 'bswnivel')}/visual.json"] = json.dumps(
+        {**json.loads(pg.files[P + f"{pg.pid}/visuals/{vid(pg.pid, 'bswnivel')}/visual.json"]), "filterConfig": filt}, ensure_ascii=False).encode()
+    PF = "pf01perfilescrudo001"
+    for i, tk in enumerate(tanques):
+        tv = find(files, PF, lambda vv, tt, k=tk: "SVG tanque crudo" in tt and f"'{k}'" in tt)
+        raw = json.loads(files[P + f"{PF}/visuals/{tv}/visual.json"])
+        vis = raw["visual"]
+        vis["visualContainerObjects"]["title"] = container(f"{tk} · interfases")["title"]
+        pg.z += 100
+        nv = {"$schema": raw["$schema"], "name": vid(pg.pid, "svg" + tk), "position": {"x": 636 + i * 318, "y": 286, "z": pg.z, "height": 380, "width": 306, "tabOrder": pg.z},
+              "visual": vis}
+        if raw.get("filterConfig"):
+            nv["filterConfig"] = raw["filterConfig"]
+        pg.files[P + f"{pg.pid}/visuals/{nv['name']}/visual.json"] = json.dumps(nv, ensure_ascii=False).encode()
+    hm = find(files, "b4c5d6e7f8a9b0c1d2e3", lambda vv, tt: vv["visualType"] == "pivotTable" and "Valor rebose" in tt)
+    vis = clone(files, "b4c5d6e7f8a9b0c1d2e3", hm, title="Mapa de calor del BSW por punto y día (%) · verde ≤ 1, ámbar 6, rojo ≥ 25")
+    bsw = M("BSW rebose %")
+    vis["query"] = {"queryState": {"Rows": {"projections": [proj(C("Reboses", "Equipo"), "Punto", True)]},
+                                   "Columns": {"projections": [proj(C("Calendario", "Fecha"), "Fecha", True)]},
+                                   "Values": {"projections": [proj(bsw, "BSW %")]}}}
+    vis["objects"]["values"] = [{"properties": {"fontSize": lit("10D")}},
+        {"properties": {"backColor": {"solid": {"color": {"expr": {"FillRule": {"Input": bsw, "FillRule": {"linearGradient3": {
+            "min": {"color": {"Literal": {"Value": "'#2E8540'"}}, "value": {"Literal": {"Value": "1D"}}},
+            "mid": {"color": {"Literal": {"Value": "'#F2A900'"}}, "value": {"Literal": {"Value": "6D"}}},
+            "max": {"color": {"Literal": {"Value": "'#CC0000'"}}, "value": {"Literal": {"Value": "25D"}}},
+            "nullColoringStrategy": {"strategy": {"Literal": {"Value": "'noColor'"}}}}}}}}}},
+          "fontColor": solid("#FFFFFF")}, "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}], "metadata": ref(bsw)}}]
+    vis["objects"].pop("columnWidth", None)
+    pg.add(vis, 20, 682, 1140, 378, "heatmap")
+    pg.add(clone(files, "pf02tendenciasdren01", find(files, "pf02tendenciasdren01", lambda vv, tt: vv["visualType"] == "lineClusteredColumnComboChart" and "Colchon" in tt),
+                 title="Colchón de agua (ft) y agua drenada acumulada (bbl)"), 1176, 682, 724, 186, "colchon")
+    pg.add(clone(files, "pf03perfilesskim0001", find(files, "pf03perfilesskim0001", lambda vv, tt: vv["visualType"] == "clusteredBarChart" and "OW Skim" in tt),
+                 title="Perfil vertical de O/W en skim tanks por nivel (ppm)"), 1176, 874, 724, 186, "skim")
     pg.save()
     return [p for p, _ in SECTIONS]

@@ -1,4 +1,5 @@
 import math
+import interf
 import pandas as pd
 from core import Spec
 
@@ -86,7 +87,7 @@ def kpi(x, y, w, lab, val, unit, c=None):
 
 def hvessel(x, y, w, h, name):
     return (f"<rect x='{x}' y='{y}' width='{w}' height='{h}' rx='{h//2}' fill='url(#go)' stroke='rgb(120,134,152)' stroke-width='1.5'/>"
-            + t(x + w / 2, y + h / 2 - 4, name, "m b", "middle"))
+            + t(x + w / 2, y + h / 2 - 4, name, "m b", "middle", " style='fill:rgb(255,255,255)'"))
 
 
 def vtank(x, y, w, h, name, grad="gt"):
@@ -146,7 +147,7 @@ def atank(x, y, w, h, name, grad="go", coil=True, sub=""):
         a, b = x + w * 0.42, w * 0.45
         s += f"<path d='M{a:.0f} {y+r+4} h{b:.0f} v4 h-{b:.0f} v4 h{b:.0f}' stroke='rgb(12,12,14)' stroke-width='2' fill='none'/>"
     s += f"<line x1='{x+3}' y1='{y+r+4}' x2='{x+w*0.35:.0f}' y2='{y+h}' stroke='rgb(40,44,52)' stroke-width='3' stroke-dasharray='2 2'/>"
-    s += t(x + w * 0.62, (y + h - 22) if coil else (y + h / 2 + 4), name, "m b", "middle")
+    s += t(x + w * 0.62, (y + h - 22) if coil else (y + h / 2 + 4), name, "m b", "middle", " style='fill:rgb(255,255,255)'")
     if sub:
         s += t(x + w * 0.62, y + h / 2 + 21, sub, "s", "middle", " style='font-size:9px'")
     return s
@@ -172,7 +173,7 @@ def htreater(x, y, w, h, name):
     s = f"<rect x='{x+w*0.3:.0f}' y='{y-12}' width='{w*0.4:.0f}' height='8' fill='rgb(120,124,132)'/>"
     s += f"<rect x='{x+w*0.18:.0f}' y='{y-5}' width='{w*0.64:.0f}' height='6' fill='rgb(240,220,40)'/>"
     s += f"<rect x='{x}' y='{y}' width='{w}' height='{h}' rx='{h//2}' fill='url(#go)' stroke='rgb(120,134,152)' stroke-width='1.5'/>"
-    return s + t(x + w / 2, y + h / 2 - 2, name, "s b", "middle")
+    return s + t(x + w / 2, y + h / 2 - 2, name, "s b", "middle", " style='fill:rgb(255,255,255)'")
 
 
 def manifold(x, y, w, name):
@@ -328,6 +329,7 @@ def crudo():
         o += pump(184, cy, f"af{i}", "", f"af{i}_r")
         o += pipe([(300, cy + 34), (300, cy + 46)], "pg", False)
         o += atank(215, cy - 34, 170, 68, f"FWKO {i}")
+        o += t(300, cy + 30, "interfase: sin medición", "s", "middle", " style='font-size:9px;fill:rgb(255,255,255)'")
         reb(f"bf{i}", f"REBOSE FWKO {i}", REF["fw"])
         o += pipe([(385, cy - 6), (478, cy - 6)], "pm")
         o += tag(392, cy, 76, "BSW sal.", f"bf{i}", "%", f"bf{i}")
@@ -344,7 +346,7 @@ def crudo():
         dose_pt(f"rt{j}", f"ENTRADA TANQUE DE CABEZA {j}")
         o += pump(550, cy, f"rt{j}", "RD", f"rt{j}_r")
         o += pipe([(700, y0 + 40), (730, y0 + 40)], "pm")
-        o += vtank(590, y0, 110, 170, nm)
+        o += interf.crude_tank(sp, 590, y0, 110, 170, nm, 32.7)
         reb(f"bt{j}", f"REBOSE TK CABEZA {j}", REF["tc"])
         o += tag(590, y0 + 178, 110, "BSW rebose", f"bt{j}", "%", f"bt{j}")
     o += pipe([(730, 205), (730, 475)], "pm", False)
@@ -387,7 +389,7 @@ def crudo():
         x = 1210 + k * 112
         o += pipe([(x + 45, 235), (x + 45, 267)], "pk", False)
         o += pipe([(x + 45, 561), (x + 45, 595)], "pk", False)
-        o += vtank(x, 267, 92, 210, tk)
+        o += interf.crude_tank(sp, x, 267, 92, 210, tk, 38.1)
         key = "tk" + tk[3:]
         sp.m(key, f'CALCULATE ( [BSW fiscalizado %], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = "{tk}" )',
              lambda c, tt=tk: mean(c["cc"].loc[c["cc"]["Punto de muestra"] == tt, "BSW"]), "0.00")
@@ -498,7 +500,7 @@ def agua():
         x = 425 + (k - 1) * 78
         o += pipe([(x + 31, 200), (x + 31, 232)], "pg", False)
         o += pipe([(x + 31, 422), (x + 31, 450)], "pg", False)
-        o += atank(x, 232, 62, 150, f"SKIM {k}", "gw", False)
+        o += interf.skim_tank(sp, x, 232, 62, 150, f"SKIM {k}")
         agua_q(sp, f"sk{k}", "ow", [f"SKIM {k}"])
         sp.c(f"sk{k}", "max", f"sk{k}", 150)
         alarms_q.append(f"sk{k}")

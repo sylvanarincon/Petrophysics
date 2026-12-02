@@ -1,18 +1,314 @@
 // Tabular Editor 2 o 3 · Herramientas externas > Tabular Editor (con el .pbix abierto)
-// Pestaña C# Script > pegar > Ejecutar (F5) > Guardar (Ctrl+S). Se puede ejecutar varias veces.
-// 1) Crea/reemplaza las 4 medidas SCADA (carpeta 'SCADA', categoría Image URL).
-// 2) Ajusta los textos de los tanques SVG de Perfiles (SVG tanque crudo / skim) para el fondo oscuro.
-using System.Text.RegularExpressions;
+// Pestaña C# Script > pegar todo > Ejecutar (F5) > Guardar (Ctrl+S). Se puede ejecutar varias veces.
+// Crea: tabla 'Vista SCADA' (segmentador de planta), 5 medidas SVG y la medida 'SCADA Planta SVG' que muestra la vista elegida.
 void Crear(string tabla, string nombre, string dax) {
     var t = Model.Tables[tabla];
     if (t.Measures.Contains(nombre)) t.Measures[nombre].Delete();
     var m = t.AddMeasure(nombre, dax, "SCADA");
     m.DataCategory = "ImageUrl";
 }
+if (Model.Tables.Contains("Vista SCADA")) Model.Tables["Vista SCADA"].Delete();
+Model.AddCalculatedTable("Vista SCADA", @"DATATABLE ( ""Vista"", STRING, { { ""1 · Planta CPF-2 y balance"" }, { ""2 · Crudo"" }, { ""3 · Agua"" }, { ""4 · Retrolavados"" }, { ""5 · Inventario de química"" } } )");
+Crear("Calidad_Crudo", "SCADA Balance SVG", @"// SCADA Balance SVG · generado automáticamente. Data category = Image URL.
+// Usa solo medidas y columnas que ya existen en Tablero_Diario_Rubiales.
+VAR _prod = [Producción reportada BOPD]
+VAR _natas = [Natas skim BOPD]
+VAR _aguafw = [Agua FWKO BWPD]
+VAR _aguafl = [Agua a flotación BWPD]
+VAR _bfw = CALCULATE ( [BSW rebose %], Reboses[Grupo] = ""FWKO"" )
+VAR _btc = CALCULATE ( [BSW rebose %], Reboses[Grupo] = ""TANQUES DE CABEZA"" )
+VAR _btr = CALCULATE ( [BSW rebose %], Reboses[Grupo] = ""TRATADORES"" )
+VAR _bswf = [BSW fiscalizado %]
+VAR _owfw = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Grupo] = ""FWKO"" )
+VAR _owsk = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Grupo] = ""SKIM TANKS"" )
+VAR _owtr = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Grupo] = ""TRENES DE FLOTACIÓN"" )
+VAR _owpi = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Grupo] = ""PISCINAS"" )
+VAR _api = [Average API]
+VAR _tout = [Average Temperatura]
+VAR _tin = CALCULATE ( AVERAGE ( tPerfilCrudo[Temperatura (°F)] ), Tanque[Tanque] IN { ""TK CABEZA 1"", ""TK CABEZA 2"" } )
+VAR _w2 = _prod * _bfw / ( 100 - _bfw )
+VAR _w4 = _prod * _btc / ( 100 - _btc )
+VAR _o7 = _prod + _natas
+VAR _w8 = _o7 * _btr / ( 100 - _btr )
+VAR _w10 = _prod * _bswf / ( 100 - _bswf )
+VAR _w5 = _w2 - _w4
+VAR _w9 = _w4 - _w8
+VAR _o3 = _aguafw * _owfw / 1000000
+VAR _o1 = _prod + _o3
+VAR _w1 = _aguafw + _w2
+VAR _q1 = _o1 + _w1
+VAR _bsw1 = 100 * DIVIDE ( _w1, _q1 )
+VAR _wsk = _aguafw + _w5 + _w9
+VAR _w12 = _wsk - _aguafl
+VAR _p12 = 100 * DIVIDE ( _w12, _wsk )
+VAR _o11 = _aguafl * _owsk / 1000000
+VAR _o13 = _aguafl * _owpi / 1000000
+VAR _dnat = _natas - _o3
+VAR _sg = 141.5 / ( 131.5 + _api )
+VAR _dt = _tout - _tin
+VAR _qo = _o7 * 350 * _sg * 0.45 * _dt / 1000000
+VAR _qw = _w4 * 350 * 1.0 * _dt / 1000000
+VAR _qt = _qo + _qw
+VAR _qh = _qt / 24
+VAR _vap = _qt * 1000000 / 880.0 / 1000
+VAR _fuel = _qt / ( 0.8 * 6.0 )
+VAR _iTKCABEZA1w = CALCULATE ( AVERAGE ( tInterfasesTanques[Colchón de agua (ft)] ), Tanque[Tanque] = ""TK CABEZA 1"" )
+VAR _iTKCABEZA1e = CALCULATE ( AVERAGE ( tInterfasesTanques[Espesor emulsión (in)] ), Tanque[Tanque] = ""TK CABEZA 1"" )
+VAR _iTKCABEZA1o = CALCULATE ( AVERAGE ( tInterfasesTanques[Columna de crudo (ft)] ), Tanque[Tanque] = ""TK CABEZA 1"" )
+VAR _iTKCABEZA1n = CALCULATE ( AVERAGE ( tInterfasesTanques[Nivel total (ft)] ), Tanque[Tanque] = ""TK CABEZA 1"" )
+VAR _iTK103w = CALCULATE ( AVERAGE ( tInterfasesTanques[Colchón de agua (ft)] ), Tanque[Tanque] = ""TK-103"" )
+VAR _iTK103e = CALCULATE ( AVERAGE ( tInterfasesTanques[Espesor emulsión (in)] ), Tanque[Tanque] = ""TK-103"" )
+VAR _iTK103o = CALCULATE ( AVERAGE ( tInterfasesTanques[Columna de crudo (ft)] ), Tanque[Tanque] = ""TK-103"" )
+VAR _iTK103n = CALCULATE ( AVERAGE ( tInterfasesTanques[Nivel total (ft)] ), Tanque[Tanque] = ""TK-103"" )
+VAR _kSKIM1l = CALCULATE ( AVERAGE ( tInterfasesSkim[Altura de lodos (ft)] ), Tanque[Tanque] = ""SKIM 1"" )
+VAR _kSKIM1a = CALCULATE ( AVERAGE ( tInterfasesSkim[Agua útil (ft)] ), Tanque[Tanque] = ""SKIM 1"" )
+VAR _kSKIM1e = CALCULATE ( AVERAGE ( tInterfasesSkim[Emulsión (in)] ), Tanque[Tanque] = ""SKIM 1"" )
+VAR _kSKIM1o = CALCULATE ( AVERAGE ( tInterfasesSkim[Aceite libre (in)] ), Tanque[Tanque] = ""SKIM 1"" )
+VAR _c_bswf = IF ( ISBLANK ( _bswf ) || ISBLANK ( 0.5 ), ""nd"", IF ( _bswf <= 0.85 * 0.5, ""ok"", IF ( _bswf <= 0.5, ""warn"", ""alm"" ) ) )
+VAR _n_iTKCABEZA1hw = IF ( ISBLANK ( _iTKCABEZA1w ) || _iTKCABEZA1w <= 0, 0, MAX ( ROUND ( 127 * MIN ( _iTKCABEZA1w, 32.7 ) / 32.7, 0 ), 2 ) )
+VAR _n_iTKCABEZA1he = IF ( ISBLANK ( _iTKCABEZA1e ) || _iTKCABEZA1e <= 0, 0, MAX ( ROUND ( 127 * MIN ( _iTKCABEZA1e, 392.40000000000003 ) / 392.40000000000003, 0 ), 3 ) )
+VAR _n_iTKCABEZA1ho = IF ( ISBLANK ( _iTKCABEZA1o ) || _iTKCABEZA1o <= 0, 0, ROUND ( 127 * MIN ( _iTKCABEZA1o, 32.7 ) / 32.7, 0 ) )
+VAR _n_iTK103hw = IF ( ISBLANK ( _iTK103w ) || _iTK103w <= 0, 0, MAX ( ROUND ( 137 * MIN ( _iTK103w, 38.1 ) / 38.1, 0 ), 2 ) )
+VAR _n_iTK103he = IF ( ISBLANK ( _iTK103e ) || _iTK103e <= 0, 0, MAX ( ROUND ( 137 * MIN ( _iTK103e, 457.20000000000005 ) / 457.20000000000005, 0 ), 3 ) )
+VAR _n_iTK103ho = IF ( ISBLANK ( _iTK103o ) || _iTK103o <= 0, 0, ROUND ( 137 * MIN ( _iTK103o, 38.1 ) / 38.1, 0 ) )
+VAR _n_kSKIM1hl = IF ( ISBLANK ( _kSKIM1l ) || _kSKIM1l <= 0, 0, MAX ( ROUND ( 127 * MIN ( _kSKIM1l, 30.9 ) / 30.9, 0 ), 2 ) )
+VAR _n_kSKIM1ha = IF ( ISBLANK ( _kSKIM1a ) || _kSKIM1a <= 0, 0, ROUND ( 127 * MIN ( _kSKIM1a, 30.9 ) / 30.9, 0 ) )
+VAR _n_kSKIM1he = IF ( ISBLANK ( _kSKIM1e ) || _kSKIM1e <= 0, 0, MAX ( ROUND ( 127 * MIN ( _kSKIM1e, 370.79999999999995 ) / 370.79999999999995, 0 ), 3 ) )
+VAR _n_kSKIM1ho = IF ( ISBLANK ( _kSKIM1o ) || _kSKIM1o <= 0, 0, MAX ( ROUND ( 127 * MIN ( _kSKIM1o, 370.79999999999995 ) / 370.79999999999995, 0 ), 3 ) )
+VAR _t_q1 = IF ( ISBLANK ( _q1 ), ""—"", FORMAT ( _q1, ""#,0"" ) )
+VAR _t_bsw1 = IF ( ISBLANK ( _bsw1 ), ""—"", FORMAT ( _bsw1, ""0.0"" ) )
+VAR _t_qh = IF ( ISBLANK ( _qh ), ""—"", FORMAT ( _qh, ""0.0"" ) )
+VAR _t_vap = IF ( ISBLANK ( _vap ), ""—"", FORMAT ( _vap, ""#,0"" ) )
+VAR _t_bswf = IF ( ISBLANK ( _bswf ), ""—"", FORMAT ( _bswf, ""0.00"" ) )
+VAR _t_iTKCABEZA1n = IF ( ISBLANK ( _iTKCABEZA1n ), ""—"", FORMAT ( _iTKCABEZA1n, ""0.0"" ) )
+VAR _t_iTKCABEZA1e = IF ( ISBLANK ( _iTKCABEZA1e ), ""—"", FORMAT ( _iTKCABEZA1e, ""0"" ) )
+VAR _t_iTKCABEZA1w = IF ( ISBLANK ( _iTKCABEZA1w ), ""—"", FORMAT ( _iTKCABEZA1w, ""0.0"" ) )
+VAR _t_qt = IF ( ISBLANK ( _qt ), ""—"", FORMAT ( _qt, ""#,0"" ) )
+VAR _t_iTK103n = IF ( ISBLANK ( _iTK103n ), ""—"", FORMAT ( _iTK103n, ""0.0"" ) )
+VAR _t_iTK103e = IF ( ISBLANK ( _iTK103e ), ""—"", FORMAT ( _iTK103e, ""0"" ) )
+VAR _t_iTK103w = IF ( ISBLANK ( _iTK103w ), ""—"", FORMAT ( _iTK103w, ""0.0"" ) )
+VAR _t_kSKIM1o = IF ( ISBLANK ( _kSKIM1o ), ""—"", FORMAT ( _kSKIM1o, ""0.0"" ) )
+VAR _t_kSKIM1e = IF ( ISBLANK ( _kSKIM1e ), ""—"", FORMAT ( _kSKIM1e, ""0.0"" ) )
+VAR _t_kSKIM1l = IF ( ISBLANK ( _kSKIM1l ), ""—"", FORMAT ( _kSKIM1l, ""0.0"" ) )
+VAR _t_tin = IF ( ISBLANK ( _tin ), ""—"", FORMAT ( _tin, ""0"" ) )
+VAR _t_tout = IF ( ISBLANK ( _tout ), ""—"", FORMAT ( _tout, ""0"" ) )
+VAR _t_dt = IF ( ISBLANK ( _dt ), ""—"", FORMAT ( _dt, ""0.0"" ) )
+VAR _t_api = IF ( ISBLANK ( _api ), ""—"", FORMAT ( _api, ""0.0"" ) )
+VAR _t_sg = IF ( ISBLANK ( _sg ), ""—"", FORMAT ( _sg, ""0.000"" ) )
+VAR _t_qo = IF ( ISBLANK ( _qo ), ""—"", FORMAT ( _qo, ""#,0"" ) )
+VAR _t_qw = IF ( ISBLANK ( _qw ), ""—"", FORMAT ( _qw, ""#,0"" ) )
+VAR _t_fuel = IF ( ISBLANK ( _fuel ), ""—"", FORMAT ( _fuel, ""#,0"" ) )
+VAR _t_w12 = IF ( ISBLANK ( _w12 ), ""—"", FORMAT ( _w12, ""#,0"" ) )
+VAR _t_p12 = IF ( ISBLANK ( _p12 ), ""—"", FORMAT ( _p12, ""0.0"" ) )
+VAR _t_o3 = IF ( ISBLANK ( _o3 ), ""—"", FORMAT ( _o3, ""#,0"" ) )
+VAR _t_dnat = IF ( ISBLANK ( _dnat ), ""—"", FORMAT ( _dnat, ""#,0"" ) )
+VAR _t_o1 = IF ( ISBLANK ( _o1 ), ""—"", FORMAT ( _o1, ""#,0"" ) )
+VAR _t_w1 = IF ( ISBLANK ( _w1 ), ""—"", FORMAT ( _w1, ""#,0"" ) )
+VAR _t_prod = IF ( ISBLANK ( _prod ), ""—"", FORMAT ( _prod, ""#,0"" ) )
+VAR _t_w2 = IF ( ISBLANK ( _w2 ), ""—"", FORMAT ( _w2, ""#,0"" ) )
+VAR _t_bfw = IF ( ISBLANK ( _bfw ), ""—"", FORMAT ( _bfw, ""0.00"" ) )
+VAR _t_aguafw = IF ( ISBLANK ( _aguafw ), ""—"", FORMAT ( _aguafw, ""#,0"" ) )
+VAR _t_owfw = IF ( ISBLANK ( _owfw ), ""—"", FORMAT ( _owfw, ""#,0"" ) )
+VAR _t_w4 = IF ( ISBLANK ( _w4 ), ""—"", FORMAT ( _w4, ""#,0"" ) )
+VAR _t_btc = IF ( ISBLANK ( _btc ), ""—"", FORMAT ( _btc, ""0.00"" ) )
+VAR _t_w5 = IF ( ISBLANK ( _w5 ), ""—"", FORMAT ( _w5, ""#,0"" ) )
+VAR _t_natas = IF ( ISBLANK ( _natas ), ""—"", FORMAT ( _natas, ""#,0"" ) )
+VAR _t_o7 = IF ( ISBLANK ( _o7 ), ""—"", FORMAT ( _o7, ""#,0"" ) )
+VAR _t_w8 = IF ( ISBLANK ( _w8 ), ""—"", FORMAT ( _w8, ""#,0"" ) )
+VAR _t_btr = IF ( ISBLANK ( _btr ), ""—"", FORMAT ( _btr, ""0.00"" ) )
+VAR _t_w9 = IF ( ISBLANK ( _w9 ), ""—"", FORMAT ( _w9, ""#,0"" ) )
+VAR _t_w10 = IF ( ISBLANK ( _w10 ), ""—"", FORMAT ( _w10, ""#,0"" ) )
+VAR _t_o11 = IF ( ISBLANK ( _o11 ), ""—"", FORMAT ( _o11, ""#,0.0"" ) )
+VAR _t_aguafl = IF ( ISBLANK ( _aguafl ), ""—"", FORMAT ( _aguafl, ""#,0"" ) )
+VAR _t_owsk = IF ( ISBLANK ( _owsk ), ""—"", FORMAT ( _owsk, ""#,0"" ) )
+VAR _t_o13 = IF ( ISBLANK ( _o13 ), ""—"", FORMAT ( _o13, ""#,0.0"" ) )
+VAR _t_owpi = IF ( ISBLANK ( _owpi ), ""—"", FORMAT ( _owpi, ""0.0"" ) )
+VAR _s0 =
+    ""<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' width='1600' height='900'><style>text{font-family:Segoe UI,Arial,sans-serif;fill:rgb(35,31,32)}.d{fill:rgb(109,110,113)}.s{font-size:11px}.m{font-size:13px}.b{font-weight:600}.l{font-size:16px;font-weight:600}.xl{font-size:24px;font-weight:700}.h{font-size:12px;font-weight:600;letter-spacing:1.5px;fill:rgb(109,110,113)}.eq{fill:rgb(236,237,238);stroke:rgb(88,89,91);stroke-width:1.5}.pn{fill:rgb(255,255,255);stroke:rgb(209,211,212);stroke-width:1}.po{stroke:rgb(170,105,40);stroke-width:6;fill:none}.pw{stroke:rgb(40,122,192);stroke-width:6;fill:none}.pr{stroke:rgb(222,52,52);stroke-width:6;fill:none}.pm{stroke:rgb(150,32,66);stroke-width:6;fill:none}.pk{stroke:rgb(10,10,12);stroke-width:5;fill:none}.pu{stroke:rgb(167,169,172);stroke-width:9;fill:none}.pg{stroke:rgb(140,150,160);stroke-width:6;fill:none}.pq{stroke:rgb(88,89,91);stroke-width:1.5;fill:none;stroke-dasharray:3 3}.fl{stroke:rgb(255,255,255);stroke-opacity:.8;stroke-width:2;fill:none;stroke-dasharray:5 11;animation:f 1.1s linear infinite}@keyframes f{to{stroke-dashoffset:-16}}@keyframes k{50%{opacity:.2}}.fok{fill:rgb(46,133,64)}.fwarn{fill:rgb(242,169,0)}.falm{fill:rgb(204,0,0);animation:k 1s steps(1) infinite}.fnd{fill:rgb(167,169,172)}.sok{stroke:rgb(46,133,64)}.swarn{stroke:rgb(242,169,0)}.salm{stroke:rgb(204,0,0);animation:k 1s steps(1) infinite}.snd{stroke:rgb(167,169,172)}.tok{fill:rgb(30,120,60)}.twarn{fill:rgb(176,120,0)}.talm{fill:rgb(204,0,0)}.tnd{fill:rgb(109,110,113)}</style><defs><linearGradient id='go' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(150,96,42)'/><stop offset='.62' stop-color='rgb(96,60,28)'/><stop offset='.63' stop-color='rgb(36,92,150)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gt' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.22' stop-color='rgb(236,237,238)'/><stop offset='.23' stop-color='rgb(140,90,38)'/><stop offset='.84' stop-color='rgb(92,58,26)'/><stop offset='.85' stop-color='rgb(30,84,140)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gw' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.2' stop-color='rgb(236,237,238)'/><stop offset='.21' stop-color='rgb(120,100,60)'/><stop offset='.3' stop-color='rgb(120,100,60)'/><stop offset='.31' stop-color='rgb(40,110,170)'/><stop offset='1' stop-color='rgb(22,66,118)'/></linearGradient><linearGradient id='gp' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(50,140,200)'/><stop offset='1' stop-color='rgb(24,74,126)'/></linearGradient></defs><rect width='1600' height='900' fill='rgb(246,246,246)'/><rect x='0' y='0' width='1600' height='88' fill='rgb(255,255,255)'/><rect x='0' y='86' width='1600' height='2' fill='rgb(204,0,0)'/><text x='24' y='36' class='l' style='font-size:20px;letter-spacing:.5px'>PLANTA CPF-2 · BALANCE DE MATERIA Y ENERGÍA</text><text x='24' y='62' class='m d'>Corrientes calculadas con la carga del periodo filtrado · esquema CPF-2 Rubiales</text><rect x='560' y='14' width='196' height='58' rx='6' class='pn'/><text x='574' y='33' class='s d'>CARGA DE POZOS</text><text x='574' y='61' class='xl'>""
+    & _t_q1
+    & ""<tspan class='m d'> bbl/d</tspan></text><rect x='766' y='14' width='196' height='58' rx='6' class='pn'/><text x='780' y='33' class='s d'>CORTE DE AGUA</text><text x='780' y='61' class='xl'>""
+    & _t_bsw1
+    & ""<tspan class='m d'> %</tspan></text><rect x='972' y='14' width='196' height='58' rx='6' class='pn'/><text x='986' y='33' class='s d'>CALOR A INTERCAMBIADORES</text><text x='986' y='61' class='xl'>""
+    & _t_qh
+    & ""<tspan class='m d'> MMBTU/h</tspan></text><rect x='1178' y='14' width='196' height='58' rx='6' class='pn'/><text x='1192' y='33' class='s d'>VAPOR ESTIMADO</text><text x='1192' y='61' class='xl'>""
+    & _t_vap
+    & ""<tspan class='m d'> klb/d</tspan></text><rect x='1384' y='14' width='196' height='58' rx='6' class='pn'/><rect x='1384' y='14' width='5' height='58' rx='2' class='f""
+    & _c_bswf
+    & ""'/><text x='1398' y='33' class='s d'>BSW FISCALIZADO</text><text x='1398' y='61' class='xl'>""
+    & _t_bswf
+    & ""<tspan class='m d'> %</tspan></text><rect x='20' y='100' width='1090' height='428' rx='6' class='pn'/><text x='34' y='122' class='h'>DIAGRAMA DE FLUJO (PFD)</text><rect x='34' y='226' width='70' height='60' rx='4' fill='rgb(236,237,238)' stroke='rgb(88,89,91)'/><text x='69' y='250' class='s b' text-anchor='middle'>POZOS</text><text x='69' y='264' class='s d' text-anchor='middle' style='font-size:9px'>troncales</text><text x='69' y='276' class='s d' text-anchor='middle' style='font-size:9px'>2·4·7·9·10</text><rect x='124' y='206' width='34' height='100' rx='3' fill='rgb(167,169,172)' stroke='rgb(88,89,91)'/><text x='141' y='322' class='s d' text-anchor='middle' style='font-size:10px'>MANIF. A/B</text><path d='M104 256 L124 256' class='pr'/><path d='M104 256 L124 256' class='fl'/><path d='M158 256 L205 256' class='pr'/><path d='M158 256 L205 256' class='fl'/><rect x='171' y='230' width='22' height='18' rx='3' fill='rgb(255,255,255)' stroke='rgb(35,31,32)'/><text x='182' y='244' class='s b' text-anchor='middle'>1</text><path d='M202 208 L265 196 L328 208Z' fill='rgb(167,169,172)' stroke='rgb(88,89,91)'/><rect x='205' y='208' width='120' height='98' fill='url(#go)' stroke='rgb(88,89,91)' stroke-width='1.5'/><path d='M255 212 h54 v4 h-54 v4 h54' stroke='rgb(12,12,14)' stroke-width='2' fill='none'/><line x1='208' y1='212' x2='247' y2='306' stroke='rgb(236,237,238)' stroke-width='3' stroke-dasharray='2 2'/><text x='279.4' y='284' class='m b' text-anchor='middle' style='fill:rgb(255,255,255)'>FWKO A–E</text><text x='274' y='336' class='s d'>×5 · 20–30 h</text><circle cx='190' cy='226' r='7' fill='rgb(46,133,64)'/><text x='190' y='213' class='s d' text-anchor='middle' style='font-size:9px'>RD+AE</text><path d='M325 226 L390 226' class='pm'/><path d='M325 226 L390 226' class='fl'/><rect x='346' y='202' width='22' height='18' rx='3' fill='rgb(255,255,255)' stroke='rgb(35,31,32)'/><text x='357' y='216' class='s b' text-anchor='middle'>2</text><path d='M390 180 Q433.0 160 476 180 L476 310 L390 310Z' fill='rgb(236,237,238)' stroke='rgb(88,89,91)' stroke-width='1.5'/><g transform='translate(392,309) scale(1,-1)'><rect width='82' height='""
+    & FORMAT ( _n_iTKCABEZA1hw, ""0"" )
+    & ""' fill='rgb(40,110,180)'/><g transform='translate(0,""
+    & FORMAT ( _n_iTKCABEZA1hw, ""0"" )
+    & "")'><rect width='82' height='""
+    & FORMAT ( _n_iTKCABEZA1he, ""0"" )
+    & ""' fill='rgb(196,150,70)'/><g transform='translate(0,""
+    & FORMAT ( _n_iTKCABEZA1he, ""0"" )
+    & "")'><rect width='82' height='""
+    & FORMAT ( _n_iTKCABEZA1ho, ""0"" )
+    & ""' fill='rgb(120,78,36)'/><g transform='translate(0,""
+    & FORMAT ( _n_iTKCABEZA1ho, ""0"" )
+    & "")'></g></g></g></g><text x='433.0' y='164' class='m b' text-anchor='middle'>TK CABEZA 1/2</text><text x='433.0' y='264' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>Nivel ""
+    & _t_iTKCABEZA1n
+    & "" ft</text><text x='433.0' y='278' class='s' text-anchor='middle' style='fill:rgb(255,236,190)'>Emul. ""
+    & _t_iTKCABEZA1e
+    & "" in</text><text x='433.0' y='292' class='s' text-anchor='middle' style='fill:rgb(205,228,250)'>Agua ""
+    & _t_iTKCABEZA1w
+    & "" ft</text><path d='M476 226 L585 226' class='pm'/><path d='M476 226 L585 226' class='fl'/><rect x='489' y='202' width='22' height='18' rx='3' fill='rgb(255,255,255)' stroke='rgb(35,31,32)'/><text x='500' y='216' class='s b' text-anchor='middle'>4</text><rect x='513' y='220' width='14' height='12' rx='2' fill='rgb(38,78,190)' stroke='rgb(150,170,230)'/><circle cx='533' cy='226' r='9' fill='rgb(38,78,190)' stroke='rgb(150,170,230)' stroke-width='1.5'/><circle cx='533' cy='226' r='3' fill='rgb(210,220,245)'/><text x='530' y='248' class='s d' text-anchor='middle' style='font-size:10px'>Houttuin</text><path d='M568 300 L568 226' class='pm'/><path d='M568 300 L568 226' class='fl'/><rect x='557' y='276' width='22' height='18' rx='3' fill='rgb(255,255,255)' stroke='rgb(35,31,32)'/><text x='568' y='290' class='s b' text-anchor='middle'>6</text><rect x='585' y='215' width='70' height='22' rx='5' fill='rgb(150,220,235)' stroke='rgb(80,140,160)' stroke-width='1.5'/><rect x='580' y='212' width='6' height='28' fill='rgb(120,122,125)'/><rect x='654' y='212' width='6' height='28' fill='rgb(120,122,125)'/><line x1='606' y1='215' x2='606' y2='208' stroke='rgb(120,122,125)' stroke-width='4'/><line x1='634' y1='237' x2='634' y2='244' stroke='rgb(120,122,125)' stroke-width='4'/><text x='620.0' y='260' class='s d' text-anchor='middle' style='font-size:10px'>HE ×10</text><rect x='590' y='128' width='60' height='40' rx='4' fill='rgb(236,237,238)' stroke='rgb(88,89,91)'/><text x='620' y='146' class='s b' text-anchor='middle' style='font-size:9px'>CALDERAS</text><text x='620' y='160' class='s d' text-anchor='middle' style='font-size:9px'>1–4</text><path d='M620 168 V208' stroke='rgb(204,0,0)' stroke-width='2' stroke-dasharray='5 3'/><path d='M615 202 L620 212 L625 202Z' fill='rgb(204,0,0)'/><text x='632' y='192' class='s b' style='fill:rgb(204,0,0)'>Q = ""
+    & _t_qt
+    & "" MMBTU/d</text><path d='M660 226 L720 226' class='pm'/><path d='M660 226 L720 226' class='fl'/><rect x='679' y='202' width='22' height='18' rx='3' fill='rgb(255,255,255)' stroke='rgb(35,31,32)'/><text x='690' y='216' class='s b' text-anchor='middle'>7</text><rect x='756' y='197' width='48' height='8' fill='rgb(120,122,125)'/><rect x='742' y='204' width='77' height='6' fill='rgb(240,220,40)'/><rect x='720' y='209' width='120' height='34' rx='17' fill='url(#go)' stroke='rgb(88,89,91)' stroke-width='1.5'/><text x='780.0' y='224.0' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>ET ×6</text><text x='780' y='262' class='s d' text-anchor='middle' style='font-size:10px'>0001…0501 · 30–60 min</text><path d='M840 226 L895 226' class='pu'/><path d='M840 226 L895 226' class='pk'/><path d='M840 226 L895 226' class='fl'/><rect x='857' y='202' width='22' height='18' rx='3' fill='rgb(255,255,255)' stroke='rgb(35,31,32)'/><text x='868' y='216' class='s b' text-anchor='middle'>8</text><path d='M895 170 Q938.0 150 981 170 L981 310 L895 310Z' fill='rgb(236,237,238)' stroke='rgb(88,89,91)' stroke-width='1.5'/><g transform='translate(897,309) scale(1,-1)'><rect width='82' height='""
+    & FORMAT ( _n_iTK103hw, ""0"" )
+    & ""' fill='rgb(40,110,180)'/><g transform='translate(0,""
+    & FORMAT ( _n_iTK103hw, ""0"" )
+    & "")'><rect width='82' height='""
+    & FORMAT ( _n_iTK103he, ""0"" )
+    & ""' fill='rgb(196,150,70)'/><g transform='translate(0,""
+    & FORMAT ( _n_iTK103he, ""0"" )
+VAR _s1 =
+    "")'><rect width='82' height='""
+    & FORMAT ( _n_iTK103ho, ""0"" )
+    & ""' fill='rgb(120,78,36)'/><g transform='translate(0,""
+    & FORMAT ( _n_iTK103ho, ""0"" )
+    & "")'></g></g></g></g><text x='938.0' y='154' class='m b' text-anchor='middle'>TK-0103/0203/0303</text><text x='938.0' y='264' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>Nivel ""
+    & _t_iTK103n
+    & "" ft</text><text x='938.0' y='278' class='s' text-anchor='middle' style='fill:rgb(255,236,190)'>Emul. ""
+    & _t_iTK103e
+    & "" in</text><text x='938.0' y='292' class='s' text-anchor='middle' style='fill:rgb(205,228,250)'>Agua ""
+    & _t_iTK103w
+    & "" ft</text><path d='M981 240 L1090 240' class='pu'/><path d='M981 240 L1090 240' class='pk'/><path d='M981 240 L1090 240' class='fl'/><rect x='999' y='216' width='22' height='18' rx='3' fill='rgb(255,255,255)' stroke='rgb(35,31,32)'/><text x='1010' y='230' class='s b' text-anchor='middle'>10</text><text x='1092' y='214' class='s b' text-anchor='end'>ODL · Cargadero</text><text x='1092' y='264' class='s d' text-anchor='end' style='font-size:10px'>TK-730 → calderas</text><path d='M265 306 L265 420 L300 420' class='pg'/><path d='M265 306 L265 420 L300 420' class='fl'/><rect x='254' y='370' width='22' height='18' rx='3' fill='rgb(255,255,255)' stroke='rgb(35,31,32)'/><text x='265' y='384' class='s b' text-anchor='middle'>3</text><rect x='301' y='414' width='14' height='12' rx='2' fill='rgb(38,78,190)' stroke='rgb(150,170,230)'/><circle cx='321' cy='420' r='9' fill='rgb(38,78,190)' stroke='rgb(150,170,230)' stroke-width='1.5'/><circle cx='321' cy='420' r='3' fill='rgb(210,220,245)'/><text x='318' y='442' class='s d' text-anchor='middle' style='font-size:10px'>Ruhrpumpen</text><path d='M433 310 L433 360' class='pg'/><path d='M433 310 L433 360' class='fl'/><rect x='434' y='330' width='22' height='18' rx='3' fill='rgb(255,255,255)' stroke='rgb(35,31,32)'/><text x='445' y='344' class='s b' text-anchor='middle'>5</text><path d='M780 243 L780 300 L700 300 L700 360 L480 360' class='pg'/><path d='M780 243 L780 300 L700 300 L700 360 L480 360' class='fl'/><rect x='729' y='290' width='22' height='18' rx='3' fill='rgb(255,255,255)' stroke='rgb(35,31,32)'/><text x='740' y='304' class='s b' text-anchor='middle'>9</text><path d='M336 420 L390 420' class='pg'/><path d='M336 420 L390 420' class='fl'/><path d='M390 370 Q435.0 350 480 370 L480 500 L390 500Z' fill='rgb(236,237,238)' stroke='rgb(88,89,91)' stroke-width='1.5'/><g transform='translate(392,499) scale(1,-1)'><rect width='86' height='""
+    & FORMAT ( _n_kSKIM1hl, ""0"" )
+    & ""' fill='rgb(110,96,80)'/><g transform='translate(0,""
+    & FORMAT ( _n_kSKIM1hl, ""0"" )
+    & "")'><rect width='86' height='""
+    & FORMAT ( _n_kSKIM1ha, ""0"" )
+    & ""' fill='rgb(40,110,180)'/><g transform='translate(0,""
+    & FORMAT ( _n_kSKIM1ha, ""0"" )
+    & "")'><rect width='86' height='""
+    & FORMAT ( _n_kSKIM1he, ""0"" )
+    & ""' fill='rgb(196,150,70)'/><g transform='translate(0,""
+    & FORMAT ( _n_kSKIM1he, ""0"" )
+    & "")'><rect width='86' height='""
+    & FORMAT ( _n_kSKIM1ho, ""0"" )
+    & ""' fill='rgb(120,78,36)'/><g transform='translate(0,""
+    & FORMAT ( _n_kSKIM1ho, ""0"" )
+    & "")'></g></g></g></g></g><text x='435.0' y='386' class='s b' text-anchor='middle'>SKIM 1–4</text><text x='435.0' y='456' class='s' text-anchor='middle' style='font-size:10px;fill:rgb(255,236,190)'>Aceite ""
+    & _t_kSKIM1o
+    & """"""</text><text x='435.0' y='469' class='s' text-anchor='middle' style='font-size:10px;fill:rgb(255,236,190)'>Emul. ""
+    & _t_kSKIM1e
+    & """"""</text><text x='435.0' y='482' class='s' text-anchor='middle' style='font-size:10px;fill:rgb(255,255,255)'>Lodos ""
+    & _t_kSKIM1l
+    & "" ft</text><path d='M480 470 L580 470' class='pg'/><path d='M480 470 L580 470' class='fl'/><rect x='503' y='464' width='14' height='12' rx='2' fill='rgb(38,78,190)' stroke='rgb(150,170,230)'/><circle cx='523' cy='470' r='9' fill='rgb(38,78,190)' stroke='rgb(150,170,230)' stroke-width='1.5'/><circle cx='523' cy='470' r='3' fill='rgb(210,220,245)'/><text x='520' y='492' class='s d' text-anchor='middle' style='font-size:10px'>Flowserve</text><rect x='544' y='446' width='22' height='18' rx='3' fill='rgb(255,255,255)' stroke='rgb(35,31,32)'/><text x='555' y='460' class='s b' text-anchor='middle'>11</text><path d='M480 390 L560 390 L560 300 L568 300' class='pm'/><text x='552' y='345' class='s d' text-anchor='end' style='font-size:10px'>natas</text><path d='M450 500 L450 518 L300 518' class='pg'/><path d='M450 500 L450 518 L300 518' class='fl'/><rect x='389' y='508' width='22' height='18' rx='3' fill='rgb(255,255,255)' stroke='rgb(35,31,32)'/><text x='400' y='522' class='s b' text-anchor='middle'>12</text><text x='296' y='522' class='s d' text-anchor='end' style='font-size:10px'>otros paquetes / CPF-1</text><rect x='580' y='440' width='120' height='60' rx='8' fill='url(#gp)' stroke='rgb(88,89,91)'/><text x='640' y='466' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>DAF / WEMCO</text><text x='640' y='482' class='s' text-anchor='middle' style='font-size:9px;fill:rgb(255,255,255)'>trenes · CL·FL·CO</text><path d='M700 470 L760 470' class='pw'/><path d='M700 470 L760 470' class='fl'/><rect x='715' y='464' width='14' height='12' rx='2' fill='rgb(38,78,190)' stroke='rgb(150,170,230)'/><circle cx='735' cy='470' r='9' fill='rgb(38,78,190)' stroke='rgb(150,170,230)' stroke-width='1.5'/><circle cx='735' cy='470' r='3' fill='rgb(210,220,245)'/><text x='732' y='492' class='s d' text-anchor='middle' style='font-size:10px'>Griswold</text><rect x='760' y='438' width='60' height='64' rx='6' fill='rgb(30,40,200)' stroke='rgb(88,89,91)'/><text x='790' y='474' class='s b' text-anchor='middle' style='font-size:10px;fill:rgb(255,255,255)'>FILTROS</text><path d='M820 470 L880 470' class='pw'/><path d='M820 470 L880 470' class='fl'/><path d='M880 450 L1000 450 L990 490 L890 490Z' fill='url(#gp)' stroke='rgb(88,89,91)'/><text x='940' y='474' class='s b' text-anchor='middle' style='font-size:10px;fill:rgb(255,255,255)'>PISCINA INY.</text><path d='M1000 470 L1090 470' class='pw'/><path d='M1000 470 L1090 470' class='fl'/><rect x='1029' y='446' width='22' height='18' rx='3' fill='rgb(255,255,255)' stroke='rgb(35,31,32)'/><text x='1040' y='460' class='s b' text-anchor='middle'>13</text><text x='1092' y='500' class='s b' text-anchor='end'>PADs 2·3·4·6·7</text><path d='M790 502 L790 516 L860 516' class='pg'/><text x='866' y='520' class='s d' style='font-size:10px'>retrolavado → decantadores</text><rect x='1124' y='100' width='456' height='428' rx='6' class='pn'/><text x='1138' y='122' class='h'>BALANCE DE ENERGÍA · INTERCAMBIADORES HE</text><text x='1138' y='150' class='s d'>T entrada (TK cabeza)</text><text x='1566' y='150' class='m b' text-anchor='end'>""
+    & _t_tin
+    & "" °F</text><text x='1138' y='174' class='s d'>T salida (almacenamiento)</text><text x='1566' y='174' class='m b' text-anchor='end'>""
+    & _t_tout
+    & "" °F</text><text x='1138' y='198' class='s d'>ΔT de calentamiento</text><text x='1566' y='198' class='m b' text-anchor='end'>""
+    & _t_dt
+    & "" °F</text><text x='1138' y='222' class='s d'>API / gravedad específica</text><text x='1566' y='222' class='m b' text-anchor='end'>""
+    & _t_api
+VAR _s2 =
+    "" / ""
+    & _t_sg
+    & ""</text><text x='1138' y='246' class='s d'>Calor al crudo</text><text x='1566' y='246' class='m b' text-anchor='end'>""
+    & _t_qo
+    & "" MMBTU/d</text><text x='1138' y='270' class='s d'>Calor al agua</text><text x='1566' y='270' class='m b' text-anchor='end'>""
+    & _t_qw
+    & "" MMBTU/d</text><text x='1138' y='294' class='s d'>Calor total</text><text x='1566' y='294' class='m b' text-anchor='end'>""
+    & _t_qt
+    & "" MMBTU/d (""
+    & _t_qh
+    & ""/h)</text><text x='1138' y='318' class='s d'>Vapor requerido</text><text x='1566' y='318' class='m b' text-anchor='end'>""
+    & _t_vap
+    & "" klb/d</text><text x='1138' y='342' class='s d'>Crudo combustible estimado</text><text x='1566' y='342' class='m b' text-anchor='end'>""
+    & _t_fuel
+    & "" bbl/d</text><text x='1138' y='376' class='s d' style='font-size:10px'>Supuestos: Cp crudo 0.45 y agua 1.0 BTU/lb°F · 350 lb/bbl·SG</text><text x='1138' y='390' class='s d' style='font-size:10px'>λ vapor 880 BTU/lb · eficiencia caldera 80% · crudo 6.0 MMBTU/bbl</text><line x1='1138' x2='1566' y1='404' y2='404' stroke='rgb(209,211,212)'/><text x='1138' y='424' class='h'>CIERRES DEL BALANCE</text><text x='1138' y='448' class='s d'>Agua a otros paquetes / CPF-1 (12)</text><text x='1566' y='448' class='m b' text-anchor='end'>""
+    & _t_w12
+    & "" bbl/d · ""
+    & _t_p12
+    & "" %</text><text x='1138' y='472' class='s d'>Aceite en agua libre FWKO (3)</text><text x='1566' y='472' class='m b' text-anchor='end'>""
+    & _t_o3
+    & "" bbl/d</text><text x='1138' y='496' class='s d'>Natas recuperadas − aceite en agua</text><text x='1566' y='496' class='m b' text-anchor='end'>""
+    & _t_dnat
+    & "" bbl/d</text><text x='1138' y='518' class='s d' style='font-size:10px'>(recuperaciones de plantas y fluidos externos)</text><rect x='20' y='540' width='1560' height='346' rx='6' class='pn'/><text x='34' y='562' class='h'>TABLA DE CORRIENTES · BALANCE DE MATERIA</text><rect x='30' y='572' width='1540' height='24' fill='rgb(204,0,0)'/><text x='38' y='589' class='s b' style='fill:rgb(255,255,255)'>Nº</text><text x='78' y='589' class='s b' style='fill:rgb(255,255,255)'>Corriente</text><text x='308' y='589' class='s b' style='fill:rgb(255,255,255)'>Desde → hacia</text><text x='638' y='589' class='s b' style='fill:rgb(255,255,255)'>Crudo bbl/d</text><text x='768' y='589' class='s b' style='fill:rgb(255,255,255)'>Agua bbl/d</text><text x='898' y='589' class='s b' style='fill:rgb(255,255,255)'>BSW %</text><text x='988' y='589' class='s b' style='fill:rgb(255,255,255)'>O/W ppm</text><text x='1088' y='589' class='s b' style='fill:rgb(255,255,255)'>T °F</text><text x='1168' y='589' class='s b' style='fill:rgb(255,255,255)'>Nota</text><rect x='30' y='600' width='1540' height='20' fill='rgb(244,244,244)'/><text x='38' y='614.0' class='s b' style='font-size:12px'>1</text><text x='78' y='614.0' class='s' style='font-size:12px'>Fluido de pozos</text><text x='308' y='614.0' class='s' style='font-size:12px'>Pozos → manifold A/B → FWKO</text><text x='638' y='614.0' class='s b' style='font-size:12px'>""
+    & _t_o1
+    & ""</text><text x='768' y='614.0' class='s b' style='font-size:12px'>""
+    & _t_w1
+    & ""</text><text x='898' y='614.0' class='s' style='font-size:12px'>""
+    & _t_bsw1
+    & ""</text><text x='988' y='614.0' class='s' style='font-size:12px'>—</text><text x='1088' y='614.0' class='s' style='font-size:12px'>—</text><text x='1168' y='614.0' class='s' style='font-size:11px;fill:rgb(109,110,113)'>agua = libre FWKO + arrastre al TK cabeza</text><text x='38' y='634.5' class='s b' style='font-size:12px'>2</text><text x='78' y='634.5' class='s' style='font-size:12px'>Crudo de FWKO</text><text x='308' y='634.5' class='s' style='font-size:12px'>FWKO A–E → TK cabeza</text><text x='638' y='634.5' class='s b' style='font-size:12px'>""
+    & _t_prod
+    & ""</text><text x='768' y='634.5' class='s b' style='font-size:12px'>""
+    & _t_w2
+    & ""</text><text x='898' y='634.5' class='s' style='font-size:12px'>""
+    & _t_bfw
+    & ""</text><text x='988' y='634.5' class='s' style='font-size:12px'>—</text><text x='1088' y='634.5' class='s' style='font-size:12px'>—</text><text x='1168' y='634.5' class='s' style='font-size:11px;fill:rgb(109,110,113)'>BSW de rebose FWKO</text><rect x='30' y='641' width='1540' height='20' fill='rgb(244,244,244)'/><text x='38' y='655.0' class='s b' style='font-size:12px'>3</text><text x='78' y='655.0' class='s' style='font-size:12px'>Agua libre FWKO</text><text x='308' y='655.0' class='s' style='font-size:12px'>FWKO → Ruhrpumpen → skim</text><text x='638' y='655.0' class='s b' style='font-size:12px'>""
+    & _t_o3
+    & ""</text><text x='768' y='655.0' class='s b' style='font-size:12px'>""
+    & _t_aguafw
+    & ""</text><text x='898' y='655.0' class='s' style='font-size:12px'>—</text><text x='988' y='655.0' class='s' style='font-size:12px'>""
+    & _t_owfw
+VAR _s3 =
+    ""</text><text x='1088' y='655.0' class='s' style='font-size:12px'>—</text><text x='1168' y='655.0' class='s' style='font-size:11px;fill:rgb(109,110,113)'>aceite = agua × O/W</text><text x='38' y='675.5' class='s b' style='font-size:12px'>4</text><text x='78' y='675.5' class='s' style='font-size:12px'>Crudo TK cabeza</text><text x='308' y='675.5' class='s' style='font-size:12px'>TK cabeza → Houttuin → HE</text><text x='638' y='675.5' class='s b' style='font-size:12px'>""
+    & _t_prod
+    & ""</text><text x='768' y='675.5' class='s b' style='font-size:12px'>""
+    & _t_w4
+    & ""</text><text x='898' y='675.5' class='s' style='font-size:12px'>""
+    & _t_btc
+    & ""</text><text x='988' y='675.5' class='s' style='font-size:12px'>—</text><text x='1088' y='675.5' class='s' style='font-size:12px'>""
+    & _t_tin
+    & ""</text><text x='1168' y='675.5' class='s' style='font-size:11px;fill:rgb(109,110,113)'></text><rect x='30' y='682' width='1540' height='20' fill='rgb(244,244,244)'/><text x='38' y='696.0' class='s b' style='font-size:12px'>5</text><text x='78' y='696.0' class='s' style='font-size:12px'>Drenaje TK cabeza</text><text x='308' y='696.0' class='s' style='font-size:12px'>TK cabeza → skim</text><text x='638' y='696.0' class='s b' style='font-size:12px'>—</text><text x='768' y='696.0' class='s b' style='font-size:12px'>""
+    & _t_w5
+    & ""</text><text x='898' y='696.0' class='s' style='font-size:12px'>—</text><text x='988' y='696.0' class='s' style='font-size:12px'>—</text><text x='1088' y='696.0' class='s' style='font-size:12px'>—</text><text x='1168' y='696.0' class='s' style='font-size:11px;fill:rgb(109,110,113)'>por diferencia (2 − 4)</text><text x='38' y='716.5' class='s b' style='font-size:12px'>6</text><text x='78' y='716.5' class='s' style='font-size:12px'>Natas recuperadas</text><text x='308' y='716.5' class='s' style='font-size:12px'>Skim → carga tratadores</text><text x='638' y='716.5' class='s b' style='font-size:12px'>""
+    & _t_natas
+    & ""</text><text x='768' y='716.5' class='s b' style='font-size:12px'>—</text><text x='898' y='716.5' class='s' style='font-size:12px'>—</text><text x='988' y='716.5' class='s' style='font-size:12px'>—</text><text x='1088' y='716.5' class='s' style='font-size:12px'>—</text><text x='1168' y='716.5' class='s' style='font-size:11px;fill:rgb(109,110,113)'>recirculación interna</text><rect x='30' y='723' width='1540' height='20' fill='rgb(244,244,244)'/><text x='38' y='737.0' class='s b' style='font-size:12px'>7</text><text x='78' y='737.0' class='s' style='font-size:12px'>Carga tratadores</text><text x='308' y='737.0' class='s' style='font-size:12px'>HE → tratadores ET</text><text x='638' y='737.0' class='s b' style='font-size:12px'>""
+    & _t_o7
+    & ""</text><text x='768' y='737.0' class='s b' style='font-size:12px'>""
+    & _t_w4
+    & ""</text><text x='898' y='737.0' class='s' style='font-size:12px'>""
+    & _t_btc
+    & ""</text><text x='988' y='737.0' class='s' style='font-size:12px'>—</text><text x='1088' y='737.0' class='s' style='font-size:12px'>""
+    & _t_tout
+    & ""</text><text x='1168' y='737.0' class='s' style='font-size:11px;fill:rgb(109,110,113)'>calentada con vapor</text><text x='38' y='757.5' class='s b' style='font-size:12px'>8</text><text x='78' y='757.5' class='s' style='font-size:12px'>Crudo tratado</text><text x='308' y='757.5' class='s' style='font-size:12px'>Tratadores → TK almacenamiento</text><text x='638' y='757.5' class='s b' style='font-size:12px'>""
+    & _t_o7
+    & ""</text><text x='768' y='757.5' class='s b' style='font-size:12px'>""
+    & _t_w8
+    & ""</text><text x='898' y='757.5' class='s' style='font-size:12px'>""
+    & _t_btr
+    & ""</text><text x='988' y='757.5' class='s' style='font-size:12px'>—</text><text x='1088' y='757.5' class='s' style='font-size:12px'>""
+    & _t_tout
+    & ""</text><text x='1168' y='757.5' class='s' style='font-size:11px;fill:rgb(109,110,113)'>BSW de rebose tratadores</text><rect x='30' y='764' width='1540' height='20' fill='rgb(244,244,244)'/><text x='38' y='778.0' class='s b' style='font-size:12px'>9</text><text x='78' y='778.0' class='s' style='font-size:12px'>Agua de tratadores</text><text x='308' y='778.0' class='s' style='font-size:12px'>Tratadores → skim</text><text x='638' y='778.0' class='s b' style='font-size:12px'>—</text><text x='768' y='778.0' class='s b' style='font-size:12px'>""
+    & _t_w9
+    & ""</text><text x='898' y='778.0' class='s' style='font-size:12px'>—</text><text x='988' y='778.0' class='s' style='font-size:12px'>—</text><text x='1088' y='778.0' class='s' style='font-size:12px'>—</text><text x='1168' y='778.0' class='s' style='font-size:11px;fill:rgb(109,110,113)'>por diferencia (7 − 8)</text><text x='38' y='798.5' class='s b' style='font-size:12px'>10</text><text x='78' y='798.5' class='s' style='font-size:12px'>Crudo fiscalizado</text><text x='308' y='798.5' class='s' style='font-size:12px'>TK 0103/0203/0303 → ODL</text><text x='638' y='798.5' class='s b' style='font-size:12px'>""
+    & _t_prod
+    & ""</text><text x='768' y='798.5' class='s b' style='font-size:12px'>""
+    & _t_w10
+    & ""</text><text x='898' y='798.5' class='s' style='font-size:12px'>""
+    & _t_bswf
+    & ""</text><text x='988' y='798.5' class='s' style='font-size:12px'>—</text><text x='1088' y='798.5' class='s' style='font-size:12px'>""
+    & _t_tout
+    & ""</text><text x='1168' y='798.5' class='s' style='font-size:11px;fill:rgb(109,110,113)'>BSW de laboratorio</text><rect x='30' y='805' width='1540' height='20' fill='rgb(244,244,244)'/><text x='38' y='819.0' class='s b' style='font-size:12px'>11</text><text x='78' y='819.0' class='s' style='font-size:12px'>Agua a flotación</text><text x='308' y='819.0' class='s' style='font-size:12px'>Skim → Flowserve → DAF</text><text x='638' y='819.0' class='s b' style='font-size:12px'>""
+    & _t_o11
+VAR _s4 =
+    ""</text><text x='768' y='819.0' class='s b' style='font-size:12px'>""
+    & _t_aguafl
+    & ""</text><text x='898' y='819.0' class='s' style='font-size:12px'>—</text><text x='988' y='819.0' class='s' style='font-size:12px'>""
+    & _t_owsk
+    & ""</text><text x='1088' y='819.0' class='s' style='font-size:12px'>—</text><text x='1168' y='819.0' class='s' style='font-size:11px;fill:rgb(109,110,113)'>medida (agua total trenes)</text><text x='38' y='839.5' class='s b' style='font-size:12px'>12</text><text x='78' y='839.5' class='s' style='font-size:12px'>Agua a otros paquetes</text><text x='308' y='839.5' class='s' style='font-size:12px'>Skim → paquetes / CPF-1</text><text x='638' y='839.5' class='s b' style='font-size:12px'>—</text><text x='768' y='839.5' class='s b' style='font-size:12px'>""
+    & _t_w12
+    & ""</text><text x='898' y='839.5' class='s' style='font-size:12px'>—</text><text x='988' y='839.5' class='s' style='font-size:12px'>—</text><text x='1088' y='839.5' class='s' style='font-size:12px'>—</text><text x='1168' y='839.5' class='s' style='font-size:11px;fill:rgb(109,110,113)'>por diferencia</text><rect x='30' y='846' width='1540' height='20' fill='rgb(244,244,244)'/><text x='38' y='860.0' class='s b' style='font-size:12px'>13</text><text x='78' y='860.0' class='s' style='font-size:12px'>Agua a inyección</text><text x='308' y='860.0' class='s' style='font-size:12px'>Piscina → PADs</text><text x='638' y='860.0' class='s b' style='font-size:12px'>""
+    & _t_o13
+    & ""</text><text x='768' y='860.0' class='s b' style='font-size:12px'>""
+    & _t_aguafl
+    & ""</text><text x='898' y='860.0' class='s' style='font-size:12px'>—</text><text x='988' y='860.0' class='s' style='font-size:12px'>""
+    & _t_owpi
+    & ""</text><text x='1088' y='860.0' class='s' style='font-size:12px'>—</text><text x='1168' y='860.0' class='s' style='font-size:11px;fill:rgb(109,110,113)'>O/W de piscinas</text></svg>""
+VAR _svg = _s0 & _s1 & _s2 & _s3 & _s4
+RETURN
+    ""data:image/svg+xml;utf8,"" & SUBSTITUTE ( SUBSTITUTE ( _svg, ""%"", ""%25"" ), ""#"", ""%23"" )");
 Crear("Calidad_Crudo", "SCADA Crudo SVG", @"// SCADA Crudo SVG · generado automáticamente. Data category = Image URL.
 // Usa solo medidas y columnas que ya existen en Tablero_Diario_Rubiales.
 VAR _prod = [Producción reportada BOPD]
 VAR _natas = [Natas skim BOPD]
+VAR _aguafw = [Agua FWKO BWPD]
 VAR _corte = 100 * DIVIDE ( [Agua FWKO BWPD], [Agua FWKO BWPD] + [Producción reportada BOPD] )
 VAR _ppmg = [PPM rompedor global]
 VAR _ppmgo = CALCULATE ( [PPM global objetivo], KEEPFILTERS ( LEFT ( Dim_Sistemas[Producto], 8 ) = ""Rompedor"" ) )
@@ -61,10 +357,18 @@ VAR _bf5 = CALCULATE ( [BSW rebose %], Reboses[Equipo] = ""REBOSE FWKO 5"" )
 VAR _rt1_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""ENTRADA TANQUE DE CABEZA 1"" )
 VAR _rt1_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""ENTRADA TANQUE DE CABEZA 1"" )
 VAR _rt1_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA TANQUE DE CABEZA 1"" )
+VAR _iTKCABEZA1w = CALCULATE ( AVERAGE ( tInterfasesTanques[Colchón de agua (ft)] ), Tanque[Tanque] = ""TK CABEZA 1"" )
+VAR _iTKCABEZA1e = CALCULATE ( AVERAGE ( tInterfasesTanques[Espesor emulsión (in)] ), Tanque[Tanque] = ""TK CABEZA 1"" )
+VAR _iTKCABEZA1o = CALCULATE ( AVERAGE ( tInterfasesTanques[Columna de crudo (ft)] ), Tanque[Tanque] = ""TK CABEZA 1"" )
+VAR _iTKCABEZA1n = CALCULATE ( AVERAGE ( tInterfasesTanques[Nivel total (ft)] ), Tanque[Tanque] = ""TK CABEZA 1"" )
 VAR _bt1 = CALCULATE ( [BSW rebose %], Reboses[Equipo] = ""REBOSE TK CABEZA 1"" )
 VAR _rt2_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""ENTRADA TANQUE DE CABEZA 2"" )
 VAR _rt2_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""ENTRADA TANQUE DE CABEZA 2"" )
 VAR _rt2_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA TANQUE DE CABEZA 2"" )
+VAR _iTKCABEZA2w = CALCULATE ( AVERAGE ( tInterfasesTanques[Colchón de agua (ft)] ), Tanque[Tanque] = ""TK CABEZA 2"" )
+VAR _iTKCABEZA2e = CALCULATE ( AVERAGE ( tInterfasesTanques[Espesor emulsión (in)] ), Tanque[Tanque] = ""TK CABEZA 2"" )
+VAR _iTKCABEZA2o = CALCULATE ( AVERAGE ( tInterfasesTanques[Columna de crudo (ft)] ), Tanque[Tanque] = ""TK CABEZA 2"" )
+VAR _iTKCABEZA2n = CALCULATE ( AVERAGE ( tInterfasesTanques[Nivel total (ft)] ), Tanque[Tanque] = ""TK CABEZA 2"" )
 VAR _bt2 = CALCULATE ( [BSW rebose %], Reboses[Equipo] = ""REBOSE TK CABEZA 2"" )
 VAR _rtr_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""ENTRADA TRATADORES"" )
 VAR _rtr_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""ENTRADA TRATADORES"" )
@@ -81,10 +385,22 @@ VAR _e0501 = CALCULATE ( [BSW rebose %], Reboses[Equipo] = ""REBOSE TRATADOR ET 
 VAR _ral_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""ENTRADA ALMACENAMIENTO"" )
 VAR _ral_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""ENTRADA ALMACENAMIENTO"" )
 VAR _ral_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA ALMACENAMIENTO"" )
+VAR _iTK103w = CALCULATE ( AVERAGE ( tInterfasesTanques[Colchón de agua (ft)] ), Tanque[Tanque] = ""TK-103"" )
+VAR _iTK103e = CALCULATE ( AVERAGE ( tInterfasesTanques[Espesor emulsión (in)] ), Tanque[Tanque] = ""TK-103"" )
+VAR _iTK103o = CALCULATE ( AVERAGE ( tInterfasesTanques[Columna de crudo (ft)] ), Tanque[Tanque] = ""TK-103"" )
+VAR _iTK103n = CALCULATE ( AVERAGE ( tInterfasesTanques[Nivel total (ft)] ), Tanque[Tanque] = ""TK-103"" )
 VAR _tk103 = CALCULATE ( [BSW fiscalizado %], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = ""TK-103"" )
 VAR _tk103p = CALCULATE ( [Puesta a punto h], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = ""TK-103"" )
+VAR _iTK203w = CALCULATE ( AVERAGE ( tInterfasesTanques[Colchón de agua (ft)] ), Tanque[Tanque] = ""TK-203"" )
+VAR _iTK203e = CALCULATE ( AVERAGE ( tInterfasesTanques[Espesor emulsión (in)] ), Tanque[Tanque] = ""TK-203"" )
+VAR _iTK203o = CALCULATE ( AVERAGE ( tInterfasesTanques[Columna de crudo (ft)] ), Tanque[Tanque] = ""TK-203"" )
+VAR _iTK203n = CALCULATE ( AVERAGE ( tInterfasesTanques[Nivel total (ft)] ), Tanque[Tanque] = ""TK-203"" )
 VAR _tk203 = CALCULATE ( [BSW fiscalizado %], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = ""TK-203"" )
 VAR _tk203p = CALCULATE ( [Puesta a punto h], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = ""TK-203"" )
+VAR _iTK303w = CALCULATE ( AVERAGE ( tInterfasesTanques[Colchón de agua (ft)] ), Tanque[Tanque] = ""TK-303"" )
+VAR _iTK303e = CALCULATE ( AVERAGE ( tInterfasesTanques[Espesor emulsión (in)] ), Tanque[Tanque] = ""TK-303"" )
+VAR _iTK303o = CALCULATE ( AVERAGE ( tInterfasesTanques[Columna de crudo (ft)] ), Tanque[Tanque] = ""TK-303"" )
+VAR _iTK303n = CALCULATE ( AVERAGE ( tInterfasesTanques[Nivel total (ft)] ), Tanque[Tanque] = ""TK-303"" )
 VAR _tk303 = CALCULATE ( [BSW fiscalizado %], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = ""TK-303"" )
 VAR _tk303p = CALCULATE ( [Puesta a punto h], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = ""TK-303"" )
 VAR _temp = [Average Temperatura]
@@ -144,6 +460,21 @@ VAR _c_tk203 = IF ( ISBLANK ( _tk203 ) || ISBLANK ( _meta ), ""nd"", IF ( _tk203
 VAR _c_tk203p = IF ( ISBLANK ( _tk203p ) || ISBLANK ( 12 ), ""nd"", IF ( _tk203p <= 0.85 * 12, ""ok"", IF ( _tk203p <= 12, ""warn"", ""alm"" ) ) )
 VAR _c_tk303 = IF ( ISBLANK ( _tk303 ) || ISBLANK ( _meta ), ""nd"", IF ( _tk303 <= 0.85 * _meta, ""ok"", IF ( _tk303 <= _meta, ""warn"", ""alm"" ) ) )
 VAR _c_tk303p = IF ( ISBLANK ( _tk303p ) || ISBLANK ( 12 ), ""nd"", IF ( _tk303p <= 0.85 * 12, ""ok"", IF ( _tk303p <= 12, ""warn"", ""alm"" ) ) )
+VAR _n_iTKCABEZA1hw = IF ( ISBLANK ( _iTKCABEZA1w ) || _iTKCABEZA1w <= 0, 0, MAX ( ROUND ( 157 * MIN ( _iTKCABEZA1w, 32.7 ) / 32.7, 0 ), 2 ) )
+VAR _n_iTKCABEZA1he = IF ( ISBLANK ( _iTKCABEZA1e ) || _iTKCABEZA1e <= 0, 0, MAX ( ROUND ( 157 * MIN ( _iTKCABEZA1e, 392.40000000000003 ) / 392.40000000000003, 0 ), 3 ) )
+VAR _n_iTKCABEZA1ho = IF ( ISBLANK ( _iTKCABEZA1o ) || _iTKCABEZA1o <= 0, 0, ROUND ( 157 * MIN ( _iTKCABEZA1o, 32.7 ) / 32.7, 0 ) )
+VAR _n_iTKCABEZA2hw = IF ( ISBLANK ( _iTKCABEZA2w ) || _iTKCABEZA2w <= 0, 0, MAX ( ROUND ( 157 * MIN ( _iTKCABEZA2w, 32.7 ) / 32.7, 0 ), 2 ) )
+VAR _n_iTKCABEZA2he = IF ( ISBLANK ( _iTKCABEZA2e ) || _iTKCABEZA2e <= 0, 0, MAX ( ROUND ( 157 * MIN ( _iTKCABEZA2e, 392.40000000000003 ) / 392.40000000000003, 0 ), 3 ) )
+VAR _n_iTKCABEZA2ho = IF ( ISBLANK ( _iTKCABEZA2o ) || _iTKCABEZA2o <= 0, 0, ROUND ( 157 * MIN ( _iTKCABEZA2o, 32.7 ) / 32.7, 0 ) )
+VAR _n_iTK103hw = IF ( ISBLANK ( _iTK103w ) || _iTK103w <= 0, 0, MAX ( ROUND ( 197 * MIN ( _iTK103w, 38.1 ) / 38.1, 0 ), 2 ) )
+VAR _n_iTK103he = IF ( ISBLANK ( _iTK103e ) || _iTK103e <= 0, 0, MAX ( ROUND ( 197 * MIN ( _iTK103e, 457.20000000000005 ) / 457.20000000000005, 0 ), 3 ) )
+VAR _n_iTK103ho = IF ( ISBLANK ( _iTK103o ) || _iTK103o <= 0, 0, ROUND ( 197 * MIN ( _iTK103o, 38.1 ) / 38.1, 0 ) )
+VAR _n_iTK203hw = IF ( ISBLANK ( _iTK203w ) || _iTK203w <= 0, 0, MAX ( ROUND ( 197 * MIN ( _iTK203w, 38.1 ) / 38.1, 0 ), 2 ) )
+VAR _n_iTK203he = IF ( ISBLANK ( _iTK203e ) || _iTK203e <= 0, 0, MAX ( ROUND ( 197 * MIN ( _iTK203e, 457.20000000000005 ) / 457.20000000000005, 0 ), 3 ) )
+VAR _n_iTK203ho = IF ( ISBLANK ( _iTK203o ) || _iTK203o <= 0, 0, ROUND ( 197 * MIN ( _iTK203o, 38.1 ) / 38.1, 0 ) )
+VAR _n_iTK303hw = IF ( ISBLANK ( _iTK303w ) || _iTK303w <= 0, 0, MAX ( ROUND ( 197 * MIN ( _iTK303w, 38.1 ) / 38.1, 0 ), 2 ) )
+VAR _n_iTK303he = IF ( ISBLANK ( _iTK303e ) || _iTK303e <= 0, 0, MAX ( ROUND ( 197 * MIN ( _iTK303e, 457.20000000000005 ) / 457.20000000000005, 0 ), 3 ) )
+VAR _n_iTK303ho = IF ( ISBLANK ( _iTK303o ) || _iTK303o <= 0, 0, ROUND ( 197 * MIN ( _iTK303o, 38.1 ) / 38.1, 0 ) )
 VAR _n_ncorte = IF ( ISBLANK ( _corte ) || _corte <= 0, 0, ROUND ( 92 * ( LOG10 ( MAX ( MIN ( _corte, 100 ), 0.1 ) ) - LOG10 ( 0.1 ) ) / ( LOG10 ( 100 ) - LOG10 ( 0.1 ) ), 0 ) )
 VAR _n_nbfw = IF ( ISBLANK ( _bfw ) || _bfw <= 0, 0, ROUND ( 92 * ( LOG10 ( MAX ( MIN ( _bfw, 100 ), 0.1 ) ) - LOG10 ( 0.1 ) ) / ( LOG10 ( 100 ) - LOG10 ( 0.1 ) ), 0 ) )
 VAR _n_nbtc = IF ( ISBLANK ( _btc ) || _btc <= 0, 0, ROUND ( 92 * ( LOG10 ( MAX ( MIN ( _btc, 100 ), 0.1 ) ) - LOG10 ( 0.1 ) ) / ( LOG10 ( 100 ) - LOG10 ( 0.1 ) ), 0 ) )
@@ -175,8 +506,14 @@ VAR _t_rf5_r = IF ( ISBLANK ( _rf5_r ), ""—"", FORMAT ( _rf5_r, ""0.0"" ) )
 VAR _t_af5_r = IF ( ISBLANK ( _af5_r ), ""—"", FORMAT ( _af5_r, ""0.0"" ) )
 VAR _t_bf5 = IF ( ISBLANK ( _bf5 ), ""—"", FORMAT ( _bf5, ""0.0"" ) )
 VAR _t_rt1_r = IF ( ISBLANK ( _rt1_r ), ""—"", FORMAT ( _rt1_r, ""0.0"" ) )
+VAR _t_iTKCABEZA1n = IF ( ISBLANK ( _iTKCABEZA1n ), ""—"", FORMAT ( _iTKCABEZA1n, ""0.0"" ) )
+VAR _t_iTKCABEZA1e = IF ( ISBLANK ( _iTKCABEZA1e ), ""—"", FORMAT ( _iTKCABEZA1e, ""0"" ) )
+VAR _t_iTKCABEZA1w = IF ( ISBLANK ( _iTKCABEZA1w ), ""—"", FORMAT ( _iTKCABEZA1w, ""0.0"" ) )
 VAR _t_bt1 = IF ( ISBLANK ( _bt1 ), ""—"", FORMAT ( _bt1, ""0.0"" ) )
 VAR _t_rt2_r = IF ( ISBLANK ( _rt2_r ), ""—"", FORMAT ( _rt2_r, ""0.0"" ) )
+VAR _t_iTKCABEZA2n = IF ( ISBLANK ( _iTKCABEZA2n ), ""—"", FORMAT ( _iTKCABEZA2n, ""0.0"" ) )
+VAR _t_iTKCABEZA2e = IF ( ISBLANK ( _iTKCABEZA2e ), ""—"", FORMAT ( _iTKCABEZA2e, ""0"" ) )
+VAR _t_iTKCABEZA2w = IF ( ISBLANK ( _iTKCABEZA2w ), ""—"", FORMAT ( _iTKCABEZA2w, ""0.0"" ) )
 VAR _t_bt2 = IF ( ISBLANK ( _bt2 ), ""—"", FORMAT ( _bt2, ""0.0"" ) )
 VAR _t_rtr_r = IF ( ISBLANK ( _rtr_r ), ""—"", FORMAT ( _rtr_r, ""0.0"" ) )
 VAR _t_rsk_r = IF ( ISBLANK ( _rsk_r ), ""—"", FORMAT ( _rsk_r, ""0.0"" ) )
@@ -188,10 +525,19 @@ VAR _t_e0301 = IF ( ISBLANK ( _e0301 ), ""—"", FORMAT ( _e0301, ""0.0"" ) )
 VAR _t_e0401 = IF ( ISBLANK ( _e0401 ), ""—"", FORMAT ( _e0401, ""0.0"" ) )
 VAR _t_e0501 = IF ( ISBLANK ( _e0501 ), ""—"", FORMAT ( _e0501, ""0.0"" ) )
 VAR _t_ral_r = IF ( ISBLANK ( _ral_r ), ""—"", FORMAT ( _ral_r, ""0.0"" ) )
+VAR _t_iTK103n = IF ( ISBLANK ( _iTK103n ), ""—"", FORMAT ( _iTK103n, ""0.0"" ) )
+VAR _t_iTK103e = IF ( ISBLANK ( _iTK103e ), ""—"", FORMAT ( _iTK103e, ""0"" ) )
+VAR _t_iTK103w = IF ( ISBLANK ( _iTK103w ), ""—"", FORMAT ( _iTK103w, ""0.0"" ) )
 VAR _t_tk103 = IF ( ISBLANK ( _tk103 ), ""—"", FORMAT ( _tk103, ""0.00"" ) )
 VAR _t_tk103p = IF ( ISBLANK ( _tk103p ), ""—"", FORMAT ( _tk103p, ""0.0"" ) )
+VAR _t_iTK203n = IF ( ISBLANK ( _iTK203n ), ""—"", FORMAT ( _iTK203n, ""0.0"" ) )
+VAR _t_iTK203e = IF ( ISBLANK ( _iTK203e ), ""—"", FORMAT ( _iTK203e, ""0"" ) )
+VAR _t_iTK203w = IF ( ISBLANK ( _iTK203w ), ""—"", FORMAT ( _iTK203w, ""0.0"" ) )
 VAR _t_tk203 = IF ( ISBLANK ( _tk203 ), ""—"", FORMAT ( _tk203, ""0.00"" ) )
 VAR _t_tk203p = IF ( ISBLANK ( _tk203p ), ""—"", FORMAT ( _tk203p, ""0.0"" ) )
+VAR _t_iTK303n = IF ( ISBLANK ( _iTK303n ), ""—"", FORMAT ( _iTK303n, ""0.0"" ) )
+VAR _t_iTK303e = IF ( ISBLANK ( _iTK303e ), ""—"", FORMAT ( _iTK303e, ""0"" ) )
+VAR _t_iTK303w = IF ( ISBLANK ( _iTK303w ), ""—"", FORMAT ( _iTK303w, ""0.0"" ) )
 VAR _t_tk303 = IF ( ISBLANK ( _tk303 ), ""—"", FORMAT ( _tk303, ""0.00"" ) )
 VAR _t_tk303p = IF ( ISBLANK ( _tk303p ), ""—"", FORMAT ( _tk303p, ""0.0"" ) )
 VAR _t_temp = IF ( ISBLANK ( _temp ), ""—"", FORMAT ( _temp, ""0"" ) )
@@ -200,7 +546,7 @@ VAR _t_bfw = IF ( ISBLANK ( _bfw ), ""—"", FORMAT ( _bfw, ""0.0"" ) )
 VAR _t_btc = IF ( ISBLANK ( _btc ), ""—"", FORMAT ( _btc, ""0.0"" ) )
 VAR _t_btr = IF ( ISBLANK ( _btr ), ""—"", FORMAT ( _btr, ""0.00"" ) )
 VAR _s0 =
-    ""<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' width='1600' height='900'><style>text{font-family:Segoe UI,Arial,sans-serif;fill:rgb(222,228,236)}.d{fill:rgb(138,150,166)}.s{font-size:11px}.m{font-size:13px}.b{font-weight:600}.l{font-size:16px;font-weight:600}.xl{font-size:24px;font-weight:700}.h{font-size:12px;font-weight:600;letter-spacing:1.5px;fill:rgb(138,150,166)}.eq{fill:rgb(36,44,56);stroke:rgb(120,134,152);stroke-width:1.5}.pn{fill:rgb(28,34,43);stroke:rgb(52,62,76);stroke-width:1}.po{stroke:rgb(170,105,40);stroke-width:6;fill:none}.pw{stroke:rgb(40,122,192);stroke-width:6;fill:none}.pr{stroke:rgb(222,52,52);stroke-width:6;fill:none}.pm{stroke:rgb(150,32,66);stroke-width:6;fill:none}.pk{stroke:rgb(10,10,12);stroke-width:5;fill:none}.pu{stroke:rgb(150,160,172);stroke-width:9;fill:none}.pg{stroke:rgb(150,165,180);stroke-width:6;fill:none}.pq{stroke:rgb(120,134,152);stroke-width:1.5;fill:none;stroke-dasharray:3 3}.fl{stroke:rgb(255,255,255);stroke-opacity:.45;stroke-width:2;fill:none;stroke-dasharray:5 11;animation:f 1.1s linear infinite}@keyframes f{to{stroke-dashoffset:-16}}@keyframes k{50%{opacity:.2}}.fok{fill:rgb(46,164,94)}.fwarn{fill:rgb(242,182,46)}.falm{fill:rgb(230,60,56);animation:k 1s steps(1) infinite}.fnd{fill:rgb(96,106,120)}.sok{stroke:rgb(46,164,94)}.swarn{stroke:rgb(242,182,46)}.salm{stroke:rgb(230,60,56);animation:k 1s steps(1) infinite}.snd{stroke:rgb(96,106,120)}.tok{fill:rgb(98,206,140)}.twarn{fill:rgb(250,200,80)}.talm{fill:rgb(255,110,100)}.tnd{fill:rgb(138,150,166)}</style><defs><linearGradient id='go' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(150,96,42)'/><stop offset='.62' stop-color='rgb(96,60,28)'/><stop offset='.63' stop-color='rgb(36,92,150)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gt' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(36,44,56)'/><stop offset='.22' stop-color='rgb(36,44,56)'/><stop offset='.23' stop-color='rgb(140,90,38)'/><stop offset='.84' stop-color='rgb(92,58,26)'/><stop offset='.85' stop-color='rgb(30,84,140)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gw' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(36,44,56)'/><stop offset='.2' stop-color='rgb(36,44,56)'/><stop offset='.21' stop-color='rgb(120,100,60)'/><stop offset='.3' stop-color='rgb(120,100,60)'/><stop offset='.31' stop-color='rgb(40,110,170)'/><stop offset='1' stop-color='rgb(22,66,118)'/></linearGradient><linearGradient id='gp' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(50,140,200)'/><stop offset='1' stop-color='rgb(24,74,126)'/></linearGradient></defs><rect width='1600' height='900' fill='rgb(20,25,32)'/><rect x='0' y='0' width='1600' height='88' fill='rgb(26,31,40)'/><rect x='0' y='86' width='1600' height='2' fill='rgb(164,38,44)'/><text x='24' y='36' class='l' style='font-size:20px;letter-spacing:.5px'>DESHIDRATACIÓN DE CRUDO</text><text x='24' y='62' class='m d'>Prueba de campo Rubiales · RD EXP-EB-10079 · AE MC MX 7-4533</text><rect x='560' y='14' width='196' height='58' rx='6' class='pn'/><text x='574' y='33' class='s d'>PRODUCCIÓN REPORTADA</text><text x='574' y='61' class='xl'>""
+    ""<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' width='1600' height='900'><style>text{font-family:Segoe UI,Arial,sans-serif;fill:rgb(35,31,32)}.d{fill:rgb(109,110,113)}.s{font-size:11px}.m{font-size:13px}.b{font-weight:600}.l{font-size:16px;font-weight:600}.xl{font-size:24px;font-weight:700}.h{font-size:12px;font-weight:600;letter-spacing:1.5px;fill:rgb(109,110,113)}.eq{fill:rgb(236,237,238);stroke:rgb(88,89,91);stroke-width:1.5}.pn{fill:rgb(255,255,255);stroke:rgb(209,211,212);stroke-width:1}.po{stroke:rgb(170,105,40);stroke-width:6;fill:none}.pw{stroke:rgb(40,122,192);stroke-width:6;fill:none}.pr{stroke:rgb(222,52,52);stroke-width:6;fill:none}.pm{stroke:rgb(150,32,66);stroke-width:6;fill:none}.pk{stroke:rgb(10,10,12);stroke-width:5;fill:none}.pu{stroke:rgb(167,169,172);stroke-width:9;fill:none}.pg{stroke:rgb(140,150,160);stroke-width:6;fill:none}.pq{stroke:rgb(88,89,91);stroke-width:1.5;fill:none;stroke-dasharray:3 3}.fl{stroke:rgb(255,255,255);stroke-opacity:.8;stroke-width:2;fill:none;stroke-dasharray:5 11;animation:f 1.1s linear infinite}@keyframes f{to{stroke-dashoffset:-16}}@keyframes k{50%{opacity:.2}}.fok{fill:rgb(46,133,64)}.fwarn{fill:rgb(242,169,0)}.falm{fill:rgb(204,0,0);animation:k 1s steps(1) infinite}.fnd{fill:rgb(167,169,172)}.sok{stroke:rgb(46,133,64)}.swarn{stroke:rgb(242,169,0)}.salm{stroke:rgb(204,0,0);animation:k 1s steps(1) infinite}.snd{stroke:rgb(167,169,172)}.tok{fill:rgb(30,120,60)}.twarn{fill:rgb(176,120,0)}.talm{fill:rgb(204,0,0)}.tnd{fill:rgb(109,110,113)}</style><defs><linearGradient id='go' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(150,96,42)'/><stop offset='.62' stop-color='rgb(96,60,28)'/><stop offset='.63' stop-color='rgb(36,92,150)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gt' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.22' stop-color='rgb(236,237,238)'/><stop offset='.23' stop-color='rgb(140,90,38)'/><stop offset='.84' stop-color='rgb(92,58,26)'/><stop offset='.85' stop-color='rgb(30,84,140)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gw' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.2' stop-color='rgb(236,237,238)'/><stop offset='.21' stop-color='rgb(120,100,60)'/><stop offset='.3' stop-color='rgb(120,100,60)'/><stop offset='.31' stop-color='rgb(40,110,170)'/><stop offset='1' stop-color='rgb(22,66,118)'/></linearGradient><linearGradient id='gp' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(50,140,200)'/><stop offset='1' stop-color='rgb(24,74,126)'/></linearGradient></defs><rect width='1600' height='900' fill='rgb(246,246,246)'/><rect x='0' y='0' width='1600' height='88' fill='rgb(255,255,255)'/><rect x='0' y='86' width='1600' height='2' fill='rgb(204,0,0)'/><text x='24' y='36' class='l' style='font-size:20px;letter-spacing:.5px'>DESHIDRATACIÓN DE CRUDO</text><text x='24' y='62' class='m d'>Prueba de campo Rubiales · RD EXP-EB-10079 · AE MC MX 7-4533</text><rect x='560' y='14' width='196' height='58' rx='6' class='pn'/><text x='574' y='33' class='s d'>PRODUCCIÓN REPORTADA</text><text x='574' y='61' class='xl'>""
     & _t_prod
     & ""<tspan class='m d'> BOPD</tspan></text><rect x='766' y='14' width='196' height='58' rx='6' class='pn'/><rect x='766' y='14' width='5' height='58' rx='2' class='f""
     & _c_ppmg
@@ -216,23 +562,23 @@ VAR _s0 =
     & _t_pap
     & ""<tspan class='m d'> h</tspan></text><rect x='1384' y='14' width='196' height='58' rx='6' class='pn'/><text x='1398' y='33' class='s d'>ROMPEDOR CONSUMIDO</text><text x='1398' y='61' class='xl'>""
     & _t_rdgpd
-    & ""<tspan class='m d'> GPD</tspan></text><text x='20' y='112' class='h'>MANIFOLD Y FWKO 300-TK-0101/0301</text><text x='20' y='128' class='s d'>5 FWKO · t. residencia 20–30 h</text><rect x='14' y='158' width='72' height='7' rx='2' fill='rgb(150,160,172)'/><rect x='20' y='165' width='7' height='5' fill='rgb(110,60,40)'/><rect x='35' y='165' width='7' height='5' fill='rgb(110,60,40)'/><rect x='50' y='165' width='7' height='5' fill='rgb(110,60,40)'/><rect x='65' y='165' width='7' height='5' fill='rgb(110,60,40)'/><rect x='80' y='165' width='7' height='5' fill='rgb(110,60,40)'/><text x='24' y='153' class='s b'>MANIFOLD 1A</text><rect x='14' y='222' width='72' height='7' rx='2' fill='rgb(150,160,172)'/><rect x='20' y='229' width='7' height='5' fill='rgb(110,60,40)'/><rect x='35' y='229' width='7' height='5' fill='rgb(110,60,40)'/><rect x='50' y='229' width='7' height='5' fill='rgb(110,60,40)'/><rect x='65' y='229' width='7' height='5' fill='rgb(110,60,40)'/><rect x='80' y='229' width='7' height='5' fill='rgb(110,60,40)'/><text x='24' y='217' class='s b'>MANIFOLD 1B</text><path d='M18 170 L18 218' class='pr'/><path d='M18 170 L18 218' class='fl'/><path d='M86 226 L100 226' class='pr'/><path d='M86 226 L100 226' class='fl'/><text x='14' y='300' class='s d'>POZOS</text><text x='14' y='318' class='m b'>""
+    & ""<tspan class='m d'> GPD</tspan></text><text x='20' y='112' class='h'>MANIFOLD Y FWKO 300-TK-0101/0301</text><text x='20' y='128' class='s d'>5 FWKO · t. residencia 20–30 h</text><rect x='14' y='158' width='72' height='7' rx='2' fill='rgb(167,169,172)'/><rect x='20' y='165' width='7' height='5' fill='rgb(110,60,40)'/><rect x='35' y='165' width='7' height='5' fill='rgb(110,60,40)'/><rect x='50' y='165' width='7' height='5' fill='rgb(110,60,40)'/><rect x='65' y='165' width='7' height='5' fill='rgb(110,60,40)'/><rect x='80' y='165' width='7' height='5' fill='rgb(110,60,40)'/><text x='24' y='153' class='s b'>MANIFOLD 1A</text><rect x='14' y='222' width='72' height='7' rx='2' fill='rgb(167,169,172)'/><rect x='20' y='229' width='7' height='5' fill='rgb(110,60,40)'/><rect x='35' y='229' width='7' height='5' fill='rgb(110,60,40)'/><rect x='50' y='229' width='7' height='5' fill='rgb(110,60,40)'/><rect x='65' y='229' width='7' height='5' fill='rgb(110,60,40)'/><rect x='80' y='229' width='7' height='5' fill='rgb(110,60,40)'/><text x='24' y='217' class='s b'>MANIFOLD 1B</text><path d='M18 170 L18 218' class='pr'/><path d='M18 170 L18 218' class='fl'/><path d='M86 226 L100 226' class='pr'/><path d='M86 226 L100 226' class='fl'/><text x='14' y='300' class='s d'>POZOS</text><text x='14' y='318' class='m b'>""
     & _t_prod
     & ""</text><text x='14' y='332' class='s d'>BOPD</text><text x='14' y='362' class='s d'>Corte agua</text><text x='14' y='378' class='m b'>""
     & _t_corte
     & ""<tspan class='s d'> %</tspan></text><path d='M100 185 L100 617' class='pr'/><text x='140' y='150' class='s b d' text-anchor='middle'>RD</text><text x='184' y='150' class='s b d' text-anchor='middle'>AE</text><path d='M100 185 L215 185' class='pr'/><path d='M100 185 L215 185' class='fl'/><line x1='140' y1='173' x2='140' y2='185' class='pq'/><circle cx='140' cy='163' r='10' class='f""
     & _c_rf1
-    & ""' stroke='rgb(20,25,32)' stroke-width='2'/><path d='M136 158 L145 163 L136 168Z' fill='rgb(20,25,32)'/><text x='140' y='149' class='s d' text-anchor='middle'></text><text x='140' y='202' class='s b t""
+    & ""' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M136 158 L145 163 L136 168Z' fill='rgb(246,246,246)'/><text x='140' y='149' class='s d' text-anchor='middle'></text><text x='140' y='202' class='s b t""
     & _c_rf1
     & ""' text-anchor='middle'>""
     & _t_rf1_r
     & ""</text><line x1='184' y1='173' x2='184' y2='185' class='pq'/><circle cx='184' cy='163' r='10' class='f""
     & _c_af1
-    & ""' stroke='rgb(20,25,32)' stroke-width='2'/><path d='M180 158 L189 163 L180 168Z' fill='rgb(20,25,32)'/><text x='184' y='149' class='s d' text-anchor='middle'></text><text x='184' y='202' class='s b t""
+    & ""' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M180 158 L189 163 L180 168Z' fill='rgb(246,246,246)'/><text x='184' y='149' class='s d' text-anchor='middle'></text><text x='184' y='202' class='s b t""
     & _c_af1
     & ""' text-anchor='middle'>""
     & _t_af1_r
-    & ""</text><path d='M300 219 L300 231' class='pg'/><path d='M212 163 L300 151 L388 163Z' fill='rgb(150,160,172)' stroke='rgb(120,134,152)'/><rect x='215' y='163' width='170' height='56' fill='url(#go)' stroke='rgb(120,134,152)' stroke-width='1.5'/><path d='M286 167 h76 v4 h-76 v4 h76' stroke='rgb(12,12,14)' stroke-width='2' fill='none'/><line x1='218' y1='167' x2='274' y2='219' stroke='rgb(40,44,52)' stroke-width='3' stroke-dasharray='2 2'/><text x='320.4' y='197' class='m b' text-anchor='middle'>FWKO 1</text><path d='M385 179 L478 179' class='pm'/><path d='M385 179 L478 179' class='fl'/><rect x='392' y='185' width='76' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""</text><path d='M300 219 L300 231' class='pg'/><path d='M212 163 L300 151 L388 163Z' fill='rgb(167,169,172)' stroke='rgb(88,89,91)'/><rect x='215' y='163' width='170' height='56' fill='url(#go)' stroke='rgb(88,89,91)' stroke-width='1.5'/><path d='M286 167 h76 v4 h-76 v4 h76' stroke='rgb(12,12,14)' stroke-width='2' fill='none'/><line x1='218' y1='167' x2='274' y2='219' stroke='rgb(236,237,238)' stroke-width='3' stroke-dasharray='2 2'/><text x='320.4' y='197' class='m b' text-anchor='middle' style='fill:rgb(255,255,255)'>FWKO 1</text><text x='300' y='215' class='s' text-anchor='middle' style='font-size:9px;fill:rgb(255,255,255)'>interfase: sin medición</text><path d='M385 179 L478 179' class='pm'/><path d='M385 179 L478 179' class='fl'/><rect x='392' y='185' width='76' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_bf1
     & ""' stroke-width='2'/><circle cx='459' cy='194' r='4' class='f""
     & _c_bf1
@@ -241,17 +587,17 @@ VAR _s0 =
     & ""<tspan class='s d'> %</tspan></text><path d='M100 293 L215 293' class='pr'/><path d='M100 293 L215 293' class='fl'/><line x1='140' y1='281' x2='140' y2='293' class='pq'/><circle cx='140' cy='271' r='10' class='f""
     & _c_rf2
 VAR _s1 =
-    ""' stroke='rgb(20,25,32)' stroke-width='2'/><path d='M136 266 L145 271 L136 276Z' fill='rgb(20,25,32)'/><text x='140' y='257' class='s d' text-anchor='middle'></text><text x='140' y='310' class='s b t""
+    ""' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M136 266 L145 271 L136 276Z' fill='rgb(246,246,246)'/><text x='140' y='257' class='s d' text-anchor='middle'></text><text x='140' y='310' class='s b t""
     & _c_rf2
     & ""' text-anchor='middle'>""
     & _t_rf2_r
     & ""</text><line x1='184' y1='281' x2='184' y2='293' class='pq'/><circle cx='184' cy='271' r='10' class='f""
     & _c_af2
-    & ""' stroke='rgb(20,25,32)' stroke-width='2'/><path d='M180 266 L189 271 L180 276Z' fill='rgb(20,25,32)'/><text x='184' y='257' class='s d' text-anchor='middle'></text><text x='184' y='310' class='s b t""
+    & ""' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M180 266 L189 271 L180 276Z' fill='rgb(246,246,246)'/><text x='184' y='257' class='s d' text-anchor='middle'></text><text x='184' y='310' class='s b t""
     & _c_af2
     & ""' text-anchor='middle'>""
     & _t_af2_r
-    & ""</text><path d='M300 327 L300 339' class='pg'/><path d='M212 271 L300 259 L388 271Z' fill='rgb(150,160,172)' stroke='rgb(120,134,152)'/><rect x='215' y='271' width='170' height='56' fill='url(#go)' stroke='rgb(120,134,152)' stroke-width='1.5'/><path d='M286 275 h76 v4 h-76 v4 h76' stroke='rgb(12,12,14)' stroke-width='2' fill='none'/><line x1='218' y1='275' x2='274' y2='327' stroke='rgb(40,44,52)' stroke-width='3' stroke-dasharray='2 2'/><text x='320.4' y='305' class='m b' text-anchor='middle'>FWKO 2</text><path d='M385 287 L478 287' class='pm'/><path d='M385 287 L478 287' class='fl'/><rect x='392' y='293' width='76' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""</text><path d='M300 327 L300 339' class='pg'/><path d='M212 271 L300 259 L388 271Z' fill='rgb(167,169,172)' stroke='rgb(88,89,91)'/><rect x='215' y='271' width='170' height='56' fill='url(#go)' stroke='rgb(88,89,91)' stroke-width='1.5'/><path d='M286 275 h76 v4 h-76 v4 h76' stroke='rgb(12,12,14)' stroke-width='2' fill='none'/><line x1='218' y1='275' x2='274' y2='327' stroke='rgb(236,237,238)' stroke-width='3' stroke-dasharray='2 2'/><text x='320.4' y='305' class='m b' text-anchor='middle' style='fill:rgb(255,255,255)'>FWKO 2</text><text x='300' y='323' class='s' text-anchor='middle' style='font-size:9px;fill:rgb(255,255,255)'>interfase: sin medición</text><path d='M385 287 L478 287' class='pm'/><path d='M385 287 L478 287' class='fl'/><rect x='392' y='293' width='76' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_bf2
     & ""' stroke-width='2'/><circle cx='459' cy='302' r='4' class='f""
     & _c_bf2
@@ -259,17 +605,17 @@ VAR _s1 =
     & _t_bf2
     & ""<tspan class='s d'> %</tspan></text><path d='M100 401 L215 401' class='pr'/><path d='M100 401 L215 401' class='fl'/><line x1='140' y1='389' x2='140' y2='401' class='pq'/><circle cx='140' cy='379' r='10' class='f""
     & _c_rf3
-    & ""' stroke='rgb(20,25,32)' stroke-width='2'/><path d='M136 374 L145 379 L136 384Z' fill='rgb(20,25,32)'/><text x='140' y='365' class='s d' text-anchor='middle'></text><text x='140' y='418' class='s b t""
+    & ""' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M136 374 L145 379 L136 384Z' fill='rgb(246,246,246)'/><text x='140' y='365' class='s d' text-anchor='middle'></text><text x='140' y='418' class='s b t""
     & _c_rf3
     & ""' text-anchor='middle'>""
     & _t_rf3_r
     & ""</text><line x1='184' y1='389' x2='184' y2='401' class='pq'/><circle cx='184' cy='379' r='10' class='f""
     & _c_af3
-    & ""' stroke='rgb(20,25,32)' stroke-width='2'/><path d='M180 374 L189 379 L180 384Z' fill='rgb(20,25,32)'/><text x='184' y='365' class='s d' text-anchor='middle'></text><text x='184' y='418' class='s b t""
+    & ""' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M180 374 L189 379 L180 384Z' fill='rgb(246,246,246)'/><text x='184' y='365' class='s d' text-anchor='middle'></text><text x='184' y='418' class='s b t""
     & _c_af3
     & ""' text-anchor='middle'>""
     & _t_af3_r
-    & ""</text><path d='M300 435 L300 447' class='pg'/><path d='M212 379 L300 367 L388 379Z' fill='rgb(150,160,172)' stroke='rgb(120,134,152)'/><rect x='215' y='379' width='170' height='56' fill='url(#go)' stroke='rgb(120,134,152)' stroke-width='1.5'/><path d='M286 383 h76 v4 h-76 v4 h76' stroke='rgb(12,12,14)' stroke-width='2' fill='none'/><line x1='218' y1='383' x2='274' y2='435' stroke='rgb(40,44,52)' stroke-width='3' stroke-dasharray='2 2'/><text x='320.4' y='413' class='m b' text-anchor='middle'>FWKO 3</text><path d='M385 395 L478 395' class='pm'/><path d='M385 395 L478 395' class='fl'/><rect x='392' y='401' width='76' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""</text><path d='M300 435 L300 447' class='pg'/><path d='M212 379 L300 367 L388 379Z' fill='rgb(167,169,172)' stroke='rgb(88,89,91)'/><rect x='215' y='379' width='170' height='56' fill='url(#go)' stroke='rgb(88,89,91)' stroke-width='1.5'/><path d='M286 383 h76 v4 h-76 v4 h76' stroke='rgb(12,12,14)' stroke-width='2' fill='none'/><line x1='218' y1='383' x2='274' y2='435' stroke='rgb(236,237,238)' stroke-width='3' stroke-dasharray='2 2'/><text x='320.4' y='413' class='m b' text-anchor='middle' style='fill:rgb(255,255,255)'>FWKO 3</text><text x='300' y='431' class='s' text-anchor='middle' style='font-size:9px;fill:rgb(255,255,255)'>interfase: sin medición</text><path d='M385 395 L478 395' class='pm'/><path d='M385 395 L478 395' class='fl'/><rect x='392' y='401' width='76' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_bf3
     & ""' stroke-width='2'/><circle cx='459' cy='410' r='4' class='f""
     & _c_bf3
@@ -277,18 +623,18 @@ VAR _s1 =
     & _t_bf3
     & ""<tspan class='s d'> %</tspan></text><path d='M100 509 L215 509' class='pr'/><path d='M100 509 L215 509' class='fl'/><line x1='140' y1='497' x2='140' y2='509' class='pq'/><circle cx='140' cy='487' r='10' class='f""
     & _c_rf4
-    & ""' stroke='rgb(20,25,32)' stroke-width='2'/><path d='M136 482 L145 487 L136 492Z' fill='rgb(20,25,32)'/><text x='140' y='473' class='s d' text-anchor='middle'></text><text x='140' y='526' class='s b t""
+    & ""' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M136 482 L145 487 L136 492Z' fill='rgb(246,246,246)'/><text x='140' y='473' class='s d' text-anchor='middle'></text><text x='140' y='526' class='s b t""
     & _c_rf4
     & ""' text-anchor='middle'>""
     & _t_rf4_r
 VAR _s2 =
     ""</text><line x1='184' y1='497' x2='184' y2='509' class='pq'/><circle cx='184' cy='487' r='10' class='f""
     & _c_af4
-    & ""' stroke='rgb(20,25,32)' stroke-width='2'/><path d='M180 482 L189 487 L180 492Z' fill='rgb(20,25,32)'/><text x='184' y='473' class='s d' text-anchor='middle'></text><text x='184' y='526' class='s b t""
+    & ""' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M180 482 L189 487 L180 492Z' fill='rgb(246,246,246)'/><text x='184' y='473' class='s d' text-anchor='middle'></text><text x='184' y='526' class='s b t""
     & _c_af4
     & ""' text-anchor='middle'>""
     & _t_af4_r
-    & ""</text><path d='M300 543 L300 555' class='pg'/><path d='M212 487 L300 475 L388 487Z' fill='rgb(150,160,172)' stroke='rgb(120,134,152)'/><rect x='215' y='487' width='170' height='56' fill='url(#go)' stroke='rgb(120,134,152)' stroke-width='1.5'/><path d='M286 491 h76 v4 h-76 v4 h76' stroke='rgb(12,12,14)' stroke-width='2' fill='none'/><line x1='218' y1='491' x2='274' y2='543' stroke='rgb(40,44,52)' stroke-width='3' stroke-dasharray='2 2'/><text x='320.4' y='521' class='m b' text-anchor='middle'>FWKO 4</text><path d='M385 503 L478 503' class='pm'/><path d='M385 503 L478 503' class='fl'/><rect x='392' y='509' width='76' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""</text><path d='M300 543 L300 555' class='pg'/><path d='M212 487 L300 475 L388 487Z' fill='rgb(167,169,172)' stroke='rgb(88,89,91)'/><rect x='215' y='487' width='170' height='56' fill='url(#go)' stroke='rgb(88,89,91)' stroke-width='1.5'/><path d='M286 491 h76 v4 h-76 v4 h76' stroke='rgb(12,12,14)' stroke-width='2' fill='none'/><line x1='218' y1='491' x2='274' y2='543' stroke='rgb(236,237,238)' stroke-width='3' stroke-dasharray='2 2'/><text x='320.4' y='521' class='m b' text-anchor='middle' style='fill:rgb(255,255,255)'>FWKO 4</text><text x='300' y='539' class='s' text-anchor='middle' style='font-size:9px;fill:rgb(255,255,255)'>interfase: sin medición</text><path d='M385 503 L478 503' class='pm'/><path d='M385 503 L478 503' class='fl'/><rect x='392' y='509' width='76' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_bf4
     & ""' stroke-width='2'/><circle cx='459' cy='518' r='4' class='f""
     & _c_bf4
@@ -296,17 +642,17 @@ VAR _s2 =
     & _t_bf4
     & ""<tspan class='s d'> %</tspan></text><path d='M100 617 L215 617' class='pr'/><path d='M100 617 L215 617' class='fl'/><line x1='140' y1='605' x2='140' y2='617' class='pq'/><circle cx='140' cy='595' r='10' class='f""
     & _c_rf5
-    & ""' stroke='rgb(20,25,32)' stroke-width='2'/><path d='M136 590 L145 595 L136 600Z' fill='rgb(20,25,32)'/><text x='140' y='581' class='s d' text-anchor='middle'></text><text x='140' y='634' class='s b t""
+    & ""' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M136 590 L145 595 L136 600Z' fill='rgb(246,246,246)'/><text x='140' y='581' class='s d' text-anchor='middle'></text><text x='140' y='634' class='s b t""
     & _c_rf5
     & ""' text-anchor='middle'>""
     & _t_rf5_r
     & ""</text><line x1='184' y1='605' x2='184' y2='617' class='pq'/><circle cx='184' cy='595' r='10' class='f""
     & _c_af5
-    & ""' stroke='rgb(20,25,32)' stroke-width='2'/><path d='M180 590 L189 595 L180 600Z' fill='rgb(20,25,32)'/><text x='184' y='581' class='s d' text-anchor='middle'></text><text x='184' y='634' class='s b t""
+    & ""' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M180 590 L189 595 L180 600Z' fill='rgb(246,246,246)'/><text x='184' y='581' class='s d' text-anchor='middle'></text><text x='184' y='634' class='s b t""
     & _c_af5
     & ""' text-anchor='middle'>""
     & _t_af5_r
-    & ""</text><path d='M300 651 L300 663' class='pg'/><path d='M212 595 L300 583 L388 595Z' fill='rgb(150,160,172)' stroke='rgb(120,134,152)'/><rect x='215' y='595' width='170' height='56' fill='url(#go)' stroke='rgb(120,134,152)' stroke-width='1.5'/><path d='M286 599 h76 v4 h-76 v4 h76' stroke='rgb(12,12,14)' stroke-width='2' fill='none'/><line x1='218' y1='599' x2='274' y2='651' stroke='rgb(40,44,52)' stroke-width='3' stroke-dasharray='2 2'/><text x='320.4' y='629' class='m b' text-anchor='middle'>FWKO 5</text><path d='M385 611 L478 611' class='pm'/><path d='M385 611 L478 611' class='fl'/><rect x='392' y='617' width='76' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""</text><path d='M300 651 L300 663' class='pg'/><path d='M212 595 L300 583 L388 595Z' fill='rgb(167,169,172)' stroke='rgb(88,89,91)'/><rect x='215' y='595' width='170' height='56' fill='url(#go)' stroke='rgb(88,89,91)' stroke-width='1.5'/><path d='M286 599 h76 v4 h-76 v4 h76' stroke='rgb(12,12,14)' stroke-width='2' fill='none'/><line x1='218' y1='599' x2='274' y2='651' stroke='rgb(236,237,238)' stroke-width='3' stroke-dasharray='2 2'/><text x='320.4' y='629' class='m b' text-anchor='middle' style='fill:rgb(255,255,255)'>FWKO 5</text><text x='300' y='647' class='s' text-anchor='middle' style='font-size:9px;fill:rgb(255,255,255)'>interfase: sin medición</text><path d='M385 611 L478 611' class='pm'/><path d='M385 611 L478 611' class='fl'/><rect x='392' y='617' width='76' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_bf5
     & ""' stroke-width='2'/><circle cx='459' cy='626' r='4' class='f""
     & _c_bf5
@@ -314,24 +660,61 @@ VAR _s2 =
     & _t_bf5
     & ""<tspan class='s d'> %</tspan></text><path d='M478 179 L478 611' class='pm'/><text x='215' y='678' class='s d'>Agua libre → pantalla Tratamiento de agua</text><text x='510' y='112' class='h'>TK DE CABEZA 300-TK-0001</text><text x='510' y='128' class='s d'>t. residencia 3–6 h</text><path d='M478 401 L510 401' class='pm'/><path d='M478 401 L510 401' class='fl'/><path d='M510 235 L510 505' class='pm'/><path d='M510 235 L590 235' class='pm'/><path d='M510 235 L590 235' class='fl'/><line x1='550' y1='223' x2='550' y2='235' class='pq'/><circle cx='550' cy='213' r='10' class='f""
     & _c_rt1
-    & ""' stroke='rgb(20,25,32)' stroke-width='2'/><path d='M546 208 L555 213 L546 218Z' fill='rgb(20,25,32)'/><text x='550' y='199' class='s d' text-anchor='middle'>RD</text><text x='550' y='252' class='s b t""
+    & ""' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M546 208 L555 213 L546 218Z' fill='rgb(246,246,246)'/><text x='550' y='199' class='s d' text-anchor='middle'>RD</text><text x='550' y='252' class='s b t""
     & _c_rt1
     & ""' text-anchor='middle'>""
     & _t_rt1_r
-    & ""</text><path d='M700 205 L730 205' class='pm'/><path d='M700 205 L730 205' class='fl'/><path d='M590 175 Q645.0 155 700 175 L700 335 L590 335Z' fill='url(#gt)' stroke='rgb(120,134,152)' stroke-width='1.5'/><text x='645.0' y='191' class='m b' text-anchor='middle'>TK CABEZA 1</text><rect x='590' y='343' width='110' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""</text><path d='M700 205 L730 205' class='pm'/><path d='M700 205 L730 205' class='fl'/><path d='M590 175 Q645.0 155 700 175 L700 335 L590 335Z' fill='rgb(236,237,238)' stroke='rgb(88,89,91)' stroke-width='1.5'/><g transform='translate(592,334) scale(1,-1)'><rect width='106' height='""
+    & FORMAT ( _n_iTKCABEZA1hw, ""0"" )
+    & ""' fill='rgb(40,110,180)'/><g transform='translate(0,""
+    & FORMAT ( _n_iTKCABEZA1hw, ""0"" )
+VAR _s3 =
+    "")'><rect width='106' height='""
+    & FORMAT ( _n_iTKCABEZA1he, ""0"" )
+    & ""' fill='rgb(196,150,70)'/><g transform='translate(0,""
+    & FORMAT ( _n_iTKCABEZA1he, ""0"" )
+    & "")'><rect width='106' height='""
+    & FORMAT ( _n_iTKCABEZA1ho, ""0"" )
+    & ""' fill='rgb(120,78,36)'/><g transform='translate(0,""
+    & FORMAT ( _n_iTKCABEZA1ho, ""0"" )
+    & "")'></g></g></g></g><text x='645.0' y='159' class='m b' text-anchor='middle'>TK CABEZA 1</text><text x='645.0' y='289' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>Nivel ""
+    & _t_iTKCABEZA1n
+    & "" ft</text><text x='645.0' y='303' class='s' text-anchor='middle' style='fill:rgb(255,236,190)'>Emul. ""
+    & _t_iTKCABEZA1e
+    & "" in</text><text x='645.0' y='317' class='s' text-anchor='middle' style='fill:rgb(205,228,250)'>Agua ""
+    & _t_iTKCABEZA1w
+    & "" ft</text><rect x='590' y='343' width='110' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_bt1
     & ""' stroke-width='2'/><circle cx='691' cy='352' r='4' class='f""
     & _c_bt1
-VAR _s3 =
-    ""'/><text x='597' y='356' class='s d'>BSW rebose</text><text x='597' y='370' class='l'>""
+    & ""'/><text x='597' y='356' class='s d'>BSW rebose</text><text x='597' y='370' class='l'>""
     & _t_bt1
     & ""<tspan class='s d'> %</tspan></text><path d='M510 505 L590 505' class='pm'/><path d='M510 505 L590 505' class='fl'/><line x1='550' y1='493' x2='550' y2='505' class='pq'/><circle cx='550' cy='483' r='10' class='f""
     & _c_rt2
-    & ""' stroke='rgb(20,25,32)' stroke-width='2'/><path d='M546 478 L555 483 L546 488Z' fill='rgb(20,25,32)'/><text x='550' y='469' class='s d' text-anchor='middle'>RD</text><text x='550' y='522' class='s b t""
+    & ""' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M546 478 L555 483 L546 488Z' fill='rgb(246,246,246)'/><text x='550' y='469' class='s d' text-anchor='middle'>RD</text><text x='550' y='522' class='s b t""
     & _c_rt2
     & ""' text-anchor='middle'>""
     & _t_rt2_r
-    & ""</text><path d='M700 475 L730 475' class='pm'/><path d='M700 475 L730 475' class='fl'/><path d='M590 445 Q645.0 425 700 445 L700 605 L590 605Z' fill='url(#gt)' stroke='rgb(120,134,152)' stroke-width='1.5'/><text x='645.0' y='461' class='m b' text-anchor='middle'>TK CABEZA 2</text><rect x='590' y='613' width='110' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""</text><path d='M700 475 L730 475' class='pm'/><path d='M700 475 L730 475' class='fl'/><path d='M590 445 Q645.0 425 700 445 L700 605 L590 605Z' fill='rgb(236,237,238)' stroke='rgb(88,89,91)' stroke-width='1.5'/><g transform='translate(592,604) scale(1,-1)'><rect width='106' height='""
+    & FORMAT ( _n_iTKCABEZA2hw, ""0"" )
+    & ""' fill='rgb(40,110,180)'/><g transform='translate(0,""
+    & FORMAT ( _n_iTKCABEZA2hw, ""0"" )
+    & "")'><rect width='106' height='""
+    & FORMAT ( _n_iTKCABEZA2he, ""0"" )
+    & ""' fill='rgb(196,150,70)'/><g transform='translate(0,""
+    & FORMAT ( _n_iTKCABEZA2he, ""0"" )
+    & "")'><rect width='106' height='""
+    & FORMAT ( _n_iTKCABEZA2ho, ""0"" )
+    & ""' fill='rgb(120,78,36)'/><g transform='translate(0,""
+    & FORMAT ( _n_iTKCABEZA2ho, ""0"" )
+    & "")'></g></g></g></g><text x='645.0' y='429' class='m b' text-anchor='middle'>TK CABEZA 2</text><text x='645.0' y='559' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>Nivel ""
+    & _t_iTKCABEZA2n
+VAR _s4 =
+    "" ft</text><text x='645.0' y='573' class='s' text-anchor='middle' style='fill:rgb(255,236,190)'>Emul. ""
+    & _t_iTKCABEZA2e
+    & "" in</text><text x='645.0' y='587' class='s' text-anchor='middle' style='fill:rgb(205,228,250)'>Agua ""
+    & _t_iTKCABEZA2w
+    & "" ft</text><rect x='590' y='613' width='110' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_bt2
     & ""' stroke-width='2'/><circle cx='691' cy='622' r='4' class='f""
     & _c_bt2
@@ -339,50 +722,50 @@ VAR _s3 =
     & _t_bt2
     & ""<tspan class='s d'> %</tspan></text><path d='M730 205 L730 475' class='pm'/><text x='760' y='112' class='h'>CALENTAMIENTO Y TRATADORES ET</text><text x='760' y='128' class='s d'>t. residencia 30–60 min</text><path d='M730 340 L905 340' class='pm'/><path d='M730 340 L905 340' class='fl'/><rect x='735' y='334' width='14' height='12' rx='2' fill='rgb(38,78,190)' stroke='rgb(150,170,230)'/><circle cx='755' cy='340' r='9' fill='rgb(38,78,190)' stroke='rgb(150,170,230)' stroke-width='1.5'/><circle cx='755' cy='340' r='3' fill='rgb(210,220,245)'/><text x='752' y='362' class='s d' text-anchor='middle' style='font-size:10px'>Houttuin</text><line x1='792' y1='328' x2='792' y2='340' class='pq'/><circle cx='792' cy='318' r='10' class='f""
     & _c_rtr
-    & ""' stroke='rgb(20,25,32)' stroke-width='2'/><path d='M788 313 L797 318 L788 323Z' fill='rgb(20,25,32)'/><text x='792' y='304' class='s d' text-anchor='middle'>RD</text><text x='792' y='357' class='s b t""
+    & ""' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M788 313 L797 318 L788 323Z' fill='rgb(246,246,246)'/><text x='792' y='304' class='s d' text-anchor='middle'>RD</text><text x='792' y='357' class='s b t""
     & _c_rtr
     & ""' text-anchor='middle'>""
     & _t_rtr_r
-    & ""</text><rect x='832' y='329' width='50' height='22' rx='5' fill='rgb(150,220,235)' stroke='rgb(80,140,160)' stroke-width='1.5'/><rect x='827' y='326' width='6' height='28' fill='rgb(110,120,140)'/><rect x='881' y='326' width='6' height='28' fill='rgb(110,120,140)'/><line x1='847' y1='329' x2='847' y2='322' stroke='rgb(110,120,140)' stroke-width='4'/><line x1='867' y1='351' x2='867' y2='358' stroke='rgb(110,120,140)' stroke-width='4'/><text x='857.0' y='374' class='s d' text-anchor='middle' style='font-size:10px'>HE-0002/0402</text><path d='M866 286 V318' stroke='rgb(222,52,52)' stroke-width='2'/><path d='M861 312 L866 322 L871 312Z' fill='rgb(222,52,52)'/><text x='872' y='296' class='s d' style='font-size:10px'>vapor</text><path d='M700 730 L815 730 L815 340' class='pm'/><path d='M700 730 L815 730 L815 340' class='fl'/><path d='M557 708 L630 696 L703 708Z' fill='rgb(150,160,172)' stroke='rgb(120,134,152)'/><rect x='560' y='708' width='140' height='58' fill='url(#gw)' stroke='rgb(120,134,152)' stroke-width='1.5'/><line x1='563' y1='712' x2='609' y2='766' stroke='rgb(40,44,52)' stroke-width='3' stroke-dasharray='2 2'/><text x='646.8' y='735.0' class='m b' text-anchor='middle'>SKIM</text><text x='646.8' y='752.0' class='s' text-anchor='middle' style='font-size:9px'>400-TK-0101</text><line x1='760' y1='718' x2='760' y2='730' class='pq'/><circle cx='760' cy='708' r='10' class='f""
+    & ""</text><rect x='832' y='329' width='50' height='22' rx='5' fill='rgb(150,220,235)' stroke='rgb(80,140,160)' stroke-width='1.5'/><rect x='827' y='326' width='6' height='28' fill='rgb(120,122,125)'/><rect x='881' y='326' width='6' height='28' fill='rgb(120,122,125)'/><line x1='847' y1='329' x2='847' y2='322' stroke='rgb(120,122,125)' stroke-width='4'/><line x1='867' y1='351' x2='867' y2='358' stroke='rgb(120,122,125)' stroke-width='4'/><text x='857.0' y='374' class='s d' text-anchor='middle' style='font-size:10px'>HE-0002/0402</text><path d='M866 286 V318' stroke='rgb(222,52,52)' stroke-width='2'/><path d='M861 312 L866 322 L871 312Z' fill='rgb(222,52,52)'/><text x='872' y='296' class='s d' style='font-size:10px'>vapor</text><path d='M700 730 L815 730 L815 340' class='pm'/><path d='M700 730 L815 730 L815 340' class='fl'/><path d='M557 708 L630 696 L703 708Z' fill='rgb(167,169,172)' stroke='rgb(88,89,91)'/><rect x='560' y='708' width='140' height='58' fill='url(#gw)' stroke='rgb(88,89,91)' stroke-width='1.5'/><line x1='563' y1='712' x2='609' y2='766' stroke='rgb(236,237,238)' stroke-width='3' stroke-dasharray='2 2'/><text x='646.8' y='735.0' class='m b' text-anchor='middle' style='fill:rgb(255,255,255)'>SKIM</text><text x='646.8' y='752.0' class='s' text-anchor='middle' style='font-size:9px'>400-TK-0101</text><line x1='760' y1='718' x2='760' y2='730' class='pq'/><circle cx='760' cy='708' r='10' class='f""
     & _c_rsk
-    & ""' stroke='rgb(20,25,32)' stroke-width='2'/><path d='M756 703 L765 708 L756 713Z' fill='rgb(20,25,32)'/><text x='760' y='694' class='s d' text-anchor='middle'>RD skim</text><text x='760' y='747' class='s b t""
+    & ""' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M756 703 L765 708 L756 713Z' fill='rgb(246,246,246)'/><text x='760' y='694' class='s d' text-anchor='middle'>RD skim</text><text x='760' y='747' class='s b t""
     & _c_rsk
     & ""' text-anchor='middle'>""
     & _t_rsk_r
     & ""</text><text x='420' y='722' class='s d'>Natas recuperadas</text><text x='420' y='740' class='m b'>""
     & _t_natas
-    & ""<tspan class='s d'> BOPD</tspan></text><path d='M905 187 L905 407' class='pm'/><path d='M905 187 L1135 187' class='pm'/><path d='M1135 187 L1160 187' class='pu'/><path d='M1135 187 L1160 187' class='pk'/><path d='M905 297 L1135 297' class='pm'/><path d='M1135 297 L1160 297' class='pu'/><path d='M1135 297 L1160 297' class='pk'/><path d='M905 407 L1135 407' class='pm'/><path d='M1135 407 L1160 407' class='pu'/><path d='M1135 407 L1160 407' class='pk'/><path d='M1160 187 L1160 407' class='pu'/><path d='M1160 187 L1160 407' class='pk'/><rect x='955' y='158' width='40' height='8' fill='rgb(120,124,132)'/><rect x='943' y='165' width='64' height='6' fill='rgb(240,220,40)'/><rect x='925' y='170' width='100' height='34' rx='17' fill='url(#go)' stroke='rgb(120,134,152)' stroke-width='1.5'/><text x='975.0' y='185.0' class='s b' text-anchor='middle'>ET-0001</text><rect x='939' y='210' width='72' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""<tspan class='s d'> BOPD</tspan></text><path d='M905 187 L905 407' class='pm'/><path d='M905 187 L1135 187' class='pm'/><path d='M1135 187 L1160 187' class='pu'/><path d='M1135 187 L1160 187' class='pk'/><path d='M905 297 L1135 297' class='pm'/><path d='M1135 297 L1160 297' class='pu'/><path d='M1135 297 L1160 297' class='pk'/><path d='M905 407 L1135 407' class='pm'/><path d='M1135 407 L1160 407' class='pu'/><path d='M1135 407 L1160 407' class='pk'/><path d='M1160 187 L1160 407' class='pu'/><path d='M1160 187 L1160 407' class='pk'/><rect x='955' y='158' width='40' height='8' fill='rgb(120,122,125)'/><rect x='943' y='165' width='64' height='6' fill='rgb(240,220,40)'/><rect x='925' y='170' width='100' height='34' rx='17' fill='url(#go)' stroke='rgb(88,89,91)' stroke-width='1.5'/><text x='975.0' y='185.0' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>ET-0001</text><rect x='939' y='210' width='72' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_e0001
     & ""' stroke-width='2'/><circle cx='1002' cy='219' r='4' class='f""
     & _c_e0001
     & ""'/><text x='946' y='223' class='s d'>BSW</text><text x='946' y='237' class='l'>""
     & _t_e0001
-    & ""<tspan class='s d'> %</tspan></text><rect x='1065' y='158' width='40' height='8' fill='rgb(120,124,132)'/><rect x='1053' y='165' width='64' height='6' fill='rgb(240,220,40)'/><rect x='1035' y='170' width='100' height='34' rx='17' fill='url(#go)' stroke='rgb(120,134,152)' stroke-width='1.5'/><text x='1085.0' y='185.0' class='s b' text-anchor='middle'>ET-0101</text><rect x='1049' y='210' width='72' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""<tspan class='s d'> %</tspan></text><rect x='1065' y='158' width='40' height='8' fill='rgb(120,122,125)'/><rect x='1053' y='165' width='64' height='6' fill='rgb(240,220,40)'/><rect x='1035' y='170' width='100' height='34' rx='17' fill='url(#go)' stroke='rgb(88,89,91)' stroke-width='1.5'/><text x='1085.0' y='185.0' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>ET-0101</text><rect x='1049' y='210' width='72' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_e0101
     & ""' stroke-width='2'/><circle cx='1112' cy='219' r='4' class='f""
     & _c_e0101
     & ""'/><text x='1056' y='223' class='s d'>BSW</text><text x='1056' y='237' class='l'>""
     & _t_e0101
-VAR _s4 =
-    ""<tspan class='s d'> %</tspan></text><rect x='955' y='268' width='40' height='8' fill='rgb(120,124,132)'/><rect x='943' y='275' width='64' height='6' fill='rgb(240,220,40)'/><rect x='925' y='280' width='100' height='34' rx='17' fill='url(#go)' stroke='rgb(120,134,152)' stroke-width='1.5'/><text x='975.0' y='295.0' class='s b' text-anchor='middle'>ET-0201</text><rect x='939' y='320' width='72' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""<tspan class='s d'> %</tspan></text><rect x='955' y='268' width='40' height='8' fill='rgb(120,122,125)'/><rect x='943' y='275' width='64' height='6' fill='rgb(240,220,40)'/><rect x='925' y='280' width='100' height='34' rx='17' fill='url(#go)' stroke='rgb(88,89,91)' stroke-width='1.5'/><text x='975.0' y='295.0' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>ET-0201</text><rect x='939' y='320' width='72' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_e0201
     & ""' stroke-width='2'/><circle cx='1002' cy='329' r='4' class='f""
     & _c_e0201
-    & ""'/><text x='946' y='333' class='s d'>BSW</text><text x='946' y='347' class='l'>""
+VAR _s5 =
+    ""'/><text x='946' y='333' class='s d'>BSW</text><text x='946' y='347' class='l'>""
     & _t_e0201
-    & ""<tspan class='s d'> %</tspan></text><rect x='1065' y='268' width='40' height='8' fill='rgb(120,124,132)'/><rect x='1053' y='275' width='64' height='6' fill='rgb(240,220,40)'/><rect x='1035' y='280' width='100' height='34' rx='17' fill='url(#go)' stroke='rgb(120,134,152)' stroke-width='1.5'/><text x='1085.0' y='295.0' class='s b' text-anchor='middle'>ET-0301</text><rect x='1049' y='320' width='72' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""<tspan class='s d'> %</tspan></text><rect x='1065' y='268' width='40' height='8' fill='rgb(120,122,125)'/><rect x='1053' y='275' width='64' height='6' fill='rgb(240,220,40)'/><rect x='1035' y='280' width='100' height='34' rx='17' fill='url(#go)' stroke='rgb(88,89,91)' stroke-width='1.5'/><text x='1085.0' y='295.0' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>ET-0301</text><rect x='1049' y='320' width='72' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_e0301
     & ""' stroke-width='2'/><circle cx='1112' cy='329' r='4' class='f""
     & _c_e0301
     & ""'/><text x='1056' y='333' class='s d'>BSW</text><text x='1056' y='347' class='l'>""
     & _t_e0301
-    & ""<tspan class='s d'> %</tspan></text><rect x='955' y='378' width='40' height='8' fill='rgb(120,124,132)'/><rect x='943' y='385' width='64' height='6' fill='rgb(240,220,40)'/><rect x='925' y='390' width='100' height='34' rx='17' fill='url(#go)' stroke='rgb(120,134,152)' stroke-width='1.5'/><text x='975.0' y='405.0' class='s b' text-anchor='middle'>ET-0401</text><rect x='939' y='430' width='72' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""<tspan class='s d'> %</tspan></text><rect x='955' y='378' width='40' height='8' fill='rgb(120,122,125)'/><rect x='943' y='385' width='64' height='6' fill='rgb(240,220,40)'/><rect x='925' y='390' width='100' height='34' rx='17' fill='url(#go)' stroke='rgb(88,89,91)' stroke-width='1.5'/><text x='975.0' y='405.0' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>ET-0401</text><rect x='939' y='430' width='72' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_e0401
     & ""' stroke-width='2'/><circle cx='1002' cy='439' r='4' class='f""
     & _c_e0401
     & ""'/><text x='946' y='443' class='s d'>BSW</text><text x='946' y='457' class='l'>""
     & _t_e0401
-    & ""<tspan class='s d'> %</tspan></text><rect x='1065' y='378' width='40' height='8' fill='rgb(120,124,132)'/><rect x='1053' y='385' width='64' height='6' fill='rgb(240,220,40)'/><rect x='1035' y='390' width='100' height='34' rx='17' fill='url(#go)' stroke='rgb(120,134,152)' stroke-width='1.5'/><text x='1085.0' y='405.0' class='s b' text-anchor='middle'>ET-0501</text><rect x='1049' y='430' width='72' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""<tspan class='s d'> %</tspan></text><rect x='1065' y='378' width='40' height='8' fill='rgb(120,122,125)'/><rect x='1053' y='385' width='64' height='6' fill='rgb(240,220,40)'/><rect x='1035' y='390' width='100' height='34' rx='17' fill='url(#go)' stroke='rgb(88,89,91)' stroke-width='1.5'/><text x='1085.0' y='405.0' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>ET-0501</text><rect x='1049' y='430' width='72' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_e0501
     & ""' stroke-width='2'/><circle cx='1112' cy='439' r='4' class='f""
     & _c_e0501
@@ -390,54 +773,110 @@ VAR _s4 =
     & _t_e0501
     & ""<tspan class='s d'> %</tspan></text><text x='1210' y='112' class='h'>ALMACENAMIENTO 300-TK-0103/0203</text><text x='1210' y='150' class='s d'>Crudo tratado (BS&amp;W &lt; 0,5 %) precalienta el FWKO</text><text x='1210' y='166' class='s d'>por el serpentín antes de llegar a almacenamiento.</text><path d='M1160 300 L1190 300 L1190 235 L1530 235' class='pu'/><path d='M1160 300 L1190 300 L1190 235 L1530 235' class='pk'/><path d='M1160 300 L1190 300 L1190 235 L1530 235' class='fl'/><line x1='1175' y1='288' x2='1175' y2='300' class='pq'/><circle cx='1175' cy='278' r='10' class='f""
     & _c_ral
-    & ""' stroke='rgb(20,25,32)' stroke-width='2'/><path d='M1171 273 L1180 278 L1171 283Z' fill='rgb(20,25,32)'/><text x='1175' y='264' class='s d' text-anchor='middle'>RD</text><text x='1175' y='317' class='s b t""
+    & ""' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M1171 273 L1180 278 L1171 283Z' fill='rgb(246,246,246)'/><text x='1175' y='264' class='s d' text-anchor='middle'>RD</text><text x='1175' y='317' class='s b t""
     & _c_ral
     & ""' text-anchor='middle'>""
     & _t_ral_r
-    & ""</text><path d='M1255 235 L1255 267' class='pu'/><path d='M1255 235 L1255 267' class='pk'/><path d='M1255 561 L1255 595' class='pu'/><path d='M1255 561 L1255 595' class='pk'/><path d='M1210 277 Q1256.0 257 1302 277 L1302 477 L1210 477Z' fill='url(#gt)' stroke='rgb(120,134,152)' stroke-width='1.5'/><text x='1256.0' y='293' class='m b' text-anchor='middle'>TK-103</text><rect x='1206' y='487' width='100' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""</text><path d='M1255 235 L1255 267' class='pu'/><path d='M1255 235 L1255 267' class='pk'/><path d='M1255 561 L1255 595' class='pu'/><path d='M1255 561 L1255 595' class='pk'/><path d='M1210 277 Q1256.0 257 1302 277 L1302 477 L1210 477Z' fill='rgb(236,237,238)' stroke='rgb(88,89,91)' stroke-width='1.5'/><g transform='translate(1212,476) scale(1,-1)'><rect width='88' height='""
+    & FORMAT ( _n_iTK103hw, ""0"" )
+    & ""' fill='rgb(40,110,180)'/><g transform='translate(0,""
+    & FORMAT ( _n_iTK103hw, ""0"" )
+    & "")'><rect width='88' height='""
+    & FORMAT ( _n_iTK103he, ""0"" )
+    & ""' fill='rgb(196,150,70)'/><g transform='translate(0,""
+    & FORMAT ( _n_iTK103he, ""0"" )
+    & "")'><rect width='88' height='""
+    & FORMAT ( _n_iTK103ho, ""0"" )
+    & ""' fill='rgb(120,78,36)'/><g transform='translate(0,""
+    & FORMAT ( _n_iTK103ho, ""0"" )
+    & "")'></g></g></g></g><text x='1256.0' y='261' class='m b' text-anchor='middle'>TK-103</text><text x='1256.0' y='431' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>Nivel ""
+    & _t_iTK103n
+VAR _s6 =
+    "" ft</text><text x='1256.0' y='445' class='s' text-anchor='middle' style='fill:rgb(255,236,190)'>Emul. ""
+    & _t_iTK103e
+    & "" in</text><text x='1256.0' y='459' class='s' text-anchor='middle' style='fill:rgb(205,228,250)'>Agua ""
+    & _t_iTK103w
+    & "" ft</text><rect x='1206' y='487' width='100' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_tk103
     & ""' stroke-width='2'/><circle cx='1297' cy='496' r='4' class='f""
     & _c_tk103
     & ""'/><text x='1213' y='500' class='s d'>BSW lab</text><text x='1213' y='514' class='l'>""
     & _t_tk103
-    & ""<tspan class='s d'> %</tspan></text><rect x='1206' y='527' width='100' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""<tspan class='s d'> %</tspan></text><rect x='1206' y='527' width='100' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_tk103p
     & ""' stroke-width='2'/><circle cx='1297' cy='536' r='4' class='f""
     & _c_tk103p
-VAR _s5 =
-    ""'/><text x='1213' y='540' class='s d'>Puesta a punto</text><text x='1213' y='554' class='l'>""
+    & ""'/><text x='1213' y='540' class='s d'>Puesta a punto</text><text x='1213' y='554' class='l'>""
     & _t_tk103p
-    & ""<tspan class='s d'> h</tspan></text><path d='M1367 235 L1367 267' class='pu'/><path d='M1367 235 L1367 267' class='pk'/><path d='M1367 561 L1367 595' class='pu'/><path d='M1367 561 L1367 595' class='pk'/><path d='M1322 277 Q1368.0 257 1414 277 L1414 477 L1322 477Z' fill='url(#gt)' stroke='rgb(120,134,152)' stroke-width='1.5'/><text x='1368.0' y='293' class='m b' text-anchor='middle'>TK-203</text><rect x='1318' y='487' width='100' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""<tspan class='s d'> h</tspan></text><path d='M1367 235 L1367 267' class='pu'/><path d='M1367 235 L1367 267' class='pk'/><path d='M1367 561 L1367 595' class='pu'/><path d='M1367 561 L1367 595' class='pk'/><path d='M1322 277 Q1368.0 257 1414 277 L1414 477 L1322 477Z' fill='rgb(236,237,238)' stroke='rgb(88,89,91)' stroke-width='1.5'/><g transform='translate(1324,476) scale(1,-1)'><rect width='88' height='""
+    & FORMAT ( _n_iTK203hw, ""0"" )
+    & ""' fill='rgb(40,110,180)'/><g transform='translate(0,""
+    & FORMAT ( _n_iTK203hw, ""0"" )
+    & "")'><rect width='88' height='""
+    & FORMAT ( _n_iTK203he, ""0"" )
+    & ""' fill='rgb(196,150,70)'/><g transform='translate(0,""
+    & FORMAT ( _n_iTK203he, ""0"" )
+    & "")'><rect width='88' height='""
+    & FORMAT ( _n_iTK203ho, ""0"" )
+    & ""' fill='rgb(120,78,36)'/><g transform='translate(0,""
+    & FORMAT ( _n_iTK203ho, ""0"" )
+    & "")'></g></g></g></g><text x='1368.0' y='261' class='m b' text-anchor='middle'>TK-203</text><text x='1368.0' y='431' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>Nivel ""
+    & _t_iTK203n
+    & "" ft</text><text x='1368.0' y='445' class='s' text-anchor='middle' style='fill:rgb(255,236,190)'>Emul. ""
+    & _t_iTK203e
+    & "" in</text><text x='1368.0' y='459' class='s' text-anchor='middle' style='fill:rgb(205,228,250)'>Agua ""
+    & _t_iTK203w
+    & "" ft</text><rect x='1318' y='487' width='100' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_tk203
     & ""' stroke-width='2'/><circle cx='1409' cy='496' r='4' class='f""
     & _c_tk203
     & ""'/><text x='1325' y='500' class='s d'>BSW lab</text><text x='1325' y='514' class='l'>""
     & _t_tk203
-    & ""<tspan class='s d'> %</tspan></text><rect x='1318' y='527' width='100' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+VAR _s7 =
+    ""<tspan class='s d'> %</tspan></text><rect x='1318' y='527' width='100' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_tk203p
     & ""' stroke-width='2'/><circle cx='1409' cy='536' r='4' class='f""
     & _c_tk203p
     & ""'/><text x='1325' y='540' class='s d'>Puesta a punto</text><text x='1325' y='554' class='l'>""
     & _t_tk203p
-    & ""<tspan class='s d'> h</tspan></text><path d='M1479 235 L1479 267' class='pu'/><path d='M1479 235 L1479 267' class='pk'/><path d='M1479 561 L1479 595' class='pu'/><path d='M1479 561 L1479 595' class='pk'/><path d='M1434 277 Q1480.0 257 1526 277 L1526 477 L1434 477Z' fill='url(#gt)' stroke='rgb(120,134,152)' stroke-width='1.5'/><text x='1480.0' y='293' class='m b' text-anchor='middle'>TK-303</text><rect x='1430' y='487' width='100' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""<tspan class='s d'> h</tspan></text><path d='M1479 235 L1479 267' class='pu'/><path d='M1479 235 L1479 267' class='pk'/><path d='M1479 561 L1479 595' class='pu'/><path d='M1479 561 L1479 595' class='pk'/><path d='M1434 277 Q1480.0 257 1526 277 L1526 477 L1434 477Z' fill='rgb(236,237,238)' stroke='rgb(88,89,91)' stroke-width='1.5'/><g transform='translate(1436,476) scale(1,-1)'><rect width='88' height='""
+    & FORMAT ( _n_iTK303hw, ""0"" )
+    & ""' fill='rgb(40,110,180)'/><g transform='translate(0,""
+    & FORMAT ( _n_iTK303hw, ""0"" )
+    & "")'><rect width='88' height='""
+    & FORMAT ( _n_iTK303he, ""0"" )
+    & ""' fill='rgb(196,150,70)'/><g transform='translate(0,""
+    & FORMAT ( _n_iTK303he, ""0"" )
+    & "")'><rect width='88' height='""
+    & FORMAT ( _n_iTK303ho, ""0"" )
+    & ""' fill='rgb(120,78,36)'/><g transform='translate(0,""
+    & FORMAT ( _n_iTK303ho, ""0"" )
+    & "")'></g></g></g></g><text x='1480.0' y='261' class='m b' text-anchor='middle'>TK-303</text><text x='1480.0' y='431' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>Nivel ""
+    & _t_iTK303n
+    & "" ft</text><text x='1480.0' y='445' class='s' text-anchor='middle' style='fill:rgb(255,236,190)'>Emul. ""
+    & _t_iTK303e
+    & "" in</text><text x='1480.0' y='459' class='s' text-anchor='middle' style='fill:rgb(205,228,250)'>Agua ""
+    & _t_iTK303w
+    & "" ft</text><rect x='1430' y='487' width='100' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_tk303
     & ""' stroke-width='2'/><circle cx='1521' cy='496' r='4' class='f""
     & _c_tk303
     & ""'/><text x='1437' y='500' class='s d'>BSW lab</text><text x='1437' y='514' class='l'>""
     & _t_tk303
-    & ""<tspan class='s d'> %</tspan></text><rect x='1430' y='527' width='100' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""<tspan class='s d'> %</tspan></text><rect x='1430' y='527' width='100' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_tk303p
     & ""' stroke-width='2'/><circle cx='1521' cy='536' r='4' class='f""
     & _c_tk303p
     & ""'/><text x='1437' y='540' class='s d'>Puesta a punto</text><text x='1437' y='554' class='l'>""
     & _t_tk303p
-    & ""<tspan class='s d'> h</tspan></text><path d='M1255 595 L1560 595' class='pu'/><path d='M1255 595 L1560 595' class='pk'/><path d='M1255 595 L1560 595' class='fl'/><path d='M1560 583 L1584 595 L1560 607Z' fill='rgb(10,10,12)' stroke='rgb(150,160,172)'/><text x='1580' y='625' class='h' text-anchor='end'>→ ESTACIÓN DE BOMBEO RUBIALES</text><rect x='1210' y='637' width='86' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""<tspan class='s d'> h</tspan></text><path d='M1255 595 L1560 595' class='pu'/><path d='M1255 595 L1560 595' class='pk'/><path d='M1255 595 L1560 595' class='fl'/><path d='M1560 583 L1584 595 L1560 607Z' fill='rgb(10,10,12)' stroke='rgb(167,169,172)'/><text x='1580' y='625' class='h' text-anchor='end'>→ ESTACIÓN DE BOMBEO RUBIALES</text><rect x='1210' y='637' width='86' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_tempc
     & ""' stroke-width='2'/><circle cx='1287' cy='646' r='4' class='f""
     & _c_tempc
-    & ""'/><text x='1217' y='650' class='s d'>Temp. TK</text><text x='1217' y='664' class='l'>""
+VAR _s8 =
+    ""'/><text x='1217' y='650' class='s d'>Temp. TK</text><text x='1217' y='664' class='l'>""
     & _t_temp
-    & ""<tspan class='s d'> °F</tspan></text><rect x='1305' y='637' width='200' height='40' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""<tspan class='s d'> °F</tspan></text><rect x='1305' y='637' width='200' height='40' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_bswf
     & ""' stroke-width='2'/><circle cx='1496' cy='646' r='4' class='f""
     & _c_bswf
@@ -445,8 +884,7 @@ VAR _s5 =
     & _t_meta
     & "" %</text><text x='1312' y='670' class='l'>""
     & _t_bswf
-VAR _s6 =
-    ""<tspan class='s d'> %</tspan></text><path d='M24 812 h26' class='pr'/><text x='58' y='816' class='s d'>Crudo BS&amp;W &gt; 80 % (manifold)</text><path d='M254 812 h26' class='pm'/><text x='288' y='816' class='s d'>Crudo en tratamiento</text><path d='M484 812 h26' class='pu'/><path d='M484 812 h26' class='pk'/><text x='518' y='816' class='s d'>Crudo tratado &lt; 0,5 %</text><rect x='820' y='700' width='520' height='186' rx='6' class='pn'/><text x='834' y='722' class='h'>PERFIL DE DESHIDRATACIÓN · BSW % (ESCALA LOG)</text><line x1='874' x2='1326' y1='860' y2='860' stroke='rgb(52,62,76)'/><text x='870' y='864.0' class='s d' text-anchor='end'>0,1</text><line x1='874' x2='1326' y1='821' y2='821' stroke='rgb(52,62,76)'/><text x='870' y='825.3333333333334' class='s d' text-anchor='end'>1</text><line x1='874' x2='1326' y1='783' y2='783' stroke='rgb(52,62,76)'/><text x='870' y='786.6666666666666' class='s d' text-anchor='end'>10</text><line x1='874' x2='1326' y1='744' y2='744' stroke='rgb(52,62,76)'/><text x='870' y='748.0' class='s d' text-anchor='end'>100</text><line x1='874' x2='1326' y1='833' y2='833' stroke='rgb(230,60,56)' stroke-dasharray='6 4'/><text x='1326' y='722' class='s talm' text-anchor='end'>- - meta 0,5 %</text><g transform='translate(898,860) scale(1,-1)'><rect x='0' y='0' width='53' height='""
+    & ""<tspan class='s d'> %</tspan></text><path d='M24 812 h26' class='pr'/><text x='58' y='816' class='s d'>Crudo BS&amp;W &gt; 80 % (manifold)</text><path d='M254 812 h26' class='pm'/><text x='288' y='816' class='s d'>Crudo en tratamiento</text><path d='M484 812 h26' class='pu'/><path d='M484 812 h26' class='pk'/><text x='518' y='816' class='s d'>Crudo tratado &lt; 0,5 %</text><rect x='820' y='700' width='520' height='186' rx='6' class='pn'/><text x='834' y='722' class='h'>PERFIL DE DESHIDRATACIÓN · BSW % (ESCALA LOG)</text><line x1='874' x2='1326' y1='860' y2='860' stroke='rgb(209,211,212)'/><text x='870' y='864.0' class='s d' text-anchor='end'>0,1</text><line x1='874' x2='1326' y1='821' y2='821' stroke='rgb(209,211,212)'/><text x='870' y='825.3333333333334' class='s d' text-anchor='end'>1</text><line x1='874' x2='1326' y1='783' y2='783' stroke='rgb(209,211,212)'/><text x='870' y='786.6666666666666' class='s d' text-anchor='end'>10</text><line x1='874' x2='1326' y1='744' y2='744' stroke='rgb(209,211,212)'/><text x='870' y='748.0' class='s d' text-anchor='end'>100</text><line x1='874' x2='1326' y1='833' y2='833' stroke='rgb(204,0,0)' stroke-dasharray='6 4'/><text x='1326' y='722' class='s talm' text-anchor='end'>- - meta 0,5 %</text><g transform='translate(898,860) scale(1,-1)'><rect x='0' y='0' width='53' height='""
     & FORMAT ( _n_ncorte, ""0"" )
     & ""' rx='3' fill='rgb(70,120,170)'/></g><text x='924.0' y='876' class='s d' text-anchor='middle'>Entrada</text><text x='924' y='854' class='m b' text-anchor='middle' transform='translate(0,-""
     & FORMAT ( _n_ncorte, ""0"" )
@@ -476,7 +914,8 @@ VAR _s6 =
     & FORMAT ( _n_nbtr, ""0"" )
     & "")'>""
     & _t_btr
-    & ""</text><g transform='translate(1250,860) scale(1,-1)'><rect x='0' y='0' width='53' height='""
+VAR _s9 =
+    ""</text><g transform='translate(1250,860) scale(1,-1)'><rect x='0' y='0' width='53' height='""
     & FORMAT ( _n_nbswf, ""0"" )
     & ""' rx='3' class='f""
     & _c_bswf
@@ -486,15 +925,14 @@ VAR _s6 =
     & _t_bswf
     & ""</text><rect x='1356' y='700' width='228' height='186' rx='6' class='pn'/><text x='1370' y='722' class='h'>RESUMEN DE ALARMAS</text><text x='1370' y='754' class='l b talm'>""
     & FORMAT ( _n_al_p, ""0"" )
-VAR _s7 =
-    ""</text><text x='1404' y='753' class='s d'>Bombas fuera de ±10 % (de 15)</text><text x='1370' y='788' class='l b talm'>""
+    & ""</text><text x='1404' y='753' class='s d'>Bombas fuera de ±10 % (de 15)</text><text x='1370' y='788' class='l b talm'>""
     & FORMAT ( _n_al_s, ""0"" )
     & ""</text><text x='1404' y='787' class='s d'>Puntos con stock &lt; 5 d</text><text x='1370' y='822' class='l b talm'>""
     & FORMAT ( _n_al_b, ""0"" )
     & ""</text><text x='1404' y='821' class='s d'>Etapas con BSW alto</text><text x='1370' y='856' class='l b talm'>""
     & FORMAT ( _n_al_t, ""0"" )
     & ""</text><text x='1404' y='855' class='s d'>Tanques > meta BSW</text><circle cx='24' cy='880' r='6' class='fok'/><text x='36' y='884' class='s d'>En rango / objetivo ±10 %</text><circle cx='199' cy='880' r='6' class='fwarn'/><text x='211' y='884' class='s d'>Atención</text><circle cx='374' cy='880' r='6' class='falm'/><text x='386' y='884' class='s d'>Alarma</text><circle cx='549' cy='880' r='6' class='fnd'/><text x='561' y='884' class='s d'>Sin dato</text><text x='24' y='848' class='s d'>Ref. BSW por etapa (propuesta): FWKO ≤ 25 % · TK cabeza ≤ 8 % · tratadores ≤ 1,5 % · fiscal ≤ 0,5 % · t. residencia total ≈ 37 h</text><text x='24' y='864' class='s d'>Bomba: verde = ppm real dentro de ±10 % del objetivo · amarillo = 10–25 % · rojo intermitente = > 25 %</text></svg>""
-VAR _svg = _s0 & _s1 & _s2 & _s3 & _s4 & _s5 & _s6 & _s7
+VAR _svg = _s0 & _s1 & _s2 & _s3 & _s4 & _s5 & _s6 & _s7 & _s8 & _s9
 RETURN
     ""data:image/svg+xml;utf8,"" & SUBSTITUTE ( SUBSTITUTE ( _svg, ""%"", ""%25"" ), ""#"", ""%23"" )");
 Crear("Calidad_Agua", "SCADA Agua SVG", @"// SCADA Agua SVG · generado automáticamente. Data category = Image URL.
@@ -543,9 +981,25 @@ VAR _ro5_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""SALID
 VAR _ro5_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""SALIDA FWKO 5 (RI)"" )
 VAR _q5 = CALCULATE ( AVERAGEX ( VALUES ( Produccion_Agua[Fecha] ), CALCULATE ( SUM ( Produccion_Agua[Valor] ) ) ), Produccion_Agua[Corriente] = ""Agua FWKO 5"" )
 VAR _ow5 = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SALIDA AGUA FWKO 5"" } )
+VAR _kSKIM1l = CALCULATE ( AVERAGE ( tInterfasesSkim[Altura de lodos (ft)] ), Tanque[Tanque] = ""SKIM 1"" )
+VAR _kSKIM1a = CALCULATE ( AVERAGE ( tInterfasesSkim[Agua útil (ft)] ), Tanque[Tanque] = ""SKIM 1"" )
+VAR _kSKIM1e = CALCULATE ( AVERAGE ( tInterfasesSkim[Emulsión (in)] ), Tanque[Tanque] = ""SKIM 1"" )
+VAR _kSKIM1o = CALCULATE ( AVERAGE ( tInterfasesSkim[Aceite libre (in)] ), Tanque[Tanque] = ""SKIM 1"" )
 VAR _sk1 = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SKIM 1"" } )
+VAR _kSKIM2l = CALCULATE ( AVERAGE ( tInterfasesSkim[Altura de lodos (ft)] ), Tanque[Tanque] = ""SKIM 2"" )
+VAR _kSKIM2a = CALCULATE ( AVERAGE ( tInterfasesSkim[Agua útil (ft)] ), Tanque[Tanque] = ""SKIM 2"" )
+VAR _kSKIM2e = CALCULATE ( AVERAGE ( tInterfasesSkim[Emulsión (in)] ), Tanque[Tanque] = ""SKIM 2"" )
+VAR _kSKIM2o = CALCULATE ( AVERAGE ( tInterfasesSkim[Aceite libre (in)] ), Tanque[Tanque] = ""SKIM 2"" )
 VAR _sk2 = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SKIM 2"" } )
+VAR _kSKIM3l = CALCULATE ( AVERAGE ( tInterfasesSkim[Altura de lodos (ft)] ), Tanque[Tanque] = ""SKIM 3"" )
+VAR _kSKIM3a = CALCULATE ( AVERAGE ( tInterfasesSkim[Agua útil (ft)] ), Tanque[Tanque] = ""SKIM 3"" )
+VAR _kSKIM3e = CALCULATE ( AVERAGE ( tInterfasesSkim[Emulsión (in)] ), Tanque[Tanque] = ""SKIM 3"" )
+VAR _kSKIM3o = CALCULATE ( AVERAGE ( tInterfasesSkim[Aceite libre (in)] ), Tanque[Tanque] = ""SKIM 3"" )
 VAR _sk3 = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SKIM 3"" } )
+VAR _kSKIM4l = CALCULATE ( AVERAGE ( tInterfasesSkim[Altura de lodos (ft)] ), Tanque[Tanque] = ""SKIM 4"" )
+VAR _kSKIM4a = CALCULATE ( AVERAGE ( tInterfasesSkim[Agua útil (ft)] ), Tanque[Tanque] = ""SKIM 4"" )
+VAR _kSKIM4e = CALCULATE ( AVERAGE ( tInterfasesSkim[Emulsión (in)] ), Tanque[Tanque] = ""SKIM 4"" )
+VAR _kSKIM4o = CALCULATE ( AVERAGE ( tInterfasesSkim[Aceite libre (in)] ), Tanque[Tanque] = ""SKIM 4"" )
 VAR _sk4 = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SKIM 4"" } )
 VAR _cl15_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 15 (CL)"" )
 VAR _cl15_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 15 (CL)"" )
@@ -720,6 +1174,22 @@ VAR _c_tr20 = IF ( ISBLANK ( _tr20 ) || ISBLANK ( 30 ), ""nd"", IF ( _tr20 <= 0.
 VAR _c_tr21 = IF ( ISBLANK ( _tr21 ) || ISBLANK ( 30 ), ""nd"", IF ( _tr21 <= 0.85 * 30, ""ok"", IF ( _tr21 <= 30, ""warn"", ""alm"" ) ) )
 VAR _c_tr22 = IF ( ISBLANK ( _tr22 ) || ISBLANK ( 30 ), ""nd"", IF ( _tr22 <= 0.85 * 30, ""ok"", IF ( _tr22 <= 30, ""warn"", ""alm"" ) ) )
 VAR _c_tr23 = IF ( ISBLANK ( _tr23 ) || ISBLANK ( 30 ), ""nd"", IF ( _tr23 <= 0.85 * 30, ""ok"", IF ( _tr23 <= 30, ""warn"", ""alm"" ) ) )
+VAR _n_kSKIM1hl = IF ( ISBLANK ( _kSKIM1l ) || _kSKIM1l <= 0, 0, MAX ( ROUND ( 137 * MIN ( _kSKIM1l, 30.9 ) / 30.9, 0 ), 2 ) )
+VAR _n_kSKIM1ha = IF ( ISBLANK ( _kSKIM1a ) || _kSKIM1a <= 0, 0, ROUND ( 137 * MIN ( _kSKIM1a, 30.9 ) / 30.9, 0 ) )
+VAR _n_kSKIM1he = IF ( ISBLANK ( _kSKIM1e ) || _kSKIM1e <= 0, 0, MAX ( ROUND ( 137 * MIN ( _kSKIM1e, 370.79999999999995 ) / 370.79999999999995, 0 ), 3 ) )
+VAR _n_kSKIM1ho = IF ( ISBLANK ( _kSKIM1o ) || _kSKIM1o <= 0, 0, MAX ( ROUND ( 137 * MIN ( _kSKIM1o, 370.79999999999995 ) / 370.79999999999995, 0 ), 3 ) )
+VAR _n_kSKIM2hl = IF ( ISBLANK ( _kSKIM2l ) || _kSKIM2l <= 0, 0, MAX ( ROUND ( 137 * MIN ( _kSKIM2l, 30.9 ) / 30.9, 0 ), 2 ) )
+VAR _n_kSKIM2ha = IF ( ISBLANK ( _kSKIM2a ) || _kSKIM2a <= 0, 0, ROUND ( 137 * MIN ( _kSKIM2a, 30.9 ) / 30.9, 0 ) )
+VAR _n_kSKIM2he = IF ( ISBLANK ( _kSKIM2e ) || _kSKIM2e <= 0, 0, MAX ( ROUND ( 137 * MIN ( _kSKIM2e, 370.79999999999995 ) / 370.79999999999995, 0 ), 3 ) )
+VAR _n_kSKIM2ho = IF ( ISBLANK ( _kSKIM2o ) || _kSKIM2o <= 0, 0, MAX ( ROUND ( 137 * MIN ( _kSKIM2o, 370.79999999999995 ) / 370.79999999999995, 0 ), 3 ) )
+VAR _n_kSKIM3hl = IF ( ISBLANK ( _kSKIM3l ) || _kSKIM3l <= 0, 0, MAX ( ROUND ( 137 * MIN ( _kSKIM3l, 30.9 ) / 30.9, 0 ), 2 ) )
+VAR _n_kSKIM3ha = IF ( ISBLANK ( _kSKIM3a ) || _kSKIM3a <= 0, 0, ROUND ( 137 * MIN ( _kSKIM3a, 30.9 ) / 30.9, 0 ) )
+VAR _n_kSKIM3he = IF ( ISBLANK ( _kSKIM3e ) || _kSKIM3e <= 0, 0, MAX ( ROUND ( 137 * MIN ( _kSKIM3e, 370.79999999999995 ) / 370.79999999999995, 0 ), 3 ) )
+VAR _n_kSKIM3ho = IF ( ISBLANK ( _kSKIM3o ) || _kSKIM3o <= 0, 0, MAX ( ROUND ( 137 * MIN ( _kSKIM3o, 370.79999999999995 ) / 370.79999999999995, 0 ), 3 ) )
+VAR _n_kSKIM4hl = IF ( ISBLANK ( _kSKIM4l ) || _kSKIM4l <= 0, 0, MAX ( ROUND ( 137 * MIN ( _kSKIM4l, 30.9 ) / 30.9, 0 ), 2 ) )
+VAR _n_kSKIM4ha = IF ( ISBLANK ( _kSKIM4a ) || _kSKIM4a <= 0, 0, ROUND ( 137 * MIN ( _kSKIM4a, 30.9 ) / 30.9, 0 ) )
+VAR _n_kSKIM4he = IF ( ISBLANK ( _kSKIM4e ) || _kSKIM4e <= 0, 0, MAX ( ROUND ( 137 * MIN ( _kSKIM4e, 370.79999999999995 ) / 370.79999999999995, 0 ), 3 ) )
+VAR _n_kSKIM4ho = IF ( ISBLANK ( _kSKIM4o ) || _kSKIM4o <= 0, 0, MAX ( ROUND ( 137 * MIN ( _kSKIM4o, 370.79999999999995 ) / 370.79999999999995, 0 ), 3 ) )
 VAR _n_now_in = IF ( ISBLANK ( _ow_in ) || _ow_in <= 0, 0, ROUND ( 110 * ( LOG10 ( MAX ( MIN ( _ow_in, 10000 ), 0.1 ) ) - LOG10 ( 0.1 ) ) / ( LOG10 ( 10000 ) - LOG10 ( 0.1 ) ), 0 ) )
 VAR _n_now_fw = IF ( ISBLANK ( _ow_fw ) || _ow_fw <= 0, 0, ROUND ( 110 * ( LOG10 ( MAX ( MIN ( _ow_fw, 10000 ), 0.1 ) ) - LOG10 ( 0.1 ) ) / ( LOG10 ( 10000 ) - LOG10 ( 0.1 ) ), 0 ) )
 VAR _n_now_sk = IF ( ISBLANK ( _ow_sk ) || _ow_sk <= 0, 0, ROUND ( 110 * ( LOG10 ( MAX ( MIN ( _ow_sk, 10000 ), 0.1 ) ) - LOG10 ( 0.1 ) ) / ( LOG10 ( 10000 ) - LOG10 ( 0.1 ) ), 0 ) )
@@ -755,9 +1225,21 @@ VAR _t_ri5_r = IF ( ISBLANK ( _ri5_r ), ""—"", FORMAT ( _ri5_r, ""0.00"" ) )
 VAR _t_q5 = IF ( ISBLANK ( _q5 ), ""—"", FORMAT ( _q5, ""#,0"" ) )
 VAR _t_ro5_r = IF ( ISBLANK ( _ro5_r ), ""—"", FORMAT ( _ro5_r, ""0.00"" ) )
 VAR _t_ow5 = IF ( ISBLANK ( _ow5 ), ""—"", FORMAT ( _ow5, ""#,0"" ) )
+VAR _t_kSKIM1o = IF ( ISBLANK ( _kSKIM1o ), ""—"", FORMAT ( _kSKIM1o, ""0.0"" ) )
+VAR _t_kSKIM1e = IF ( ISBLANK ( _kSKIM1e ), ""—"", FORMAT ( _kSKIM1e, ""0.0"" ) )
+VAR _t_kSKIM1l = IF ( ISBLANK ( _kSKIM1l ), ""—"", FORMAT ( _kSKIM1l, ""0.0"" ) )
 VAR _t_sk1 = IF ( ISBLANK ( _sk1 ), ""—"", FORMAT ( _sk1, ""#,0"" ) )
+VAR _t_kSKIM2o = IF ( ISBLANK ( _kSKIM2o ), ""—"", FORMAT ( _kSKIM2o, ""0.0"" ) )
+VAR _t_kSKIM2e = IF ( ISBLANK ( _kSKIM2e ), ""—"", FORMAT ( _kSKIM2e, ""0.0"" ) )
+VAR _t_kSKIM2l = IF ( ISBLANK ( _kSKIM2l ), ""—"", FORMAT ( _kSKIM2l, ""0.0"" ) )
 VAR _t_sk2 = IF ( ISBLANK ( _sk2 ), ""—"", FORMAT ( _sk2, ""#,0"" ) )
+VAR _t_kSKIM3o = IF ( ISBLANK ( _kSKIM3o ), ""—"", FORMAT ( _kSKIM3o, ""0.0"" ) )
+VAR _t_kSKIM3e = IF ( ISBLANK ( _kSKIM3e ), ""—"", FORMAT ( _kSKIM3e, ""0.0"" ) )
+VAR _t_kSKIM3l = IF ( ISBLANK ( _kSKIM3l ), ""—"", FORMAT ( _kSKIM3l, ""0.0"" ) )
 VAR _t_sk3 = IF ( ISBLANK ( _sk3 ), ""—"", FORMAT ( _sk3, ""#,0"" ) )
+VAR _t_kSKIM4o = IF ( ISBLANK ( _kSKIM4o ), ""—"", FORMAT ( _kSKIM4o, ""0.0"" ) )
+VAR _t_kSKIM4e = IF ( ISBLANK ( _kSKIM4e ), ""—"", FORMAT ( _kSKIM4e, ""0.0"" ) )
+VAR _t_kSKIM4l = IF ( ISBLANK ( _kSKIM4l ), ""—"", FORMAT ( _kSKIM4l, ""0.0"" ) )
 VAR _t_sk4 = IF ( ISBLANK ( _sk4 ), ""—"", FORMAT ( _sk4, ""#,0"" ) )
 VAR _t_tr15 = IF ( ISBLANK ( _tr15 ), ""—"", FORMAT ( _tr15, ""0.0"" ) )
 VAR _t_tr16 = IF ( ISBLANK ( _tr16 ), ""—"", FORMAT ( _tr16, ""0.0"" ) )
@@ -803,7 +1285,7 @@ VAR _t_dp_a = IF ( ISBLANK ( _dp_a ), ""—"", FORMAT ( _dp_a, ""0.0"" ) )
 VAR _t_dp_d = IF ( ISBLANK ( _dp_d ), ""—"", FORMAT ( _dp_d, ""0.0"" ) )
 VAR _t_dp_sp = IF ( ISBLANK ( _dp_sp ), ""—"", FORMAT ( _dp_sp, ""0"" ) )
 VAR _s0 =
-    ""<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' width='1600' height='900'><style>text{font-family:Segoe UI,Arial,sans-serif;fill:rgb(222,228,236)}.d{fill:rgb(138,150,166)}.s{font-size:11px}.m{font-size:13px}.b{font-weight:600}.l{font-size:16px;font-weight:600}.xl{font-size:24px;font-weight:700}.h{font-size:12px;font-weight:600;letter-spacing:1.5px;fill:rgb(138,150,166)}.eq{fill:rgb(36,44,56);stroke:rgb(120,134,152);stroke-width:1.5}.pn{fill:rgb(28,34,43);stroke:rgb(52,62,76);stroke-width:1}.po{stroke:rgb(170,105,40);stroke-width:6;fill:none}.pw{stroke:rgb(40,122,192);stroke-width:6;fill:none}.pr{stroke:rgb(222,52,52);stroke-width:6;fill:none}.pm{stroke:rgb(150,32,66);stroke-width:6;fill:none}.pk{stroke:rgb(10,10,12);stroke-width:5;fill:none}.pu{stroke:rgb(150,160,172);stroke-width:9;fill:none}.pg{stroke:rgb(150,165,180);stroke-width:6;fill:none}.pq{stroke:rgb(120,134,152);stroke-width:1.5;fill:none;stroke-dasharray:3 3}.fl{stroke:rgb(255,255,255);stroke-opacity:.45;stroke-width:2;fill:none;stroke-dasharray:5 11;animation:f 1.1s linear infinite}@keyframes f{to{stroke-dashoffset:-16}}@keyframes k{50%{opacity:.2}}.fok{fill:rgb(46,164,94)}.fwarn{fill:rgb(242,182,46)}.falm{fill:rgb(230,60,56);animation:k 1s steps(1) infinite}.fnd{fill:rgb(96,106,120)}.sok{stroke:rgb(46,164,94)}.swarn{stroke:rgb(242,182,46)}.salm{stroke:rgb(230,60,56);animation:k 1s steps(1) infinite}.snd{stroke:rgb(96,106,120)}.tok{fill:rgb(98,206,140)}.twarn{fill:rgb(250,200,80)}.talm{fill:rgb(255,110,100)}.tnd{fill:rgb(138,150,166)}</style><defs><linearGradient id='go' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(150,96,42)'/><stop offset='.62' stop-color='rgb(96,60,28)'/><stop offset='.63' stop-color='rgb(36,92,150)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gt' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(36,44,56)'/><stop offset='.22' stop-color='rgb(36,44,56)'/><stop offset='.23' stop-color='rgb(140,90,38)'/><stop offset='.84' stop-color='rgb(92,58,26)'/><stop offset='.85' stop-color='rgb(30,84,140)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gw' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(36,44,56)'/><stop offset='.2' stop-color='rgb(36,44,56)'/><stop offset='.21' stop-color='rgb(120,100,60)'/><stop offset='.3' stop-color='rgb(120,100,60)'/><stop offset='.31' stop-color='rgb(40,110,170)'/><stop offset='1' stop-color='rgb(22,66,118)'/></linearGradient><linearGradient id='gp' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(50,140,200)'/><stop offset='1' stop-color='rgb(24,74,126)'/></linearGradient></defs><rect width='1600' height='900' fill='rgb(20,25,32)'/><rect x='0' y='0' width='1600' height='88' fill='rgb(26,31,40)'/><rect x='0' y='86' width='1600' height='2' fill='rgb(164,38,44)'/><text x='24' y='36' class='l' style='font-size:20px;letter-spacing:.5px'>TRATAMIENTO DE AGUA</text><text x='24' y='62' class='m d'>Prueba de campo Rubiales · RI 7-6148 · CO 7-4295 · FL 7-4240 · CL 7-3882</text><rect x='560' y='14' width='196' height='58' rx='6' class='pn'/><text x='574' y='33' class='s d'>AGUA FWKO</text><text x='574' y='61' class='xl'>""
+    ""<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' width='1600' height='900'><style>text{font-family:Segoe UI,Arial,sans-serif;fill:rgb(35,31,32)}.d{fill:rgb(109,110,113)}.s{font-size:11px}.m{font-size:13px}.b{font-weight:600}.l{font-size:16px;font-weight:600}.xl{font-size:24px;font-weight:700}.h{font-size:12px;font-weight:600;letter-spacing:1.5px;fill:rgb(109,110,113)}.eq{fill:rgb(236,237,238);stroke:rgb(88,89,91);stroke-width:1.5}.pn{fill:rgb(255,255,255);stroke:rgb(209,211,212);stroke-width:1}.po{stroke:rgb(170,105,40);stroke-width:6;fill:none}.pw{stroke:rgb(40,122,192);stroke-width:6;fill:none}.pr{stroke:rgb(222,52,52);stroke-width:6;fill:none}.pm{stroke:rgb(150,32,66);stroke-width:6;fill:none}.pk{stroke:rgb(10,10,12);stroke-width:5;fill:none}.pu{stroke:rgb(167,169,172);stroke-width:9;fill:none}.pg{stroke:rgb(140,150,160);stroke-width:6;fill:none}.pq{stroke:rgb(88,89,91);stroke-width:1.5;fill:none;stroke-dasharray:3 3}.fl{stroke:rgb(255,255,255);stroke-opacity:.8;stroke-width:2;fill:none;stroke-dasharray:5 11;animation:f 1.1s linear infinite}@keyframes f{to{stroke-dashoffset:-16}}@keyframes k{50%{opacity:.2}}.fok{fill:rgb(46,133,64)}.fwarn{fill:rgb(242,169,0)}.falm{fill:rgb(204,0,0);animation:k 1s steps(1) infinite}.fnd{fill:rgb(167,169,172)}.sok{stroke:rgb(46,133,64)}.swarn{stroke:rgb(242,169,0)}.salm{stroke:rgb(204,0,0);animation:k 1s steps(1) infinite}.snd{stroke:rgb(167,169,172)}.tok{fill:rgb(30,120,60)}.twarn{fill:rgb(176,120,0)}.talm{fill:rgb(204,0,0)}.tnd{fill:rgb(109,110,113)}</style><defs><linearGradient id='go' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(150,96,42)'/><stop offset='.62' stop-color='rgb(96,60,28)'/><stop offset='.63' stop-color='rgb(36,92,150)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gt' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.22' stop-color='rgb(236,237,238)'/><stop offset='.23' stop-color='rgb(140,90,38)'/><stop offset='.84' stop-color='rgb(92,58,26)'/><stop offset='.85' stop-color='rgb(30,84,140)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gw' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.2' stop-color='rgb(236,237,238)'/><stop offset='.21' stop-color='rgb(120,100,60)'/><stop offset='.3' stop-color='rgb(120,100,60)'/><stop offset='.31' stop-color='rgb(40,110,170)'/><stop offset='1' stop-color='rgb(22,66,118)'/></linearGradient><linearGradient id='gp' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(50,140,200)'/><stop offset='1' stop-color='rgb(24,74,126)'/></linearGradient></defs><rect width='1600' height='900' fill='rgb(246,246,246)'/><rect x='0' y='0' width='1600' height='88' fill='rgb(255,255,255)'/><rect x='0' y='86' width='1600' height='2' fill='rgb(204,0,0)'/><text x='24' y='36' class='l' style='font-size:20px;letter-spacing:.5px'>TRATAMIENTO DE AGUA</text><text x='24' y='62' class='m d'>Prueba de campo Rubiales · RI 7-6148 · CO 7-4295 · FL 7-4240 · CL 7-3882</text><rect x='560' y='14' width='196' height='58' rx='6' class='pn'/><text x='574' y='33' class='s d'>AGUA FWKO</text><text x='574' y='61' class='xl'>""
     & _t_aguafw
     & ""<tspan class='m d'> BWPD</tspan></text><rect x='766' y='14' width='196' height='58' rx='6' class='pn'/><text x='780' y='33' class='s d'>AGUA A FLOTACIÓN</text><text x='780' y='61' class='xl'>""
     & _t_aguafl
@@ -819,19 +1301,19 @@ VAR _s0 =
     & _t_ret_rec
     & ""<tspan class='m d'> </tspan></text><text x='20' y='112' class='h'>MANIFOLD CPF-2 Y FWKO 300-TK-0101</text><text x='20' y='128' class='s d'>Agua libre · t. residencia 3–6 h</text><text x='56' y='146' class='s b d' text-anchor='middle'>RI ent.</text><text x='300' y='146' class='s b d' text-anchor='middle'>RI sal.</text><path d='M14 175 L14 555' class='pr'/><path d='M14 180 L100 180' class='pr'/><path d='M14 180 L100 180' class='fl'/><line x1='56' y1='168' x2='56' y2='180' class='pq'/><circle cx='56' cy='158' r='10' class='f""
     & _c_ri1
-    & ""' stroke='rgb(20,25,32)' stroke-width='2'/><path d='M52 153 L61 158 L52 163Z' fill='rgb(20,25,32)'/><text x='56' y='144' class='s d' text-anchor='middle'></text><text x='56' y='197' class='s b t""
+    & ""' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M52 153 L61 158 L52 163Z' fill='rgb(246,246,246)'/><text x='56' y='144' class='s d' text-anchor='middle'></text><text x='56' y='197' class='s b t""
     & _c_ri1
     & ""' text-anchor='middle'>""
     & _t_ri1_r
-    & ""</text><path d='M250 190 L390 190' class='pg'/><path d='M250 190 L390 190' class='fl'/><path d='M97 162 L175 150 L253 162Z' fill='rgb(150,160,172)' stroke='rgb(120,134,152)'/><rect x='100' y='162' width='150' height='48' fill='url(#go)' stroke='rgb(120,134,152)' stroke-width='1.5'/><path d='M163 166 h68 v4 h-68 v4 h68' stroke='rgb(12,12,14)' stroke-width='2' fill='none'/><line x1='103' y1='166' x2='152' y2='210' stroke='rgb(40,44,52)' stroke-width='3' stroke-dasharray='2 2'/><text x='193.0' y='188' class='m b' text-anchor='middle'>FWKO 1</text><text x='193' y='203' class='s' text-anchor='middle' style='font-size:10px'>""
+    & ""</text><path d='M250 190 L390 190' class='pg'/><path d='M250 190 L390 190' class='fl'/><path d='M97 162 L175 150 L253 162Z' fill='rgb(167,169,172)' stroke='rgb(88,89,91)'/><rect x='100' y='162' width='150' height='48' fill='url(#go)' stroke='rgb(88,89,91)' stroke-width='1.5'/><path d='M163 166 h68 v4 h-68 v4 h68' stroke='rgb(12,12,14)' stroke-width='2' fill='none'/><line x1='103' y1='166' x2='152' y2='210' stroke='rgb(236,237,238)' stroke-width='3' stroke-dasharray='2 2'/><text x='193.0' y='188' class='m b' text-anchor='middle' style='fill:rgb(255,255,255)'>FWKO 1</text><text x='193' y='203' class='s' text-anchor='middle' style='font-size:10px'>""
     & _t_q1
     & ""<tspan class='d'> BWPD</tspan></text><line x1='300' y1='178' x2='300' y2='190' class='pq'/><circle cx='300' cy='168' r='10' class='f""
     & _c_ro1
-    & ""' stroke='rgb(20,25,32)' stroke-width='2'/><path d='M296 163 L305 168 L296 173Z' fill='rgb(20,25,32)'/><text x='300' y='154' class='s d' text-anchor='middle'></text><text x='300' y='207' class='s b t""
+    & ""' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M296 163 L305 168 L296 173Z' fill='rgb(246,246,246)'/><text x='300' y='154' class='s d' text-anchor='middle'></text><text x='300' y='207' class='s b t""
     & _c_ro1
     & ""' text-anchor='middle'>""
     & _t_ro1_r
-    & ""</text><rect x='320' y='150' width='64' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""</text><rect x='320' y='150' width='64' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_ow1
     & ""' stroke-width='2'/><circle cx='375' cy='159' r='4' class='f""
     & _c_ow1
@@ -839,20 +1321,20 @@ VAR _s0 =
     & _t_ow1
     & ""<tspan class='s d'> </tspan></text><path d='M14 275 L100 275' class='pr'/><path d='M14 275 L100 275' class='fl'/><line x1='56' y1='263' x2='56' y2='275' class='pq'/><circle cx='56' cy='253' r='10' class='f""
     & _c_ri2
-    & ""' stroke='rgb(20,25,32)' stroke-width='2'/><path d='M52 248 L61 253 L52 258Z' fill='rgb(20,25,32)'/><text x='56' y='239' class='s d' text-anchor='middle'></text><text x='56' y='292' class='s b t""
+    & ""' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M52 248 L61 253 L52 258Z' fill='rgb(246,246,246)'/><text x='56' y='239' class='s d' text-anchor='middle'></text><text x='56' y='292' class='s b t""
     & _c_ri2
     & ""' text-anchor='middle'>""
     & _t_ri2_r
 VAR _s1 =
-    ""</text><path d='M250 285 L390 285' class='pg'/><path d='M250 285 L390 285' class='fl'/><path d='M97 257 L175 245 L253 257Z' fill='rgb(150,160,172)' stroke='rgb(120,134,152)'/><rect x='100' y='257' width='150' height='48' fill='url(#go)' stroke='rgb(120,134,152)' stroke-width='1.5'/><path d='M163 261 h68 v4 h-68 v4 h68' stroke='rgb(12,12,14)' stroke-width='2' fill='none'/><line x1='103' y1='261' x2='152' y2='305' stroke='rgb(40,44,52)' stroke-width='3' stroke-dasharray='2 2'/><text x='193.0' y='283' class='m b' text-anchor='middle'>FWKO 2</text><text x='193' y='298' class='s' text-anchor='middle' style='font-size:10px'>""
+    ""</text><path d='M250 285 L390 285' class='pg'/><path d='M250 285 L390 285' class='fl'/><path d='M97 257 L175 245 L253 257Z' fill='rgb(167,169,172)' stroke='rgb(88,89,91)'/><rect x='100' y='257' width='150' height='48' fill='url(#go)' stroke='rgb(88,89,91)' stroke-width='1.5'/><path d='M163 261 h68 v4 h-68 v4 h68' stroke='rgb(12,12,14)' stroke-width='2' fill='none'/><line x1='103' y1='261' x2='152' y2='305' stroke='rgb(236,237,238)' stroke-width='3' stroke-dasharray='2 2'/><text x='193.0' y='283' class='m b' text-anchor='middle' style='fill:rgb(255,255,255)'>FWKO 2</text><text x='193' y='298' class='s' text-anchor='middle' style='font-size:10px'>""
     & _t_q2
     & ""<tspan class='d'> BWPD</tspan></text><line x1='300' y1='273' x2='300' y2='285' class='pq'/><circle cx='300' cy='263' r='10' class='f""
     & _c_ro2
-    & ""' stroke='rgb(20,25,32)' stroke-width='2'/><path d='M296 258 L305 263 L296 268Z' fill='rgb(20,25,32)'/><text x='300' y='249' class='s d' text-anchor='middle'></text><text x='300' y='302' class='s b t""
+    & ""' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M296 258 L305 263 L296 268Z' fill='rgb(246,246,246)'/><text x='300' y='249' class='s d' text-anchor='middle'></text><text x='300' y='302' class='s b t""
     & _c_ro2
     & ""' text-anchor='middle'>""
     & _t_ro2_r
-    & ""</text><rect x='320' y='245' width='64' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""</text><rect x='320' y='245' width='64' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_ow2
     & ""' stroke-width='2'/><circle cx='375' cy='254' r='4' class='f""
     & _c_ow2
@@ -860,19 +1342,19 @@ VAR _s1 =
     & _t_ow2
     & ""<tspan class='s d'> </tspan></text><path d='M14 370 L100 370' class='pr'/><path d='M14 370 L100 370' class='fl'/><line x1='56' y1='358' x2='56' y2='370' class='pq'/><circle cx='56' cy='348' r='10' class='f""
     & _c_ri3
-    & ""' stroke='rgb(20,25,32)' stroke-width='2'/><path d='M52 343 L61 348 L52 353Z' fill='rgb(20,25,32)'/><text x='56' y='334' class='s d' text-anchor='middle'></text><text x='56' y='387' class='s b t""
+    & ""' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M52 343 L61 348 L52 353Z' fill='rgb(246,246,246)'/><text x='56' y='334' class='s d' text-anchor='middle'></text><text x='56' y='387' class='s b t""
     & _c_ri3
     & ""' text-anchor='middle'>""
     & _t_ri3_r
-    & ""</text><path d='M250 380 L390 380' class='pg'/><path d='M250 380 L390 380' class='fl'/><path d='M97 352 L175 340 L253 352Z' fill='rgb(150,160,172)' stroke='rgb(120,134,152)'/><rect x='100' y='352' width='150' height='48' fill='url(#go)' stroke='rgb(120,134,152)' stroke-width='1.5'/><path d='M163 356 h68 v4 h-68 v4 h68' stroke='rgb(12,12,14)' stroke-width='2' fill='none'/><line x1='103' y1='356' x2='152' y2='400' stroke='rgb(40,44,52)' stroke-width='3' stroke-dasharray='2 2'/><text x='193.0' y='378' class='m b' text-anchor='middle'>FWKO 3</text><text x='193' y='393' class='s' text-anchor='middle' style='font-size:10px'>""
+    & ""</text><path d='M250 380 L390 380' class='pg'/><path d='M250 380 L390 380' class='fl'/><path d='M97 352 L175 340 L253 352Z' fill='rgb(167,169,172)' stroke='rgb(88,89,91)'/><rect x='100' y='352' width='150' height='48' fill='url(#go)' stroke='rgb(88,89,91)' stroke-width='1.5'/><path d='M163 356 h68 v4 h-68 v4 h68' stroke='rgb(12,12,14)' stroke-width='2' fill='none'/><line x1='103' y1='356' x2='152' y2='400' stroke='rgb(236,237,238)' stroke-width='3' stroke-dasharray='2 2'/><text x='193.0' y='378' class='m b' text-anchor='middle' style='fill:rgb(255,255,255)'>FWKO 3</text><text x='193' y='393' class='s' text-anchor='middle' style='font-size:10px'>""
     & _t_q3
     & ""<tspan class='d'> BWPD</tspan></text><line x1='300' y1='368' x2='300' y2='380' class='pq'/><circle cx='300' cy='358' r='10' class='f""
     & _c_ro3
-    & ""' stroke='rgb(20,25,32)' stroke-width='2'/><path d='M296 353 L305 358 L296 363Z' fill='rgb(20,25,32)'/><text x='300' y='344' class='s d' text-anchor='middle'></text><text x='300' y='397' class='s b t""
+    & ""' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M296 353 L305 358 L296 363Z' fill='rgb(246,246,246)'/><text x='300' y='344' class='s d' text-anchor='middle'></text><text x='300' y='397' class='s b t""
     & _c_ro3
     & ""' text-anchor='middle'>""
     & _t_ro3_r
-    & ""</text><rect x='320' y='340' width='64' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""</text><rect x='320' y='340' width='64' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_ow3
     & ""' stroke-width='2'/><circle cx='375' cy='349' r='4' class='f""
     & _c_ow3
@@ -880,20 +1362,20 @@ VAR _s1 =
     & _t_ow3
     & ""<tspan class='s d'> </tspan></text><path d='M14 465 L100 465' class='pr'/><path d='M14 465 L100 465' class='fl'/><line x1='56' y1='453' x2='56' y2='465' class='pq'/><circle cx='56' cy='443' r='10' class='f""
     & _c_ri4
-    & ""' stroke='rgb(20,25,32)' stroke-width='2'/><path d='M52 438 L61 443 L52 448Z' fill='rgb(20,25,32)'/><text x='56' y='429' class='s d' text-anchor='middle'></text><text x='56' y='482' class='s b t""
+    & ""' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M52 438 L61 443 L52 448Z' fill='rgb(246,246,246)'/><text x='56' y='429' class='s d' text-anchor='middle'></text><text x='56' y='482' class='s b t""
     & _c_ri4
     & ""' text-anchor='middle'>""
     & _t_ri4_r
 VAR _s2 =
-    ""</text><path d='M250 475 L390 475' class='pg'/><path d='M250 475 L390 475' class='fl'/><path d='M97 447 L175 435 L253 447Z' fill='rgb(150,160,172)' stroke='rgb(120,134,152)'/><rect x='100' y='447' width='150' height='48' fill='url(#go)' stroke='rgb(120,134,152)' stroke-width='1.5'/><path d='M163 451 h68 v4 h-68 v4 h68' stroke='rgb(12,12,14)' stroke-width='2' fill='none'/><line x1='103' y1='451' x2='152' y2='495' stroke='rgb(40,44,52)' stroke-width='3' stroke-dasharray='2 2'/><text x='193.0' y='473' class='m b' text-anchor='middle'>FWKO 4</text><text x='193' y='488' class='s' text-anchor='middle' style='font-size:10px'>""
+    ""</text><path d='M250 475 L390 475' class='pg'/><path d='M250 475 L390 475' class='fl'/><path d='M97 447 L175 435 L253 447Z' fill='rgb(167,169,172)' stroke='rgb(88,89,91)'/><rect x='100' y='447' width='150' height='48' fill='url(#go)' stroke='rgb(88,89,91)' stroke-width='1.5'/><path d='M163 451 h68 v4 h-68 v4 h68' stroke='rgb(12,12,14)' stroke-width='2' fill='none'/><line x1='103' y1='451' x2='152' y2='495' stroke='rgb(236,237,238)' stroke-width='3' stroke-dasharray='2 2'/><text x='193.0' y='473' class='m b' text-anchor='middle' style='fill:rgb(255,255,255)'>FWKO 4</text><text x='193' y='488' class='s' text-anchor='middle' style='font-size:10px'>""
     & _t_q4
     & ""<tspan class='d'> BWPD</tspan></text><line x1='300' y1='463' x2='300' y2='475' class='pq'/><circle cx='300' cy='453' r='10' class='f""
     & _c_ro4
-    & ""' stroke='rgb(20,25,32)' stroke-width='2'/><path d='M296 448 L305 453 L296 458Z' fill='rgb(20,25,32)'/><text x='300' y='439' class='s d' text-anchor='middle'></text><text x='300' y='492' class='s b t""
+    & ""' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M296 448 L305 453 L296 458Z' fill='rgb(246,246,246)'/><text x='300' y='439' class='s d' text-anchor='middle'></text><text x='300' y='492' class='s b t""
     & _c_ro4
     & ""' text-anchor='middle'>""
     & _t_ro4_r
-    & ""</text><rect x='320' y='435' width='64' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""</text><rect x='320' y='435' width='64' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_ow4
     & ""' stroke-width='2'/><circle cx='375' cy='444' r='4' class='f""
     & _c_ow4
@@ -901,44 +1383,134 @@ VAR _s2 =
     & _t_ow4
     & ""<tspan class='s d'> </tspan></text><path d='M14 560 L100 560' class='pr'/><path d='M14 560 L100 560' class='fl'/><line x1='56' y1='548' x2='56' y2='560' class='pq'/><circle cx='56' cy='538' r='10' class='f""
     & _c_ri5
-    & ""' stroke='rgb(20,25,32)' stroke-width='2'/><path d='M52 533 L61 538 L52 543Z' fill='rgb(20,25,32)'/><text x='56' y='524' class='s d' text-anchor='middle'></text><text x='56' y='577' class='s b t""
+    & ""' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M52 533 L61 538 L52 543Z' fill='rgb(246,246,246)'/><text x='56' y='524' class='s d' text-anchor='middle'></text><text x='56' y='577' class='s b t""
     & _c_ri5
     & ""' text-anchor='middle'>""
     & _t_ri5_r
-    & ""</text><path d='M250 570 L390 570' class='pg'/><path d='M250 570 L390 570' class='fl'/><path d='M97 542 L175 530 L253 542Z' fill='rgb(150,160,172)' stroke='rgb(120,134,152)'/><rect x='100' y='542' width='150' height='48' fill='url(#go)' stroke='rgb(120,134,152)' stroke-width='1.5'/><path d='M163 546 h68 v4 h-68 v4 h68' stroke='rgb(12,12,14)' stroke-width='2' fill='none'/><line x1='103' y1='546' x2='152' y2='590' stroke='rgb(40,44,52)' stroke-width='3' stroke-dasharray='2 2'/><text x='193.0' y='568' class='m b' text-anchor='middle'>FWKO 5</text><text x='193' y='583' class='s' text-anchor='middle' style='font-size:10px'>""
+    & ""</text><path d='M250 570 L390 570' class='pg'/><path d='M250 570 L390 570' class='fl'/><path d='M97 542 L175 530 L253 542Z' fill='rgb(167,169,172)' stroke='rgb(88,89,91)'/><rect x='100' y='542' width='150' height='48' fill='url(#go)' stroke='rgb(88,89,91)' stroke-width='1.5'/><path d='M163 546 h68 v4 h-68 v4 h68' stroke='rgb(12,12,14)' stroke-width='2' fill='none'/><line x1='103' y1='546' x2='152' y2='590' stroke='rgb(236,237,238)' stroke-width='3' stroke-dasharray='2 2'/><text x='193.0' y='568' class='m b' text-anchor='middle' style='fill:rgb(255,255,255)'>FWKO 5</text><text x='193' y='583' class='s' text-anchor='middle' style='font-size:10px'>""
     & _t_q5
     & ""<tspan class='d'> BWPD</tspan></text><line x1='300' y1='558' x2='300' y2='570' class='pq'/><circle cx='300' cy='548' r='10' class='f""
     & _c_ro5
-    & ""' stroke='rgb(20,25,32)' stroke-width='2'/><path d='M296 543 L305 548 L296 553Z' fill='rgb(20,25,32)'/><text x='300' y='534' class='s d' text-anchor='middle'></text><text x='300' y='587' class='s b t""
+    & ""' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M296 543 L305 548 L296 553Z' fill='rgb(246,246,246)'/><text x='300' y='534' class='s d' text-anchor='middle'></text><text x='300' y='587' class='s b t""
     & _c_ro5
     & ""' text-anchor='middle'>""
     & _t_ro5_r
-    & ""</text><rect x='320' y='530' width='64' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""</text><rect x='320' y='530' width='64' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_ow5
     & ""' stroke-width='2'/><circle cx='375' cy='539' r='4' class='f""
     & _c_ow5
     & ""'/><text x='327' y='543' class='s d'>O/W</text><text x='327' y='557' class='l'>""
     & _t_ow5
-    & ""<tspan class='s d'> </tspan></text><path d='M390 190 L390 610' class='pg'/><path d='M300 610 L390 610' class='pg'/><path d='M300 610 L390 610' class='fl'/><text x='296' y='614' class='s d' text-anchor='end'>Agua TK cabeza 300-TK-0001</text><text x='14' y='632' class='s d'>RI = rompedor inverso, ppm sobre agua (objetivo 0,06)</text><text x='420' y='112' class='h'>SKIM TANKS 400-TK-0101</text><text x='420' y='128' class='s d'>t. residencia 3–6 h</text><path d='M390 200 L770 200' class='pg'/><path d='M390 200 L770 200' class='fl'/><rect x='407' y='194' width='14' height='12' rx='2' fill='rgb(38,78,190)' stroke='rgb(150,170,230)'/><circle cx='427' cy='200' r='9' fill='rgb(38,78,190)' stroke='rgb(150,170,230)' stroke-width='1.5'/><circle cx='427' cy='200' r='3' fill='rgb(210,220,245)'/><text x='424' y='222' class='s d' text-anchor='middle' style='font-size:10px'>Ruhr Pumpen</text><path d='M456 200 L456 232' class='pg'/><path d='M456 422 L456 450' class='pg'/><path d='M422 244 L456 232 L490 244Z' fill='rgb(150,160,172)' stroke='rgb(120,134,152)'/><rect x='425' y='244' width='62' height='138' fill='url(#gw)' stroke='rgb(120,134,152)' stroke-width='1.5'/><line x1='428' y1='248' x2='447' y2='382' stroke='rgb(40,44,52)' stroke-width='3' stroke-dasharray='2 2'/><text x='463.44' y='311.0' class='m b' text-anchor='middle'>SKIM 1</text><rect x='421' y='390' width='70' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""<tspan class='s d'> </tspan></text><path d='M390 190 L390 610' class='pg'/><path d='M300 610 L390 610' class='pg'/><path d='M300 610 L390 610' class='fl'/><text x='296' y='614' class='s d' text-anchor='end'>Agua TK cabeza 300-TK-0001</text><text x='14' y='632' class='s d'>RI = rompedor inverso, ppm sobre agua (objetivo 0,06)</text><text x='420' y='112' class='h'>SKIM TANKS 400-TK-0101</text><text x='420' y='128' class='s d'>t. residencia 3–6 h</text><path d='M390 200 L770 200' class='pg'/><path d='M390 200 L770 200' class='fl'/><rect x='407' y='194' width='14' height='12' rx='2' fill='rgb(38,78,190)' stroke='rgb(150,170,230)'/><circle cx='427' cy='200' r='9' fill='rgb(38,78,190)' stroke='rgb(150,170,230)' stroke-width='1.5'/><circle cx='427' cy='200' r='3' fill='rgb(210,220,245)'/><text x='424' y='222' class='s d' text-anchor='middle' style='font-size:10px'>Ruhr Pumpen</text><path d='M456 200 L456 232' class='pg'/><path d='M456 422 L456 450' class='pg'/><path d='M425 242 Q456.0 222 487 242 L487 382 L425 382Z' fill='rgb(236,237,238)' stroke='rgb(88,89,91)' stroke-width='1.5'/><g transform='translate(427,381) scale(1,-1)'><rect width='58' height='""
+    & FORMAT ( _n_kSKIM1hl, ""0"" )
+    & ""' fill='rgb(110,96,80)'/><g transform='translate(0,""
+    & FORMAT ( _n_kSKIM1hl, ""0"" )
+    & "")'><rect width='58' height='""
+    & FORMAT ( _n_kSKIM1ha, ""0"" )
+VAR _s3 =
+    ""' fill='rgb(40,110,180)'/><g transform='translate(0,""
+    & FORMAT ( _n_kSKIM1ha, ""0"" )
+    & "")'><rect width='58' height='""
+    & FORMAT ( _n_kSKIM1he, ""0"" )
+    & ""' fill='rgb(196,150,70)'/><g transform='translate(0,""
+    & FORMAT ( _n_kSKIM1he, ""0"" )
+    & "")'><rect width='58' height='""
+    & FORMAT ( _n_kSKIM1ho, ""0"" )
+    & ""' fill='rgb(120,78,36)'/><g transform='translate(0,""
+    & FORMAT ( _n_kSKIM1ho, ""0"" )
+    & "")'></g></g></g></g></g><text x='456.0' y='258' class='s b' text-anchor='middle'>SKIM 1</text><text x='456.0' y='338' class='s' text-anchor='middle' style='font-size:10px;fill:rgb(255,236,190)'>Aceite ""
+    & _t_kSKIM1o
+    & """"""</text><text x='456.0' y='351' class='s' text-anchor='middle' style='font-size:10px;fill:rgb(255,236,190)'>Emul. ""
+    & _t_kSKIM1e
+    & """"""</text><text x='456.0' y='364' class='s' text-anchor='middle' style='font-size:10px;fill:rgb(255,255,255)'>Lodos ""
+    & _t_kSKIM1l
+    & "" ft</text><rect x='421' y='390' width='70' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_sk1
     & ""' stroke-width='2'/><circle cx='482' cy='399' r='4' class='f""
     & _c_sk1
     & ""'/><text x='428' y='403' class='s d'>O/W sal.</text><text x='428' y='417' class='l'>""
     & _t_sk1
-VAR _s3 =
-    ""<tspan class='s d'> </tspan></text><path d='M534 200 L534 232' class='pg'/><path d='M534 422 L534 450' class='pg'/><path d='M500 244 L534 232 L568 244Z' fill='rgb(150,160,172)' stroke='rgb(120,134,152)'/><rect x='503' y='244' width='62' height='138' fill='url(#gw)' stroke='rgb(120,134,152)' stroke-width='1.5'/><line x1='506' y1='248' x2='525' y2='382' stroke='rgb(40,44,52)' stroke-width='3' stroke-dasharray='2 2'/><text x='541.44' y='311.0' class='m b' text-anchor='middle'>SKIM 2</text><rect x='499' y='390' width='70' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""<tspan class='s d'> </tspan></text><path d='M534 200 L534 232' class='pg'/><path d='M534 422 L534 450' class='pg'/><path d='M503 242 Q534.0 222 565 242 L565 382 L503 382Z' fill='rgb(236,237,238)' stroke='rgb(88,89,91)' stroke-width='1.5'/><g transform='translate(505,381) scale(1,-1)'><rect width='58' height='""
+    & FORMAT ( _n_kSKIM2hl, ""0"" )
+    & ""' fill='rgb(110,96,80)'/><g transform='translate(0,""
+    & FORMAT ( _n_kSKIM2hl, ""0"" )
+    & "")'><rect width='58' height='""
+    & FORMAT ( _n_kSKIM2ha, ""0"" )
+    & ""' fill='rgb(40,110,180)'/><g transform='translate(0,""
+    & FORMAT ( _n_kSKIM2ha, ""0"" )
+    & "")'><rect width='58' height='""
+    & FORMAT ( _n_kSKIM2he, ""0"" )
+    & ""' fill='rgb(196,150,70)'/><g transform='translate(0,""
+    & FORMAT ( _n_kSKIM2he, ""0"" )
+    & "")'><rect width='58' height='""
+    & FORMAT ( _n_kSKIM2ho, ""0"" )
+    & ""' fill='rgb(120,78,36)'/><g transform='translate(0,""
+    & FORMAT ( _n_kSKIM2ho, ""0"" )
+    & "")'></g></g></g></g></g><text x='534.0' y='258' class='s b' text-anchor='middle'>SKIM 2</text><text x='534.0' y='338' class='s' text-anchor='middle' style='font-size:10px;fill:rgb(255,236,190)'>Aceite ""
+    & _t_kSKIM2o
+VAR _s4 =
+    """"""</text><text x='534.0' y='351' class='s' text-anchor='middle' style='font-size:10px;fill:rgb(255,236,190)'>Emul. ""
+    & _t_kSKIM2e
+    & """"""</text><text x='534.0' y='364' class='s' text-anchor='middle' style='font-size:10px;fill:rgb(255,255,255)'>Lodos ""
+    & _t_kSKIM2l
+    & "" ft</text><rect x='499' y='390' width='70' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_sk2
     & ""' stroke-width='2'/><circle cx='560' cy='399' r='4' class='f""
     & _c_sk2
     & ""'/><text x='506' y='403' class='s d'>O/W sal.</text><text x='506' y='417' class='l'>""
     & _t_sk2
-    & ""<tspan class='s d'> </tspan></text><path d='M612 200 L612 232' class='pg'/><path d='M612 422 L612 450' class='pg'/><path d='M578 244 L612 232 L646 244Z' fill='rgb(150,160,172)' stroke='rgb(120,134,152)'/><rect x='581' y='244' width='62' height='138' fill='url(#gw)' stroke='rgb(120,134,152)' stroke-width='1.5'/><line x1='584' y1='248' x2='603' y2='382' stroke='rgb(40,44,52)' stroke-width='3' stroke-dasharray='2 2'/><text x='619.44' y='311.0' class='m b' text-anchor='middle'>SKIM 3</text><rect x='577' y='390' width='70' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""<tspan class='s d'> </tspan></text><path d='M612 200 L612 232' class='pg'/><path d='M612 422 L612 450' class='pg'/><path d='M581 242 Q612.0 222 643 242 L643 382 L581 382Z' fill='rgb(236,237,238)' stroke='rgb(88,89,91)' stroke-width='1.5'/><g transform='translate(583,381) scale(1,-1)'><rect width='58' height='""
+    & FORMAT ( _n_kSKIM3hl, ""0"" )
+    & ""' fill='rgb(110,96,80)'/><g transform='translate(0,""
+    & FORMAT ( _n_kSKIM3hl, ""0"" )
+    & "")'><rect width='58' height='""
+    & FORMAT ( _n_kSKIM3ha, ""0"" )
+    & ""' fill='rgb(40,110,180)'/><g transform='translate(0,""
+    & FORMAT ( _n_kSKIM3ha, ""0"" )
+    & "")'><rect width='58' height='""
+    & FORMAT ( _n_kSKIM3he, ""0"" )
+    & ""' fill='rgb(196,150,70)'/><g transform='translate(0,""
+    & FORMAT ( _n_kSKIM3he, ""0"" )
+    & "")'><rect width='58' height='""
+    & FORMAT ( _n_kSKIM3ho, ""0"" )
+    & ""' fill='rgb(120,78,36)'/><g transform='translate(0,""
+    & FORMAT ( _n_kSKIM3ho, ""0"" )
+    & "")'></g></g></g></g></g><text x='612.0' y='258' class='s b' text-anchor='middle'>SKIM 3</text><text x='612.0' y='338' class='s' text-anchor='middle' style='font-size:10px;fill:rgb(255,236,190)'>Aceite ""
+    & _t_kSKIM3o
+    & """"""</text><text x='612.0' y='351' class='s' text-anchor='middle' style='font-size:10px;fill:rgb(255,236,190)'>Emul. ""
+    & _t_kSKIM3e
+    & """"""</text><text x='612.0' y='364' class='s' text-anchor='middle' style='font-size:10px;fill:rgb(255,255,255)'>Lodos ""
+    & _t_kSKIM3l
+    & "" ft</text><rect x='577' y='390' width='70' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_sk3
     & ""' stroke-width='2'/><circle cx='638' cy='399' r='4' class='f""
     & _c_sk3
     & ""'/><text x='584' y='403' class='s d'>O/W sal.</text><text x='584' y='417' class='l'>""
     & _t_sk3
-    & ""<tspan class='s d'> </tspan></text><path d='M690 200 L690 232' class='pg'/><path d='M690 422 L690 450' class='pg'/><path d='M656 244 L690 232 L724 244Z' fill='rgb(150,160,172)' stroke='rgb(120,134,152)'/><rect x='659' y='244' width='62' height='138' fill='url(#gw)' stroke='rgb(120,134,152)' stroke-width='1.5'/><line x1='662' y1='248' x2='681' y2='382' stroke='rgb(40,44,52)' stroke-width='3' stroke-dasharray='2 2'/><text x='697.44' y='311.0' class='m b' text-anchor='middle'>SKIM 4</text><rect x='655' y='390' width='70' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""<tspan class='s d'> </tspan></text><path d='M690 200 L690 232' class='pg'/><path d='M690 422 L690 450' class='pg'/><path d='M659 242 Q690.0 222 721 242 L721 382 L659 382Z' fill='rgb(236,237,238)' stroke='rgb(88,89,91)' stroke-width='1.5'/><g transform='translate(661,381) scale(1,-1)'><rect width='58' height='""
+    & FORMAT ( _n_kSKIM4hl, ""0"" )
+VAR _s5 =
+    ""' fill='rgb(110,96,80)'/><g transform='translate(0,""
+    & FORMAT ( _n_kSKIM4hl, ""0"" )
+    & "")'><rect width='58' height='""
+    & FORMAT ( _n_kSKIM4ha, ""0"" )
+    & ""' fill='rgb(40,110,180)'/><g transform='translate(0,""
+    & FORMAT ( _n_kSKIM4ha, ""0"" )
+    & "")'><rect width='58' height='""
+    & FORMAT ( _n_kSKIM4he, ""0"" )
+    & ""' fill='rgb(196,150,70)'/><g transform='translate(0,""
+    & FORMAT ( _n_kSKIM4he, ""0"" )
+    & "")'><rect width='58' height='""
+    & FORMAT ( _n_kSKIM4ho, ""0"" )
+    & ""' fill='rgb(120,78,36)'/><g transform='translate(0,""
+    & FORMAT ( _n_kSKIM4ho, ""0"" )
+    & "")'></g></g></g></g></g><text x='690.0' y='258' class='s b' text-anchor='middle'>SKIM 4</text><text x='690.0' y='338' class='s' text-anchor='middle' style='font-size:10px;fill:rgb(255,236,190)'>Aceite ""
+    & _t_kSKIM4o
+    & """"""</text><text x='690.0' y='351' class='s' text-anchor='middle' style='font-size:10px;fill:rgb(255,236,190)'>Emul. ""
+    & _t_kSKIM4e
+    & """"""</text><text x='690.0' y='364' class='s' text-anchor='middle' style='font-size:10px;fill:rgb(255,255,255)'>Lodos ""
+    & _t_kSKIM4l
+    & "" ft</text><rect x='655' y='390' width='70' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_sk4
     & ""' stroke-width='2'/><circle cx='716' cy='399' r='4' class='f""
     & _c_sk4
@@ -946,11 +1518,11 @@ VAR _s3 =
     & _t_sk4
     & ""<tspan class='s d'> </tspan></text><rect x='745' y='232' width='30' height='60' fill='rgb(200,24,60)' stroke='rgb(240,120,140)'/><path d='M745 292 L760 308 L775 292Z' fill='rgb(200,24,60)'/><text x='759' y='226' class='s d' text-anchor='middle'>Recup.</text><text x='759' y='324' class='s d' text-anchor='middle' style='font-size:10px'>natas → crudo</text><path d='M456 450 L790 450 L790 160 L830 160' class='pg'/><path d='M456 450 L790 450 L790 160 L830 160' class='fl'/><rect x='683' y='444' width='14' height='12' rx='2' fill='rgb(38,78,190)' stroke='rgb(150,170,230)'/><circle cx='703' cy='450' r='9' fill='rgb(38,78,190)' stroke='rgb(150,170,230)' stroke-width='1.5'/><circle cx='703' cy='450' r='3' fill='rgb(210,220,245)'/><text x='700' y='472' class='s d' text-anchor='middle' style='font-size:10px'>Flowserve</text><path d='M440 520 h26' class='pr'/><text x='474' y='524' class='s d'>Emulsión del manifold</text><path d='M440 538 h26' class='pg'/><text x='474' y='542' class='s d'>Agua aceitosa</text><path d='M440 556 h26' class='pw'/><text x='474' y='560' class='s d'>Agua tratada</text><text x='840' y='112' class='h'>FLOTACIÓN WEMCO 400-PK-0101</text><text x='840' y='128' class='s d'>Trenes 15–23 · CL + FL a la entrada · CO a la salida (t. res. 12 min)</text><path d='M830 160 L830 560' class='pg'/><path d='M830 188 L850 188' class='pg'/><rect x='859' y='148' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='864' y1='158' x2='864' y2='204' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='888' y='148' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='893' y1='158' x2='893' y2='204' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='917' y='148' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='922' y1='158' x2='922' y2='204' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='850' y='158' width='86' height='60' rx='8' fill='url(#gp)' stroke='rgb(150,110,230)' stroke-width='2'/><circle cx='860' cy='210' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='876' cy='205' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='893' cy='210' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='910' cy='205' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='926' cy='210' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><text x='893.0' y='173' class='s b' text-anchor='middle'>TREN 15</text><circle cx='864' cy='192' r='7' class='f""
     & _c_cl15
-    & ""' stroke='rgb(20,25,32)' stroke-width='1.5'/><text x='864' y='195' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(20,25,32)'>CL</text><circle cx='882' cy='192' r='7' class='f""
+    & ""' stroke='rgb(246,246,246)' stroke-width='1.5'/><text x='864' y='195' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(246,246,246)'>CL</text><circle cx='882' cy='192' r='7' class='f""
     & _c_fl15
-    & ""' stroke='rgb(20,25,32)' stroke-width='1.5'/><text x='882' y='195' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(20,25,32)'>FL</text><circle cx='922' cy='192' r='7' class='f""
+    & ""' stroke='rgb(246,246,246)' stroke-width='1.5'/><text x='882' y='195' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(246,246,246)'>FL</text><circle cx='922' cy='192' r='7' class='f""
     & _c_co15
-    & ""' stroke='rgb(20,25,32)' stroke-width='1.5'/><text x='922' y='195' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(20,25,32)'>CO</text><rect x='850' y='224' width='86' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""' stroke='rgb(246,246,246)' stroke-width='1.5'/><text x='922' y='195' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(246,246,246)'>CO</text><rect x='850' y='224' width='86' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_tr15
     & ""' stroke-width='2'/><circle cx='927' cy='233' r='4' class='f""
     & _c_tr15
@@ -958,24 +1530,24 @@ VAR _s3 =
     & _t_tr15
     & ""<tspan class='s d'> ppm</tspan></text><path d='M830 188 L954 188' class='pg'/><rect x='963' y='148' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='968' y1='158' x2='968' y2='204' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='992' y='148' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='997' y1='158' x2='997' y2='204' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='1021' y='148' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='1026' y1='158' x2='1026' y2='204' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='954' y='158' width='86' height='60' rx='8' fill='url(#gp)' stroke='rgb(150,110,230)' stroke-width='2'/><circle cx='964' cy='210' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='980' cy='205' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='997' cy='210' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='1014' cy='205' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='1030' cy='210' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><text x='997.0' y='173' class='s b' text-anchor='middle'>TREN 16</text><circle cx='968' cy='192' r='7' class='f""
     & _c_cl16
-    & ""' stroke='rgb(20,25,32)' stroke-width='1.5'/><text x='968' y='195' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(20,25,32)'>CL</text><circle cx='986' cy='192' r='7' class='f""
+VAR _s6 =
+    ""' stroke='rgb(246,246,246)' stroke-width='1.5'/><text x='968' y='195' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(246,246,246)'>CL</text><circle cx='986' cy='192' r='7' class='f""
     & _c_fl16
-    & ""' stroke='rgb(20,25,32)' stroke-width='1.5'/><text x='986' y='195' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(20,25,32)'>FL</text><circle cx='1026' cy='192' r='7' class='f""
+    & ""' stroke='rgb(246,246,246)' stroke-width='1.5'/><text x='986' y='195' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(246,246,246)'>FL</text><circle cx='1026' cy='192' r='7' class='f""
     & _c_co16
-    & ""' stroke='rgb(20,25,32)' stroke-width='1.5'/><text x='1026' y='195' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(20,25,32)'>CO</text><rect x='954' y='224' width='86' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""' stroke='rgb(246,246,246)' stroke-width='1.5'/><text x='1026' y='195' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(246,246,246)'>CO</text><rect x='954' y='224' width='86' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_tr16
     & ""' stroke-width='2'/><circle cx='1031' cy='233' r='4' class='f""
     & _c_tr16
-VAR _s4 =
-    ""'/><text x='961' y='237' class='s d'>O/W salida</text><text x='961' y='251' class='l'>""
+    & ""'/><text x='961' y='237' class='s d'>O/W salida</text><text x='961' y='251' class='l'>""
     & _t_tr16
     & ""<tspan class='s d'> ppm</tspan></text><path d='M830 188 L1058 188' class='pg'/><rect x='1067' y='148' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='1072' y1='158' x2='1072' y2='204' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='1096' y='148' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='1101' y1='158' x2='1101' y2='204' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='1125' y='148' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='1130' y1='158' x2='1130' y2='204' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='1058' y='158' width='86' height='60' rx='8' fill='url(#gp)' stroke='rgb(150,110,230)' stroke-width='2'/><circle cx='1068' cy='210' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='1084' cy='205' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='1101' cy='210' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='1118' cy='205' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='1134' cy='210' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><text x='1101.0' y='173' class='s b' text-anchor='middle'>TREN 17</text><circle cx='1072' cy='192' r='7' class='f""
     & _c_cl17
-    & ""' stroke='rgb(20,25,32)' stroke-width='1.5'/><text x='1072' y='195' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(20,25,32)'>CL</text><circle cx='1090' cy='192' r='7' class='f""
+    & ""' stroke='rgb(246,246,246)' stroke-width='1.5'/><text x='1072' y='195' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(246,246,246)'>CL</text><circle cx='1090' cy='192' r='7' class='f""
     & _c_fl17
-    & ""' stroke='rgb(20,25,32)' stroke-width='1.5'/><text x='1090' y='195' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(20,25,32)'>FL</text><circle cx='1130' cy='192' r='7' class='f""
+    & ""' stroke='rgb(246,246,246)' stroke-width='1.5'/><text x='1090' y='195' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(246,246,246)'>FL</text><circle cx='1130' cy='192' r='7' class='f""
     & _c_co17
-    & ""' stroke='rgb(20,25,32)' stroke-width='1.5'/><text x='1130' y='195' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(20,25,32)'>CO</text><rect x='1058' y='224' width='86' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""' stroke='rgb(246,246,246)' stroke-width='1.5'/><text x='1130' y='195' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(246,246,246)'>CO</text><rect x='1058' y='224' width='86' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_tr17
     & ""' stroke-width='2'/><circle cx='1135' cy='233' r='4' class='f""
     & _c_tr17
@@ -983,11 +1555,11 @@ VAR _s4 =
     & _t_tr17
     & ""<tspan class='s d'> ppm</tspan></text><path d='M830 328 L850 328' class='pg'/><rect x='859' y='288' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='864' y1='298' x2='864' y2='344' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='888' y='288' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='893' y1='298' x2='893' y2='344' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='917' y='288' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='922' y1='298' x2='922' y2='344' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='850' y='298' width='86' height='60' rx='8' fill='url(#gp)' stroke='rgb(150,110,230)' stroke-width='2'/><circle cx='860' cy='350' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='876' cy='345' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='893' cy='350' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='910' cy='345' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='926' cy='350' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><text x='893.0' y='313' class='s b' text-anchor='middle'>TREN 18</text><circle cx='864' cy='332' r='7' class='f""
     & _c_cl18
-    & ""' stroke='rgb(20,25,32)' stroke-width='1.5'/><text x='864' y='335' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(20,25,32)'>CL</text><circle cx='882' cy='332' r='7' class='f""
+    & ""' stroke='rgb(246,246,246)' stroke-width='1.5'/><text x='864' y='335' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(246,246,246)'>CL</text><circle cx='882' cy='332' r='7' class='f""
     & _c_fl18
-    & ""' stroke='rgb(20,25,32)' stroke-width='1.5'/><text x='882' y='335' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(20,25,32)'>FL</text><circle cx='922' cy='332' r='7' class='f""
+    & ""' stroke='rgb(246,246,246)' stroke-width='1.5'/><text x='882' y='335' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(246,246,246)'>FL</text><circle cx='922' cy='332' r='7' class='f""
     & _c_co18
-    & ""' stroke='rgb(20,25,32)' stroke-width='1.5'/><text x='922' y='335' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(20,25,32)'>CO</text><rect x='850' y='364' width='86' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""' stroke='rgb(246,246,246)' stroke-width='1.5'/><text x='922' y='335' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(246,246,246)'>CO</text><rect x='850' y='364' width='86' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_tr18
     & ""' stroke-width='2'/><circle cx='927' cy='373' r='4' class='f""
     & _c_tr18
@@ -995,11 +1567,12 @@ VAR _s4 =
     & _t_tr18
     & ""<tspan class='s d'> ppm</tspan></text><path d='M830 328 L954 328' class='pg'/><rect x='963' y='288' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='968' y1='298' x2='968' y2='344' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='992' y='288' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='997' y1='298' x2='997' y2='344' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='1021' y='288' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='1026' y1='298' x2='1026' y2='344' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='954' y='298' width='86' height='60' rx='8' fill='url(#gp)' stroke='rgb(150,110,230)' stroke-width='2'/><circle cx='964' cy='350' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='980' cy='345' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='997' cy='350' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='1014' cy='345' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='1030' cy='350' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><text x='997.0' y='313' class='s b' text-anchor='middle'>TREN 19</text><circle cx='968' cy='332' r='7' class='f""
     & _c_cl19
-    & ""' stroke='rgb(20,25,32)' stroke-width='1.5'/><text x='968' y='335' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(20,25,32)'>CL</text><circle cx='986' cy='332' r='7' class='f""
+    & ""' stroke='rgb(246,246,246)' stroke-width='1.5'/><text x='968' y='335' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(246,246,246)'>CL</text><circle cx='986' cy='332' r='7' class='f""
     & _c_fl19
-    & ""' stroke='rgb(20,25,32)' stroke-width='1.5'/><text x='986' y='335' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(20,25,32)'>FL</text><circle cx='1026' cy='332' r='7' class='f""
+    & ""' stroke='rgb(246,246,246)' stroke-width='1.5'/><text x='986' y='335' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(246,246,246)'>FL</text><circle cx='1026' cy='332' r='7' class='f""
     & _c_co19
-    & ""' stroke='rgb(20,25,32)' stroke-width='1.5'/><text x='1026' y='335' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(20,25,32)'>CO</text><rect x='954' y='364' width='86' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+VAR _s7 =
+    ""' stroke='rgb(246,246,246)' stroke-width='1.5'/><text x='1026' y='335' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(246,246,246)'>CO</text><rect x='954' y='364' width='86' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_tr19
     & ""' stroke-width='2'/><circle cx='1031' cy='373' r='4' class='f""
     & _c_tr19
@@ -1007,12 +1580,11 @@ VAR _s4 =
     & _t_tr19
     & ""<tspan class='s d'> ppm</tspan></text><path d='M830 328 L1058 328' class='pg'/><rect x='1067' y='288' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='1072' y1='298' x2='1072' y2='344' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='1096' y='288' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='1101' y1='298' x2='1101' y2='344' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='1125' y='288' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='1130' y1='298' x2='1130' y2='344' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='1058' y='298' width='86' height='60' rx='8' fill='url(#gp)' stroke='rgb(150,110,230)' stroke-width='2'/><circle cx='1068' cy='350' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='1084' cy='345' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='1101' cy='350' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='1118' cy='345' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='1134' cy='350' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><text x='1101.0' y='313' class='s b' text-anchor='middle'>TREN 20</text><circle cx='1072' cy='332' r='7' class='f""
     & _c_cl20
-VAR _s5 =
-    ""' stroke='rgb(20,25,32)' stroke-width='1.5'/><text x='1072' y='335' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(20,25,32)'>CL</text><circle cx='1090' cy='332' r='7' class='f""
+    & ""' stroke='rgb(246,246,246)' stroke-width='1.5'/><text x='1072' y='335' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(246,246,246)'>CL</text><circle cx='1090' cy='332' r='7' class='f""
     & _c_fl20
-    & ""' stroke='rgb(20,25,32)' stroke-width='1.5'/><text x='1090' y='335' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(20,25,32)'>FL</text><circle cx='1130' cy='332' r='7' class='f""
+    & ""' stroke='rgb(246,246,246)' stroke-width='1.5'/><text x='1090' y='335' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(246,246,246)'>FL</text><circle cx='1130' cy='332' r='7' class='f""
     & _c_co20
-    & ""' stroke='rgb(20,25,32)' stroke-width='1.5'/><text x='1130' y='335' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(20,25,32)'>CO</text><rect x='1058' y='364' width='86' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""' stroke='rgb(246,246,246)' stroke-width='1.5'/><text x='1130' y='335' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(246,246,246)'>CO</text><rect x='1058' y='364' width='86' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_tr20
     & ""' stroke-width='2'/><circle cx='1135' cy='373' r='4' class='f""
     & _c_tr20
@@ -1020,11 +1592,11 @@ VAR _s5 =
     & _t_tr20
     & ""<tspan class='s d'> ppm</tspan></text><path d='M830 468 L850 468' class='pg'/><rect x='859' y='428' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='864' y1='438' x2='864' y2='484' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='888' y='428' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='893' y1='438' x2='893' y2='484' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='917' y='428' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='922' y1='438' x2='922' y2='484' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='850' y='438' width='86' height='60' rx='8' fill='url(#gp)' stroke='rgb(150,110,230)' stroke-width='2'/><circle cx='860' cy='490' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='876' cy='485' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='893' cy='490' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='910' cy='485' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='926' cy='490' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><text x='893.0' y='453' class='s b' text-anchor='middle'>TREN 21</text><circle cx='864' cy='472' r='7' class='f""
     & _c_cl21
-    & ""' stroke='rgb(20,25,32)' stroke-width='1.5'/><text x='864' y='475' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(20,25,32)'>CL</text><circle cx='882' cy='472' r='7' class='f""
+    & ""' stroke='rgb(246,246,246)' stroke-width='1.5'/><text x='864' y='475' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(246,246,246)'>CL</text><circle cx='882' cy='472' r='7' class='f""
     & _c_fl21
-    & ""' stroke='rgb(20,25,32)' stroke-width='1.5'/><text x='882' y='475' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(20,25,32)'>FL</text><circle cx='922' cy='472' r='7' class='f""
+    & ""' stroke='rgb(246,246,246)' stroke-width='1.5'/><text x='882' y='475' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(246,246,246)'>FL</text><circle cx='922' cy='472' r='7' class='f""
     & _c_co21
-    & ""' stroke='rgb(20,25,32)' stroke-width='1.5'/><text x='922' y='475' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(20,25,32)'>CO</text><rect x='850' y='504' width='86' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""' stroke='rgb(246,246,246)' stroke-width='1.5'/><text x='922' y='475' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(246,246,246)'>CO</text><rect x='850' y='504' width='86' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_tr21
     & ""' stroke-width='2'/><circle cx='927' cy='513' r='4' class='f""
     & _c_tr21
@@ -1032,24 +1604,24 @@ VAR _s5 =
     & _t_tr21
     & ""<tspan class='s d'> ppm</tspan></text><path d='M830 468 L954 468' class='pg'/><rect x='963' y='428' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='968' y1='438' x2='968' y2='484' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='992' y='428' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='997' y1='438' x2='997' y2='484' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='1021' y='428' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='1026' y1='438' x2='1026' y2='484' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='954' y='438' width='86' height='60' rx='8' fill='url(#gp)' stroke='rgb(150,110,230)' stroke-width='2'/><circle cx='964' cy='490' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='980' cy='485' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='997' cy='490' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='1014' cy='485' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='1030' cy='490' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><text x='997.0' y='453' class='s b' text-anchor='middle'>TREN 22</text><circle cx='968' cy='472' r='7' class='f""
     & _c_cl22
-    & ""' stroke='rgb(20,25,32)' stroke-width='1.5'/><text x='968' y='475' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(20,25,32)'>CL</text><circle cx='986' cy='472' r='7' class='f""
+    & ""' stroke='rgb(246,246,246)' stroke-width='1.5'/><text x='968' y='475' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(246,246,246)'>CL</text><circle cx='986' cy='472' r='7' class='f""
     & _c_fl22
-    & ""' stroke='rgb(20,25,32)' stroke-width='1.5'/><text x='986' y='475' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(20,25,32)'>FL</text><circle cx='1026' cy='472' r='7' class='f""
+    & ""' stroke='rgb(246,246,246)' stroke-width='1.5'/><text x='986' y='475' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(246,246,246)'>FL</text><circle cx='1026' cy='472' r='7' class='f""
     & _c_co22
-    & ""' stroke='rgb(20,25,32)' stroke-width='1.5'/><text x='1026' y='475' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(20,25,32)'>CO</text><rect x='954' y='504' width='86' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""' stroke='rgb(246,246,246)' stroke-width='1.5'/><text x='1026' y='475' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(246,246,246)'>CO</text><rect x='954' y='504' width='86' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_tr22
     & ""' stroke-width='2'/><circle cx='1031' cy='513' r='4' class='f""
     & _c_tr22
-    & ""'/><text x='961' y='517' class='s d'>O/W salida</text><text x='961' y='531' class='l'>""
+VAR _s8 =
+    ""'/><text x='961' y='517' class='s d'>O/W salida</text><text x='961' y='531' class='l'>""
     & _t_tr22
     & ""<tspan class='s d'> ppm</tspan></text><path d='M830 468 L1058 468' class='pg'/><rect x='1067' y='428' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='1072' y1='438' x2='1072' y2='484' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='1096' y='428' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='1101' y1='438' x2='1101' y2='484' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='1125' y='428' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='1130' y1='438' x2='1130' y2='484' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='1058' y='438' width='86' height='60' rx='8' fill='url(#gp)' stroke='rgb(150,110,230)' stroke-width='2'/><circle cx='1068' cy='490' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='1084' cy='485' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='1101' cy='490' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='1118' cy='485' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='1134' cy='490' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><text x='1101.0' y='453' class='s b' text-anchor='middle'>TREN 23</text><circle cx='1072' cy='472' r='7' class='f""
     & _c_cl23
-    & ""' stroke='rgb(20,25,32)' stroke-width='1.5'/><text x='1072' y='475' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(20,25,32)'>CL</text><circle cx='1090' cy='472' r='7' class='f""
+    & ""' stroke='rgb(246,246,246)' stroke-width='1.5'/><text x='1072' y='475' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(246,246,246)'>CL</text><circle cx='1090' cy='472' r='7' class='f""
     & _c_fl23
-    & ""' stroke='rgb(20,25,32)' stroke-width='1.5'/><text x='1090' y='475' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(20,25,32)'>FL</text><circle cx='1130' cy='472' r='7' class='f""
+    & ""' stroke='rgb(246,246,246)' stroke-width='1.5'/><text x='1090' y='475' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(246,246,246)'>FL</text><circle cx='1130' cy='472' r='7' class='f""
     & _c_co23
-VAR _s6 =
-    ""' stroke='rgb(20,25,32)' stroke-width='1.5'/><text x='1130' y='475' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(20,25,32)'>CO</text><rect x='1058' y='504' width='86' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""' stroke='rgb(246,246,246)' stroke-width='1.5'/><text x='1130' y='475' class='s b' text-anchor='middle' style='font-size:7px;fill:rgb(246,246,246)'>CO</text><rect x='1058' y='504' width='86' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_tr23
     & ""' stroke-width='2'/><circle cx='1135' cy='513' r='4' class='f""
     & _c_tr23
@@ -1081,7 +1653,8 @@ VAR _s6 =
     & _c_nt16
     & ""'>""
     & _t_nt16
-    & ""</tspan></text><text x='1206' y='319' class='s d'>Rec. ΔP <tspan class='b t""
+VAR _s9 =
+    ""</tspan></text><text x='1206' y='319' class='s d'>Rec. ΔP <tspan class='b t""
     & _c_rc16
     & ""'>""
     & _t_rc16
@@ -1089,8 +1662,7 @@ VAR _s6 =
     & _c_rc17
     & ""'/><text x='1298' y='304' class='s d'>NTU <tspan class='b t""
     & _c_nt17
-VAR _s7 =
-    ""'>""
+    & ""'>""
     & _t_nt17
     & ""</tspan></text><text x='1298' y='319' class='s d'>Rec. ΔP <tspan class='b t""
     & _c_rc17
@@ -1122,7 +1694,8 @@ VAR _s7 =
     & _c_nt20
     & ""'>""
     & _t_nt20
-    & ""</tspan></text><text x='1206' y='527' class='s d'>Rec. ΔP <tspan class='b t""
+VAR _s10 =
+    ""</tspan></text><text x='1206' y='527' class='s d'>Rec. ΔP <tspan class='b t""
     & _c_rc20
     & ""'>""
     & _t_rc20
@@ -1130,51 +1703,50 @@ VAR _s7 =
     & _c_rc21
     & ""'/><text x='1298' y='512' class='s d'>NTU <tspan class='b t""
     & _c_nt21
-VAR _s8 =
-    ""'>""
+    & ""'>""
     & _t_nt21
     & ""</tspan></text><text x='1298' y='527' class='s d'>Rec. ΔP <tspan class='b t""
     & _c_rc21
     & ""'>""
     & _t_rc21
-    & ""</tspan></text><text x='1206' y='572' class='s d'>● recuperación ΔP por retrolavado</text><text x='1206' y='586' class='s d'>verde ≥ 85 · ámbar 75–85 · rojo &lt; 75</text><path d='M1390 330 L1420 330' class='pw'/><path d='M1390 330 L1420 330' class='fl'/><text x='1436' y='112' class='h'>PISCINAS</text><path d='M1420 180 L1420 520' class='pw'/><path d='M1420 180 L1436 180' class='pw'/><path d='M1436 150 L1586 150 L1574 206 L1448 206Z' fill='url(#gp)' stroke='rgb(120,134,152)' stroke-width='1.5'/><text x='1511' y='172' class='s b' text-anchor='middle'>PISCINA 0002</text><text x='1511' y='188' class='s' text-anchor='middle' style='font-size:9px'>VERTIMIENTO</text><rect x='1436' y='212' width='48' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""</tspan></text><text x='1206' y='572' class='s d'>● recuperación ΔP por retrolavado</text><text x='1206' y='586' class='s d'>verde ≥ 85 · ámbar 75–85 · rojo &lt; 75</text><path d='M1390 330 L1420 330' class='pw'/><path d='M1390 330 L1420 330' class='fl'/><text x='1436' y='112' class='h'>PISCINAS</text><path d='M1420 180 L1420 520' class='pw'/><path d='M1420 180 L1436 180' class='pw'/><path d='M1436 150 L1586 150 L1574 206 L1448 206Z' fill='url(#gp)' stroke='rgb(88,89,91)' stroke-width='1.5'/><text x='1511' y='172' class='s b' text-anchor='middle'>PISCINA 0002</text><text x='1511' y='188' class='s' text-anchor='middle' style='font-size:9px'>VERTIMIENTO</text><rect x='1436' y='212' width='48' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_p0ow
     & ""' stroke-width='2'/><text x='1460' y='225' class='s d' text-anchor='middle' style='font-size:9px'>G&amp;A</text><text x='1460' y='241' class='m b' text-anchor='middle'>""
     & _t_p0ow
-    & ""</text><rect x='1488' y='212' width='48' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""</text><rect x='1488' y='212' width='48' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_p0ss
     & ""' stroke-width='2'/><text x='1512' y='225' class='s d' text-anchor='middle' style='font-size:9px'>SST</text><text x='1512' y='241' class='m b' text-anchor='middle'>""
     & _t_p0ss
-    & ""</text><rect x='1540' y='212' width='48' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""</text><rect x='1540' y='212' width='48' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_p0ph
     & ""' stroke-width='2'/><text x='1564' y='225' class='s d' text-anchor='middle' style='font-size:9px'>pH</text><text x='1564' y='241' class='m b' text-anchor='middle'>""
     & _t_p0ph
-    & ""</text><path d='M1420 330 L1436 330' class='pw'/><path d='M1436 300 L1586 300 L1574 356 L1448 356Z' fill='url(#gp)' stroke='rgb(120,134,152)' stroke-width='1.5'/><text x='1511' y='322' class='s b' text-anchor='middle'>PISCINA 0004</text><text x='1511' y='338' class='s' text-anchor='middle' style='font-size:9px'>VERTIMIENTO</text><rect x='1436' y='362' width='48' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""</text><path d='M1420 330 L1436 330' class='pw'/><path d='M1436 300 L1586 300 L1574 356 L1448 356Z' fill='url(#gp)' stroke='rgb(88,89,91)' stroke-width='1.5'/><text x='1511' y='322' class='s b' text-anchor='middle'>PISCINA 0004</text><text x='1511' y='338' class='s' text-anchor='middle' style='font-size:9px'>VERTIMIENTO</text><rect x='1436' y='362' width='48' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_p1ow
     & ""' stroke-width='2'/><text x='1460' y='375' class='s d' text-anchor='middle' style='font-size:9px'>G&amp;A</text><text x='1460' y='391' class='m b' text-anchor='middle'>""
     & _t_p1ow
-    & ""</text><rect x='1488' y='362' width='48' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""</text><rect x='1488' y='362' width='48' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_p1ss
     & ""' stroke-width='2'/><text x='1512' y='375' class='s d' text-anchor='middle' style='font-size:9px'>SST</text><text x='1512' y='391' class='m b' text-anchor='middle'>""
     & _t_p1ss
-    & ""</text><rect x='1540' y='362' width='48' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""</text><rect x='1540' y='362' width='48' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_p1ph
     & ""' stroke-width='2'/><text x='1564' y='375' class='s d' text-anchor='middle' style='font-size:9px'>pH</text><text x='1564' y='391' class='m b' text-anchor='middle'>""
     & _t_p1ph
-    & ""</text><path d='M1420 480 L1436 480' class='pw'/><path d='M1436 450 L1586 450 L1574 506 L1448 506Z' fill='url(#gp)' stroke='rgb(120,134,152)' stroke-width='1.5'/><text x='1511' y='472' class='s b' text-anchor='middle'>PISCINA 0005</text><text x='1511' y='488' class='s' text-anchor='middle' style='font-size:9px'>INYECCIÓN</text><rect x='1436' y='512' width='48' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""</text><path d='M1420 480 L1436 480' class='pw'/><path d='M1436 450 L1586 450 L1574 506 L1448 506Z' fill='url(#gp)' stroke='rgb(88,89,91)' stroke-width='1.5'/><text x='1511' y='472' class='s b' text-anchor='middle'>PISCINA 0005</text><text x='1511' y='488' class='s' text-anchor='middle' style='font-size:9px'>INYECCIÓN</text><rect x='1436' y='512' width='48' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_p2ow
-    & ""' stroke-width='2'/><text x='1460' y='525' class='s d' text-anchor='middle' style='font-size:9px'>G&amp;A</text><text x='1460' y='541' class='m b' text-anchor='middle'>""
+VAR _s11 =
+    ""' stroke-width='2'/><text x='1460' y='525' class='s d' text-anchor='middle' style='font-size:9px'>G&amp;A</text><text x='1460' y='541' class='m b' text-anchor='middle'>""
     & _t_p2ow
-    & ""</text><rect x='1488' y='512' width='48' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""</text><rect x='1488' y='512' width='48' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_p2ss
     & ""' stroke-width='2'/><text x='1512' y='525' class='s d' text-anchor='middle' style='font-size:9px'>SST</text><text x='1512' y='541' class='m b' text-anchor='middle'>""
     & _t_p2ss
-    & ""</text><rect x='1540' y='512' width='48' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""</text><rect x='1540' y='512' width='48' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_p2nt
-VAR _s9 =
-    ""' stroke-width='2'/><text x='1564' y='525' class='s d' text-anchor='middle' style='font-size:9px'>NTU</text><text x='1564' y='541' class='m b' text-anchor='middle'>""
+    & ""' stroke-width='2'/><text x='1564' y='525' class='s d' text-anchor='middle' style='font-size:9px'>NTU</text><text x='1564' y='541' class='m b' text-anchor='middle'>""
     & _t_p2nt
-    & ""</text><path d='M1511 546 L1511 590 L1560 590' class='pw'/><path d='M1511 546 L1511 590 L1560 590' class='fl'/><path d='M1560 580 L1584 590 L1560 600Z' fill='rgb(40,122,192)'/><text x='1500' y='612' class='s b' text-anchor='end'>Flowserve vert. → PAD DE INYECCIÓN</text><rect x='20' y='640' width='760' height='230' rx='6' class='pn'/><text x='34' y='662' class='h'>REMOCIÓN DE ACEITE EN AGUA · O/W ppm (ESCALA LOG)</text><line x1='74' x2='766' y1='844' y2='844' stroke='rgb(52,62,76)'/><text x='70' y='848.0' class='s d' text-anchor='end'>0,1</text><line x1='74' x2='766' y1='812' y2='812' stroke='rgb(52,62,76)'/><text x='70' y='816.0' class='s d' text-anchor='end'>1</text><line x1='74' x2='766' y1='780' y2='780' stroke='rgb(52,62,76)'/><text x='70' y='784.0' class='s d' text-anchor='end'>10</text><line x1='74' x2='766' y1='748' y2='748' stroke='rgb(52,62,76)'/><text x='70' y='752.0' class='s d' text-anchor='end'>100</text><line x1='74' x2='766' y1='716' y2='716' stroke='rgb(52,62,76)'/><text x='70' y='720.0' class='s d' text-anchor='end'>1000</text><line x1='74' x2='766' y1='684' y2='684' stroke='rgb(52,62,76)'/><text x='70' y='688.0' class='s d' text-anchor='end'>10000</text><line x1='74' x2='766' y1='790' y2='790' stroke='rgb(230,60,56)' stroke-dasharray='6 4'/><text x='766' y='662' class='s talm' text-anchor='end'>- - límite inyección 5 ppm</text><g transform='translate(103,844) scale(1,-1)'><rect x='0' y='0' width='68' height='""
+    & ""</text><path d='M1511 546 L1511 590 L1560 590' class='pw'/><path d='M1511 546 L1511 590 L1560 590' class='fl'/><path d='M1560 580 L1584 590 L1560 600Z' fill='rgb(40,122,192)'/><text x='1500' y='612' class='s b' text-anchor='end'>Flowserve vert. → PAD DE INYECCIÓN</text><rect x='20' y='640' width='760' height='230' rx='6' class='pn'/><text x='34' y='662' class='h'>REMOCIÓN DE ACEITE EN AGUA · O/W ppm (ESCALA LOG)</text><line x1='74' x2='766' y1='844' y2='844' stroke='rgb(209,211,212)'/><text x='70' y='848.0' class='s d' text-anchor='end'>0,1</text><line x1='74' x2='766' y1='812' y2='812' stroke='rgb(209,211,212)'/><text x='70' y='816.0' class='s d' text-anchor='end'>1</text><line x1='74' x2='766' y1='780' y2='780' stroke='rgb(209,211,212)'/><text x='70' y='784.0' class='s d' text-anchor='end'>10</text><line x1='74' x2='766' y1='748' y2='748' stroke='rgb(209,211,212)'/><text x='70' y='752.0' class='s d' text-anchor='end'>100</text><line x1='74' x2='766' y1='716' y2='716' stroke='rgb(209,211,212)'/><text x='70' y='720.0' class='s d' text-anchor='end'>1000</text><line x1='74' x2='766' y1='684' y2='684' stroke='rgb(209,211,212)'/><text x='70' y='688.0' class='s d' text-anchor='end'>10000</text><line x1='74' x2='766' y1='790' y2='790' stroke='rgb(204,0,0)' stroke-dasharray='6 4'/><text x='766' y='662' class='s talm' text-anchor='end'>- - límite inyección 5 ppm</text><g transform='translate(103,844) scale(1,-1)'><rect x='0' y='0' width='68' height='""
     & FORMAT ( _n_now_in, ""0"" )
     & ""' rx='3' fill='rgb(70,120,170)'/></g><text x='136.66666666666666' y='860' class='s d' text-anchor='middle'>Entrada FWKO</text><text x='137' y='838' class='m b' text-anchor='middle' transform='translate(0,-""
     & FORMAT ( _n_now_in, ""0"" )
@@ -1204,36 +1776,36 @@ VAR _s9 =
     & FORMAT ( _n_now_fi, ""0"" )
     & "")'>""
     & _t_ow_fi
-    & ""</text><g transform='translate(669,844) scale(1,-1)'><rect x='0' y='0' width='68' height='""
+VAR _s12 =
+    ""</text><g transform='translate(669,844) scale(1,-1)'><rect x='0' y='0' width='68' height='""
     & FORMAT ( _n_now_pi, ""0"" )
     & ""' rx='3' fill='rgb(70,120,170)'/></g><text x='703.3333333333333' y='860' class='s d' text-anchor='middle'>Piscinas</text><text x='703' y='838' class='m b' text-anchor='middle' transform='translate(0,-""
     & FORMAT ( _n_now_pi, ""0"" )
     & "")'>""
     & _t_ow_pi
-    & ""</text><rect x='800' y='640' width='420' height='230' rx='6' class='pn'/><text x='814' y='662' class='h'>RETROLAVADOS DE FILTROS</text><rect x='814' y='680' width='125' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""</text><rect x='800' y='640' width='420' height='230' rx='6' class='pn'/><text x='814' y='662' class='h'>RETROLAVADOS DE FILTROS</text><rect x='814' y='680' width='125' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_dp_a_c
-VAR _s10 =
-    ""' stroke-width='2'/><circle cx='930' cy='689' r='4' class='f""
+    & ""' stroke-width='2'/><circle cx='930' cy='689' r='4' class='f""
     & _c_dp_a_c
     & ""'/><text x='821' y='693' class='s d'>ΔP antes prom.</text><text x='821' y='707' class='l'>""
     & _t_dp_a
-    & ""<tspan class='s d'> psi</tspan></text><rect x='949' y='680' width='125' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""<tspan class='s d'> psi</tspan></text><rect x='949' y='680' width='125' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_dp_d
     & ""' stroke-width='2'/><circle cx='1065' cy='689' r='4' class='f""
     & _c_dp_d
     & ""'/><text x='956' y='693' class='s d'>ΔP después prom.</text><text x='956' y='707' class='l'>""
     & _t_dp_d
-    & ""<tspan class='s d'> psi</tspan></text><rect x='1084' y='680' width='125' height='34' rx='4' fill='rgb(26,32,41)' class='s""
+    & ""<tspan class='s d'> psi</tspan></text><rect x='1084' y='680' width='125' height='34' rx='4' fill='rgb(255,255,255)' class='s""
     & _c_ret_rec
     & ""' stroke-width='2'/><circle cx='1200' cy='689' r='4' class='f""
     & _c_ret_rec
     & ""'/><text x='1091' y='693' class='s d'>Recuperación ΔP</text><text x='1091' y='707' class='l'>""
     & _t_ret_rec
-    & ""<tspan class='s d'> </tspan></text><text x='814' y='750' class='s d'>ΔP antes vs después (0–20 psi)</text><rect x='814' y='760' width='280' height='16' rx='3' fill='rgb(40,48,60)'/><rect x='814' y='760' width='""
+    & ""<tspan class='s d'> </tspan></text><text x='814' y='750' class='s d'>ΔP antes vs después (0–20 psi)</text><rect x='814' y='760' width='280' height='16' rx='3' fill='rgb(230,231,232)'/><rect x='814' y='760' width='""
     & FORMAT ( _n_bda, ""0"" )
-    & ""' height='16' rx='3' fill='rgb(242,182,46)'/><rect x='814' y='782' width='280' height='16' rx='3' fill='rgb(40,48,60)'/><rect x='814' y='782' width='""
+    & ""' height='16' rx='3' fill='rgb(242,169,0)'/><rect x='814' y='782' width='280' height='16' rx='3' fill='rgb(230,231,232)'/><rect x='814' y='782' width='""
     & FORMAT ( _n_bdd, ""0"" )
-    & ""' height='16' rx='3' fill='rgb(46,164,94)'/><text x='1100' y='773' class='s d'>antes</text><text x='1100' y='795' class='s d'>después</text><rect x='1168' y='726' width='34' height='70' fill='rgb(30,40,200)' stroke='rgb(140,150,240)'/><path d='M1168 796 L1185 820 L1202 796Z' fill='rgb(30,40,200)'/><text x='1185' y='840' class='s d' text-anchor='middle' style='font-size:10px'>Decantador</text><text x='814' y='830' class='s d'>Setpoint ""
+    & ""' height='16' rx='3' fill='rgb(46,133,64)'/><text x='1100' y='773' class='s d'>antes</text><text x='1100' y='795' class='s d'>después</text><rect x='1168' y='726' width='34' height='70' fill='rgb(30,40,200)' stroke='rgb(140,150,240)'/><path d='M1168 796 L1185 820 L1202 796Z' fill='rgb(30,40,200)'/><text x='1185' y='840' class='s d' text-anchor='middle' style='font-size:10px'>Decantador</text><text x='814' y='830' class='s d'>Setpoint ""
     & _t_dp_sp
     & "" psi · lecho limpio 3 psi</text><text x='814' y='846' class='s d'>Agua de retrolavado → decantador → piscina de retrolavado</text><rect x='1240' y='640' width='344' height='230' rx='6' class='pn'/><text x='1254' y='662' class='h'>RESUMEN DE ALARMAS</text><text x='1254' y='700' class='l b talm'>""
     & FORMAT ( _n_al_p, ""0"" )
@@ -1242,7 +1814,7 @@ VAR _s10 =
     & ""</text><text x='1290' y='733' class='s d'>Puntos de calidad en atención/alarma</text><text x='1254' y='768' class='l b'>""
     & _t_ret_n
     & ""</text><text x='1290' y='767' class='s d'>Retrolavados en el periodo</text><text x='1254' y='800' class='s d'>Ref. proceso (propuesta): FWKO O/W ≤ 400 · skim ≤ 150</text><text x='1254' y='816' class='s d'>trenes ≤ 30 ppm · filtros ≤ 25 NTU</text><text x='1254' y='840' class='s d'>Vert.: G&amp;A ≤ 1 · SST ≤ 5 · pH 6–9</text><text x='1254' y='856' class='s d'>Iny.: G&amp;A ≤ 5 · SST ≤ 15 · NTU ≤ 50</text><circle cx='24' cy='892' r='6' class='fok'/><text x='36' y='896' class='s d'>En rango / objetivo ±10 %</text><circle cx='199' cy='892' r='6' class='fwarn'/><text x='211' y='896' class='s d'>Atención</text><circle cx='374' cy='892' r='6' class='falm'/><text x='386' y='896' class='s d'>Alarma</text><circle cx='549' cy='892' r='6' class='fnd'/><text x='561' y='896' class='s d'>Sin dato</text></svg>""
-VAR _svg = _s0 & _s1 & _s2 & _s3 & _s4 & _s5 & _s6 & _s7 & _s8 & _s9 & _s10
+VAR _svg = _s0 & _s1 & _s2 & _s3 & _s4 & _s5 & _s6 & _s7 & _s8 & _s9 & _s10 & _s11 & _s12
 RETURN
     ""data:image/svg+xml;utf8,"" & SUBSTITUTE ( SUBSTITUTE ( _svg, ""%"", ""%25"" ), ""#"", ""%23"" )");
 Crear("Retrolavados", "SCADA Retrolavados SVG", @"// SCADA Retro SVG · generado automáticamente. Data category = Image URL.
@@ -1672,7 +2244,7 @@ VAR _t_dpg = IF ( ISBLANK ( _dpg ), ""—"", FORMAT ( _dpg, ""0.00"" ) )
 VAR _t_dp_a = IF ( ISBLANK ( _dp_a ), ""—"", FORMAT ( _dp_a, ""0.0"" ) )
 VAR _t_dp_d = IF ( ISBLANK ( _dp_d ), ""—"", FORMAT ( _dp_d, ""0.0"" ) )
 VAR _s0 =
-    ""<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' width='1600' height='900'><style>text{font-family:Segoe UI,Arial,sans-serif;fill:rgb(222,228,236)}.d{fill:rgb(138,150,166)}.s{font-size:11px}.m{font-size:13px}.b{font-weight:600}.l{font-size:16px;font-weight:600}.xl{font-size:24px;font-weight:700}.h{font-size:12px;font-weight:600;letter-spacing:1.5px;fill:rgb(138,150,166)}.eq{fill:rgb(36,44,56);stroke:rgb(120,134,152);stroke-width:1.5}.pn{fill:rgb(28,34,43);stroke:rgb(52,62,76);stroke-width:1}.po{stroke:rgb(170,105,40);stroke-width:6;fill:none}.pw{stroke:rgb(40,122,192);stroke-width:6;fill:none}.pr{stroke:rgb(222,52,52);stroke-width:6;fill:none}.pm{stroke:rgb(150,32,66);stroke-width:6;fill:none}.pk{stroke:rgb(10,10,12);stroke-width:5;fill:none}.pu{stroke:rgb(150,160,172);stroke-width:9;fill:none}.pg{stroke:rgb(150,165,180);stroke-width:6;fill:none}.pq{stroke:rgb(120,134,152);stroke-width:1.5;fill:none;stroke-dasharray:3 3}.fl{stroke:rgb(255,255,255);stroke-opacity:.45;stroke-width:2;fill:none;stroke-dasharray:5 11;animation:f 1.1s linear infinite}@keyframes f{to{stroke-dashoffset:-16}}@keyframes k{50%{opacity:.2}}.fok{fill:rgb(46,164,94)}.fwarn{fill:rgb(242,182,46)}.falm{fill:rgb(230,60,56);animation:k 1s steps(1) infinite}.fnd{fill:rgb(96,106,120)}.sok{stroke:rgb(46,164,94)}.swarn{stroke:rgb(242,182,46)}.salm{stroke:rgb(230,60,56);animation:k 1s steps(1) infinite}.snd{stroke:rgb(96,106,120)}.tok{fill:rgb(98,206,140)}.twarn{fill:rgb(250,200,80)}.talm{fill:rgb(255,110,100)}.tnd{fill:rgb(138,150,166)}</style><defs><linearGradient id='go' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(150,96,42)'/><stop offset='.62' stop-color='rgb(96,60,28)'/><stop offset='.63' stop-color='rgb(36,92,150)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gt' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(36,44,56)'/><stop offset='.22' stop-color='rgb(36,44,56)'/><stop offset='.23' stop-color='rgb(140,90,38)'/><stop offset='.84' stop-color='rgb(92,58,26)'/><stop offset='.85' stop-color='rgb(30,84,140)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gw' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(36,44,56)'/><stop offset='.2' stop-color='rgb(36,44,56)'/><stop offset='.21' stop-color='rgb(120,100,60)'/><stop offset='.3' stop-color='rgb(120,100,60)'/><stop offset='.31' stop-color='rgb(40,110,170)'/><stop offset='1' stop-color='rgb(22,66,118)'/></linearGradient><linearGradient id='gp' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(50,140,200)'/><stop offset='1' stop-color='rgb(24,74,126)'/></linearGradient></defs><rect width='1600' height='900' fill='rgb(20,25,32)'/><rect x='0' y='0' width='1600' height='88' fill='rgb(26,31,40)'/><rect x='0' y='86' width='1600' height='2' fill='rgb(164,38,44)'/><text x='24' y='36' class='l' style='font-size:20px;letter-spacing:.5px'>RETROLAVADOS DE FILTROS</text><text x='24' y='62' class='m d'>Prueba de campo Rubiales · filtros A/B/C trenes 14–21 · química de remojo</text><rect x='560' y='14' width='196' height='58' rx='6' class='pn'/><text x='574' y='33' class='s d'>RETROLAVADOS</text><text x='574' y='61' class='xl'>""
+    ""<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' width='1600' height='900'><style>text{font-family:Segoe UI,Arial,sans-serif;fill:rgb(35,31,32)}.d{fill:rgb(109,110,113)}.s{font-size:11px}.m{font-size:13px}.b{font-weight:600}.l{font-size:16px;font-weight:600}.xl{font-size:24px;font-weight:700}.h{font-size:12px;font-weight:600;letter-spacing:1.5px;fill:rgb(109,110,113)}.eq{fill:rgb(236,237,238);stroke:rgb(88,89,91);stroke-width:1.5}.pn{fill:rgb(255,255,255);stroke:rgb(209,211,212);stroke-width:1}.po{stroke:rgb(170,105,40);stroke-width:6;fill:none}.pw{stroke:rgb(40,122,192);stroke-width:6;fill:none}.pr{stroke:rgb(222,52,52);stroke-width:6;fill:none}.pm{stroke:rgb(150,32,66);stroke-width:6;fill:none}.pk{stroke:rgb(10,10,12);stroke-width:5;fill:none}.pu{stroke:rgb(167,169,172);stroke-width:9;fill:none}.pg{stroke:rgb(140,150,160);stroke-width:6;fill:none}.pq{stroke:rgb(88,89,91);stroke-width:1.5;fill:none;stroke-dasharray:3 3}.fl{stroke:rgb(255,255,255);stroke-opacity:.8;stroke-width:2;fill:none;stroke-dasharray:5 11;animation:f 1.1s linear infinite}@keyframes f{to{stroke-dashoffset:-16}}@keyframes k{50%{opacity:.2}}.fok{fill:rgb(46,133,64)}.fwarn{fill:rgb(242,169,0)}.falm{fill:rgb(204,0,0);animation:k 1s steps(1) infinite}.fnd{fill:rgb(167,169,172)}.sok{stroke:rgb(46,133,64)}.swarn{stroke:rgb(242,169,0)}.salm{stroke:rgb(204,0,0);animation:k 1s steps(1) infinite}.snd{stroke:rgb(167,169,172)}.tok{fill:rgb(30,120,60)}.twarn{fill:rgb(176,120,0)}.talm{fill:rgb(204,0,0)}.tnd{fill:rgb(109,110,113)}</style><defs><linearGradient id='go' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(150,96,42)'/><stop offset='.62' stop-color='rgb(96,60,28)'/><stop offset='.63' stop-color='rgb(36,92,150)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gt' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.22' stop-color='rgb(236,237,238)'/><stop offset='.23' stop-color='rgb(140,90,38)'/><stop offset='.84' stop-color='rgb(92,58,26)'/><stop offset='.85' stop-color='rgb(30,84,140)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gw' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.2' stop-color='rgb(236,237,238)'/><stop offset='.21' stop-color='rgb(120,100,60)'/><stop offset='.3' stop-color='rgb(120,100,60)'/><stop offset='.31' stop-color='rgb(40,110,170)'/><stop offset='1' stop-color='rgb(22,66,118)'/></linearGradient><linearGradient id='gp' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(50,140,200)'/><stop offset='1' stop-color='rgb(24,74,126)'/></linearGradient></defs><rect width='1600' height='900' fill='rgb(246,246,246)'/><rect x='0' y='0' width='1600' height='88' fill='rgb(255,255,255)'/><rect x='0' y='86' width='1600' height='2' fill='rgb(204,0,0)'/><text x='24' y='36' class='l' style='font-size:20px;letter-spacing:.5px'>RETROLAVADOS DE FILTROS</text><text x='24' y='62' class='m d'>Prueba de campo Rubiales · filtros A/B/C trenes 14–21 · química de remojo</text><rect x='560' y='14' width='196' height='58' rx='6' class='pn'/><text x='574' y='33' class='s d'>RETROLAVADOS</text><text x='574' y='61' class='xl'>""
     & _t_ret_n
     & ""<tspan class='m d'> eventos</tspan></text><rect x='766' y='14' width='196' height='58' rx='6' class='pn'/><rect x='766' y='14' width='5' height='58' rx='2' class='f""
     & _c_ret_rec
@@ -1684,17 +2256,17 @@ VAR _s0 =
     & _t_qpr
     & ""<tspan class='m d'> gal</tspan></text><rect x='1384' y='14' width='196' height='58' rx='6' class='pn'/><text x='1398' y='33' class='s d'>REMOJO PROMEDIO</text><text x='1398' y='61' class='xl'>""
     & _t_remo
-    & ""<tspan class='m d'> min</tspan></text><rect x='20' y='100' width='1560' height='120' rx='6' class='pn'/><text x='34' y='120' class='h'>CIRCUITO DE FILTRACIÓN Y RETROLAVADO</text><path d='M150 170 L560 170' class='pg'/><path d='M150 170 L560 170' class='fl'/><rect x='49' y='135' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='54' y1='145' x2='54' y2='179' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='90' y='135' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='95' y1='145' x2='95' y2='179' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='131' y='135' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='136' y1='145' x2='136' y2='179' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='40' y='145' width='110' height='48' rx='8' fill='url(#gp)' stroke='rgb(150,110,230)' stroke-width='2'/><circle cx='50' cy='185' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='72' cy='180' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='95' cy='185' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='118' cy='180' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='140' cy='185' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><text x='95.0' y='160' class='s b' text-anchor='middle'>WEMCO 400-PK-0101</text><rect x='233' y='164' width='14' height='12' rx='2' fill='rgb(38,78,190)' stroke='rgb(150,170,230)'/><circle cx='253' cy='170' r='9' fill='rgb(38,78,190)' stroke='rgb(150,170,230)' stroke-width='1.5'/><circle cx='253' cy='170' r='3' fill='rgb(210,220,245)'/><text x='250' y='192' class='s d' text-anchor='middle' style='font-size:10px'>Griswold</text><path d='M560 170 L900 170' class='pw'/><path d='M560 170 L900 170' class='fl'/><rect x='480' y='138' width='80' height='64' rx='6' fill='rgb(30,40,200)' stroke='rgb(140,150,240)' stroke-width='1.5'/><text x='520' y='175' class='s b' text-anchor='middle'>FILTROS</text><rect x='900' y='150' width='140' height='40' fill='rgb(40,44,52)' stroke='rgb(120,134,152)'/><text x='970' y='175' class='s b' text-anchor='middle'>PISCINA INYECCIÓN</text><text x='370' y='140' class='s d' text-anchor='middle'>Agua flotada</text><rect x='380' y='178' width='26' height='26' rx='2' fill='rgb(140,90,220)' stroke='rgb(200,170,250)'/><text x='393' y='214' class='s d' text-anchor='middle' style='font-size:10px'>Química remojo</text><path d='M406 191 H480' stroke='rgb(200,170,250)' stroke-width='2' stroke-dasharray='4 3'/><path d='M560 190 L640 190 L640 205 L1130 205' class='pg'/><path d='M560 190 L640 190 L640 205 L1130 205' class='fl'/><rect x='1130' y='130' width='30' height='70' fill='rgb(30,40,200)' stroke='rgb(140,150,240)'/><path d='M1130 200 L1145 214 L1160 200Z' fill='rgb(30,40,200)'/><text x='1122' y='150' class='s d' text-anchor='end'>Decantador</text><path d='M1160 205 L1300 205' class='pg'/><path d='M1160 205 L1300 205' class='fl'/><rect x='1300' y='170' width='120' height='40' fill='rgb(40,44,52)' stroke='rgb(120,134,152)'/><text x='1360' y='194' class='s b' text-anchor='middle'>PISCINA RETROLAV.</text><path d='M1420 190 L1560 190' class='pg'/><path d='M1420 190 L1560 190' class='fl'/><text x='1490' y='178' class='s d' text-anchor='middle' style='font-size:10px'>Moyno → sumidero</text><text x='700' y='198' class='s d' style='font-size:10px'>agua de retrolavado</text><text x='1566' y='120' class='s d' text-anchor='end'>Setpoint de retrolavado ""
+    & ""<tspan class='m d'> min</tspan></text><rect x='20' y='100' width='1560' height='120' rx='6' class='pn'/><text x='34' y='120' class='h'>CIRCUITO DE FILTRACIÓN Y RETROLAVADO</text><path d='M150 170 L560 170' class='pg'/><path d='M150 170 L560 170' class='fl'/><rect x='49' y='135' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='54' y1='145' x2='54' y2='179' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='90' y='135' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='95' y1='145' x2='95' y2='179' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='131' y='135' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='136' y1='145' x2='136' y2='179' stroke='rgb(180,200,220)' stroke-opacity='.5'/><rect x='40' y='145' width='110' height='48' rx='8' fill='url(#gp)' stroke='rgb(150,110,230)' stroke-width='2'/><circle cx='50' cy='185' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='72' cy='180' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='95' cy='185' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='118' cy='180' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><circle cx='140' cy='185' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/><text x='95.0' y='160' class='s b' text-anchor='middle'>WEMCO 400-PK-0101</text><rect x='233' y='164' width='14' height='12' rx='2' fill='rgb(38,78,190)' stroke='rgb(150,170,230)'/><circle cx='253' cy='170' r='9' fill='rgb(38,78,190)' stroke='rgb(150,170,230)' stroke-width='1.5'/><circle cx='253' cy='170' r='3' fill='rgb(210,220,245)'/><text x='250' y='192' class='s d' text-anchor='middle' style='font-size:10px'>Griswold</text><path d='M560 170 L900 170' class='pw'/><path d='M560 170 L900 170' class='fl'/><rect x='480' y='138' width='80' height='64' rx='6' fill='rgb(30,40,200)' stroke='rgb(140,150,240)' stroke-width='1.5'/><text x='520' y='175' class='s b' text-anchor='middle'>FILTROS</text><rect x='900' y='150' width='140' height='40' fill='rgb(236,237,238)' stroke='rgb(88,89,91)'/><text x='970' y='175' class='s b' text-anchor='middle'>PISCINA INYECCIÓN</text><text x='370' y='140' class='s d' text-anchor='middle'>Agua flotada</text><rect x='380' y='178' width='26' height='26' rx='2' fill='rgb(140,90,220)' stroke='rgb(200,170,250)'/><text x='393' y='214' class='s d' text-anchor='middle' style='font-size:10px'>Química remojo</text><path d='M406 191 H480' stroke='rgb(200,170,250)' stroke-width='2' stroke-dasharray='4 3'/><path d='M560 190 L640 190 L640 205 L1130 205' class='pg'/><path d='M560 190 L640 190 L640 205 L1130 205' class='fl'/><rect x='1130' y='130' width='30' height='70' fill='rgb(30,40,200)' stroke='rgb(140,150,240)'/><path d='M1130 200 L1145 214 L1160 200Z' fill='rgb(30,40,200)'/><text x='1122' y='150' class='s d' text-anchor='end'>Decantador</text><path d='M1160 205 L1300 205' class='pg'/><path d='M1160 205 L1300 205' class='fl'/><rect x='1300' y='170' width='120' height='40' fill='rgb(236,237,238)' stroke='rgb(88,89,91)'/><text x='1360' y='194' class='s b' text-anchor='middle'>PISCINA RETROLAV.</text><path d='M1420 190 L1560 190' class='pg'/><path d='M1420 190 L1560 190' class='fl'/><text x='1490' y='178' class='s d' text-anchor='middle' style='font-size:10px'>Moyno → sumidero</text><text x='700' y='198' class='s d' style='font-size:10px'>agua de retrolavado</text><text x='1566' y='120' class='s d' text-anchor='end'>Setpoint de retrolavado ""
     & _t_dp_sp
     & "" psi · lecho limpio 3 psi</text><text x='20' y='248' class='h'>FILTROS · ΔP ANTES (ÁMBAR) Y DESPUÉS (VERDE) DEL RETROLAVADO · BORDE = RECUPERACIÓN DE ΔP</text><rect x='20' y='260' width='188' height='370' rx='6' class='pn'/><text x='32' y='282' class='m b'>TREN 14</text><text x='196' y='282' class='s d' text-anchor='end'>""
     & _t_n14
     & "" retros</text><rect x='32' y='296' width='48' height='140' rx='8' fill='rgb(26,40,110)' class='s""
     & _c_rA14
-    & ""' stroke-width='3'/><text x='56' y='311' class='s b' text-anchor='middle'>F-A</text><rect x='42' y='318' width='28' height='100' fill='rgb(18,24,40)'/><g transform='translate(42,418) scale(1,-1)'><rect width='28' height='""
+    & ""' stroke-width='3'/><text x='56' y='311' class='s b' text-anchor='middle'>F-A</text><rect x='42' y='318' width='28' height='100' fill='rgb(230,231,232)'/><g transform='translate(42,418) scale(1,-1)'><rect width='28' height='""
     & FORMAT ( _n_haA14, ""0"" )
-    & ""' fill='rgb(242,182,46)' fill-opacity='.85'/><rect x='7' width='14' height='""
+    & ""' fill='rgb(242,169,0)' fill-opacity='.85'/><rect x='7' width='14' height='""
     & FORMAT ( _n_hdA14, ""0"" )
-    & ""' fill='rgb(46,164,94)'/></g><line x1='38' x2='74' y1='343' y2='343' stroke='rgb(230,60,56)' stroke-dasharray='3 2'/><line x1='38' x2='74' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='40' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='66' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='56' y='462' class='m b t""
+    & ""' fill='rgb(46,133,64)'/></g><line x1='38' x2='74' y1='343' y2='343' stroke='rgb(204,0,0)' stroke-dasharray='3 2'/><line x1='38' x2='74' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='40' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='66' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='56' y='462' class='m b t""
     & _c_rA14
     & ""' text-anchor='middle'>""
     & _t_rA14
@@ -1710,12 +2282,12 @@ VAR _s0 =
     & _t_kA14
     & ""</text><rect x='92' y='296' width='48' height='140' rx='8' fill='rgb(26,40,110)' class='s""
     & _c_rB14
-    & ""' stroke-width='3'/><text x='116' y='311' class='s b' text-anchor='middle'>F-B</text><rect x='102' y='318' width='28' height='100' fill='rgb(18,24,40)'/><g transform='translate(102,418) scale(1,-1)'><rect width='28' height='""
+    & ""' stroke-width='3'/><text x='116' y='311' class='s b' text-anchor='middle'>F-B</text><rect x='102' y='318' width='28' height='100' fill='rgb(230,231,232)'/><g transform='translate(102,418) scale(1,-1)'><rect width='28' height='""
     & FORMAT ( _n_haB14, ""0"" )
 VAR _s1 =
-    ""' fill='rgb(242,182,46)' fill-opacity='.85'/><rect x='7' width='14' height='""
+    ""' fill='rgb(242,169,0)' fill-opacity='.85'/><rect x='7' width='14' height='""
     & FORMAT ( _n_hdB14, ""0"" )
-    & ""' fill='rgb(46,164,94)'/></g><line x1='98' x2='134' y1='343' y2='343' stroke='rgb(230,60,56)' stroke-dasharray='3 2'/><line x1='98' x2='134' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='100' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='126' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='116' y='462' class='m b t""
+    & ""' fill='rgb(46,133,64)'/></g><line x1='98' x2='134' y1='343' y2='343' stroke='rgb(204,0,0)' stroke-dasharray='3 2'/><line x1='98' x2='134' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='100' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='126' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='116' y='462' class='m b t""
     & _c_rB14
     & ""' text-anchor='middle'>""
     & _t_rB14
@@ -1731,11 +2303,11 @@ VAR _s1 =
     & _t_kB14
     & ""</text><rect x='152' y='296' width='48' height='140' rx='8' fill='rgb(26,40,110)' class='s""
     & _c_rC14
-    & ""' stroke-width='3'/><text x='176' y='311' class='s b' text-anchor='middle'>F-C</text><rect x='162' y='318' width='28' height='100' fill='rgb(18,24,40)'/><g transform='translate(162,418) scale(1,-1)'><rect width='28' height='""
+    & ""' stroke-width='3'/><text x='176' y='311' class='s b' text-anchor='middle'>F-C</text><rect x='162' y='318' width='28' height='100' fill='rgb(230,231,232)'/><g transform='translate(162,418) scale(1,-1)'><rect width='28' height='""
     & FORMAT ( _n_haC14, ""0"" )
-    & ""' fill='rgb(242,182,46)' fill-opacity='.85'/><rect x='7' width='14' height='""
+    & ""' fill='rgb(242,169,0)' fill-opacity='.85'/><rect x='7' width='14' height='""
     & FORMAT ( _n_hdC14, ""0"" )
-    & ""' fill='rgb(46,164,94)'/></g><line x1='158' x2='194' y1='343' y2='343' stroke='rgb(230,60,56)' stroke-dasharray='3 2'/><line x1='158' x2='194' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='160' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='186' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='176' y='462' class='m b t""
+    & ""' fill='rgb(46,133,64)'/></g><line x1='158' x2='194' y1='343' y2='343' stroke='rgb(204,0,0)' stroke-dasharray='3 2'/><line x1='158' x2='194' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='160' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='186' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='176' y='462' class='m b t""
     & _c_rC14
     & ""' text-anchor='middle'>""
     & _t_rC14
@@ -1754,11 +2326,11 @@ VAR _s1 =
     & "" retros</text><rect x='227' y='296' width='48' height='140' rx='8' fill='rgb(26,40,110)' class='s""
     & _c_rA15
 VAR _s2 =
-    ""' stroke-width='3'/><text x='251' y='311' class='s b' text-anchor='middle'>F-A</text><rect x='237' y='318' width='28' height='100' fill='rgb(18,24,40)'/><g transform='translate(237,418) scale(1,-1)'><rect width='28' height='""
+    ""' stroke-width='3'/><text x='251' y='311' class='s b' text-anchor='middle'>F-A</text><rect x='237' y='318' width='28' height='100' fill='rgb(230,231,232)'/><g transform='translate(237,418) scale(1,-1)'><rect width='28' height='""
     & FORMAT ( _n_haA15, ""0"" )
-    & ""' fill='rgb(242,182,46)' fill-opacity='.85'/><rect x='7' width='14' height='""
+    & ""' fill='rgb(242,169,0)' fill-opacity='.85'/><rect x='7' width='14' height='""
     & FORMAT ( _n_hdA15, ""0"" )
-    & ""' fill='rgb(46,164,94)'/></g><line x1='233' x2='269' y1='343' y2='343' stroke='rgb(230,60,56)' stroke-dasharray='3 2'/><line x1='233' x2='269' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='235' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='261' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='251' y='462' class='m b t""
+    & ""' fill='rgb(46,133,64)'/></g><line x1='233' x2='269' y1='343' y2='343' stroke='rgb(204,0,0)' stroke-dasharray='3 2'/><line x1='233' x2='269' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='235' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='261' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='251' y='462' class='m b t""
     & _c_rA15
     & ""' text-anchor='middle'>""
     & _t_rA15
@@ -1774,11 +2346,11 @@ VAR _s2 =
     & _t_kA15
     & ""</text><rect x='287' y='296' width='48' height='140' rx='8' fill='rgb(26,40,110)' class='s""
     & _c_rB15
-    & ""' stroke-width='3'/><text x='311' y='311' class='s b' text-anchor='middle'>F-B</text><rect x='297' y='318' width='28' height='100' fill='rgb(18,24,40)'/><g transform='translate(297,418) scale(1,-1)'><rect width='28' height='""
+    & ""' stroke-width='3'/><text x='311' y='311' class='s b' text-anchor='middle'>F-B</text><rect x='297' y='318' width='28' height='100' fill='rgb(230,231,232)'/><g transform='translate(297,418) scale(1,-1)'><rect width='28' height='""
     & FORMAT ( _n_haB15, ""0"" )
-    & ""' fill='rgb(242,182,46)' fill-opacity='.85'/><rect x='7' width='14' height='""
+    & ""' fill='rgb(242,169,0)' fill-opacity='.85'/><rect x='7' width='14' height='""
     & FORMAT ( _n_hdB15, ""0"" )
-    & ""' fill='rgb(46,164,94)'/></g><line x1='293' x2='329' y1='343' y2='343' stroke='rgb(230,60,56)' stroke-dasharray='3 2'/><line x1='293' x2='329' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='295' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='321' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='311' y='462' class='m b t""
+    & ""' fill='rgb(46,133,64)'/></g><line x1='293' x2='329' y1='343' y2='343' stroke='rgb(204,0,0)' stroke-dasharray='3 2'/><line x1='293' x2='329' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='295' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='321' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='311' y='462' class='m b t""
     & _c_rB15
     & ""' text-anchor='middle'>""
     & _t_rB15
@@ -1795,11 +2367,11 @@ VAR _s2 =
     & ""</text><rect x='347' y='296' width='48' height='140' rx='8' fill='rgb(26,40,110)' class='s""
     & _c_rC15
 VAR _s3 =
-    ""' stroke-width='3'/><text x='371' y='311' class='s b' text-anchor='middle'>F-C</text><rect x='357' y='318' width='28' height='100' fill='rgb(18,24,40)'/><g transform='translate(357,418) scale(1,-1)'><rect width='28' height='""
+    ""' stroke-width='3'/><text x='371' y='311' class='s b' text-anchor='middle'>F-C</text><rect x='357' y='318' width='28' height='100' fill='rgb(230,231,232)'/><g transform='translate(357,418) scale(1,-1)'><rect width='28' height='""
     & FORMAT ( _n_haC15, ""0"" )
-    & ""' fill='rgb(242,182,46)' fill-opacity='.85'/><rect x='7' width='14' height='""
+    & ""' fill='rgb(242,169,0)' fill-opacity='.85'/><rect x='7' width='14' height='""
     & FORMAT ( _n_hdC15, ""0"" )
-    & ""' fill='rgb(46,164,94)'/></g><line x1='353' x2='389' y1='343' y2='343' stroke='rgb(230,60,56)' stroke-dasharray='3 2'/><line x1='353' x2='389' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='355' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='381' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='371' y='462' class='m b t""
+    & ""' fill='rgb(46,133,64)'/></g><line x1='353' x2='389' y1='343' y2='343' stroke='rgb(204,0,0)' stroke-dasharray='3 2'/><line x1='353' x2='389' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='355' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='381' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='371' y='462' class='m b t""
     & _c_rC15
     & ""' text-anchor='middle'>""
     & _t_rC15
@@ -1817,11 +2389,11 @@ VAR _s3 =
     & _t_n16
     & "" retros</text><rect x='422' y='296' width='48' height='140' rx='8' fill='rgb(26,40,110)' class='s""
     & _c_rA16
-    & ""' stroke-width='3'/><text x='446' y='311' class='s b' text-anchor='middle'>F-A</text><rect x='432' y='318' width='28' height='100' fill='rgb(18,24,40)'/><g transform='translate(432,418) scale(1,-1)'><rect width='28' height='""
+    & ""' stroke-width='3'/><text x='446' y='311' class='s b' text-anchor='middle'>F-A</text><rect x='432' y='318' width='28' height='100' fill='rgb(230,231,232)'/><g transform='translate(432,418) scale(1,-1)'><rect width='28' height='""
     & FORMAT ( _n_haA16, ""0"" )
-    & ""' fill='rgb(242,182,46)' fill-opacity='.85'/><rect x='7' width='14' height='""
+    & ""' fill='rgb(242,169,0)' fill-opacity='.85'/><rect x='7' width='14' height='""
     & FORMAT ( _n_hdA16, ""0"" )
-    & ""' fill='rgb(46,164,94)'/></g><line x1='428' x2='464' y1='343' y2='343' stroke='rgb(230,60,56)' stroke-dasharray='3 2'/><line x1='428' x2='464' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='430' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='456' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='446' y='462' class='m b t""
+    & ""' fill='rgb(46,133,64)'/></g><line x1='428' x2='464' y1='343' y2='343' stroke='rgb(204,0,0)' stroke-dasharray='3 2'/><line x1='428' x2='464' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='430' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='456' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='446' y='462' class='m b t""
     & _c_rA16
     & ""' text-anchor='middle'>""
     & _t_rA16
@@ -1838,11 +2410,11 @@ VAR _s3 =
 VAR _s4 =
     ""</text><rect x='482' y='296' width='48' height='140' rx='8' fill='rgb(26,40,110)' class='s""
     & _c_rB16
-    & ""' stroke-width='3'/><text x='506' y='311' class='s b' text-anchor='middle'>F-B</text><rect x='492' y='318' width='28' height='100' fill='rgb(18,24,40)'/><g transform='translate(492,418) scale(1,-1)'><rect width='28' height='""
+    & ""' stroke-width='3'/><text x='506' y='311' class='s b' text-anchor='middle'>F-B</text><rect x='492' y='318' width='28' height='100' fill='rgb(230,231,232)'/><g transform='translate(492,418) scale(1,-1)'><rect width='28' height='""
     & FORMAT ( _n_haB16, ""0"" )
-    & ""' fill='rgb(242,182,46)' fill-opacity='.85'/><rect x='7' width='14' height='""
+    & ""' fill='rgb(242,169,0)' fill-opacity='.85'/><rect x='7' width='14' height='""
     & FORMAT ( _n_hdB16, ""0"" )
-    & ""' fill='rgb(46,164,94)'/></g><line x1='488' x2='524' y1='343' y2='343' stroke='rgb(230,60,56)' stroke-dasharray='3 2'/><line x1='488' x2='524' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='490' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='516' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='506' y='462' class='m b t""
+    & ""' fill='rgb(46,133,64)'/></g><line x1='488' x2='524' y1='343' y2='343' stroke='rgb(204,0,0)' stroke-dasharray='3 2'/><line x1='488' x2='524' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='490' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='516' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='506' y='462' class='m b t""
     & _c_rB16
     & ""' text-anchor='middle'>""
     & _t_rB16
@@ -1858,11 +2430,11 @@ VAR _s4 =
     & _t_kB16
     & ""</text><rect x='542' y='296' width='48' height='140' rx='8' fill='rgb(26,40,110)' class='s""
     & _c_rC16
-    & ""' stroke-width='3'/><text x='566' y='311' class='s b' text-anchor='middle'>F-C</text><rect x='552' y='318' width='28' height='100' fill='rgb(18,24,40)'/><g transform='translate(552,418) scale(1,-1)'><rect width='28' height='""
+    & ""' stroke-width='3'/><text x='566' y='311' class='s b' text-anchor='middle'>F-C</text><rect x='552' y='318' width='28' height='100' fill='rgb(230,231,232)'/><g transform='translate(552,418) scale(1,-1)'><rect width='28' height='""
     & FORMAT ( _n_haC16, ""0"" )
-    & ""' fill='rgb(242,182,46)' fill-opacity='.85'/><rect x='7' width='14' height='""
+    & ""' fill='rgb(242,169,0)' fill-opacity='.85'/><rect x='7' width='14' height='""
     & FORMAT ( _n_hdC16, ""0"" )
-    & ""' fill='rgb(46,164,94)'/></g><line x1='548' x2='584' y1='343' y2='343' stroke='rgb(230,60,56)' stroke-dasharray='3 2'/><line x1='548' x2='584' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='550' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='576' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='566' y='462' class='m b t""
+    & ""' fill='rgb(46,133,64)'/></g><line x1='548' x2='584' y1='343' y2='343' stroke='rgb(204,0,0)' stroke-dasharray='3 2'/><line x1='548' x2='584' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='550' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='576' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='566' y='462' class='m b t""
     & _c_rC16
     & ""' text-anchor='middle'>""
     & _t_rC16
@@ -1881,11 +2453,11 @@ VAR _s5 =
     & _t_n17
     & "" retros</text><rect x='617' y='296' width='48' height='140' rx='8' fill='rgb(26,40,110)' class='s""
     & _c_rA17
-    & ""' stroke-width='3'/><text x='641' y='311' class='s b' text-anchor='middle'>F-A</text><rect x='627' y='318' width='28' height='100' fill='rgb(18,24,40)'/><g transform='translate(627,418) scale(1,-1)'><rect width='28' height='""
+    & ""' stroke-width='3'/><text x='641' y='311' class='s b' text-anchor='middle'>F-A</text><rect x='627' y='318' width='28' height='100' fill='rgb(230,231,232)'/><g transform='translate(627,418) scale(1,-1)'><rect width='28' height='""
     & FORMAT ( _n_haA17, ""0"" )
-    & ""' fill='rgb(242,182,46)' fill-opacity='.85'/><rect x='7' width='14' height='""
+    & ""' fill='rgb(242,169,0)' fill-opacity='.85'/><rect x='7' width='14' height='""
     & FORMAT ( _n_hdA17, ""0"" )
-    & ""' fill='rgb(46,164,94)'/></g><line x1='623' x2='659' y1='343' y2='343' stroke='rgb(230,60,56)' stroke-dasharray='3 2'/><line x1='623' x2='659' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='625' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='651' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='641' y='462' class='m b t""
+    & ""' fill='rgb(46,133,64)'/></g><line x1='623' x2='659' y1='343' y2='343' stroke='rgb(204,0,0)' stroke-dasharray='3 2'/><line x1='623' x2='659' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='625' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='651' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='641' y='462' class='m b t""
     & _c_rA17
     & ""' text-anchor='middle'>""
     & _t_rA17
@@ -1901,11 +2473,11 @@ VAR _s5 =
     & _t_kA17
     & ""</text><rect x='677' y='296' width='48' height='140' rx='8' fill='rgb(26,40,110)' class='s""
     & _c_rB17
-    & ""' stroke-width='3'/><text x='701' y='311' class='s b' text-anchor='middle'>F-B</text><rect x='687' y='318' width='28' height='100' fill='rgb(18,24,40)'/><g transform='translate(687,418) scale(1,-1)'><rect width='28' height='""
+    & ""' stroke-width='3'/><text x='701' y='311' class='s b' text-anchor='middle'>F-B</text><rect x='687' y='318' width='28' height='100' fill='rgb(230,231,232)'/><g transform='translate(687,418) scale(1,-1)'><rect width='28' height='""
     & FORMAT ( _n_haB17, ""0"" )
-    & ""' fill='rgb(242,182,46)' fill-opacity='.85'/><rect x='7' width='14' height='""
+    & ""' fill='rgb(242,169,0)' fill-opacity='.85'/><rect x='7' width='14' height='""
     & FORMAT ( _n_hdB17, ""0"" )
-    & ""' fill='rgb(46,164,94)'/></g><line x1='683' x2='719' y1='343' y2='343' stroke='rgb(230,60,56)' stroke-dasharray='3 2'/><line x1='683' x2='719' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='685' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='711' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='701' y='462' class='m b t""
+    & ""' fill='rgb(46,133,64)'/></g><line x1='683' x2='719' y1='343' y2='343' stroke='rgb(204,0,0)' stroke-dasharray='3 2'/><line x1='683' x2='719' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='685' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='711' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='701' y='462' class='m b t""
     & _c_rB17
     & ""' text-anchor='middle'>""
     & _t_rB17
@@ -1922,11 +2494,11 @@ VAR _s6 =
     & _t_kB17
     & ""</text><rect x='737' y='296' width='48' height='140' rx='8' fill='rgb(26,40,110)' class='s""
     & _c_rC17
-    & ""' stroke-width='3'/><text x='761' y='311' class='s b' text-anchor='middle'>F-C</text><rect x='747' y='318' width='28' height='100' fill='rgb(18,24,40)'/><g transform='translate(747,418) scale(1,-1)'><rect width='28' height='""
+    & ""' stroke-width='3'/><text x='761' y='311' class='s b' text-anchor='middle'>F-C</text><rect x='747' y='318' width='28' height='100' fill='rgb(230,231,232)'/><g transform='translate(747,418) scale(1,-1)'><rect width='28' height='""
     & FORMAT ( _n_haC17, ""0"" )
-    & ""' fill='rgb(242,182,46)' fill-opacity='.85'/><rect x='7' width='14' height='""
+    & ""' fill='rgb(242,169,0)' fill-opacity='.85'/><rect x='7' width='14' height='""
     & FORMAT ( _n_hdC17, ""0"" )
-    & ""' fill='rgb(46,164,94)'/></g><line x1='743' x2='779' y1='343' y2='343' stroke='rgb(230,60,56)' stroke-dasharray='3 2'/><line x1='743' x2='779' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='745' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='771' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='761' y='462' class='m b t""
+    & ""' fill='rgb(46,133,64)'/></g><line x1='743' x2='779' y1='343' y2='343' stroke='rgb(204,0,0)' stroke-dasharray='3 2'/><line x1='743' x2='779' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='745' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='771' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='761' y='462' class='m b t""
     & _c_rC17
     & ""' text-anchor='middle'>""
     & _t_rC17
@@ -1944,11 +2516,11 @@ VAR _s6 =
     & _t_n18
     & "" retros</text><rect x='812' y='296' width='48' height='140' rx='8' fill='rgb(26,40,110)' class='s""
     & _c_rA18
-    & ""' stroke-width='3'/><text x='836' y='311' class='s b' text-anchor='middle'>F-A</text><rect x='822' y='318' width='28' height='100' fill='rgb(18,24,40)'/><g transform='translate(822,418) scale(1,-1)'><rect width='28' height='""
+    & ""' stroke-width='3'/><text x='836' y='311' class='s b' text-anchor='middle'>F-A</text><rect x='822' y='318' width='28' height='100' fill='rgb(230,231,232)'/><g transform='translate(822,418) scale(1,-1)'><rect width='28' height='""
     & FORMAT ( _n_haA18, ""0"" )
-    & ""' fill='rgb(242,182,46)' fill-opacity='.85'/><rect x='7' width='14' height='""
+    & ""' fill='rgb(242,169,0)' fill-opacity='.85'/><rect x='7' width='14' height='""
     & FORMAT ( _n_hdA18, ""0"" )
-    & ""' fill='rgb(46,164,94)'/></g><line x1='818' x2='854' y1='343' y2='343' stroke='rgb(230,60,56)' stroke-dasharray='3 2'/><line x1='818' x2='854' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='820' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='846' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='836' y='462' class='m b t""
+    & ""' fill='rgb(46,133,64)'/></g><line x1='818' x2='854' y1='343' y2='343' stroke='rgb(204,0,0)' stroke-dasharray='3 2'/><line x1='818' x2='854' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='820' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='846' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='836' y='462' class='m b t""
     & _c_rA18
     & ""' text-anchor='middle'>""
     & _t_rA18
@@ -1965,11 +2537,11 @@ VAR _s7 =
     & _t_kA18
     & ""</text><rect x='872' y='296' width='48' height='140' rx='8' fill='rgb(26,40,110)' class='s""
     & _c_rB18
-    & ""' stroke-width='3'/><text x='896' y='311' class='s b' text-anchor='middle'>F-B</text><rect x='882' y='318' width='28' height='100' fill='rgb(18,24,40)'/><g transform='translate(882,418) scale(1,-1)'><rect width='28' height='""
+    & ""' stroke-width='3'/><text x='896' y='311' class='s b' text-anchor='middle'>F-B</text><rect x='882' y='318' width='28' height='100' fill='rgb(230,231,232)'/><g transform='translate(882,418) scale(1,-1)'><rect width='28' height='""
     & FORMAT ( _n_haB18, ""0"" )
-    & ""' fill='rgb(242,182,46)' fill-opacity='.85'/><rect x='7' width='14' height='""
+    & ""' fill='rgb(242,169,0)' fill-opacity='.85'/><rect x='7' width='14' height='""
     & FORMAT ( _n_hdB18, ""0"" )
-    & ""' fill='rgb(46,164,94)'/></g><line x1='878' x2='914' y1='343' y2='343' stroke='rgb(230,60,56)' stroke-dasharray='3 2'/><line x1='878' x2='914' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='880' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='906' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='896' y='462' class='m b t""
+    & ""' fill='rgb(46,133,64)'/></g><line x1='878' x2='914' y1='343' y2='343' stroke='rgb(204,0,0)' stroke-dasharray='3 2'/><line x1='878' x2='914' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='880' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='906' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='896' y='462' class='m b t""
     & _c_rB18
     & ""' text-anchor='middle'>""
     & _t_rB18
@@ -1985,11 +2557,11 @@ VAR _s7 =
     & _t_kB18
     & ""</text><rect x='932' y='296' width='48' height='140' rx='8' fill='rgb(26,40,110)' class='s""
     & _c_rC18
-    & ""' stroke-width='3'/><text x='956' y='311' class='s b' text-anchor='middle'>F-C</text><rect x='942' y='318' width='28' height='100' fill='rgb(18,24,40)'/><g transform='translate(942,418) scale(1,-1)'><rect width='28' height='""
+    & ""' stroke-width='3'/><text x='956' y='311' class='s b' text-anchor='middle'>F-C</text><rect x='942' y='318' width='28' height='100' fill='rgb(230,231,232)'/><g transform='translate(942,418) scale(1,-1)'><rect width='28' height='""
     & FORMAT ( _n_haC18, ""0"" )
-    & ""' fill='rgb(242,182,46)' fill-opacity='.85'/><rect x='7' width='14' height='""
+    & ""' fill='rgb(242,169,0)' fill-opacity='.85'/><rect x='7' width='14' height='""
     & FORMAT ( _n_hdC18, ""0"" )
-    & ""' fill='rgb(46,164,94)'/></g><line x1='938' x2='974' y1='343' y2='343' stroke='rgb(230,60,56)' stroke-dasharray='3 2'/><line x1='938' x2='974' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='940' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='966' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='956' y='462' class='m b t""
+    & ""' fill='rgb(46,133,64)'/></g><line x1='938' x2='974' y1='343' y2='343' stroke='rgb(204,0,0)' stroke-dasharray='3 2'/><line x1='938' x2='974' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='940' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='966' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='956' y='462' class='m b t""
     & _c_rC18
     & ""' text-anchor='middle'>""
     & _t_rC18
@@ -2008,11 +2580,11 @@ VAR _s8 =
     & _t_n19
     & "" retros</text><rect x='1007' y='296' width='48' height='140' rx='8' fill='rgb(26,40,110)' class='s""
     & _c_rA19
-    & ""' stroke-width='3'/><text x='1031' y='311' class='s b' text-anchor='middle'>F-A</text><rect x='1017' y='318' width='28' height='100' fill='rgb(18,24,40)'/><g transform='translate(1017,418) scale(1,-1)'><rect width='28' height='""
+    & ""' stroke-width='3'/><text x='1031' y='311' class='s b' text-anchor='middle'>F-A</text><rect x='1017' y='318' width='28' height='100' fill='rgb(230,231,232)'/><g transform='translate(1017,418) scale(1,-1)'><rect width='28' height='""
     & FORMAT ( _n_haA19, ""0"" )
-    & ""' fill='rgb(242,182,46)' fill-opacity='.85'/><rect x='7' width='14' height='""
+    & ""' fill='rgb(242,169,0)' fill-opacity='.85'/><rect x='7' width='14' height='""
     & FORMAT ( _n_hdA19, ""0"" )
-    & ""' fill='rgb(46,164,94)'/></g><line x1='1013' x2='1049' y1='343' y2='343' stroke='rgb(230,60,56)' stroke-dasharray='3 2'/><line x1='1013' x2='1049' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='1015' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='1041' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='1031' y='462' class='m b t""
+    & ""' fill='rgb(46,133,64)'/></g><line x1='1013' x2='1049' y1='343' y2='343' stroke='rgb(204,0,0)' stroke-dasharray='3 2'/><line x1='1013' x2='1049' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='1015' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='1041' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='1031' y='462' class='m b t""
     & _c_rA19
     & ""' text-anchor='middle'>""
     & _t_rA19
@@ -2028,11 +2600,11 @@ VAR _s8 =
     & _t_kA19
     & ""</text><rect x='1067' y='296' width='48' height='140' rx='8' fill='rgb(26,40,110)' class='s""
     & _c_rB19
-    & ""' stroke-width='3'/><text x='1091' y='311' class='s b' text-anchor='middle'>F-B</text><rect x='1077' y='318' width='28' height='100' fill='rgb(18,24,40)'/><g transform='translate(1077,418) scale(1,-1)'><rect width='28' height='""
+    & ""' stroke-width='3'/><text x='1091' y='311' class='s b' text-anchor='middle'>F-B</text><rect x='1077' y='318' width='28' height='100' fill='rgb(230,231,232)'/><g transform='translate(1077,418) scale(1,-1)'><rect width='28' height='""
     & FORMAT ( _n_haB19, ""0"" )
-    & ""' fill='rgb(242,182,46)' fill-opacity='.85'/><rect x='7' width='14' height='""
+    & ""' fill='rgb(242,169,0)' fill-opacity='.85'/><rect x='7' width='14' height='""
     & FORMAT ( _n_hdB19, ""0"" )
-    & ""' fill='rgb(46,164,94)'/></g><line x1='1073' x2='1109' y1='343' y2='343' stroke='rgb(230,60,56)' stroke-dasharray='3 2'/><line x1='1073' x2='1109' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='1075' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='1101' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='1091' y='462' class='m b t""
+    & ""' fill='rgb(46,133,64)'/></g><line x1='1073' x2='1109' y1='343' y2='343' stroke='rgb(204,0,0)' stroke-dasharray='3 2'/><line x1='1073' x2='1109' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='1075' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='1101' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='1091' y='462' class='m b t""
     & _c_rB19
     & ""' text-anchor='middle'>""
     & _t_rB19
@@ -2049,11 +2621,11 @@ VAR _s9 =
     & _t_kB19
     & ""</text><rect x='1127' y='296' width='48' height='140' rx='8' fill='rgb(26,40,110)' class='s""
     & _c_rC19
-    & ""' stroke-width='3'/><text x='1151' y='311' class='s b' text-anchor='middle'>F-C</text><rect x='1137' y='318' width='28' height='100' fill='rgb(18,24,40)'/><g transform='translate(1137,418) scale(1,-1)'><rect width='28' height='""
+    & ""' stroke-width='3'/><text x='1151' y='311' class='s b' text-anchor='middle'>F-C</text><rect x='1137' y='318' width='28' height='100' fill='rgb(230,231,232)'/><g transform='translate(1137,418) scale(1,-1)'><rect width='28' height='""
     & FORMAT ( _n_haC19, ""0"" )
-    & ""' fill='rgb(242,182,46)' fill-opacity='.85'/><rect x='7' width='14' height='""
+    & ""' fill='rgb(242,169,0)' fill-opacity='.85'/><rect x='7' width='14' height='""
     & FORMAT ( _n_hdC19, ""0"" )
-    & ""' fill='rgb(46,164,94)'/></g><line x1='1133' x2='1169' y1='343' y2='343' stroke='rgb(230,60,56)' stroke-dasharray='3 2'/><line x1='1133' x2='1169' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='1135' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='1161' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='1151' y='462' class='m b t""
+    & ""' fill='rgb(46,133,64)'/></g><line x1='1133' x2='1169' y1='343' y2='343' stroke='rgb(204,0,0)' stroke-dasharray='3 2'/><line x1='1133' x2='1169' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='1135' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='1161' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='1151' y='462' class='m b t""
     & _c_rC19
     & ""' text-anchor='middle'>""
     & _t_rC19
@@ -2071,11 +2643,11 @@ VAR _s9 =
     & _t_n20
     & "" retros</text><rect x='1202' y='296' width='48' height='140' rx='8' fill='rgb(26,40,110)' class='s""
     & _c_rA20
-    & ""' stroke-width='3'/><text x='1226' y='311' class='s b' text-anchor='middle'>F-A</text><rect x='1212' y='318' width='28' height='100' fill='rgb(18,24,40)'/><g transform='translate(1212,418) scale(1,-1)'><rect width='28' height='""
+    & ""' stroke-width='3'/><text x='1226' y='311' class='s b' text-anchor='middle'>F-A</text><rect x='1212' y='318' width='28' height='100' fill='rgb(230,231,232)'/><g transform='translate(1212,418) scale(1,-1)'><rect width='28' height='""
     & FORMAT ( _n_haA20, ""0"" )
-    & ""' fill='rgb(242,182,46)' fill-opacity='.85'/><rect x='7' width='14' height='""
+    & ""' fill='rgb(242,169,0)' fill-opacity='.85'/><rect x='7' width='14' height='""
     & FORMAT ( _n_hdA20, ""0"" )
-    & ""' fill='rgb(46,164,94)'/></g><line x1='1208' x2='1244' y1='343' y2='343' stroke='rgb(230,60,56)' stroke-dasharray='3 2'/><line x1='1208' x2='1244' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='1210' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='1236' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='1226' y='462' class='m b t""
+    & ""' fill='rgb(46,133,64)'/></g><line x1='1208' x2='1244' y1='343' y2='343' stroke='rgb(204,0,0)' stroke-dasharray='3 2'/><line x1='1208' x2='1244' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='1210' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='1236' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='1226' y='462' class='m b t""
     & _c_rA20
     & ""' text-anchor='middle'>""
     & _t_rA20
@@ -2092,11 +2664,11 @@ VAR _s10 =
     & _t_kA20
     & ""</text><rect x='1262' y='296' width='48' height='140' rx='8' fill='rgb(26,40,110)' class='s""
     & _c_rB20
-    & ""' stroke-width='3'/><text x='1286' y='311' class='s b' text-anchor='middle'>F-B</text><rect x='1272' y='318' width='28' height='100' fill='rgb(18,24,40)'/><g transform='translate(1272,418) scale(1,-1)'><rect width='28' height='""
+    & ""' stroke-width='3'/><text x='1286' y='311' class='s b' text-anchor='middle'>F-B</text><rect x='1272' y='318' width='28' height='100' fill='rgb(230,231,232)'/><g transform='translate(1272,418) scale(1,-1)'><rect width='28' height='""
     & FORMAT ( _n_haB20, ""0"" )
-    & ""' fill='rgb(242,182,46)' fill-opacity='.85'/><rect x='7' width='14' height='""
+    & ""' fill='rgb(242,169,0)' fill-opacity='.85'/><rect x='7' width='14' height='""
     & FORMAT ( _n_hdB20, ""0"" )
-    & ""' fill='rgb(46,164,94)'/></g><line x1='1268' x2='1304' y1='343' y2='343' stroke='rgb(230,60,56)' stroke-dasharray='3 2'/><line x1='1268' x2='1304' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='1270' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='1296' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='1286' y='462' class='m b t""
+    & ""' fill='rgb(46,133,64)'/></g><line x1='1268' x2='1304' y1='343' y2='343' stroke='rgb(204,0,0)' stroke-dasharray='3 2'/><line x1='1268' x2='1304' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='1270' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='1296' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='1286' y='462' class='m b t""
     & _c_rB20
     & ""' text-anchor='middle'>""
     & _t_rB20
@@ -2112,11 +2684,11 @@ VAR _s10 =
     & _t_kB20
     & ""</text><rect x='1322' y='296' width='48' height='140' rx='8' fill='rgb(26,40,110)' class='s""
     & _c_rC20
-    & ""' stroke-width='3'/><text x='1346' y='311' class='s b' text-anchor='middle'>F-C</text><rect x='1332' y='318' width='28' height='100' fill='rgb(18,24,40)'/><g transform='translate(1332,418) scale(1,-1)'><rect width='28' height='""
+    & ""' stroke-width='3'/><text x='1346' y='311' class='s b' text-anchor='middle'>F-C</text><rect x='1332' y='318' width='28' height='100' fill='rgb(230,231,232)'/><g transform='translate(1332,418) scale(1,-1)'><rect width='28' height='""
     & FORMAT ( _n_haC20, ""0"" )
-    & ""' fill='rgb(242,182,46)' fill-opacity='.85'/><rect x='7' width='14' height='""
+    & ""' fill='rgb(242,169,0)' fill-opacity='.85'/><rect x='7' width='14' height='""
     & FORMAT ( _n_hdC20, ""0"" )
-    & ""' fill='rgb(46,164,94)'/></g><line x1='1328' x2='1364' y1='343' y2='343' stroke='rgb(230,60,56)' stroke-dasharray='3 2'/><line x1='1328' x2='1364' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='1330' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='1356' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='1346' y='462' class='m b t""
+    & ""' fill='rgb(46,133,64)'/></g><line x1='1328' x2='1364' y1='343' y2='343' stroke='rgb(204,0,0)' stroke-dasharray='3 2'/><line x1='1328' x2='1364' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='1330' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='1356' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='1346' y='462' class='m b t""
     & _c_rC20
     & ""' text-anchor='middle'>""
     & _t_rC20
@@ -2135,11 +2707,11 @@ VAR _s11 =
     & _t_n21
     & "" retros</text><rect x='1397' y='296' width='48' height='140' rx='8' fill='rgb(26,40,110)' class='s""
     & _c_rA21
-    & ""' stroke-width='3'/><text x='1421' y='311' class='s b' text-anchor='middle'>F-A</text><rect x='1407' y='318' width='28' height='100' fill='rgb(18,24,40)'/><g transform='translate(1407,418) scale(1,-1)'><rect width='28' height='""
+    & ""' stroke-width='3'/><text x='1421' y='311' class='s b' text-anchor='middle'>F-A</text><rect x='1407' y='318' width='28' height='100' fill='rgb(230,231,232)'/><g transform='translate(1407,418) scale(1,-1)'><rect width='28' height='""
     & FORMAT ( _n_haA21, ""0"" )
-    & ""' fill='rgb(242,182,46)' fill-opacity='.85'/><rect x='7' width='14' height='""
+    & ""' fill='rgb(242,169,0)' fill-opacity='.85'/><rect x='7' width='14' height='""
     & FORMAT ( _n_hdA21, ""0"" )
-    & ""' fill='rgb(46,164,94)'/></g><line x1='1403' x2='1439' y1='343' y2='343' stroke='rgb(230,60,56)' stroke-dasharray='3 2'/><line x1='1403' x2='1439' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='1405' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='1431' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='1421' y='462' class='m b t""
+    & ""' fill='rgb(46,133,64)'/></g><line x1='1403' x2='1439' y1='343' y2='343' stroke='rgb(204,0,0)' stroke-dasharray='3 2'/><line x1='1403' x2='1439' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='1405' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='1431' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='1421' y='462' class='m b t""
     & _c_rA21
     & ""' text-anchor='middle'>""
     & _t_rA21
@@ -2155,11 +2727,11 @@ VAR _s11 =
     & _t_kA21
     & ""</text><rect x='1457' y='296' width='48' height='140' rx='8' fill='rgb(26,40,110)' class='s""
     & _c_rB21
-    & ""' stroke-width='3'/><text x='1481' y='311' class='s b' text-anchor='middle'>F-B</text><rect x='1467' y='318' width='28' height='100' fill='rgb(18,24,40)'/><g transform='translate(1467,418) scale(1,-1)'><rect width='28' height='""
+    & ""' stroke-width='3'/><text x='1481' y='311' class='s b' text-anchor='middle'>F-B</text><rect x='1467' y='318' width='28' height='100' fill='rgb(230,231,232)'/><g transform='translate(1467,418) scale(1,-1)'><rect width='28' height='""
     & FORMAT ( _n_haB21, ""0"" )
-    & ""' fill='rgb(242,182,46)' fill-opacity='.85'/><rect x='7' width='14' height='""
+    & ""' fill='rgb(242,169,0)' fill-opacity='.85'/><rect x='7' width='14' height='""
     & FORMAT ( _n_hdB21, ""0"" )
-    & ""' fill='rgb(46,164,94)'/></g><line x1='1463' x2='1499' y1='343' y2='343' stroke='rgb(230,60,56)' stroke-dasharray='3 2'/><line x1='1463' x2='1499' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='1465' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='1491' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='1481' y='462' class='m b t""
+    & ""' fill='rgb(46,133,64)'/></g><line x1='1463' x2='1499' y1='343' y2='343' stroke='rgb(204,0,0)' stroke-dasharray='3 2'/><line x1='1463' x2='1499' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='1465' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='1491' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='1481' y='462' class='m b t""
     & _c_rB21
     & ""' text-anchor='middle'>""
     & _t_rB21
@@ -2176,11 +2748,11 @@ VAR _s12 =
     & _t_kB21
     & ""</text><rect x='1517' y='296' width='48' height='140' rx='8' fill='rgb(26,40,110)' class='s""
     & _c_rC21
-    & ""' stroke-width='3'/><text x='1541' y='311' class='s b' text-anchor='middle'>F-C</text><rect x='1527' y='318' width='28' height='100' fill='rgb(18,24,40)'/><g transform='translate(1527,418) scale(1,-1)'><rect width='28' height='""
+    & ""' stroke-width='3'/><text x='1541' y='311' class='s b' text-anchor='middle'>F-C</text><rect x='1527' y='318' width='28' height='100' fill='rgb(230,231,232)'/><g transform='translate(1527,418) scale(1,-1)'><rect width='28' height='""
     & FORMAT ( _n_haC21, ""0"" )
-    & ""' fill='rgb(242,182,46)' fill-opacity='.85'/><rect x='7' width='14' height='""
+    & ""' fill='rgb(242,169,0)' fill-opacity='.85'/><rect x='7' width='14' height='""
     & FORMAT ( _n_hdC21, ""0"" )
-    & ""' fill='rgb(46,164,94)'/></g><line x1='1523' x2='1559' y1='343' y2='343' stroke='rgb(230,60,56)' stroke-dasharray='3 2'/><line x1='1523' x2='1559' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='1525' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='1551' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='1541' y='462' class='m b t""
+    & ""' fill='rgb(46,133,64)'/></g><line x1='1523' x2='1559' y1='343' y2='343' stroke='rgb(204,0,0)' stroke-dasharray='3 2'/><line x1='1523' x2='1559' y1='403' y2='403' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/><rect x='1525' y='436' width='6' height='10' fill='rgb(26,40,110)'/><rect x='1551' y='436' width='6' height='10' fill='rgb(26,40,110)'/><text x='1541' y='462' class='m b t""
     & _c_rC21
     & ""' text-anchor='middle'>""
     & _t_rC21
@@ -2194,7 +2766,7 @@ VAR _s12 =
     & _t_tC21
     & ""</tspan></text><text x='1541' y='508' class='s d' text-anchor='middle' style='font-size:10px'>n = ""
     & _t_kC21
-    & ""</text><text x='20' y='646' class='s d'>Medidor: escala 0–20 psi · línea roja = setpoint · línea gris = lecho limpio · texto = recuperación de ΔP, ΔP antes→después (psi), NTU de salida y número de retrolavados</text><rect x='20' y='664' width='560' height='200' rx='6' class='pn'/><text x='34' y='686' class='h'>CARRERA ENTRE RETROLAVADOS POR TREN (h)</text><line x1='34' x2='566' y1='840' y2='840' stroke='rgb(52,62,76)'/><g transform='translate(53,840) scale(1,-1)'><rect width='39' height='""
+    & ""</text><text x='20' y='646' class='s d'>Medidor: escala 0–20 psi · línea roja = setpoint · línea gris = lecho limpio · texto = recuperación de ΔP, ΔP antes→después (psi), NTU de salida y número de retrolavados</text><rect x='20' y='664' width='560' height='200' rx='6' class='pn'/><text x='34' y='686' class='h'>CARRERA ENTRE RETROLAVADOS POR TREN (h)</text><line x1='34' x2='566' y1='840' y2='840' stroke='rgb(209,211,212)'/><g transform='translate(53,840) scale(1,-1)'><rect width='39' height='""
     & FORMAT ( _n_nc14, ""0"" )
     & ""' rx='2' fill='rgb(70,130,190)'/></g><text x='72.5' y='855' class='s d' text-anchor='middle' style='font-size:10px'>T14</text><text x='72' y='835' class='s b' text-anchor='middle' transform='translate(0,-""
     & FORMAT ( _n_nc14, ""0"" )
@@ -2243,7 +2815,7 @@ VAR _s13 =
     & FORMAT ( _n_nc21, ""0"" )
     & "")'>""
     & _t_c21
-    & ""</text><rect x='596' y='664' width='560' height='200' rx='6' class='pn'/><text x='610' y='686' class='h'>QUÍMICA DE REMOJO POR RETROLAVADO (gal)</text><line x1='610' x2='1142' y1='840' y2='840' stroke='rgb(52,62,76)'/><g transform='translate(629,840) scale(1,-1)'><rect width='39' height='""
+    & ""</text><rect x='596' y='664' width='560' height='200' rx='6' class='pn'/><text x='610' y='686' class='h'>QUÍMICA DE REMOJO POR RETROLAVADO (gal)</text><line x1='610' x2='1142' y1='840' y2='840' stroke='rgb(209,211,212)'/><g transform='translate(629,840) scale(1,-1)'><rect width='39' height='""
     & FORMAT ( _n_nq14, ""0"" )
 VAR _s14 =
     ""' rx='2' fill='rgb(70,130,190)'/></g><text x='648.5' y='855' class='s d' text-anchor='middle' style='font-size:10px'>T14</text><text x='648' y='835' class='s b' text-anchor='middle' transform='translate(0,-""
@@ -2649,533 +3221,533 @@ VAR _t_bCO = IF ( ISBLANK ( _bCO ), ""—"", FORMAT ( _bCO, ""#,0"" ) )
 VAR _t_bFL = IF ( ISBLANK ( _bFL ), ""—"", FORMAT ( _bFL, ""#,0"" ) )
 VAR _t_bCL = IF ( ISBLANK ( _bCL ), ""—"", FORMAT ( _bCL, ""#,0"" ) )
 VAR _s0 =
-    ""<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' width='1600' height='900'><style>text{font-family:Segoe UI,Arial,sans-serif;fill:rgb(222,228,236)}.d{fill:rgb(138,150,166)}.s{font-size:11px}.m{font-size:13px}.b{font-weight:600}.l{font-size:16px;font-weight:600}.xl{font-size:24px;font-weight:700}.h{font-size:12px;font-weight:600;letter-spacing:1.5px;fill:rgb(138,150,166)}.eq{fill:rgb(36,44,56);stroke:rgb(120,134,152);stroke-width:1.5}.pn{fill:rgb(28,34,43);stroke:rgb(52,62,76);stroke-width:1}.po{stroke:rgb(170,105,40);stroke-width:6;fill:none}.pw{stroke:rgb(40,122,192);stroke-width:6;fill:none}.pr{stroke:rgb(222,52,52);stroke-width:6;fill:none}.pm{stroke:rgb(150,32,66);stroke-width:6;fill:none}.pk{stroke:rgb(10,10,12);stroke-width:5;fill:none}.pu{stroke:rgb(150,160,172);stroke-width:9;fill:none}.pg{stroke:rgb(150,165,180);stroke-width:6;fill:none}.pq{stroke:rgb(120,134,152);stroke-width:1.5;fill:none;stroke-dasharray:3 3}.fl{stroke:rgb(255,255,255);stroke-opacity:.45;stroke-width:2;fill:none;stroke-dasharray:5 11;animation:f 1.1s linear infinite}@keyframes f{to{stroke-dashoffset:-16}}@keyframes k{50%{opacity:.2}}.fok{fill:rgb(46,164,94)}.fwarn{fill:rgb(242,182,46)}.falm{fill:rgb(230,60,56);animation:k 1s steps(1) infinite}.fnd{fill:rgb(96,106,120)}.sok{stroke:rgb(46,164,94)}.swarn{stroke:rgb(242,182,46)}.salm{stroke:rgb(230,60,56);animation:k 1s steps(1) infinite}.snd{stroke:rgb(96,106,120)}.tok{fill:rgb(98,206,140)}.twarn{fill:rgb(250,200,80)}.talm{fill:rgb(255,110,100)}.tnd{fill:rgb(138,150,166)}</style><defs><linearGradient id='go' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(150,96,42)'/><stop offset='.62' stop-color='rgb(96,60,28)'/><stop offset='.63' stop-color='rgb(36,92,150)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gt' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(36,44,56)'/><stop offset='.22' stop-color='rgb(36,44,56)'/><stop offset='.23' stop-color='rgb(140,90,38)'/><stop offset='.84' stop-color='rgb(92,58,26)'/><stop offset='.85' stop-color='rgb(30,84,140)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gw' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(36,44,56)'/><stop offset='.2' stop-color='rgb(36,44,56)'/><stop offset='.21' stop-color='rgb(120,100,60)'/><stop offset='.3' stop-color='rgb(120,100,60)'/><stop offset='.31' stop-color='rgb(40,110,170)'/><stop offset='1' stop-color='rgb(22,66,118)'/></linearGradient><linearGradient id='gp' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(50,140,200)'/><stop offset='1' stop-color='rgb(24,74,126)'/></linearGradient></defs><rect width='1600' height='900' fill='rgb(20,25,32)'/><rect x='0' y='0' width='1600' height='88' fill='rgb(26,31,40)'/><rect x='0' y='86' width='1600' height='2' fill='rgb(164,38,44)'/><text x='24' y='36' class='l' style='font-size:20px;letter-spacing:.5px'>INVENTARIO DE QUÍMICA EN PISO</text><text x='24' y='62' class='m d'>Un tote por punto de inyección · nivel = días de stock (0–15 d)</text><rect x='24' y='106' width='10' height='10' fill='rgb(70,170,90)'/><text x='40' y='116' class='h'>ROMPEDOR DIRECTO EXP-EB-10079</text><rect x='40' y='130' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    ""<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' width='1600' height='900'><style>text{font-family:Segoe UI,Arial,sans-serif;fill:rgb(35,31,32)}.d{fill:rgb(109,110,113)}.s{font-size:11px}.m{font-size:13px}.b{font-weight:600}.l{font-size:16px;font-weight:600}.xl{font-size:24px;font-weight:700}.h{font-size:12px;font-weight:600;letter-spacing:1.5px;fill:rgb(109,110,113)}.eq{fill:rgb(236,237,238);stroke:rgb(88,89,91);stroke-width:1.5}.pn{fill:rgb(255,255,255);stroke:rgb(209,211,212);stroke-width:1}.po{stroke:rgb(170,105,40);stroke-width:6;fill:none}.pw{stroke:rgb(40,122,192);stroke-width:6;fill:none}.pr{stroke:rgb(222,52,52);stroke-width:6;fill:none}.pm{stroke:rgb(150,32,66);stroke-width:6;fill:none}.pk{stroke:rgb(10,10,12);stroke-width:5;fill:none}.pu{stroke:rgb(167,169,172);stroke-width:9;fill:none}.pg{stroke:rgb(140,150,160);stroke-width:6;fill:none}.pq{stroke:rgb(88,89,91);stroke-width:1.5;fill:none;stroke-dasharray:3 3}.fl{stroke:rgb(255,255,255);stroke-opacity:.8;stroke-width:2;fill:none;stroke-dasharray:5 11;animation:f 1.1s linear infinite}@keyframes f{to{stroke-dashoffset:-16}}@keyframes k{50%{opacity:.2}}.fok{fill:rgb(46,133,64)}.fwarn{fill:rgb(242,169,0)}.falm{fill:rgb(204,0,0);animation:k 1s steps(1) infinite}.fnd{fill:rgb(167,169,172)}.sok{stroke:rgb(46,133,64)}.swarn{stroke:rgb(242,169,0)}.salm{stroke:rgb(204,0,0);animation:k 1s steps(1) infinite}.snd{stroke:rgb(167,169,172)}.tok{fill:rgb(30,120,60)}.twarn{fill:rgb(176,120,0)}.talm{fill:rgb(204,0,0)}.tnd{fill:rgb(109,110,113)}</style><defs><linearGradient id='go' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(150,96,42)'/><stop offset='.62' stop-color='rgb(96,60,28)'/><stop offset='.63' stop-color='rgb(36,92,150)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gt' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.22' stop-color='rgb(236,237,238)'/><stop offset='.23' stop-color='rgb(140,90,38)'/><stop offset='.84' stop-color='rgb(92,58,26)'/><stop offset='.85' stop-color='rgb(30,84,140)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gw' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.2' stop-color='rgb(236,237,238)'/><stop offset='.21' stop-color='rgb(120,100,60)'/><stop offset='.3' stop-color='rgb(120,100,60)'/><stop offset='.31' stop-color='rgb(40,110,170)'/><stop offset='1' stop-color='rgb(22,66,118)'/></linearGradient><linearGradient id='gp' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(50,140,200)'/><stop offset='1' stop-color='rgb(24,74,126)'/></linearGradient></defs><rect width='1600' height='900' fill='rgb(246,246,246)'/><rect x='0' y='0' width='1600' height='88' fill='rgb(255,255,255)'/><rect x='0' y='86' width='1600' height='2' fill='rgb(204,0,0)'/><text x='24' y='36' class='l' style='font-size:20px;letter-spacing:.5px'>INVENTARIO DE QUÍMICA EN PISO</text><text x='24' y='62' class='m d'>Un tote por punto de inyección · nivel = días de stock (0–15 d)</text><rect x='24' y='106' width='10' height='10' fill='rgb(70,170,90)'/><text x='40' y='116' class='h'>ROMPEDOR DIRECTO EXP-EB-10079</text><rect x='40' y='130' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sENTRADAFWKO1RD
     & ""' stroke-width='2.5'/><g transform='translate(44,183) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsENTRADAFWKO1RD, ""0"" )
-    & ""' fill='rgb(70,170,90)' fill-opacity='.85'/></g><line x1='55' y1='130' x2='55' y2='186' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='70' y1='130' x2='70' y2='186' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='85' y1='130' x2='85' y2='186' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='40' y1='149' x2='100' y2='149' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='40' y1='168' x2='100' y2='168' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='62' y='124' width='16' height='6' fill='rgb(150,160,172)'/><rect x='42' y='186' width='8' height='5' fill='rgb(120,134,152)'/><rect x='90' y='186' width='8' height='5' fill='rgb(120,134,152)'/><text x='70' y='206' class='s b' text-anchor='middle' style='font-size:10px'>FWKO 1</text><text x='70' y='222' class='m b t""
+    & ""' fill='rgb(70,170,90)' fill-opacity='.85'/></g><line x1='55' y1='130' x2='55' y2='186' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='70' y1='130' x2='70' y2='186' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='85' y1='130' x2='85' y2='186' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='40' y1='149' x2='100' y2='149' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='40' y1='168' x2='100' y2='168' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='62' y='124' width='16' height='6' fill='rgb(167,169,172)'/><rect x='42' y='186' width='8' height='5' fill='rgb(88,89,91)'/><rect x='90' y='186' width='8' height='5' fill='rgb(88,89,91)'/><text x='70' y='206' class='s b' text-anchor='middle' style='font-size:10px'>FWKO 1</text><text x='70' y='222' class='m b t""
     & _c_sENTRADAFWKO1RD
     & ""' text-anchor='middle'>""
     & _t_sENTRADAFWKO1RD
     & ""<tspan class='d'> d</tspan></text><text x='70' y='236' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsENTRADAFWKO1RD
-    & "" gal</text><rect x='144' y='130' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='144' y='130' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sENTRADAFWKO2RD
     & ""' stroke-width='2.5'/><g transform='translate(148,183) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsENTRADAFWKO2RD, ""0"" )
-    & ""' fill='rgb(70,170,90)' fill-opacity='.85'/></g><line x1='159' y1='130' x2='159' y2='186' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='174' y1='130' x2='174' y2='186' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='189' y1='130' x2='189' y2='186' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='144' y1='149' x2='204' y2='149' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='144' y1='168' x2='204' y2='168' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='166' y='124' width='16' height='6' fill='rgb(150,160,172)'/><rect x='146' y='186' width='8' height='5' fill='rgb(120,134,152)'/><rect x='194' y='186' width='8' height='5' fill='rgb(120,134,152)'/><text x='174' y='206' class='s b' text-anchor='middle' style='font-size:10px'>FWKO 2</text><text x='174' y='222' class='m b t""
+    & ""' fill='rgb(70,170,90)' fill-opacity='.85'/></g><line x1='159' y1='130' x2='159' y2='186' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='174' y1='130' x2='174' y2='186' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='189' y1='130' x2='189' y2='186' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='144' y1='149' x2='204' y2='149' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='144' y1='168' x2='204' y2='168' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='166' y='124' width='16' height='6' fill='rgb(167,169,172)'/><rect x='146' y='186' width='8' height='5' fill='rgb(88,89,91)'/><rect x='194' y='186' width='8' height='5' fill='rgb(88,89,91)'/><text x='174' y='206' class='s b' text-anchor='middle' style='font-size:10px'>FWKO 2</text><text x='174' y='222' class='m b t""
     & _c_sENTRADAFWKO2RD
     & ""' text-anchor='middle'>""
     & _t_sENTRADAFWKO2RD
     & ""<tspan class='d'> d</tspan></text><text x='174' y='236' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsENTRADAFWKO2RD
-    & "" gal</text><rect x='248' y='130' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='248' y='130' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sENTRADAFWKO3RD
     & ""' stroke-width='2.5'/><g transform='translate(252,183) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsENTRADAFWKO3RD, ""0"" )
-    & ""' fill='rgb(70,170,90)' fill-opacity='.85'/></g><line x1='263' y1='130' x2='263' y2='186' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='278' y1='130' x2='278' y2='186' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='293' y1='130' x2='293' y2='186' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='248' y1='149' x2='308' y2='149' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='248' y1='168' x2='308' y2='168' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='270' y='124' width='16' height='6' fill='rgb(150,160,172)'/><rect x='250' y='186' width='8' height='5' fill='rgb(120,134,152)'/><rect x='298' y='186' width='8' height='5' fill='rgb(120,134,152)'/><text x='278' y='206' class='s b' text-anchor='middle' style='font-size:10px'>FWKO 3</text><text x='278' y='222' class='m b t""
+    & ""' fill='rgb(70,170,90)' fill-opacity='.85'/></g><line x1='263' y1='130' x2='263' y2='186' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='278' y1='130' x2='278' y2='186' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='293' y1='130' x2='293' y2='186' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='248' y1='149' x2='308' y2='149' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='248' y1='168' x2='308' y2='168' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='270' y='124' width='16' height='6' fill='rgb(167,169,172)'/><rect x='250' y='186' width='8' height='5' fill='rgb(88,89,91)'/><rect x='298' y='186' width='8' height='5' fill='rgb(88,89,91)'/><text x='278' y='206' class='s b' text-anchor='middle' style='font-size:10px'>FWKO 3</text><text x='278' y='222' class='m b t""
     & _c_sENTRADAFWKO3RD
     & ""' text-anchor='middle'>""
     & _t_sENTRADAFWKO3RD
     & ""<tspan class='d'> d</tspan></text><text x='278' y='236' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsENTRADAFWKO3RD
-    & "" gal</text><rect x='352' y='130' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='352' y='130' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sENTRADAFWKO4RD
     & ""' stroke-width='2.5'/><g transform='translate(356,183) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsENTRADAFWKO4RD, ""0"" )
-    & ""' fill='rgb(70,170,90)' fill-opacity='.85'/></g><line x1='367' y1='130' x2='367' y2='186' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='382' y1='130' x2='382' y2='186' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='397' y1='130' x2='397' y2='186' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='352' y1='149' x2='412' y2='149' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='352' y1='168' x2='412' y2='168' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='374' y='124' width='16' height='6' fill='rgb(150,160,172)'/><rect x='354' y='186' width='8' height='5' fill='rgb(120,134,152)'/><rect x='402' y='186' width='8' height='5' fill='rgb(120,134,152)'/><text x='382' y='206' class='s b' text-anchor='middle' style='font-size:10px'>FWKO 4</text><text x='382' y='222' class='m b t""
+    & ""' fill='rgb(70,170,90)' fill-opacity='.85'/></g><line x1='367' y1='130' x2='367' y2='186' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='382' y1='130' x2='382' y2='186' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='397' y1='130' x2='397' y2='186' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='352' y1='149' x2='412' y2='149' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='352' y1='168' x2='412' y2='168' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='374' y='124' width='16' height='6' fill='rgb(167,169,172)'/><rect x='354' y='186' width='8' height='5' fill='rgb(88,89,91)'/><rect x='402' y='186' width='8' height='5' fill='rgb(88,89,91)'/><text x='382' y='206' class='s b' text-anchor='middle' style='font-size:10px'>FWKO 4</text><text x='382' y='222' class='m b t""
     & _c_sENTRADAFWKO4RD
     & ""' text-anchor='middle'>""
     & _t_sENTRADAFWKO4RD
     & ""<tspan class='d'> d</tspan></text><text x='382' y='236' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsENTRADAFWKO4RD
 VAR _s1 =
-    "" gal</text><rect x='456' y='130' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    "" gal</text><rect x='456' y='130' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sENTRADAFWKO5RD
     & ""' stroke-width='2.5'/><g transform='translate(460,183) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsENTRADAFWKO5RD, ""0"" )
-    & ""' fill='rgb(70,170,90)' fill-opacity='.85'/></g><line x1='471' y1='130' x2='471' y2='186' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='486' y1='130' x2='486' y2='186' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='501' y1='130' x2='501' y2='186' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='456' y1='149' x2='516' y2='149' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='456' y1='168' x2='516' y2='168' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='478' y='124' width='16' height='6' fill='rgb(150,160,172)'/><rect x='458' y='186' width='8' height='5' fill='rgb(120,134,152)'/><rect x='506' y='186' width='8' height='5' fill='rgb(120,134,152)'/><text x='486' y='206' class='s b' text-anchor='middle' style='font-size:10px'>FWKO 5</text><text x='486' y='222' class='m b t""
+    & ""' fill='rgb(70,170,90)' fill-opacity='.85'/></g><line x1='471' y1='130' x2='471' y2='186' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='486' y1='130' x2='486' y2='186' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='501' y1='130' x2='501' y2='186' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='456' y1='149' x2='516' y2='149' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='456' y1='168' x2='516' y2='168' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='478' y='124' width='16' height='6' fill='rgb(167,169,172)'/><rect x='458' y='186' width='8' height='5' fill='rgb(88,89,91)'/><rect x='506' y='186' width='8' height='5' fill='rgb(88,89,91)'/><text x='486' y='206' class='s b' text-anchor='middle' style='font-size:10px'>FWKO 5</text><text x='486' y='222' class='m b t""
     & _c_sENTRADAFWKO5RD
     & ""' text-anchor='middle'>""
     & _t_sENTRADAFWKO5RD
     & ""<tspan class='d'> d</tspan></text><text x='486' y='236' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsENTRADAFWKO5RD
-    & "" gal</text><rect x='560' y='130' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='560' y='130' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sENTRADATANQUEDECABEZA1RD
     & ""' stroke-width='2.5'/><g transform='translate(564,183) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsENTRADATANQUEDECABEZA1RD, ""0"" )
-    & ""' fill='rgb(70,170,90)' fill-opacity='.85'/></g><line x1='575' y1='130' x2='575' y2='186' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='590' y1='130' x2='590' y2='186' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='605' y1='130' x2='605' y2='186' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='560' y1='149' x2='620' y2='149' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='560' y1='168' x2='620' y2='168' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='582' y='124' width='16' height='6' fill='rgb(150,160,172)'/><rect x='562' y='186' width='8' height='5' fill='rgb(120,134,152)'/><rect x='610' y='186' width='8' height='5' fill='rgb(120,134,152)'/><text x='590' y='206' class='s b' text-anchor='middle' style='font-size:10px'>TK CAB 1</text><text x='590' y='222' class='m b t""
+    & ""' fill='rgb(70,170,90)' fill-opacity='.85'/></g><line x1='575' y1='130' x2='575' y2='186' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='590' y1='130' x2='590' y2='186' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='605' y1='130' x2='605' y2='186' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='560' y1='149' x2='620' y2='149' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='560' y1='168' x2='620' y2='168' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='582' y='124' width='16' height='6' fill='rgb(167,169,172)'/><rect x='562' y='186' width='8' height='5' fill='rgb(88,89,91)'/><rect x='610' y='186' width='8' height='5' fill='rgb(88,89,91)'/><text x='590' y='206' class='s b' text-anchor='middle' style='font-size:10px'>TK CAB 1</text><text x='590' y='222' class='m b t""
     & _c_sENTRADATANQUEDECABEZA1RD
     & ""' text-anchor='middle'>""
     & _t_sENTRADATANQUEDECABEZA1RD
     & ""<tspan class='d'> d</tspan></text><text x='590' y='236' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsENTRADATANQUEDECABEZA1RD
-    & "" gal</text><rect x='664' y='130' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='664' y='130' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sENTRADATANQUEDECABEZA2RD
     & ""' stroke-width='2.5'/><g transform='translate(668,183) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsENTRADATANQUEDECABEZA2RD, ""0"" )
-    & ""' fill='rgb(70,170,90)' fill-opacity='.85'/></g><line x1='679' y1='130' x2='679' y2='186' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='694' y1='130' x2='694' y2='186' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='709' y1='130' x2='709' y2='186' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='664' y1='149' x2='724' y2='149' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='664' y1='168' x2='724' y2='168' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='686' y='124' width='16' height='6' fill='rgb(150,160,172)'/><rect x='666' y='186' width='8' height='5' fill='rgb(120,134,152)'/><rect x='714' y='186' width='8' height='5' fill='rgb(120,134,152)'/><text x='694' y='206' class='s b' text-anchor='middle' style='font-size:10px'>TK CAB 2</text><text x='694' y='222' class='m b t""
+    & ""' fill='rgb(70,170,90)' fill-opacity='.85'/></g><line x1='679' y1='130' x2='679' y2='186' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='694' y1='130' x2='694' y2='186' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='709' y1='130' x2='709' y2='186' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='664' y1='149' x2='724' y2='149' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='664' y1='168' x2='724' y2='168' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='686' y='124' width='16' height='6' fill='rgb(167,169,172)'/><rect x='666' y='186' width='8' height='5' fill='rgb(88,89,91)'/><rect x='714' y='186' width='8' height='5' fill='rgb(88,89,91)'/><text x='694' y='206' class='s b' text-anchor='middle' style='font-size:10px'>TK CAB 2</text><text x='694' y='222' class='m b t""
     & _c_sENTRADATANQUEDECABEZA2RD
     & ""' text-anchor='middle'>""
     & _t_sENTRADATANQUEDECABEZA2RD
     & ""<tspan class='d'> d</tspan></text><text x='694' y='236' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsENTRADATANQUEDECABEZA2RD
-    & "" gal</text><rect x='768' y='130' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='768' y='130' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sENTRADATRATADORESRD
     & ""' stroke-width='2.5'/><g transform='translate(772,183) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsENTRADATRATADORESRD, ""0"" )
-    & ""' fill='rgb(70,170,90)' fill-opacity='.85'/></g><line x1='783' y1='130' x2='783' y2='186' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='798' y1='130' x2='798' y2='186' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='813' y1='130' x2='813' y2='186' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='768' y1='149' x2='828' y2='149' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='768' y1='168' x2='828' y2='168' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='790' y='124' width='16' height='6' fill='rgb(150,160,172)'/><rect x='770' y='186' width='8' height='5' fill='rgb(120,134,152)'/><rect x='818' y='186' width='8' height='5' fill='rgb(120,134,152)'/><text x='798' y='206' class='s b' text-anchor='middle' style='font-size:10px'>TRATAD.</text><text x='798' y='222' class='m b t""
+    & ""' fill='rgb(70,170,90)' fill-opacity='.85'/></g><line x1='783' y1='130' x2='783' y2='186' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='798' y1='130' x2='798' y2='186' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='813' y1='130' x2='813' y2='186' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='768' y1='149' x2='828' y2='149' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='768' y1='168' x2='828' y2='168' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='790' y='124' width='16' height='6' fill='rgb(167,169,172)'/><rect x='770' y='186' width='8' height='5' fill='rgb(88,89,91)'/><rect x='818' y='186' width='8' height='5' fill='rgb(88,89,91)'/><text x='798' y='206' class='s b' text-anchor='middle' style='font-size:10px'>TRATAD.</text><text x='798' y='222' class='m b t""
     & _c_sENTRADATRATADORESRD
     & ""' text-anchor='middle'>""
     & _t_sENTRADATRATADORESRD
     & ""<tspan class='d'> d</tspan></text><text x='798' y='236' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsENTRADATRATADORESRD
 VAR _s2 =
-    "" gal</text><rect x='872' y='130' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    "" gal</text><rect x='872' y='130' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sRECUPERACIONSKIMTANKRD
     & ""' stroke-width='2.5'/><g transform='translate(876,183) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsRECUPERACIONSKIMTANKRD, ""0"" )
-    & ""' fill='rgb(70,170,90)' fill-opacity='.85'/></g><line x1='887' y1='130' x2='887' y2='186' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='902' y1='130' x2='902' y2='186' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='917' y1='130' x2='917' y2='186' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='872' y1='149' x2='932' y2='149' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='872' y1='168' x2='932' y2='168' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='894' y='124' width='16' height='6' fill='rgb(150,160,172)'/><rect x='874' y='186' width='8' height='5' fill='rgb(120,134,152)'/><rect x='922' y='186' width='8' height='5' fill='rgb(120,134,152)'/><text x='902' y='206' class='s b' text-anchor='middle' style='font-size:10px'>SKIM</text><text x='902' y='222' class='m b t""
+    & ""' fill='rgb(70,170,90)' fill-opacity='.85'/></g><line x1='887' y1='130' x2='887' y2='186' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='902' y1='130' x2='902' y2='186' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='917' y1='130' x2='917' y2='186' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='872' y1='149' x2='932' y2='149' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='872' y1='168' x2='932' y2='168' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='894' y='124' width='16' height='6' fill='rgb(167,169,172)'/><rect x='874' y='186' width='8' height='5' fill='rgb(88,89,91)'/><rect x='922' y='186' width='8' height='5' fill='rgb(88,89,91)'/><text x='902' y='206' class='s b' text-anchor='middle' style='font-size:10px'>SKIM</text><text x='902' y='222' class='m b t""
     & _c_sRECUPERACIONSKIMTANKRD
     & ""' text-anchor='middle'>""
     & _t_sRECUPERACIONSKIMTANKRD
     & ""<tspan class='d'> d</tspan></text><text x='902' y='236' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsRECUPERACIONSKIMTANKRD
-    & "" gal</text><rect x='976' y='130' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='976' y='130' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sENTRADAALMACENAMIENTORD
     & ""' stroke-width='2.5'/><g transform='translate(980,183) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsENTRADAALMACENAMIENTORD, ""0"" )
-    & ""' fill='rgb(70,170,90)' fill-opacity='.85'/></g><line x1='991' y1='130' x2='991' y2='186' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='1006' y1='130' x2='1006' y2='186' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='1021' y1='130' x2='1021' y2='186' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='976' y1='149' x2='1036' y2='149' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='976' y1='168' x2='1036' y2='168' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='998' y='124' width='16' height='6' fill='rgb(150,160,172)'/><rect x='978' y='186' width='8' height='5' fill='rgb(120,134,152)'/><rect x='1026' y='186' width='8' height='5' fill='rgb(120,134,152)'/><text x='1006' y='206' class='s b' text-anchor='middle' style='font-size:10px'>ALMAC.</text><text x='1006' y='222' class='m b t""
+    & ""' fill='rgb(70,170,90)' fill-opacity='.85'/></g><line x1='991' y1='130' x2='991' y2='186' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='1006' y1='130' x2='1006' y2='186' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='1021' y1='130' x2='1021' y2='186' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='976' y1='149' x2='1036' y2='149' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='976' y1='168' x2='1036' y2='168' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='998' y='124' width='16' height='6' fill='rgb(167,169,172)'/><rect x='978' y='186' width='8' height='5' fill='rgb(88,89,91)'/><rect x='1026' y='186' width='8' height='5' fill='rgb(88,89,91)'/><text x='1006' y='206' class='s b' text-anchor='middle' style='font-size:10px'>ALMAC.</text><text x='1006' y='222' class='m b t""
     & _c_sENTRADAALMACENAMIENTORD
     & ""' text-anchor='middle'>""
     & _t_sENTRADAALMACENAMIENTORD
     & ""<tspan class='d'> d</tspan></text><text x='1006' y='236' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsENTRADAALMACENAMIENTORD
-    & "" gal</text><rect x='24' y='260' width='10' height='10' fill='rgb(60,180,170)'/><text x='40' y='270' class='h'>ANTIESPUMANTE MC MX 7-4533</text><rect x='544' y='260' width='10' height='10' fill='rgb(150,95,225)'/><text x='560' y='270' class='h'>ROMPEDOR INVERSO MC MX 7-6148</text><rect x='40' y='288' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='24' y='260' width='10' height='10' fill='rgb(60,180,170)'/><text x='40' y='270' class='h'>ANTIESPUMANTE MC MX 7-4533</text><rect x='544' y='260' width='10' height='10' fill='rgb(150,95,225)'/><text x='560' y='270' class='h'>ROMPEDOR INVERSO MC MX 7-6148</text><rect x='40' y='288' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sENTRADAFWKO1AEAE
     & ""' stroke-width='2.5'/><g transform='translate(44,341) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsENTRADAFWKO1AEAE, ""0"" )
-    & ""' fill='rgb(60,180,170)' fill-opacity='.85'/></g><line x1='55' y1='288' x2='55' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='70' y1='288' x2='70' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='85' y1='288' x2='85' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='40' y1='307' x2='100' y2='307' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='40' y1='326' x2='100' y2='326' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='62' y='282' width='16' height='6' fill='rgb(150,160,172)'/><rect x='42' y='344' width='8' height='5' fill='rgb(120,134,152)'/><rect x='90' y='344' width='8' height='5' fill='rgb(120,134,152)'/><text x='70' y='364' class='s b' text-anchor='middle' style='font-size:10px'>FWKO 1</text><text x='70' y='380' class='m b t""
+    & ""' fill='rgb(60,180,170)' fill-opacity='.85'/></g><line x1='55' y1='288' x2='55' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='70' y1='288' x2='70' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='85' y1='288' x2='85' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='40' y1='307' x2='100' y2='307' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='40' y1='326' x2='100' y2='326' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='62' y='282' width='16' height='6' fill='rgb(167,169,172)'/><rect x='42' y='344' width='8' height='5' fill='rgb(88,89,91)'/><rect x='90' y='344' width='8' height='5' fill='rgb(88,89,91)'/><text x='70' y='364' class='s b' text-anchor='middle' style='font-size:10px'>FWKO 1</text><text x='70' y='380' class='m b t""
     & _c_sENTRADAFWKO1AEAE
     & ""' text-anchor='middle'>""
     & _t_sENTRADAFWKO1AEAE
     & ""<tspan class='d'> d</tspan></text><text x='70' y='394' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsENTRADAFWKO1AEAE
-    & "" gal</text><rect x='144' y='288' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='144' y='288' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sENTRADAFWKO2AEAE
     & ""' stroke-width='2.5'/><g transform='translate(148,341) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsENTRADAFWKO2AEAE, ""0"" )
-    & ""' fill='rgb(60,180,170)' fill-opacity='.85'/></g><line x1='159' y1='288' x2='159' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='174' y1='288' x2='174' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='189' y1='288' x2='189' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='144' y1='307' x2='204' y2='307' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='144' y1='326' x2='204' y2='326' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='166' y='282' width='16' height='6' fill='rgb(150,160,172)'/><rect x='146' y='344' width='8' height='5' fill='rgb(120,134,152)'/><rect x='194' y='344' width='8' height='5' fill='rgb(120,134,152)'/><text x='174' y='364' class='s b' text-anchor='middle' style='font-size:10px'>FWKO 2</text><text x='174' y='380' class='m b t""
+    & ""' fill='rgb(60,180,170)' fill-opacity='.85'/></g><line x1='159' y1='288' x2='159' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='174' y1='288' x2='174' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='189' y1='288' x2='189' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='144' y1='307' x2='204' y2='307' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='144' y1='326' x2='204' y2='326' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='166' y='282' width='16' height='6' fill='rgb(167,169,172)'/><rect x='146' y='344' width='8' height='5' fill='rgb(88,89,91)'/><rect x='194' y='344' width='8' height='5' fill='rgb(88,89,91)'/><text x='174' y='364' class='s b' text-anchor='middle' style='font-size:10px'>FWKO 2</text><text x='174' y='380' class='m b t""
     & _c_sENTRADAFWKO2AEAE
     & ""' text-anchor='middle'>""
     & _t_sENTRADAFWKO2AEAE
     & ""<tspan class='d'> d</tspan></text><text x='174' y='394' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsENTRADAFWKO2AEAE
 VAR _s3 =
-    "" gal</text><rect x='248' y='288' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    "" gal</text><rect x='248' y='288' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sENTRADAFWKO3AEAE
     & ""' stroke-width='2.5'/><g transform='translate(252,341) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsENTRADAFWKO3AEAE, ""0"" )
-    & ""' fill='rgb(60,180,170)' fill-opacity='.85'/></g><line x1='263' y1='288' x2='263' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='278' y1='288' x2='278' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='293' y1='288' x2='293' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='248' y1='307' x2='308' y2='307' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='248' y1='326' x2='308' y2='326' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='270' y='282' width='16' height='6' fill='rgb(150,160,172)'/><rect x='250' y='344' width='8' height='5' fill='rgb(120,134,152)'/><rect x='298' y='344' width='8' height='5' fill='rgb(120,134,152)'/><text x='278' y='364' class='s b' text-anchor='middle' style='font-size:10px'>FWKO 3</text><text x='278' y='380' class='m b t""
+    & ""' fill='rgb(60,180,170)' fill-opacity='.85'/></g><line x1='263' y1='288' x2='263' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='278' y1='288' x2='278' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='293' y1='288' x2='293' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='248' y1='307' x2='308' y2='307' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='248' y1='326' x2='308' y2='326' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='270' y='282' width='16' height='6' fill='rgb(167,169,172)'/><rect x='250' y='344' width='8' height='5' fill='rgb(88,89,91)'/><rect x='298' y='344' width='8' height='5' fill='rgb(88,89,91)'/><text x='278' y='364' class='s b' text-anchor='middle' style='font-size:10px'>FWKO 3</text><text x='278' y='380' class='m b t""
     & _c_sENTRADAFWKO3AEAE
     & ""' text-anchor='middle'>""
     & _t_sENTRADAFWKO3AEAE
     & ""<tspan class='d'> d</tspan></text><text x='278' y='394' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsENTRADAFWKO3AEAE
-    & "" gal</text><rect x='352' y='288' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='352' y='288' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sENTRADAFWKO4AEAE
     & ""' stroke-width='2.5'/><g transform='translate(356,341) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsENTRADAFWKO4AEAE, ""0"" )
-    & ""' fill='rgb(60,180,170)' fill-opacity='.85'/></g><line x1='367' y1='288' x2='367' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='382' y1='288' x2='382' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='397' y1='288' x2='397' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='352' y1='307' x2='412' y2='307' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='352' y1='326' x2='412' y2='326' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='374' y='282' width='16' height='6' fill='rgb(150,160,172)'/><rect x='354' y='344' width='8' height='5' fill='rgb(120,134,152)'/><rect x='402' y='344' width='8' height='5' fill='rgb(120,134,152)'/><text x='382' y='364' class='s b' text-anchor='middle' style='font-size:10px'>FWKO 4</text><text x='382' y='380' class='m b t""
+    & ""' fill='rgb(60,180,170)' fill-opacity='.85'/></g><line x1='367' y1='288' x2='367' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='382' y1='288' x2='382' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='397' y1='288' x2='397' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='352' y1='307' x2='412' y2='307' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='352' y1='326' x2='412' y2='326' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='374' y='282' width='16' height='6' fill='rgb(167,169,172)'/><rect x='354' y='344' width='8' height='5' fill='rgb(88,89,91)'/><rect x='402' y='344' width='8' height='5' fill='rgb(88,89,91)'/><text x='382' y='364' class='s b' text-anchor='middle' style='font-size:10px'>FWKO 4</text><text x='382' y='380' class='m b t""
     & _c_sENTRADAFWKO4AEAE
     & ""' text-anchor='middle'>""
     & _t_sENTRADAFWKO4AEAE
     & ""<tspan class='d'> d</tspan></text><text x='382' y='394' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsENTRADAFWKO4AEAE
-    & "" gal</text><rect x='456' y='288' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='456' y='288' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sENTRADAFWKO5AEAE
     & ""' stroke-width='2.5'/><g transform='translate(460,341) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsENTRADAFWKO5AEAE, ""0"" )
-    & ""' fill='rgb(60,180,170)' fill-opacity='.85'/></g><line x1='471' y1='288' x2='471' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='486' y1='288' x2='486' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='501' y1='288' x2='501' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='456' y1='307' x2='516' y2='307' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='456' y1='326' x2='516' y2='326' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='478' y='282' width='16' height='6' fill='rgb(150,160,172)'/><rect x='458' y='344' width='8' height='5' fill='rgb(120,134,152)'/><rect x='506' y='344' width='8' height='5' fill='rgb(120,134,152)'/><text x='486' y='364' class='s b' text-anchor='middle' style='font-size:10px'>FWKO 5</text><text x='486' y='380' class='m b t""
+    & ""' fill='rgb(60,180,170)' fill-opacity='.85'/></g><line x1='471' y1='288' x2='471' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='486' y1='288' x2='486' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='501' y1='288' x2='501' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='456' y1='307' x2='516' y2='307' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='456' y1='326' x2='516' y2='326' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='478' y='282' width='16' height='6' fill='rgb(167,169,172)'/><rect x='458' y='344' width='8' height='5' fill='rgb(88,89,91)'/><rect x='506' y='344' width='8' height='5' fill='rgb(88,89,91)'/><text x='486' y='364' class='s b' text-anchor='middle' style='font-size:10px'>FWKO 5</text><text x='486' y='380' class='m b t""
     & _c_sENTRADAFWKO5AEAE
     & ""' text-anchor='middle'>""
     & _t_sENTRADAFWKO5AEAE
     & ""<tspan class='d'> d</tspan></text><text x='486' y='394' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsENTRADAFWKO5AEAE
-    & "" gal</text><rect x='560' y='288' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='560' y='288' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sENTRADAFWKO1RIRI
     & ""' stroke-width='2.5'/><g transform='translate(564,341) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsENTRADAFWKO1RIRI, ""0"" )
-    & ""' fill='rgb(150,95,225)' fill-opacity='.85'/></g><line x1='575' y1='288' x2='575' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='590' y1='288' x2='590' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='605' y1='288' x2='605' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='560' y1='307' x2='620' y2='307' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='560' y1='326' x2='620' y2='326' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='582' y='282' width='16' height='6' fill='rgb(150,160,172)'/><rect x='562' y='344' width='8' height='5' fill='rgb(120,134,152)'/><rect x='610' y='344' width='8' height='5' fill='rgb(120,134,152)'/><text x='590' y='364' class='s b' text-anchor='middle' style='font-size:10px'>ENT FWKO 1</text><text x='590' y='380' class='m b t""
+    & ""' fill='rgb(150,95,225)' fill-opacity='.85'/></g><line x1='575' y1='288' x2='575' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='590' y1='288' x2='590' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='605' y1='288' x2='605' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='560' y1='307' x2='620' y2='307' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='560' y1='326' x2='620' y2='326' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='582' y='282' width='16' height='6' fill='rgb(167,169,172)'/><rect x='562' y='344' width='8' height='5' fill='rgb(88,89,91)'/><rect x='610' y='344' width='8' height='5' fill='rgb(88,89,91)'/><text x='590' y='364' class='s b' text-anchor='middle' style='font-size:10px'>ENT FWKO 1</text><text x='590' y='380' class='m b t""
     & _c_sENTRADAFWKO1RIRI
     & ""' text-anchor='middle'>""
     & _t_sENTRADAFWKO1RIRI
     & ""<tspan class='d'> d</tspan></text><text x='590' y='394' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsENTRADAFWKO1RIRI
 VAR _s4 =
-    "" gal</text><rect x='1080' y='288' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    "" gal</text><rect x='1080' y='288' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sSALIDAFWKO1RIRI
     & ""' stroke-width='2.5'/><g transform='translate(1084,341) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsSALIDAFWKO1RIRI, ""0"" )
-    & ""' fill='rgb(150,95,225)' fill-opacity='.85'/></g><line x1='1095' y1='288' x2='1095' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='1110' y1='288' x2='1110' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='1125' y1='288' x2='1125' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='1080' y1='307' x2='1140' y2='307' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='1080' y1='326' x2='1140' y2='326' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='1102' y='282' width='16' height='6' fill='rgb(150,160,172)'/><rect x='1082' y='344' width='8' height='5' fill='rgb(120,134,152)'/><rect x='1130' y='344' width='8' height='5' fill='rgb(120,134,152)'/><text x='1110' y='364' class='s b' text-anchor='middle' style='font-size:10px'>SAL FWKO 1</text><text x='1110' y='380' class='m b t""
+    & ""' fill='rgb(150,95,225)' fill-opacity='.85'/></g><line x1='1095' y1='288' x2='1095' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='1110' y1='288' x2='1110' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='1125' y1='288' x2='1125' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='1080' y1='307' x2='1140' y2='307' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='1080' y1='326' x2='1140' y2='326' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='1102' y='282' width='16' height='6' fill='rgb(167,169,172)'/><rect x='1082' y='344' width='8' height='5' fill='rgb(88,89,91)'/><rect x='1130' y='344' width='8' height='5' fill='rgb(88,89,91)'/><text x='1110' y='364' class='s b' text-anchor='middle' style='font-size:10px'>SAL FWKO 1</text><text x='1110' y='380' class='m b t""
     & _c_sSALIDAFWKO1RIRI
     & ""' text-anchor='middle'>""
     & _t_sSALIDAFWKO1RIRI
     & ""<tspan class='d'> d</tspan></text><text x='1110' y='394' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsSALIDAFWKO1RIRI
-    & "" gal</text><rect x='664' y='288' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='664' y='288' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sENTRADAFWKO2RIRI
     & ""' stroke-width='2.5'/><g transform='translate(668,341) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsENTRADAFWKO2RIRI, ""0"" )
-    & ""' fill='rgb(150,95,225)' fill-opacity='.85'/></g><line x1='679' y1='288' x2='679' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='694' y1='288' x2='694' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='709' y1='288' x2='709' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='664' y1='307' x2='724' y2='307' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='664' y1='326' x2='724' y2='326' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='686' y='282' width='16' height='6' fill='rgb(150,160,172)'/><rect x='666' y='344' width='8' height='5' fill='rgb(120,134,152)'/><rect x='714' y='344' width='8' height='5' fill='rgb(120,134,152)'/><text x='694' y='364' class='s b' text-anchor='middle' style='font-size:10px'>ENT FWKO 2</text><text x='694' y='380' class='m b t""
+    & ""' fill='rgb(150,95,225)' fill-opacity='.85'/></g><line x1='679' y1='288' x2='679' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='694' y1='288' x2='694' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='709' y1='288' x2='709' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='664' y1='307' x2='724' y2='307' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='664' y1='326' x2='724' y2='326' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='686' y='282' width='16' height='6' fill='rgb(167,169,172)'/><rect x='666' y='344' width='8' height='5' fill='rgb(88,89,91)'/><rect x='714' y='344' width='8' height='5' fill='rgb(88,89,91)'/><text x='694' y='364' class='s b' text-anchor='middle' style='font-size:10px'>ENT FWKO 2</text><text x='694' y='380' class='m b t""
     & _c_sENTRADAFWKO2RIRI
     & ""' text-anchor='middle'>""
     & _t_sENTRADAFWKO2RIRI
     & ""<tspan class='d'> d</tspan></text><text x='694' y='394' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsENTRADAFWKO2RIRI
-    & "" gal</text><rect x='1184' y='288' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='1184' y='288' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sSALIDAFWKO2RIRI
     & ""' stroke-width='2.5'/><g transform='translate(1188,341) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsSALIDAFWKO2RIRI, ""0"" )
-    & ""' fill='rgb(150,95,225)' fill-opacity='.85'/></g><line x1='1199' y1='288' x2='1199' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='1214' y1='288' x2='1214' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='1229' y1='288' x2='1229' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='1184' y1='307' x2='1244' y2='307' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='1184' y1='326' x2='1244' y2='326' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='1206' y='282' width='16' height='6' fill='rgb(150,160,172)'/><rect x='1186' y='344' width='8' height='5' fill='rgb(120,134,152)'/><rect x='1234' y='344' width='8' height='5' fill='rgb(120,134,152)'/><text x='1214' y='364' class='s b' text-anchor='middle' style='font-size:10px'>SAL FWKO 2</text><text x='1214' y='380' class='m b t""
+    & ""' fill='rgb(150,95,225)' fill-opacity='.85'/></g><line x1='1199' y1='288' x2='1199' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='1214' y1='288' x2='1214' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='1229' y1='288' x2='1229' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='1184' y1='307' x2='1244' y2='307' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='1184' y1='326' x2='1244' y2='326' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='1206' y='282' width='16' height='6' fill='rgb(167,169,172)'/><rect x='1186' y='344' width='8' height='5' fill='rgb(88,89,91)'/><rect x='1234' y='344' width='8' height='5' fill='rgb(88,89,91)'/><text x='1214' y='364' class='s b' text-anchor='middle' style='font-size:10px'>SAL FWKO 2</text><text x='1214' y='380' class='m b t""
     & _c_sSALIDAFWKO2RIRI
     & ""' text-anchor='middle'>""
     & _t_sSALIDAFWKO2RIRI
     & ""<tspan class='d'> d</tspan></text><text x='1214' y='394' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsSALIDAFWKO2RIRI
-    & "" gal</text><rect x='768' y='288' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='768' y='288' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sENTRADAFWKO3RIRI
     & ""' stroke-width='2.5'/><g transform='translate(772,341) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsENTRADAFWKO3RIRI, ""0"" )
-    & ""' fill='rgb(150,95,225)' fill-opacity='.85'/></g><line x1='783' y1='288' x2='783' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='798' y1='288' x2='798' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='813' y1='288' x2='813' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='768' y1='307' x2='828' y2='307' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='768' y1='326' x2='828' y2='326' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='790' y='282' width='16' height='6' fill='rgb(150,160,172)'/><rect x='770' y='344' width='8' height='5' fill='rgb(120,134,152)'/><rect x='818' y='344' width='8' height='5' fill='rgb(120,134,152)'/><text x='798' y='364' class='s b' text-anchor='middle' style='font-size:10px'>ENT FWKO 3</text><text x='798' y='380' class='m b t""
+    & ""' fill='rgb(150,95,225)' fill-opacity='.85'/></g><line x1='783' y1='288' x2='783' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='798' y1='288' x2='798' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='813' y1='288' x2='813' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='768' y1='307' x2='828' y2='307' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='768' y1='326' x2='828' y2='326' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='790' y='282' width='16' height='6' fill='rgb(167,169,172)'/><rect x='770' y='344' width='8' height='5' fill='rgb(88,89,91)'/><rect x='818' y='344' width='8' height='5' fill='rgb(88,89,91)'/><text x='798' y='364' class='s b' text-anchor='middle' style='font-size:10px'>ENT FWKO 3</text><text x='798' y='380' class='m b t""
     & _c_sENTRADAFWKO3RIRI
     & ""' text-anchor='middle'>""
     & _t_sENTRADAFWKO3RIRI
     & ""<tspan class='d'> d</tspan></text><text x='798' y='394' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsENTRADAFWKO3RIRI
 VAR _s5 =
-    "" gal</text><rect x='1288' y='288' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    "" gal</text><rect x='1288' y='288' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sSALIDAFWKO3RIRI
     & ""' stroke-width='2.5'/><g transform='translate(1292,341) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsSALIDAFWKO3RIRI, ""0"" )
-    & ""' fill='rgb(150,95,225)' fill-opacity='.85'/></g><line x1='1303' y1='288' x2='1303' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='1318' y1='288' x2='1318' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='1333' y1='288' x2='1333' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='1288' y1='307' x2='1348' y2='307' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='1288' y1='326' x2='1348' y2='326' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='1310' y='282' width='16' height='6' fill='rgb(150,160,172)'/><rect x='1290' y='344' width='8' height='5' fill='rgb(120,134,152)'/><rect x='1338' y='344' width='8' height='5' fill='rgb(120,134,152)'/><text x='1318' y='364' class='s b' text-anchor='middle' style='font-size:10px'>SAL FWKO 3</text><text x='1318' y='380' class='m b t""
+    & ""' fill='rgb(150,95,225)' fill-opacity='.85'/></g><line x1='1303' y1='288' x2='1303' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='1318' y1='288' x2='1318' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='1333' y1='288' x2='1333' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='1288' y1='307' x2='1348' y2='307' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='1288' y1='326' x2='1348' y2='326' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='1310' y='282' width='16' height='6' fill='rgb(167,169,172)'/><rect x='1290' y='344' width='8' height='5' fill='rgb(88,89,91)'/><rect x='1338' y='344' width='8' height='5' fill='rgb(88,89,91)'/><text x='1318' y='364' class='s b' text-anchor='middle' style='font-size:10px'>SAL FWKO 3</text><text x='1318' y='380' class='m b t""
     & _c_sSALIDAFWKO3RIRI
     & ""' text-anchor='middle'>""
     & _t_sSALIDAFWKO3RIRI
     & ""<tspan class='d'> d</tspan></text><text x='1318' y='394' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsSALIDAFWKO3RIRI
-    & "" gal</text><rect x='872' y='288' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='872' y='288' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sENTRADAFWKO4RIRI
     & ""' stroke-width='2.5'/><g transform='translate(876,341) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsENTRADAFWKO4RIRI, ""0"" )
-    & ""' fill='rgb(150,95,225)' fill-opacity='.85'/></g><line x1='887' y1='288' x2='887' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='902' y1='288' x2='902' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='917' y1='288' x2='917' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='872' y1='307' x2='932' y2='307' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='872' y1='326' x2='932' y2='326' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='894' y='282' width='16' height='6' fill='rgb(150,160,172)'/><rect x='874' y='344' width='8' height='5' fill='rgb(120,134,152)'/><rect x='922' y='344' width='8' height='5' fill='rgb(120,134,152)'/><text x='902' y='364' class='s b' text-anchor='middle' style='font-size:10px'>ENT FWKO 4</text><text x='902' y='380' class='m b t""
+    & ""' fill='rgb(150,95,225)' fill-opacity='.85'/></g><line x1='887' y1='288' x2='887' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='902' y1='288' x2='902' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='917' y1='288' x2='917' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='872' y1='307' x2='932' y2='307' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='872' y1='326' x2='932' y2='326' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='894' y='282' width='16' height='6' fill='rgb(167,169,172)'/><rect x='874' y='344' width='8' height='5' fill='rgb(88,89,91)'/><rect x='922' y='344' width='8' height='5' fill='rgb(88,89,91)'/><text x='902' y='364' class='s b' text-anchor='middle' style='font-size:10px'>ENT FWKO 4</text><text x='902' y='380' class='m b t""
     & _c_sENTRADAFWKO4RIRI
     & ""' text-anchor='middle'>""
     & _t_sENTRADAFWKO4RIRI
     & ""<tspan class='d'> d</tspan></text><text x='902' y='394' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsENTRADAFWKO4RIRI
-    & "" gal</text><rect x='1392' y='288' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='1392' y='288' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sSALIDAFWKO4RIRI
     & ""' stroke-width='2.5'/><g transform='translate(1396,341) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsSALIDAFWKO4RIRI, ""0"" )
-    & ""' fill='rgb(150,95,225)' fill-opacity='.85'/></g><line x1='1407' y1='288' x2='1407' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='1422' y1='288' x2='1422' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='1437' y1='288' x2='1437' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='1392' y1='307' x2='1452' y2='307' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='1392' y1='326' x2='1452' y2='326' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='1414' y='282' width='16' height='6' fill='rgb(150,160,172)'/><rect x='1394' y='344' width='8' height='5' fill='rgb(120,134,152)'/><rect x='1442' y='344' width='8' height='5' fill='rgb(120,134,152)'/><text x='1422' y='364' class='s b' text-anchor='middle' style='font-size:10px'>SAL FWKO 4</text><text x='1422' y='380' class='m b t""
+    & ""' fill='rgb(150,95,225)' fill-opacity='.85'/></g><line x1='1407' y1='288' x2='1407' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='1422' y1='288' x2='1422' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='1437' y1='288' x2='1437' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='1392' y1='307' x2='1452' y2='307' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='1392' y1='326' x2='1452' y2='326' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='1414' y='282' width='16' height='6' fill='rgb(167,169,172)'/><rect x='1394' y='344' width='8' height='5' fill='rgb(88,89,91)'/><rect x='1442' y='344' width='8' height='5' fill='rgb(88,89,91)'/><text x='1422' y='364' class='s b' text-anchor='middle' style='font-size:10px'>SAL FWKO 4</text><text x='1422' y='380' class='m b t""
     & _c_sSALIDAFWKO4RIRI
     & ""' text-anchor='middle'>""
     & _t_sSALIDAFWKO4RIRI
     & ""<tspan class='d'> d</tspan></text><text x='1422' y='394' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsSALIDAFWKO4RIRI
-    & "" gal</text><rect x='976' y='288' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='976' y='288' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sENTRADAFWKO5RIRI
     & ""' stroke-width='2.5'/><g transform='translate(980,341) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsENTRADAFWKO5RIRI, ""0"" )
-    & ""' fill='rgb(150,95,225)' fill-opacity='.85'/></g><line x1='991' y1='288' x2='991' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='1006' y1='288' x2='1006' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='1021' y1='288' x2='1021' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='976' y1='307' x2='1036' y2='307' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='976' y1='326' x2='1036' y2='326' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='998' y='282' width='16' height='6' fill='rgb(150,160,172)'/><rect x='978' y='344' width='8' height='5' fill='rgb(120,134,152)'/><rect x='1026' y='344' width='8' height='5' fill='rgb(120,134,152)'/><text x='1006' y='364' class='s b' text-anchor='middle' style='font-size:10px'>ENT FWKO 5</text><text x='1006' y='380' class='m b t""
+    & ""' fill='rgb(150,95,225)' fill-opacity='.85'/></g><line x1='991' y1='288' x2='991' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='1006' y1='288' x2='1006' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='1021' y1='288' x2='1021' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='976' y1='307' x2='1036' y2='307' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='976' y1='326' x2='1036' y2='326' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='998' y='282' width='16' height='6' fill='rgb(167,169,172)'/><rect x='978' y='344' width='8' height='5' fill='rgb(88,89,91)'/><rect x='1026' y='344' width='8' height='5' fill='rgb(88,89,91)'/><text x='1006' y='364' class='s b' text-anchor='middle' style='font-size:10px'>ENT FWKO 5</text><text x='1006' y='380' class='m b t""
     & _c_sENTRADAFWKO5RIRI
     & ""' text-anchor='middle'>""
     & _t_sENTRADAFWKO5RIRI
     & ""<tspan class='d'> d</tspan></text><text x='1006' y='394' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsENTRADAFWKO5RIRI
 VAR _s6 =
-    "" gal</text><rect x='1496' y='288' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    "" gal</text><rect x='1496' y='288' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sSALIDAFWKO5RIRI
     & ""' stroke-width='2.5'/><g transform='translate(1500,341) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsSALIDAFWKO5RIRI, ""0"" )
-    & ""' fill='rgb(150,95,225)' fill-opacity='.85'/></g><line x1='1511' y1='288' x2='1511' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='1526' y1='288' x2='1526' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='1541' y1='288' x2='1541' y2='344' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='1496' y1='307' x2='1556' y2='307' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='1496' y1='326' x2='1556' y2='326' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='1518' y='282' width='16' height='6' fill='rgb(150,160,172)'/><rect x='1498' y='344' width='8' height='5' fill='rgb(120,134,152)'/><rect x='1546' y='344' width='8' height='5' fill='rgb(120,134,152)'/><text x='1526' y='364' class='s b' text-anchor='middle' style='font-size:10px'>SAL FWKO 5</text><text x='1526' y='380' class='m b t""
+    & ""' fill='rgb(150,95,225)' fill-opacity='.85'/></g><line x1='1511' y1='288' x2='1511' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='1526' y1='288' x2='1526' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='1541' y1='288' x2='1541' y2='344' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='1496' y1='307' x2='1556' y2='307' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='1496' y1='326' x2='1556' y2='326' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='1518' y='282' width='16' height='6' fill='rgb(167,169,172)'/><rect x='1498' y='344' width='8' height='5' fill='rgb(88,89,91)'/><rect x='1546' y='344' width='8' height='5' fill='rgb(88,89,91)'/><text x='1526' y='364' class='s b' text-anchor='middle' style='font-size:10px'>SAL FWKO 5</text><text x='1526' y='380' class='m b t""
     & _c_sSALIDAFWKO5RIRI
     & ""' text-anchor='middle'>""
     & _t_sSALIDAFWKO5RIRI
     & ""<tspan class='d'> d</tspan></text><text x='1526' y='394' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsSALIDAFWKO5RIRI
-    & "" gal</text><rect x='24' y='418' width='10' height='10' fill='rgb(230,130,50)'/><text x='40' y='428' class='h'>COAGULANTE MC MX 7-4295</text><rect x='40' y='442' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='24' y='418' width='10' height='10' fill='rgb(230,130,50)'/><text x='40' y='428' class='h'>COAGULANTE MC MX 7-4295</text><rect x='40' y='442' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sTREN15COCO
     & ""' stroke-width='2.5'/><g transform='translate(44,495) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsTREN15COCO, ""0"" )
-    & ""' fill='rgb(230,130,50)' fill-opacity='.85'/></g><line x1='55' y1='442' x2='55' y2='498' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='70' y1='442' x2='70' y2='498' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='85' y1='442' x2='85' y2='498' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='40' y1='461' x2='100' y2='461' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='40' y1='480' x2='100' y2='480' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='62' y='436' width='16' height='6' fill='rgb(150,160,172)'/><rect x='42' y='498' width='8' height='5' fill='rgb(120,134,152)'/><rect x='90' y='498' width='8' height='5' fill='rgb(120,134,152)'/><text x='70' y='518' class='s b' text-anchor='middle' style='font-size:10px'>TREN 15</text><text x='70' y='534' class='m b t""
+    & ""' fill='rgb(230,130,50)' fill-opacity='.85'/></g><line x1='55' y1='442' x2='55' y2='498' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='70' y1='442' x2='70' y2='498' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='85' y1='442' x2='85' y2='498' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='40' y1='461' x2='100' y2='461' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='40' y1='480' x2='100' y2='480' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='62' y='436' width='16' height='6' fill='rgb(167,169,172)'/><rect x='42' y='498' width='8' height='5' fill='rgb(88,89,91)'/><rect x='90' y='498' width='8' height='5' fill='rgb(88,89,91)'/><text x='70' y='518' class='s b' text-anchor='middle' style='font-size:10px'>TREN 15</text><text x='70' y='534' class='m b t""
     & _c_sTREN15COCO
     & ""' text-anchor='middle'>""
     & _t_sTREN15COCO
     & ""<tspan class='d'> d</tspan></text><text x='70' y='548' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsTREN15COCO
-    & "" gal</text><rect x='144' y='442' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='144' y='442' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sTREN16COCO
     & ""' stroke-width='2.5'/><g transform='translate(148,495) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsTREN16COCO, ""0"" )
-    & ""' fill='rgb(230,130,50)' fill-opacity='.85'/></g><line x1='159' y1='442' x2='159' y2='498' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='174' y1='442' x2='174' y2='498' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='189' y1='442' x2='189' y2='498' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='144' y1='461' x2='204' y2='461' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='144' y1='480' x2='204' y2='480' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='166' y='436' width='16' height='6' fill='rgb(150,160,172)'/><rect x='146' y='498' width='8' height='5' fill='rgb(120,134,152)'/><rect x='194' y='498' width='8' height='5' fill='rgb(120,134,152)'/><text x='174' y='518' class='s b' text-anchor='middle' style='font-size:10px'>TREN 16</text><text x='174' y='534' class='m b t""
+    & ""' fill='rgb(230,130,50)' fill-opacity='.85'/></g><line x1='159' y1='442' x2='159' y2='498' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='174' y1='442' x2='174' y2='498' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='189' y1='442' x2='189' y2='498' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='144' y1='461' x2='204' y2='461' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='144' y1='480' x2='204' y2='480' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='166' y='436' width='16' height='6' fill='rgb(167,169,172)'/><rect x='146' y='498' width='8' height='5' fill='rgb(88,89,91)'/><rect x='194' y='498' width='8' height='5' fill='rgb(88,89,91)'/><text x='174' y='518' class='s b' text-anchor='middle' style='font-size:10px'>TREN 16</text><text x='174' y='534' class='m b t""
     & _c_sTREN16COCO
     & ""' text-anchor='middle'>""
     & _t_sTREN16COCO
     & ""<tspan class='d'> d</tspan></text><text x='174' y='548' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsTREN16COCO
-    & "" gal</text><rect x='248' y='442' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='248' y='442' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sTREN17COCO
     & ""' stroke-width='2.5'/><g transform='translate(252,495) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsTREN17COCO, ""0"" )
-    & ""' fill='rgb(230,130,50)' fill-opacity='.85'/></g><line x1='263' y1='442' x2='263' y2='498' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='278' y1='442' x2='278' y2='498' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='293' y1='442' x2='293' y2='498' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='248' y1='461' x2='308' y2='461' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='248' y1='480' x2='308' y2='480' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='270' y='436' width='16' height='6' fill='rgb(150,160,172)'/><rect x='250' y='498' width='8' height='5' fill='rgb(120,134,152)'/><rect x='298' y='498' width='8' height='5' fill='rgb(120,134,152)'/><text x='278' y='518' class='s b' text-anchor='middle' style='font-size:10px'>TREN 17</text><text x='278' y='534' class='m b t""
+    & ""' fill='rgb(230,130,50)' fill-opacity='.85'/></g><line x1='263' y1='442' x2='263' y2='498' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='278' y1='442' x2='278' y2='498' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='293' y1='442' x2='293' y2='498' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='248' y1='461' x2='308' y2='461' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='248' y1='480' x2='308' y2='480' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='270' y='436' width='16' height='6' fill='rgb(167,169,172)'/><rect x='250' y='498' width='8' height='5' fill='rgb(88,89,91)'/><rect x='298' y='498' width='8' height='5' fill='rgb(88,89,91)'/><text x='278' y='518' class='s b' text-anchor='middle' style='font-size:10px'>TREN 17</text><text x='278' y='534' class='m b t""
     & _c_sTREN17COCO
     & ""' text-anchor='middle'>""
     & _t_sTREN17COCO
     & ""<tspan class='d'> d</tspan></text><text x='278' y='548' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsTREN17COCO
 VAR _s7 =
-    "" gal</text><rect x='352' y='442' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    "" gal</text><rect x='352' y='442' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sTREN18COCO
     & ""' stroke-width='2.5'/><g transform='translate(356,495) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsTREN18COCO, ""0"" )
-    & ""' fill='rgb(230,130,50)' fill-opacity='.85'/></g><line x1='367' y1='442' x2='367' y2='498' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='382' y1='442' x2='382' y2='498' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='397' y1='442' x2='397' y2='498' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='352' y1='461' x2='412' y2='461' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='352' y1='480' x2='412' y2='480' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='374' y='436' width='16' height='6' fill='rgb(150,160,172)'/><rect x='354' y='498' width='8' height='5' fill='rgb(120,134,152)'/><rect x='402' y='498' width='8' height='5' fill='rgb(120,134,152)'/><text x='382' y='518' class='s b' text-anchor='middle' style='font-size:10px'>TREN 18</text><text x='382' y='534' class='m b t""
+    & ""' fill='rgb(230,130,50)' fill-opacity='.85'/></g><line x1='367' y1='442' x2='367' y2='498' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='382' y1='442' x2='382' y2='498' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='397' y1='442' x2='397' y2='498' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='352' y1='461' x2='412' y2='461' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='352' y1='480' x2='412' y2='480' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='374' y='436' width='16' height='6' fill='rgb(167,169,172)'/><rect x='354' y='498' width='8' height='5' fill='rgb(88,89,91)'/><rect x='402' y='498' width='8' height='5' fill='rgb(88,89,91)'/><text x='382' y='518' class='s b' text-anchor='middle' style='font-size:10px'>TREN 18</text><text x='382' y='534' class='m b t""
     & _c_sTREN18COCO
     & ""' text-anchor='middle'>""
     & _t_sTREN18COCO
     & ""<tspan class='d'> d</tspan></text><text x='382' y='548' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsTREN18COCO
-    & "" gal</text><rect x='456' y='442' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='456' y='442' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sTREN19COCO
     & ""' stroke-width='2.5'/><g transform='translate(460,495) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsTREN19COCO, ""0"" )
-    & ""' fill='rgb(230,130,50)' fill-opacity='.85'/></g><line x1='471' y1='442' x2='471' y2='498' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='486' y1='442' x2='486' y2='498' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='501' y1='442' x2='501' y2='498' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='456' y1='461' x2='516' y2='461' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='456' y1='480' x2='516' y2='480' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='478' y='436' width='16' height='6' fill='rgb(150,160,172)'/><rect x='458' y='498' width='8' height='5' fill='rgb(120,134,152)'/><rect x='506' y='498' width='8' height='5' fill='rgb(120,134,152)'/><text x='486' y='518' class='s b' text-anchor='middle' style='font-size:10px'>TREN 19</text><text x='486' y='534' class='m b t""
+    & ""' fill='rgb(230,130,50)' fill-opacity='.85'/></g><line x1='471' y1='442' x2='471' y2='498' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='486' y1='442' x2='486' y2='498' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='501' y1='442' x2='501' y2='498' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='456' y1='461' x2='516' y2='461' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='456' y1='480' x2='516' y2='480' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='478' y='436' width='16' height='6' fill='rgb(167,169,172)'/><rect x='458' y='498' width='8' height='5' fill='rgb(88,89,91)'/><rect x='506' y='498' width='8' height='5' fill='rgb(88,89,91)'/><text x='486' y='518' class='s b' text-anchor='middle' style='font-size:10px'>TREN 19</text><text x='486' y='534' class='m b t""
     & _c_sTREN19COCO
     & ""' text-anchor='middle'>""
     & _t_sTREN19COCO
     & ""<tspan class='d'> d</tspan></text><text x='486' y='548' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsTREN19COCO
-    & "" gal</text><rect x='560' y='442' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='560' y='442' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sTREN20COCO
     & ""' stroke-width='2.5'/><g transform='translate(564,495) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsTREN20COCO, ""0"" )
-    & ""' fill='rgb(230,130,50)' fill-opacity='.85'/></g><line x1='575' y1='442' x2='575' y2='498' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='590' y1='442' x2='590' y2='498' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='605' y1='442' x2='605' y2='498' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='560' y1='461' x2='620' y2='461' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='560' y1='480' x2='620' y2='480' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='582' y='436' width='16' height='6' fill='rgb(150,160,172)'/><rect x='562' y='498' width='8' height='5' fill='rgb(120,134,152)'/><rect x='610' y='498' width='8' height='5' fill='rgb(120,134,152)'/><text x='590' y='518' class='s b' text-anchor='middle' style='font-size:10px'>TREN 20</text><text x='590' y='534' class='m b t""
+    & ""' fill='rgb(230,130,50)' fill-opacity='.85'/></g><line x1='575' y1='442' x2='575' y2='498' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='590' y1='442' x2='590' y2='498' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='605' y1='442' x2='605' y2='498' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='560' y1='461' x2='620' y2='461' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='560' y1='480' x2='620' y2='480' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='582' y='436' width='16' height='6' fill='rgb(167,169,172)'/><rect x='562' y='498' width='8' height='5' fill='rgb(88,89,91)'/><rect x='610' y='498' width='8' height='5' fill='rgb(88,89,91)'/><text x='590' y='518' class='s b' text-anchor='middle' style='font-size:10px'>TREN 20</text><text x='590' y='534' class='m b t""
     & _c_sTREN20COCO
     & ""' text-anchor='middle'>""
     & _t_sTREN20COCO
     & ""<tspan class='d'> d</tspan></text><text x='590' y='548' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsTREN20COCO
-    & "" gal</text><rect x='664' y='442' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='664' y='442' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sTREN21COCO
     & ""' stroke-width='2.5'/><g transform='translate(668,495) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsTREN21COCO, ""0"" )
-    & ""' fill='rgb(230,130,50)' fill-opacity='.85'/></g><line x1='679' y1='442' x2='679' y2='498' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='694' y1='442' x2='694' y2='498' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='709' y1='442' x2='709' y2='498' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='664' y1='461' x2='724' y2='461' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='664' y1='480' x2='724' y2='480' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='686' y='436' width='16' height='6' fill='rgb(150,160,172)'/><rect x='666' y='498' width='8' height='5' fill='rgb(120,134,152)'/><rect x='714' y='498' width='8' height='5' fill='rgb(120,134,152)'/><text x='694' y='518' class='s b' text-anchor='middle' style='font-size:10px'>TREN 21</text><text x='694' y='534' class='m b t""
+    & ""' fill='rgb(230,130,50)' fill-opacity='.85'/></g><line x1='679' y1='442' x2='679' y2='498' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='694' y1='442' x2='694' y2='498' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='709' y1='442' x2='709' y2='498' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='664' y1='461' x2='724' y2='461' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='664' y1='480' x2='724' y2='480' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='686' y='436' width='16' height='6' fill='rgb(167,169,172)'/><rect x='666' y='498' width='8' height='5' fill='rgb(88,89,91)'/><rect x='714' y='498' width='8' height='5' fill='rgb(88,89,91)'/><text x='694' y='518' class='s b' text-anchor='middle' style='font-size:10px'>TREN 21</text><text x='694' y='534' class='m b t""
     & _c_sTREN21COCO
     & ""' text-anchor='middle'>""
     & _t_sTREN21COCO
     & ""<tspan class='d'> d</tspan></text><text x='694' y='548' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsTREN21COCO
 VAR _s8 =
-    "" gal</text><rect x='768' y='442' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    "" gal</text><rect x='768' y='442' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sTREN22COCO
     & ""' stroke-width='2.5'/><g transform='translate(772,495) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsTREN22COCO, ""0"" )
-    & ""' fill='rgb(230,130,50)' fill-opacity='.85'/></g><line x1='783' y1='442' x2='783' y2='498' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='798' y1='442' x2='798' y2='498' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='813' y1='442' x2='813' y2='498' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='768' y1='461' x2='828' y2='461' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='768' y1='480' x2='828' y2='480' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='790' y='436' width='16' height='6' fill='rgb(150,160,172)'/><rect x='770' y='498' width='8' height='5' fill='rgb(120,134,152)'/><rect x='818' y='498' width='8' height='5' fill='rgb(120,134,152)'/><text x='798' y='518' class='s b' text-anchor='middle' style='font-size:10px'>TREN 22</text><text x='798' y='534' class='m b t""
+    & ""' fill='rgb(230,130,50)' fill-opacity='.85'/></g><line x1='783' y1='442' x2='783' y2='498' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='798' y1='442' x2='798' y2='498' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='813' y1='442' x2='813' y2='498' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='768' y1='461' x2='828' y2='461' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='768' y1='480' x2='828' y2='480' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='790' y='436' width='16' height='6' fill='rgb(167,169,172)'/><rect x='770' y='498' width='8' height='5' fill='rgb(88,89,91)'/><rect x='818' y='498' width='8' height='5' fill='rgb(88,89,91)'/><text x='798' y='518' class='s b' text-anchor='middle' style='font-size:10px'>TREN 22</text><text x='798' y='534' class='m b t""
     & _c_sTREN22COCO
     & ""' text-anchor='middle'>""
     & _t_sTREN22COCO
     & ""<tspan class='d'> d</tspan></text><text x='798' y='548' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsTREN22COCO
-    & "" gal</text><rect x='872' y='442' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='872' y='442' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sTREN23COCO
     & ""' stroke-width='2.5'/><g transform='translate(876,495) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsTREN23COCO, ""0"" )
-    & ""' fill='rgb(230,130,50)' fill-opacity='.85'/></g><line x1='887' y1='442' x2='887' y2='498' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='902' y1='442' x2='902' y2='498' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='917' y1='442' x2='917' y2='498' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='872' y1='461' x2='932' y2='461' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='872' y1='480' x2='932' y2='480' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='894' y='436' width='16' height='6' fill='rgb(150,160,172)'/><rect x='874' y='498' width='8' height='5' fill='rgb(120,134,152)'/><rect x='922' y='498' width='8' height='5' fill='rgb(120,134,152)'/><text x='902' y='518' class='s b' text-anchor='middle' style='font-size:10px'>TREN 23</text><text x='902' y='534' class='m b t""
+    & ""' fill='rgb(230,130,50)' fill-opacity='.85'/></g><line x1='887' y1='442' x2='887' y2='498' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='902' y1='442' x2='902' y2='498' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='917' y1='442' x2='917' y2='498' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='872' y1='461' x2='932' y2='461' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='872' y1='480' x2='932' y2='480' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='894' y='436' width='16' height='6' fill='rgb(167,169,172)'/><rect x='874' y='498' width='8' height='5' fill='rgb(88,89,91)'/><rect x='922' y='498' width='8' height='5' fill='rgb(88,89,91)'/><text x='902' y='518' class='s b' text-anchor='middle' style='font-size:10px'>TREN 23</text><text x='902' y='534' class='m b t""
     & _c_sTREN23COCO
     & ""' text-anchor='middle'>""
     & _t_sTREN23COCO
     & ""<tspan class='d'> d</tspan></text><text x='902' y='548' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsTREN23COCO
-    & "" gal</text><rect x='24' y='564' width='10' height='10' fill='rgb(225,195,60)'/><text x='40' y='574' class='h'>FLOCULANTE MC MX 7-4240</text><rect x='40' y='588' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='24' y='564' width='10' height='10' fill='rgb(225,195,60)'/><text x='40' y='574' class='h'>FLOCULANTE MC MX 7-4240</text><rect x='40' y='588' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sTREN15FLFL
     & ""' stroke-width='2.5'/><g transform='translate(44,641) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsTREN15FLFL, ""0"" )
-    & ""' fill='rgb(225,195,60)' fill-opacity='.85'/></g><line x1='55' y1='588' x2='55' y2='644' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='70' y1='588' x2='70' y2='644' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='85' y1='588' x2='85' y2='644' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='40' y1='607' x2='100' y2='607' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='40' y1='626' x2='100' y2='626' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='62' y='582' width='16' height='6' fill='rgb(150,160,172)'/><rect x='42' y='644' width='8' height='5' fill='rgb(120,134,152)'/><rect x='90' y='644' width='8' height='5' fill='rgb(120,134,152)'/><text x='70' y='664' class='s b' text-anchor='middle' style='font-size:10px'>TREN 15</text><text x='70' y='680' class='m b t""
+    & ""' fill='rgb(225,195,60)' fill-opacity='.85'/></g><line x1='55' y1='588' x2='55' y2='644' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='70' y1='588' x2='70' y2='644' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='85' y1='588' x2='85' y2='644' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='40' y1='607' x2='100' y2='607' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='40' y1='626' x2='100' y2='626' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='62' y='582' width='16' height='6' fill='rgb(167,169,172)'/><rect x='42' y='644' width='8' height='5' fill='rgb(88,89,91)'/><rect x='90' y='644' width='8' height='5' fill='rgb(88,89,91)'/><text x='70' y='664' class='s b' text-anchor='middle' style='font-size:10px'>TREN 15</text><text x='70' y='680' class='m b t""
     & _c_sTREN15FLFL
     & ""' text-anchor='middle'>""
     & _t_sTREN15FLFL
     & ""<tspan class='d'> d</tspan></text><text x='70' y='694' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsTREN15FLFL
-    & "" gal</text><rect x='144' y='588' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='144' y='588' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sTREN16FLFL
     & ""' stroke-width='2.5'/><g transform='translate(148,641) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsTREN16FLFL, ""0"" )
-    & ""' fill='rgb(225,195,60)' fill-opacity='.85'/></g><line x1='159' y1='588' x2='159' y2='644' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='174' y1='588' x2='174' y2='644' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='189' y1='588' x2='189' y2='644' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='144' y1='607' x2='204' y2='607' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='144' y1='626' x2='204' y2='626' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='166' y='582' width='16' height='6' fill='rgb(150,160,172)'/><rect x='146' y='644' width='8' height='5' fill='rgb(120,134,152)'/><rect x='194' y='644' width='8' height='5' fill='rgb(120,134,152)'/><text x='174' y='664' class='s b' text-anchor='middle' style='font-size:10px'>TREN 16</text><text x='174' y='680' class='m b t""
+    & ""' fill='rgb(225,195,60)' fill-opacity='.85'/></g><line x1='159' y1='588' x2='159' y2='644' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='174' y1='588' x2='174' y2='644' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='189' y1='588' x2='189' y2='644' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='144' y1='607' x2='204' y2='607' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='144' y1='626' x2='204' y2='626' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='166' y='582' width='16' height='6' fill='rgb(167,169,172)'/><rect x='146' y='644' width='8' height='5' fill='rgb(88,89,91)'/><rect x='194' y='644' width='8' height='5' fill='rgb(88,89,91)'/><text x='174' y='664' class='s b' text-anchor='middle' style='font-size:10px'>TREN 16</text><text x='174' y='680' class='m b t""
     & _c_sTREN16FLFL
     & ""' text-anchor='middle'>""
     & _t_sTREN16FLFL
     & ""<tspan class='d'> d</tspan></text><text x='174' y='694' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsTREN16FLFL
 VAR _s9 =
-    "" gal</text><rect x='248' y='588' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    "" gal</text><rect x='248' y='588' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sTREN17FLFL
     & ""' stroke-width='2.5'/><g transform='translate(252,641) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsTREN17FLFL, ""0"" )
-    & ""' fill='rgb(225,195,60)' fill-opacity='.85'/></g><line x1='263' y1='588' x2='263' y2='644' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='278' y1='588' x2='278' y2='644' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='293' y1='588' x2='293' y2='644' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='248' y1='607' x2='308' y2='607' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='248' y1='626' x2='308' y2='626' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='270' y='582' width='16' height='6' fill='rgb(150,160,172)'/><rect x='250' y='644' width='8' height='5' fill='rgb(120,134,152)'/><rect x='298' y='644' width='8' height='5' fill='rgb(120,134,152)'/><text x='278' y='664' class='s b' text-anchor='middle' style='font-size:10px'>TREN 17</text><text x='278' y='680' class='m b t""
+    & ""' fill='rgb(225,195,60)' fill-opacity='.85'/></g><line x1='263' y1='588' x2='263' y2='644' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='278' y1='588' x2='278' y2='644' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='293' y1='588' x2='293' y2='644' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='248' y1='607' x2='308' y2='607' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='248' y1='626' x2='308' y2='626' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='270' y='582' width='16' height='6' fill='rgb(167,169,172)'/><rect x='250' y='644' width='8' height='5' fill='rgb(88,89,91)'/><rect x='298' y='644' width='8' height='5' fill='rgb(88,89,91)'/><text x='278' y='664' class='s b' text-anchor='middle' style='font-size:10px'>TREN 17</text><text x='278' y='680' class='m b t""
     & _c_sTREN17FLFL
     & ""' text-anchor='middle'>""
     & _t_sTREN17FLFL
     & ""<tspan class='d'> d</tspan></text><text x='278' y='694' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsTREN17FLFL
-    & "" gal</text><rect x='352' y='588' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='352' y='588' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sTREN18FLFL
     & ""' stroke-width='2.5'/><g transform='translate(356,641) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsTREN18FLFL, ""0"" )
-    & ""' fill='rgb(225,195,60)' fill-opacity='.85'/></g><line x1='367' y1='588' x2='367' y2='644' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='382' y1='588' x2='382' y2='644' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='397' y1='588' x2='397' y2='644' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='352' y1='607' x2='412' y2='607' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='352' y1='626' x2='412' y2='626' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='374' y='582' width='16' height='6' fill='rgb(150,160,172)'/><rect x='354' y='644' width='8' height='5' fill='rgb(120,134,152)'/><rect x='402' y='644' width='8' height='5' fill='rgb(120,134,152)'/><text x='382' y='664' class='s b' text-anchor='middle' style='font-size:10px'>TREN 18</text><text x='382' y='680' class='m b t""
+    & ""' fill='rgb(225,195,60)' fill-opacity='.85'/></g><line x1='367' y1='588' x2='367' y2='644' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='382' y1='588' x2='382' y2='644' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='397' y1='588' x2='397' y2='644' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='352' y1='607' x2='412' y2='607' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='352' y1='626' x2='412' y2='626' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='374' y='582' width='16' height='6' fill='rgb(167,169,172)'/><rect x='354' y='644' width='8' height='5' fill='rgb(88,89,91)'/><rect x='402' y='644' width='8' height='5' fill='rgb(88,89,91)'/><text x='382' y='664' class='s b' text-anchor='middle' style='font-size:10px'>TREN 18</text><text x='382' y='680' class='m b t""
     & _c_sTREN18FLFL
     & ""' text-anchor='middle'>""
     & _t_sTREN18FLFL
     & ""<tspan class='d'> d</tspan></text><text x='382' y='694' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsTREN18FLFL
-    & "" gal</text><rect x='456' y='588' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='456' y='588' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sTREN19FLFL
     & ""' stroke-width='2.5'/><g transform='translate(460,641) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsTREN19FLFL, ""0"" )
-    & ""' fill='rgb(225,195,60)' fill-opacity='.85'/></g><line x1='471' y1='588' x2='471' y2='644' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='486' y1='588' x2='486' y2='644' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='501' y1='588' x2='501' y2='644' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='456' y1='607' x2='516' y2='607' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='456' y1='626' x2='516' y2='626' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='478' y='582' width='16' height='6' fill='rgb(150,160,172)'/><rect x='458' y='644' width='8' height='5' fill='rgb(120,134,152)'/><rect x='506' y='644' width='8' height='5' fill='rgb(120,134,152)'/><text x='486' y='664' class='s b' text-anchor='middle' style='font-size:10px'>TREN 19</text><text x='486' y='680' class='m b t""
+    & ""' fill='rgb(225,195,60)' fill-opacity='.85'/></g><line x1='471' y1='588' x2='471' y2='644' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='486' y1='588' x2='486' y2='644' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='501' y1='588' x2='501' y2='644' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='456' y1='607' x2='516' y2='607' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='456' y1='626' x2='516' y2='626' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='478' y='582' width='16' height='6' fill='rgb(167,169,172)'/><rect x='458' y='644' width='8' height='5' fill='rgb(88,89,91)'/><rect x='506' y='644' width='8' height='5' fill='rgb(88,89,91)'/><text x='486' y='664' class='s b' text-anchor='middle' style='font-size:10px'>TREN 19</text><text x='486' y='680' class='m b t""
     & _c_sTREN19FLFL
     & ""' text-anchor='middle'>""
     & _t_sTREN19FLFL
     & ""<tspan class='d'> d</tspan></text><text x='486' y='694' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsTREN19FLFL
-    & "" gal</text><rect x='560' y='588' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='560' y='588' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sTREN20FLFL
     & ""' stroke-width='2.5'/><g transform='translate(564,641) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsTREN20FLFL, ""0"" )
-    & ""' fill='rgb(225,195,60)' fill-opacity='.85'/></g><line x1='575' y1='588' x2='575' y2='644' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='590' y1='588' x2='590' y2='644' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='605' y1='588' x2='605' y2='644' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='560' y1='607' x2='620' y2='607' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='560' y1='626' x2='620' y2='626' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='582' y='582' width='16' height='6' fill='rgb(150,160,172)'/><rect x='562' y='644' width='8' height='5' fill='rgb(120,134,152)'/><rect x='610' y='644' width='8' height='5' fill='rgb(120,134,152)'/><text x='590' y='664' class='s b' text-anchor='middle' style='font-size:10px'>TREN 20</text><text x='590' y='680' class='m b t""
+    & ""' fill='rgb(225,195,60)' fill-opacity='.85'/></g><line x1='575' y1='588' x2='575' y2='644' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='590' y1='588' x2='590' y2='644' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='605' y1='588' x2='605' y2='644' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='560' y1='607' x2='620' y2='607' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='560' y1='626' x2='620' y2='626' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='582' y='582' width='16' height='6' fill='rgb(167,169,172)'/><rect x='562' y='644' width='8' height='5' fill='rgb(88,89,91)'/><rect x='610' y='644' width='8' height='5' fill='rgb(88,89,91)'/><text x='590' y='664' class='s b' text-anchor='middle' style='font-size:10px'>TREN 20</text><text x='590' y='680' class='m b t""
     & _c_sTREN20FLFL
     & ""' text-anchor='middle'>""
     & _t_sTREN20FLFL
     & ""<tspan class='d'> d</tspan></text><text x='590' y='694' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsTREN20FLFL
 VAR _s10 =
-    "" gal</text><rect x='664' y='588' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    "" gal</text><rect x='664' y='588' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sTREN21FLFL
     & ""' stroke-width='2.5'/><g transform='translate(668,641) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsTREN21FLFL, ""0"" )
-    & ""' fill='rgb(225,195,60)' fill-opacity='.85'/></g><line x1='679' y1='588' x2='679' y2='644' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='694' y1='588' x2='694' y2='644' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='709' y1='588' x2='709' y2='644' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='664' y1='607' x2='724' y2='607' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='664' y1='626' x2='724' y2='626' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='686' y='582' width='16' height='6' fill='rgb(150,160,172)'/><rect x='666' y='644' width='8' height='5' fill='rgb(120,134,152)'/><rect x='714' y='644' width='8' height='5' fill='rgb(120,134,152)'/><text x='694' y='664' class='s b' text-anchor='middle' style='font-size:10px'>TREN 21</text><text x='694' y='680' class='m b t""
+    & ""' fill='rgb(225,195,60)' fill-opacity='.85'/></g><line x1='679' y1='588' x2='679' y2='644' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='694' y1='588' x2='694' y2='644' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='709' y1='588' x2='709' y2='644' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='664' y1='607' x2='724' y2='607' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='664' y1='626' x2='724' y2='626' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='686' y='582' width='16' height='6' fill='rgb(167,169,172)'/><rect x='666' y='644' width='8' height='5' fill='rgb(88,89,91)'/><rect x='714' y='644' width='8' height='5' fill='rgb(88,89,91)'/><text x='694' y='664' class='s b' text-anchor='middle' style='font-size:10px'>TREN 21</text><text x='694' y='680' class='m b t""
     & _c_sTREN21FLFL
     & ""' text-anchor='middle'>""
     & _t_sTREN21FLFL
     & ""<tspan class='d'> d</tspan></text><text x='694' y='694' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsTREN21FLFL
-    & "" gal</text><rect x='768' y='588' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='768' y='588' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sTREN22FLFL
     & ""' stroke-width='2.5'/><g transform='translate(772,641) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsTREN22FLFL, ""0"" )
-    & ""' fill='rgb(225,195,60)' fill-opacity='.85'/></g><line x1='783' y1='588' x2='783' y2='644' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='798' y1='588' x2='798' y2='644' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='813' y1='588' x2='813' y2='644' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='768' y1='607' x2='828' y2='607' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='768' y1='626' x2='828' y2='626' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='790' y='582' width='16' height='6' fill='rgb(150,160,172)'/><rect x='770' y='644' width='8' height='5' fill='rgb(120,134,152)'/><rect x='818' y='644' width='8' height='5' fill='rgb(120,134,152)'/><text x='798' y='664' class='s b' text-anchor='middle' style='font-size:10px'>TREN 22</text><text x='798' y='680' class='m b t""
+    & ""' fill='rgb(225,195,60)' fill-opacity='.85'/></g><line x1='783' y1='588' x2='783' y2='644' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='798' y1='588' x2='798' y2='644' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='813' y1='588' x2='813' y2='644' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='768' y1='607' x2='828' y2='607' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='768' y1='626' x2='828' y2='626' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='790' y='582' width='16' height='6' fill='rgb(167,169,172)'/><rect x='770' y='644' width='8' height='5' fill='rgb(88,89,91)'/><rect x='818' y='644' width='8' height='5' fill='rgb(88,89,91)'/><text x='798' y='664' class='s b' text-anchor='middle' style='font-size:10px'>TREN 22</text><text x='798' y='680' class='m b t""
     & _c_sTREN22FLFL
     & ""' text-anchor='middle'>""
     & _t_sTREN22FLFL
     & ""<tspan class='d'> d</tspan></text><text x='798' y='694' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsTREN22FLFL
-    & "" gal</text><rect x='872' y='588' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='872' y='588' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sTREN23FLFL
     & ""' stroke-width='2.5'/><g transform='translate(876,641) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsTREN23FLFL, ""0"" )
-    & ""' fill='rgb(225,195,60)' fill-opacity='.85'/></g><line x1='887' y1='588' x2='887' y2='644' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='902' y1='588' x2='902' y2='644' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='917' y1='588' x2='917' y2='644' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='872' y1='607' x2='932' y2='607' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='872' y1='626' x2='932' y2='626' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='894' y='582' width='16' height='6' fill='rgb(150,160,172)'/><rect x='874' y='644' width='8' height='5' fill='rgb(120,134,152)'/><rect x='922' y='644' width='8' height='5' fill='rgb(120,134,152)'/><text x='902' y='664' class='s b' text-anchor='middle' style='font-size:10px'>TREN 23</text><text x='902' y='680' class='m b t""
+    & ""' fill='rgb(225,195,60)' fill-opacity='.85'/></g><line x1='887' y1='588' x2='887' y2='644' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='902' y1='588' x2='902' y2='644' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='917' y1='588' x2='917' y2='644' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='872' y1='607' x2='932' y2='607' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='872' y1='626' x2='932' y2='626' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='894' y='582' width='16' height='6' fill='rgb(167,169,172)'/><rect x='874' y='644' width='8' height='5' fill='rgb(88,89,91)'/><rect x='922' y='644' width='8' height='5' fill='rgb(88,89,91)'/><text x='902' y='664' class='s b' text-anchor='middle' style='font-size:10px'>TREN 23</text><text x='902' y='680' class='m b t""
     & _c_sTREN23FLFL
     & ""' text-anchor='middle'>""
     & _t_sTREN23FLFL
     & ""<tspan class='d'> d</tspan></text><text x='902' y='694' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsTREN23FLFL
-    & "" gal</text><rect x='24' y='710' width='10' height='10' fill='rgb(70,170,220)'/><text x='40' y='720' class='h'>CLARIFICADOR MC MX 7-3882</text><rect x='40' y='734' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='24' y='710' width='10' height='10' fill='rgb(70,170,220)'/><text x='40' y='720' class='h'>CLARIFICADOR MC MX 7-3882</text><rect x='40' y='734' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sTREN15CLCL
     & ""' stroke-width='2.5'/><g transform='translate(44,787) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsTREN15CLCL, ""0"" )
-    & ""' fill='rgb(70,170,220)' fill-opacity='.85'/></g><line x1='55' y1='734' x2='55' y2='790' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='70' y1='734' x2='70' y2='790' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='85' y1='734' x2='85' y2='790' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='40' y1='753' x2='100' y2='753' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='40' y1='772' x2='100' y2='772' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='62' y='728' width='16' height='6' fill='rgb(150,160,172)'/><rect x='42' y='790' width='8' height='5' fill='rgb(120,134,152)'/><rect x='90' y='790' width='8' height='5' fill='rgb(120,134,152)'/><text x='70' y='810' class='s b' text-anchor='middle' style='font-size:10px'>TREN 15</text><text x='70' y='826' class='m b t""
+    & ""' fill='rgb(70,170,220)' fill-opacity='.85'/></g><line x1='55' y1='734' x2='55' y2='790' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='70' y1='734' x2='70' y2='790' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='85' y1='734' x2='85' y2='790' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='40' y1='753' x2='100' y2='753' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='40' y1='772' x2='100' y2='772' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='62' y='728' width='16' height='6' fill='rgb(167,169,172)'/><rect x='42' y='790' width='8' height='5' fill='rgb(88,89,91)'/><rect x='90' y='790' width='8' height='5' fill='rgb(88,89,91)'/><text x='70' y='810' class='s b' text-anchor='middle' style='font-size:10px'>TREN 15</text><text x='70' y='826' class='m b t""
     & _c_sTREN15CLCL
     & ""' text-anchor='middle'>""
     & _t_sTREN15CLCL
     & ""<tspan class='d'> d</tspan></text><text x='70' y='840' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsTREN15CLCL
 VAR _s11 =
-    "" gal</text><rect x='144' y='734' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    "" gal</text><rect x='144' y='734' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sTREN16CLCL
     & ""' stroke-width='2.5'/><g transform='translate(148,787) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsTREN16CLCL, ""0"" )
-    & ""' fill='rgb(70,170,220)' fill-opacity='.85'/></g><line x1='159' y1='734' x2='159' y2='790' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='174' y1='734' x2='174' y2='790' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='189' y1='734' x2='189' y2='790' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='144' y1='753' x2='204' y2='753' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='144' y1='772' x2='204' y2='772' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='166' y='728' width='16' height='6' fill='rgb(150,160,172)'/><rect x='146' y='790' width='8' height='5' fill='rgb(120,134,152)'/><rect x='194' y='790' width='8' height='5' fill='rgb(120,134,152)'/><text x='174' y='810' class='s b' text-anchor='middle' style='font-size:10px'>TREN 16</text><text x='174' y='826' class='m b t""
+    & ""' fill='rgb(70,170,220)' fill-opacity='.85'/></g><line x1='159' y1='734' x2='159' y2='790' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='174' y1='734' x2='174' y2='790' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='189' y1='734' x2='189' y2='790' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='144' y1='753' x2='204' y2='753' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='144' y1='772' x2='204' y2='772' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='166' y='728' width='16' height='6' fill='rgb(167,169,172)'/><rect x='146' y='790' width='8' height='5' fill='rgb(88,89,91)'/><rect x='194' y='790' width='8' height='5' fill='rgb(88,89,91)'/><text x='174' y='810' class='s b' text-anchor='middle' style='font-size:10px'>TREN 16</text><text x='174' y='826' class='m b t""
     & _c_sTREN16CLCL
     & ""' text-anchor='middle'>""
     & _t_sTREN16CLCL
     & ""<tspan class='d'> d</tspan></text><text x='174' y='840' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsTREN16CLCL
-    & "" gal</text><rect x='248' y='734' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='248' y='734' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sTREN17CLCL
     & ""' stroke-width='2.5'/><g transform='translate(252,787) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsTREN17CLCL, ""0"" )
-    & ""' fill='rgb(70,170,220)' fill-opacity='.85'/></g><line x1='263' y1='734' x2='263' y2='790' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='278' y1='734' x2='278' y2='790' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='293' y1='734' x2='293' y2='790' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='248' y1='753' x2='308' y2='753' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='248' y1='772' x2='308' y2='772' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='270' y='728' width='16' height='6' fill='rgb(150,160,172)'/><rect x='250' y='790' width='8' height='5' fill='rgb(120,134,152)'/><rect x='298' y='790' width='8' height='5' fill='rgb(120,134,152)'/><text x='278' y='810' class='s b' text-anchor='middle' style='font-size:10px'>TREN 17</text><text x='278' y='826' class='m b t""
+    & ""' fill='rgb(70,170,220)' fill-opacity='.85'/></g><line x1='263' y1='734' x2='263' y2='790' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='278' y1='734' x2='278' y2='790' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='293' y1='734' x2='293' y2='790' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='248' y1='753' x2='308' y2='753' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='248' y1='772' x2='308' y2='772' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='270' y='728' width='16' height='6' fill='rgb(167,169,172)'/><rect x='250' y='790' width='8' height='5' fill='rgb(88,89,91)'/><rect x='298' y='790' width='8' height='5' fill='rgb(88,89,91)'/><text x='278' y='810' class='s b' text-anchor='middle' style='font-size:10px'>TREN 17</text><text x='278' y='826' class='m b t""
     & _c_sTREN17CLCL
     & ""' text-anchor='middle'>""
     & _t_sTREN17CLCL
     & ""<tspan class='d'> d</tspan></text><text x='278' y='840' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsTREN17CLCL
-    & "" gal</text><rect x='352' y='734' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='352' y='734' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sTREN18CLCL
     & ""' stroke-width='2.5'/><g transform='translate(356,787) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsTREN18CLCL, ""0"" )
-    & ""' fill='rgb(70,170,220)' fill-opacity='.85'/></g><line x1='367' y1='734' x2='367' y2='790' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='382' y1='734' x2='382' y2='790' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='397' y1='734' x2='397' y2='790' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='352' y1='753' x2='412' y2='753' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='352' y1='772' x2='412' y2='772' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='374' y='728' width='16' height='6' fill='rgb(150,160,172)'/><rect x='354' y='790' width='8' height='5' fill='rgb(120,134,152)'/><rect x='402' y='790' width='8' height='5' fill='rgb(120,134,152)'/><text x='382' y='810' class='s b' text-anchor='middle' style='font-size:10px'>TREN 18</text><text x='382' y='826' class='m b t""
+    & ""' fill='rgb(70,170,220)' fill-opacity='.85'/></g><line x1='367' y1='734' x2='367' y2='790' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='382' y1='734' x2='382' y2='790' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='397' y1='734' x2='397' y2='790' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='352' y1='753' x2='412' y2='753' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='352' y1='772' x2='412' y2='772' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='374' y='728' width='16' height='6' fill='rgb(167,169,172)'/><rect x='354' y='790' width='8' height='5' fill='rgb(88,89,91)'/><rect x='402' y='790' width='8' height='5' fill='rgb(88,89,91)'/><text x='382' y='810' class='s b' text-anchor='middle' style='font-size:10px'>TREN 18</text><text x='382' y='826' class='m b t""
     & _c_sTREN18CLCL
     & ""' text-anchor='middle'>""
     & _t_sTREN18CLCL
     & ""<tspan class='d'> d</tspan></text><text x='382' y='840' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsTREN18CLCL
-    & "" gal</text><rect x='456' y='734' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='456' y='734' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sTREN19CLCL
     & ""' stroke-width='2.5'/><g transform='translate(460,787) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsTREN19CLCL, ""0"" )
-    & ""' fill='rgb(70,170,220)' fill-opacity='.85'/></g><line x1='471' y1='734' x2='471' y2='790' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='486' y1='734' x2='486' y2='790' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='501' y1='734' x2='501' y2='790' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='456' y1='753' x2='516' y2='753' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='456' y1='772' x2='516' y2='772' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='478' y='728' width='16' height='6' fill='rgb(150,160,172)'/><rect x='458' y='790' width='8' height='5' fill='rgb(120,134,152)'/><rect x='506' y='790' width='8' height='5' fill='rgb(120,134,152)'/><text x='486' y='810' class='s b' text-anchor='middle' style='font-size:10px'>TREN 19</text><text x='486' y='826' class='m b t""
+    & ""' fill='rgb(70,170,220)' fill-opacity='.85'/></g><line x1='471' y1='734' x2='471' y2='790' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='486' y1='734' x2='486' y2='790' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='501' y1='734' x2='501' y2='790' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='456' y1='753' x2='516' y2='753' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='456' y1='772' x2='516' y2='772' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='478' y='728' width='16' height='6' fill='rgb(167,169,172)'/><rect x='458' y='790' width='8' height='5' fill='rgb(88,89,91)'/><rect x='506' y='790' width='8' height='5' fill='rgb(88,89,91)'/><text x='486' y='810' class='s b' text-anchor='middle' style='font-size:10px'>TREN 19</text><text x='486' y='826' class='m b t""
     & _c_sTREN19CLCL
     & ""' text-anchor='middle'>""
     & _t_sTREN19CLCL
     & ""<tspan class='d'> d</tspan></text><text x='486' y='840' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsTREN19CLCL
 VAR _s12 =
-    "" gal</text><rect x='560' y='734' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    "" gal</text><rect x='560' y='734' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sTREN20CLCL
     & ""' stroke-width='2.5'/><g transform='translate(564,787) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsTREN20CLCL, ""0"" )
-    & ""' fill='rgb(70,170,220)' fill-opacity='.85'/></g><line x1='575' y1='734' x2='575' y2='790' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='590' y1='734' x2='590' y2='790' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='605' y1='734' x2='605' y2='790' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='560' y1='753' x2='620' y2='753' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='560' y1='772' x2='620' y2='772' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='582' y='728' width='16' height='6' fill='rgb(150,160,172)'/><rect x='562' y='790' width='8' height='5' fill='rgb(120,134,152)'/><rect x='610' y='790' width='8' height='5' fill='rgb(120,134,152)'/><text x='590' y='810' class='s b' text-anchor='middle' style='font-size:10px'>TREN 20</text><text x='590' y='826' class='m b t""
+    & ""' fill='rgb(70,170,220)' fill-opacity='.85'/></g><line x1='575' y1='734' x2='575' y2='790' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='590' y1='734' x2='590' y2='790' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='605' y1='734' x2='605' y2='790' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='560' y1='753' x2='620' y2='753' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='560' y1='772' x2='620' y2='772' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='582' y='728' width='16' height='6' fill='rgb(167,169,172)'/><rect x='562' y='790' width='8' height='5' fill='rgb(88,89,91)'/><rect x='610' y='790' width='8' height='5' fill='rgb(88,89,91)'/><text x='590' y='810' class='s b' text-anchor='middle' style='font-size:10px'>TREN 20</text><text x='590' y='826' class='m b t""
     & _c_sTREN20CLCL
     & ""' text-anchor='middle'>""
     & _t_sTREN20CLCL
     & ""<tspan class='d'> d</tspan></text><text x='590' y='840' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsTREN20CLCL
-    & "" gal</text><rect x='664' y='734' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='664' y='734' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sTREN21CLCL
     & ""' stroke-width='2.5'/><g transform='translate(668,787) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsTREN21CLCL, ""0"" )
-    & ""' fill='rgb(70,170,220)' fill-opacity='.85'/></g><line x1='679' y1='734' x2='679' y2='790' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='694' y1='734' x2='694' y2='790' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='709' y1='734' x2='709' y2='790' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='664' y1='753' x2='724' y2='753' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='664' y1='772' x2='724' y2='772' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='686' y='728' width='16' height='6' fill='rgb(150,160,172)'/><rect x='666' y='790' width='8' height='5' fill='rgb(120,134,152)'/><rect x='714' y='790' width='8' height='5' fill='rgb(120,134,152)'/><text x='694' y='810' class='s b' text-anchor='middle' style='font-size:10px'>TREN 21</text><text x='694' y='826' class='m b t""
+    & ""' fill='rgb(70,170,220)' fill-opacity='.85'/></g><line x1='679' y1='734' x2='679' y2='790' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='694' y1='734' x2='694' y2='790' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='709' y1='734' x2='709' y2='790' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='664' y1='753' x2='724' y2='753' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='664' y1='772' x2='724' y2='772' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='686' y='728' width='16' height='6' fill='rgb(167,169,172)'/><rect x='666' y='790' width='8' height='5' fill='rgb(88,89,91)'/><rect x='714' y='790' width='8' height='5' fill='rgb(88,89,91)'/><text x='694' y='810' class='s b' text-anchor='middle' style='font-size:10px'>TREN 21</text><text x='694' y='826' class='m b t""
     & _c_sTREN21CLCL
     & ""' text-anchor='middle'>""
     & _t_sTREN21CLCL
     & ""<tspan class='d'> d</tspan></text><text x='694' y='840' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsTREN21CLCL
-    & "" gal</text><rect x='768' y='734' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='768' y='734' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sTREN22CLCL
     & ""' stroke-width='2.5'/><g transform='translate(772,787) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsTREN22CLCL, ""0"" )
-    & ""' fill='rgb(70,170,220)' fill-opacity='.85'/></g><line x1='783' y1='734' x2='783' y2='790' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='798' y1='734' x2='798' y2='790' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='813' y1='734' x2='813' y2='790' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='768' y1='753' x2='828' y2='753' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='768' y1='772' x2='828' y2='772' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='790' y='728' width='16' height='6' fill='rgb(150,160,172)'/><rect x='770' y='790' width='8' height='5' fill='rgb(120,134,152)'/><rect x='818' y='790' width='8' height='5' fill='rgb(120,134,152)'/><text x='798' y='810' class='s b' text-anchor='middle' style='font-size:10px'>TREN 22</text><text x='798' y='826' class='m b t""
+    & ""' fill='rgb(70,170,220)' fill-opacity='.85'/></g><line x1='783' y1='734' x2='783' y2='790' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='798' y1='734' x2='798' y2='790' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='813' y1='734' x2='813' y2='790' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='768' y1='753' x2='828' y2='753' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='768' y1='772' x2='828' y2='772' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='790' y='728' width='16' height='6' fill='rgb(167,169,172)'/><rect x='770' y='790' width='8' height='5' fill='rgb(88,89,91)'/><rect x='818' y='790' width='8' height='5' fill='rgb(88,89,91)'/><text x='798' y='810' class='s b' text-anchor='middle' style='font-size:10px'>TREN 22</text><text x='798' y='826' class='m b t""
     & _c_sTREN22CLCL
     & ""' text-anchor='middle'>""
     & _t_sTREN22CLCL
     & ""<tspan class='d'> d</tspan></text><text x='798' y='840' class='s d' text-anchor='middle' style='font-size:10px'>""
     & _t_gsTREN22CLCL
-    & "" gal</text><rect x='872' y='734' width='60' height='56' rx='3' fill='rgb(24,30,38)' class='s""
+    & "" gal</text><rect x='872' y='734' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sTREN23CLCL
     & ""' stroke-width='2.5'/><g transform='translate(876,787) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsTREN23CLCL, ""0"" )
-    & ""' fill='rgb(70,170,220)' fill-opacity='.85'/></g><line x1='887' y1='734' x2='887' y2='790' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='902' y1='734' x2='902' y2='790' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='917' y1='734' x2='917' y2='790' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='872' y1='753' x2='932' y2='753' stroke='rgb(150,160,172)' stroke-opacity='.45'/><line x1='872' y1='772' x2='932' y2='772' stroke='rgb(150,160,172)' stroke-opacity='.45'/><rect x='894' y='728' width='16' height='6' fill='rgb(150,160,172)'/><rect x='874' y='790' width='8' height='5' fill='rgb(120,134,152)'/><rect x='922' y='790' width='8' height='5' fill='rgb(120,134,152)'/><text x='902' y='810' class='s b' text-anchor='middle' style='font-size:10px'>TREN 23</text><text x='902' y='826' class='m b t""
+    & ""' fill='rgb(70,170,220)' fill-opacity='.85'/></g><line x1='887' y1='734' x2='887' y2='790' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='902' y1='734' x2='902' y2='790' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='917' y1='734' x2='917' y2='790' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='872' y1='753' x2='932' y2='753' stroke='rgb(167,169,172)' stroke-opacity='.45'/><line x1='872' y1='772' x2='932' y2='772' stroke='rgb(167,169,172)' stroke-opacity='.45'/><rect x='894' y='728' width='16' height='6' fill='rgb(167,169,172)'/><rect x='874' y='790' width='8' height='5' fill='rgb(88,89,91)'/><rect x='922' y='790' width='8' height='5' fill='rgb(88,89,91)'/><text x='902' y='810' class='s b' text-anchor='middle' style='font-size:10px'>TREN 23</text><text x='902' y='826' class='m b t""
     & _c_sTREN23CLCL
     & ""' text-anchor='middle'>""
     & _t_sTREN23CLCL
@@ -3192,27 +3764,27 @@ VAR _s13 =
     & _t_bod_rd
     & ""<tspan class='m d'> gal</tspan></text><rect x='1384' y='14' width='196' height='58' rx='6' class='pn'/><text x='1398' y='33' class='s d'>BODEGA ANTIESPUMANTE</text><text x='1398' y='61' class='xl'>""
     & _t_bod_ae
-    & ""<tspan class='m d'> gal</tspan></text><rect x='1000' y='440' width='580' height='420' rx='6' class='pn'/><text x='1014' y='462' class='h'>BODEGA · EXISTENCIAS POR PRODUCTO (gal)</text><text x='1014' y='492' class='s'>Rompedor directo EXP-EB-10079</text><rect x='1014' y='500' width='330' height='18' rx='3' fill='rgb(40,48,60)'/><rect x='1014' y='500' width='""
+    & ""<tspan class='m d'> gal</tspan></text><rect x='1000' y='440' width='580' height='420' rx='6' class='pn'/><text x='1014' y='462' class='h'>BODEGA · EXISTENCIAS POR PRODUCTO (gal)</text><text x='1014' y='492' class='s'>Rompedor directo EXP-EB-10079</text><rect x='1014' y='500' width='330' height='18' rx='3' fill='rgb(230,231,232)'/><rect x='1014' y='500' width='""
     & FORMAT ( _n_nbRD, ""0"" )
     & ""' height='18' rx='3' fill='rgb(70,170,90)'/><text x='1356' y='514' class='m b'>""
     & _t_bRD
-    & ""<tspan class='s d'> gal</tspan></text><text x='1014' y='550' class='s'>Antiespumante MC MX 7-4533</text><rect x='1014' y='558' width='330' height='18' rx='3' fill='rgb(40,48,60)'/><rect x='1014' y='558' width='""
+    & ""<tspan class='s d'> gal</tspan></text><text x='1014' y='550' class='s'>Antiespumante MC MX 7-4533</text><rect x='1014' y='558' width='330' height='18' rx='3' fill='rgb(230,231,232)'/><rect x='1014' y='558' width='""
     & FORMAT ( _n_nbAE, ""0"" )
     & ""' height='18' rx='3' fill='rgb(60,180,170)'/><text x='1356' y='572' class='m b'>""
     & _t_bAE
-    & ""<tspan class='s d'> gal</tspan></text><text x='1014' y='608' class='s'>Rompedor inverso MC MX 7-6148</text><rect x='1014' y='616' width='330' height='18' rx='3' fill='rgb(40,48,60)'/><rect x='1014' y='616' width='""
+    & ""<tspan class='s d'> gal</tspan></text><text x='1014' y='608' class='s'>Rompedor inverso MC MX 7-6148</text><rect x='1014' y='616' width='330' height='18' rx='3' fill='rgb(230,231,232)'/><rect x='1014' y='616' width='""
     & FORMAT ( _n_nbRI, ""0"" )
     & ""' height='18' rx='3' fill='rgb(150,95,225)'/><text x='1356' y='630' class='m b'>""
     & _t_bRI
-    & ""<tspan class='s d'> gal</tspan></text><text x='1014' y='666' class='s'>Coagulante MC MX 7-4295</text><rect x='1014' y='674' width='330' height='18' rx='3' fill='rgb(40,48,60)'/><rect x='1014' y='674' width='""
+    & ""<tspan class='s d'> gal</tspan></text><text x='1014' y='666' class='s'>Coagulante MC MX 7-4295</text><rect x='1014' y='674' width='330' height='18' rx='3' fill='rgb(230,231,232)'/><rect x='1014' y='674' width='""
     & FORMAT ( _n_nbCO, ""0"" )
     & ""' height='18' rx='3' fill='rgb(230,130,50)'/><text x='1356' y='688' class='m b'>""
     & _t_bCO
-    & ""<tspan class='s d'> gal</tspan></text><text x='1014' y='724' class='s'>Floculante MC MX 7-4240</text><rect x='1014' y='732' width='330' height='18' rx='3' fill='rgb(40,48,60)'/><rect x='1014' y='732' width='""
+    & ""<tspan class='s d'> gal</tspan></text><text x='1014' y='724' class='s'>Floculante MC MX 7-4240</text><rect x='1014' y='732' width='330' height='18' rx='3' fill='rgb(230,231,232)'/><rect x='1014' y='732' width='""
     & FORMAT ( _n_nbFL, ""0"" )
     & ""' height='18' rx='3' fill='rgb(225,195,60)'/><text x='1356' y='746' class='m b'>""
     & _t_bFL
-    & ""<tspan class='s d'> gal</tspan></text><text x='1014' y='782' class='s'>Clarificador MC MX 7-3882</text><rect x='1014' y='790' width='330' height='18' rx='3' fill='rgb(40,48,60)'/><rect x='1014' y='790' width='""
+    & ""<tspan class='s d'> gal</tspan></text><text x='1014' y='782' class='s'>Clarificador MC MX 7-3882</text><rect x='1014' y='790' width='330' height='18' rx='3' fill='rgb(230,231,232)'/><rect x='1014' y='790' width='""
     & FORMAT ( _n_nbCL, ""0"" )
     & ""' height='18' rx='3' fill='rgb(70,170,220)'/><text x='1356' y='804' class='m b'>""
     & _t_bCL
@@ -3220,19 +3792,7 @@ VAR _s13 =
 VAR _svg = _s0 & _s1 & _s2 & _s3 & _s4 & _s5 & _s6 & _s7 & _s8 & _s9 & _s10 & _s11 & _s12 & _s13
 RETURN
     ""data:image/svg+xml;utf8,"" & SUBSTITUTE ( SUBSTITUTE ( _svg, ""%"", ""%25"" ), ""#"", ""%23"" )");
-var colores = new Dictionary<string, string>();
-int cambiadas = 0;
-foreach (var m in Model.AllMeasures.ToList()) {
-    if (m.DisplayFolder == "SCADA") continue;
-    var e = m.Expression;
-    foreach (var kv in colores) e = Regex.Replace(e, Regex.Escape(kv.Key), kv.Value, RegexOptions.IgnoreCase);
-    if (m.Name == "SVG tanque crudo" || m.Name == "SVG tanque skim") {
-        e = e.Replace("fill='rgb(33,33,33)'", "fill='rgb(222,228,236)'");
-        e = e.Replace("fill='rgb(60,60,60)'", "fill='rgb(200,208,218)'");
-        e = e.Replace("fill='rgb(120,120,120)'", "fill='rgb(150,160,172)'");
-        e = e.Replace("points='70,32 100,12 210,12 240,32' fill='white'", "points='70,32 100,12 210,12 240,32' fill='rgb(150,160,172)'");
-        e = Regex.Replace(e, "fill='white'/>\"(\\s*)VAR Borde", "fill='rgb(36,44,56)'/>\"$1VAR Borde");
-    }
-    if (e != m.Expression) { m.Expression = e; cambiadas++; }
-}
-Info("Medidas SCADA creadas: 4 · tanques SVG ajustados al tema oscuro: " + cambiadas);
+Crear("Calidad_Crudo", "SCADA Planta SVG", @"VAR v = SELECTEDVALUE ( 'Vista SCADA'[Vista], ""1"" )
+RETURN
+    SWITCH ( LEFT ( v, 1 ), ""1"", [SCADA Balance SVG], ""2"", [SCADA Crudo SVG], ""3"", [SCADA Agua SVG], ""4"", [SCADA Retrolavados SVG], ""5"", [SCADA Inventario SVG] )");
+Info("Listo: tabla Vista SCADA y 6 medidas SCADA creadas. Guarde con Ctrl+S y vuelva a Power BI.");

@@ -1,0 +1,225 @@
+{
+  "name": "Halliburton · Rubiales",
+  "dataColors": [
+    "#CC0000",
+    "#231F20",
+    "#6D6E71",
+    "#F2A900",
+    "#2E8540",
+    "#A7A9AC",
+    "#7F0000",
+    "#4A90C2",
+    "#E06666",
+    "#3C3C3C",
+    "#B5B7BA",
+    "#8C6D1F"
+  ],
+  "foreground": "#231F20",
+  "foregroundNeutralSecondary": "#6D6E71",
+  "foregroundNeutralTertiary": "#A7A9AC",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F4F4F4",
+  "backgroundNeutral": "#D1D3D4",
+  "tableAccent": "#CC0000",
+  "good": "#2E8540",
+  "neutral": "#F2A900",
+  "bad": "#CC0000",
+  "maximum": "#CC0000",
+  "center": "#F2A900",
+  "minimum": "#2E8540",
+  "hyperlink": "#CC0000",
+  "visualBackground": "#FFFFFF",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#231F20"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 26,
+      "color": "#231F20"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#3C3C3C"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#231F20"
+    }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F4F4F4"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#E6E6E6"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#D1D3D4"
+              }
+            },
+            "radius": 6
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#231F20"
+              }
+            },
+            "fontSize": 12
+          }
+        ],
+        "categoryAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#6D6E71"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#E6E6E6"
+              }
+            }
+          }
+        ],
+        "valueAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#6D6E71"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#E6E6E6"
+              }
+            }
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "image": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#CC0000"
+              }
+            }
+          }
+        ],
+        "grid": [
+          {
+            "gridHorizontalColor": {
+              "solid": {
+                "color": "#E6E6E6"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "columnHeaders": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#CC0000"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "gauge": {
+      "*": {
+        "dataPoint": [
+          {
+            "fill": {
+              "solid": {
+                "color": "#CC0000"
+              }
+            },
+            "target": {
+              "solid": {
+                "color": "#231F20"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
