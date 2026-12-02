@@ -27,11 +27,14 @@ Este kit agrega a `Tablero_Diario_Rubiales.pbix` dos pantallas de proceso tipo S
 
 ## Qué muestra cada pantalla
 
-**Crudo:** pozos → manifold → FWKO 1–5 (rompedor y antiespumante en cada entrada) → tanques de cabeza → tratadores ET-0001…0501 → TK-103/203/303 → fiscalizado. También muestra la recuperación de natas del skim con su bomba.
-La barra inferior trae el perfil de BSW a lo largo del tren en escala log: corte de agua de entrada, salida FWKO, TK de cabeza, tratadores y fiscalizado, contra la meta de 0,5 %. Al lado va el resumen de alarmas.
+Las dos pantallas siguen los esquemas CPF2 ("Tratamiento crudo CPF2", "Tratamiento agua CPF2" y "Calentamiento de crudo") y los puntos de la hoja *Bombas de Inyección* del Playbook. Las tuberías usan la misma leyenda de color: rojo para BS&W > 80 %, vino para crudo en tratamiento, negro para crudo tratado < 0,5 %, gris para agua aceitosa y azul para agua tratada.
 
-**Agua:** FWKO 1–5 (rompedor inverso a la entrada y a la salida) → skim tanks 1–4 → trenes de flotación 15–23 (con un semáforo para CO, FL y CL en cada tren) → filtros de los trenes 14–21 (NTU y recuperación de ΔP) → piscinas de vertimiento e inyección contra los límites de las Tablas 4 y 5.
-Abajo aparecen la curva de remoción de O/W en escala log, el resumen de retrolavados y las alarmas.
+**Crudo:** Manifold 1A → Manifold 1B → **RD + AE** en la entrada de cada FWKO 300-TK-0101/0301 (×5, t. res. 20–30 h, con serpentín) → **RD** en la entrada de los TK de cabeza 300-TK-0001 (t. res. 3–6 h) → bombas Houttuin → **RD tratadores**. Antes del intercambiador se une la **recuperación de natas del Skim 400-TK-0101**, con su propia bomba RD. Luego siguen el intercambiador HE-0002/0402, calentado con vapor de caldera, los tratadores electrostáticos ET (t. res. 30–60 min) y el crudo tratado, que precalienta el FWKO por el serpentín. Después vienen la **RD de entrada a almacenamiento**, los TK 300-TK-0103/0203/0303 y la estación de bombeo Rubiales. El tiempo de residencia total es de unos 37 h.
+La barra inferior muestra el BSW en cada etapa, en escala log, contra la meta de 0,5 %. Al lado va el resumen de alarmas.
+
+**Agua:** Manifold principal CPF-2 → **RI de entrada** en cada FWKO → agua libre más agua del TK de cabeza → **RI de salida** → bombas Ruhr Pumpen → Skim tanks 400-TK-0101 (recuperación de natas hacia crudo) → bombas Flowserve → **flotación WEMCO 400-PK-0101, trenes 15–23**. En la flotación, **CL (clarificador 7-3882) y FL (floculante/polímero)** entran a la entrada y **CO (coagulante)** a la salida, hacia el filtro. Después siguen las bombas Griswold → filtros A/B/C de los trenes 14–21 → piscinas de vertimiento 0002/0004 e inyección 0005 → Flowserve verticales → pad de inyección. El agua de retrolavado va al decantador y luego a la piscina de retrolavado.
+
+> **Por confirmar:** en el Playbook el coagulante aparece junto al decantador, pero en el modelo el CO se dosifica en continuo sobre el caudal de cada tren (5 ppm). Por eso lo ubiqué a la salida del WEMCO, hacia el filtro. Si se inyecta en otro punto, se cambia en `generador/screens.py`. El Playbook también dice 1 TK de cabeza y 4 tratadores, pero el modelo trae datos de 2 TK de cabeza y 6 tratadores, y la pantalla muestra los que tienen datos.
 
 ### Reglas de color
 

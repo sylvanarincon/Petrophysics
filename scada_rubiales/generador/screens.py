@@ -13,6 +13,7 @@ STYLE = (
     ".eq{fill:rgb(36,44,56);stroke:rgb(120,134,152);stroke-width:1.5}"
     ".pn{fill:rgb(28,34,43);stroke:rgb(52,62,76);stroke-width:1}"
     ".po{stroke:rgb(170,105,40);stroke-width:6;fill:none}.pw{stroke:rgb(40,122,192);stroke-width:6;fill:none}"
+    ".pr{stroke:rgb(222,52,52);stroke-width:6;fill:none}.pm{stroke:rgb(150,32,66);stroke-width:6;fill:none}.pk{stroke:rgb(10,10,12);stroke-width:5;fill:none}.pu{stroke:rgb(150,160,172);stroke-width:9;fill:none}.pg{stroke:rgb(150,165,180);stroke-width:6;fill:none}"
     ".pq{stroke:rgb(120,134,152);stroke-width:1.5;fill:none;stroke-dasharray:3 3}"
     ".fl{stroke:rgb(255,255,255);stroke-opacity:.45;stroke-width:2;fill:none;stroke-dasharray:5 11;animation:f 1.1s linear infinite}"
     "@keyframes f{to{stroke-dashoffset:-16}}@keyframes k{50%{opacity:.2}}"
@@ -48,7 +49,7 @@ def t(x, y, s, cls="m", anchor="start", extra=""):
 
 def pipe(pts, kind="po", flow=True):
     d = "M" + " L".join(f"{x} {y}" for x, y in pts)
-    s = f"<path d='{d}' class='{kind}'/>"
+    s = (f"<path d='{d}' class='pu'/>" if kind == "pk" else "") + f"<path d='{d}' class='{kind}'/>"
     if flow:
         s += f"<path d='{d}' class='fl'/>"
     return s
@@ -132,6 +133,71 @@ def logbars(x, y, w, h, title, items, unit, lo, hi, meta=None, metalabel=""):
         s += (f"<g transform='translate({cx-bw*0.3:.0f},{base}) scale(1,-1)'><rect x='0' y='0' width='{bw*0.6:.0f}' height='{{{{n:{nk}}}}}' rx='3' {fill}/></g>")
         s += t(cx, base + 16, lab, "s d", "middle")
         s += f"<text x='{cx:.0f}' y='{base-6}' class='m b' text-anchor='middle' transform='translate(0,-{{{{n:{nk}}}}})'>{{{{v:{vk}}}}}</text>"
+    return s
+
+
+
+def atank(x, y, w, h, name, grad="go", coil=True, sub=""):
+    """Tanque atmosférico (FWKO / skim): techo cónico, escalera y serpentín."""
+    r = 12
+    s = f"<path d='M{x-3} {y+r} L{x+w/2:.0f} {y} L{x+w+3} {y+r}Z' fill='rgb(150,160,172)' stroke='rgb(120,134,152)'/>"
+    s += f"<rect x='{x}' y='{y+r}' width='{w}' height='{h-r}' fill='url(#{grad})' stroke='rgb(120,134,152)' stroke-width='1.5'/>"
+    if coil:
+        a, b = x + w * 0.42, w * 0.45
+        s += f"<path d='M{a:.0f} {y+r+4} h{b:.0f} v4 h-{b:.0f} v4 h{b:.0f}' stroke='rgb(12,12,14)' stroke-width='2' fill='none'/>"
+    s += f"<line x1='{x+3}' y1='{y+r+4}' x2='{x+w*0.35:.0f}' y2='{y+h}' stroke='rgb(40,44,52)' stroke-width='3' stroke-dasharray='2 2'/>"
+    s += t(x + w * 0.62, (y + h - 22) if coil else (y + h / 2 + 4), name, "m b", "middle")
+    if sub:
+        s += t(x + w * 0.62, y + h / 2 + 21, sub, "s", "middle", " style='font-size:9px'")
+    return s
+
+
+def cpump(x, y, label, above=False):
+    """Bomba centrífuga de transferencia (estática)."""
+    s = (f"<rect x='{x-17}' y='{y-6}' width='14' height='12' rx='2' fill='rgb(38,78,190)' stroke='rgb(150,170,230)'/>"
+         f"<circle cx='{x+3}' cy='{y}' r='9' fill='rgb(38,78,190)' stroke='rgb(150,170,230)' stroke-width='1.5'/><circle cx='{x+3}' cy='{y}' r='3' fill='rgb(210,220,245)'/>")
+    return s + t(x, y - 15 if above else y + 22, label, "s d", "middle", " style='font-size:10px'")
+
+
+def hx(x, y, w, name):
+    """Intercambiador de calor de tubo y coraza."""
+    s = f"<rect x='{x}' y='{y-11}' width='{w}' height='22' rx='5' fill='rgb(150,220,235)' stroke='rgb(80,140,160)' stroke-width='1.5'/>"
+    s += f"<rect x='{x-5}' y='{y-14}' width='6' height='28' fill='rgb(110,120,140)'/><rect x='{x+w-1}' y='{y-14}' width='6' height='28' fill='rgb(110,120,140)'/>"
+    s += f"<line x1='{x+w*0.3:.0f}' y1='{y-11}' x2='{x+w*0.3:.0f}' y2='{y-18}' stroke='rgb(110,120,140)' stroke-width='4'/><line x1='{x+w*0.7:.0f}' y1='{y+11}' x2='{x+w*0.7:.0f}' y2='{y+18}' stroke='rgb(110,120,140)' stroke-width='4'/>"
+    return s + t(x + w / 2, y + 34, name, "s d", "middle", " style='font-size:10px'")
+
+
+def htreater(x, y, w, h, name):
+    """Tratador electrostático horizontal con rejilla y aisladores."""
+    s = f"<rect x='{x+w*0.3:.0f}' y='{y-12}' width='{w*0.4:.0f}' height='8' fill='rgb(120,124,132)'/>"
+    s += f"<rect x='{x+w*0.18:.0f}' y='{y-5}' width='{w*0.64:.0f}' height='6' fill='rgb(240,220,40)'/>"
+    s += f"<rect x='{x}' y='{y}' width='{w}' height='{h}' rx='{h//2}' fill='url(#go)' stroke='rgb(120,134,152)' stroke-width='1.5'/>"
+    return s + t(x + w / 2, y + h / 2 - 2, name, "s b", "middle")
+
+
+def manifold(x, y, w, name):
+    s = f"<rect x='{x}' y='{y}' width='{w}' height='7' rx='2' fill='rgb(150,160,172)'/>"
+    for i in range(5):
+        s += f"<rect x='{x+6+i*(w-12)/4:.0f}' y='{y+7}' width='7' height='5' fill='rgb(110,60,40)'/>"
+    return s + t(x + 10, y - 5, name, "s b")
+
+
+def wemco(x, y, w, h, name):
+    s = ""
+    for i in range(3):
+        mx = x + 14 + i * (w - 28) / 2
+        s += f"<rect x='{mx-5:.0f}' y='{y-10}' width='10' height='10' rx='2' fill='rgb(60,150,90)'/><line x1='{mx:.0f}' y1='{y}' x2='{mx:.0f}' y2='{y+h-14}' stroke='rgb(180,200,220)' stroke-opacity='.5'/>"
+    s += f"<rect x='{x}' y='{y}' width='{w}' height='{h}' rx='8' fill='url(#gp)' stroke='rgb(150,110,230)' stroke-width='2'/>"
+    for b in range(5):
+        s += f"<circle cx='{x+10+b*(w-20)/4:.0f}' cy='{y+h-8-(b%2)*5}' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/>"
+    return s + t(x + w / 2, y + 15, name, "s b", "middle")
+
+
+def pipelegend(x, y, items, vertical=False):
+    s = ""
+    for i, (k, lab) in enumerate(items):
+        xx, yy = (x, y + i * 18) if vertical else (x + i * 230, y)
+        s += (f"<path d='M{xx} {yy} h26' class='pu'/>" if k == "pk" else "") + f"<path d='M{xx} {yy} h26' class='{k}'/>" + t(xx + 34, yy + 4, lab, "s d")
     return s
 
 
@@ -244,79 +310,83 @@ def crudo():
     o += kpi(kx + 618, 14, 196, "PUESTA A PUNTO", "pap", "h", "pap")
     o += kpi(kx + 824, 14, 196, "ROMPEDOR CONSUMIDO", "rdgpd", "GPD")
 
-    # --- Entrada de pozos y manifold
-    o += t(20, 112, "FWKO 1–5 · SEPARACIÓN PRIMARIA", "h")
-    o += pipe([(14, 401), (100, 401)])
-    o += t(14, 372, "POZOS", "s d") + t(14, 390, "{{v:prod}}", "m b")
-    o += t(14, 424, "Corte agua", "s d") + t(14, 440, "{{v:corte}}<tspan class='s d'> %</tspan>", "m b")
-    o += pipe([(100, 185), (100, 617)], flow=False)
-    o += t(150, 134, "RD ppm", "s b d", "middle") + t(198, 134, "AE ppm", "s b d", "middle")
+    # --- Manifolds 1A / 1B y FWKO (aplicación del ~80 % del rompedor)
+    o += t(20, 112, "MANIFOLD Y FWKO 300-TK-0101/0301", "h") + t(20, 128, "5 FWKO · t. residencia 20–30 h", "s d")
+    o += manifold(14, 158, 72, "MANIFOLD 1A") + manifold(14, 222, 72, "MANIFOLD 1B")
+    o += pipe([(18, 170), (18, 218)], "pr")
+    o += pipe([(86, 226), (100, 226)], "pr")
+    o += t(14, 300, "POZOS", "s d") + t(14, 318, "{{v:prod}}", "m b") + t(14, 332, "BOPD", "s d")
+    o += t(14, 362, "Corte agua", "s d") + t(14, 378, "{{v:corte}}<tspan class='s d'> %</tspan>", "m b")
+    o += pipe([(100, 185), (100, 617)], "pr", False)
+    o += t(140, 150, "RD", "s b d", "middle") + t(184, 150, "AE", "s b d", "middle")
     ys = [185, 293, 401, 509, 617]
     for i, cy in enumerate(ys, 1):
-        o += pipe([(100, cy), (230, cy)])
+        o += pipe([(100, cy), (215, cy)], "pr")
         dose_pt(f"rf{i}", f"ENTRADA FWKO {i}")
         dose_pt(f"af{i}", f"ENTRADA FWKO {i} (AE)")
-        o += pump(150, cy, f"rf{i}", "", f"rf{i}_r")
-        o += pump(198, cy, f"af{i}", "", f"af{i}_r")
-        o += pipe([(320, cy + 30), (320, cy + 44)], "pw", False)
-        o += hvessel(230, cy - 30, 180, 60, f"FWKO {i}")
-        o += t(320, cy + 18, "agua ↓", "s d", "middle")
+        o += pump(140, cy, f"rf{i}", "", f"rf{i}_r")
+        o += pump(184, cy, f"af{i}", "", f"af{i}_r")
+        o += pipe([(300, cy + 34), (300, cy + 46)], "pg", False)
+        o += atank(215, cy - 34, 170, 68, f"FWKO {i}")
         reb(f"bf{i}", f"REBOSE FWKO {i}", REF["fw"])
-        o += pipe([(410, cy - 8), (500, cy - 8)])
-        o += tag(417, cy - 2, 76, "BSW sal.", f"bf{i}", "%", f"bf{i}")
-    o += pipe([(500, 177), (500, 609)], flow=False)
-    o += t(230, 676, "Agua libre → pantalla Tratamiento de agua", "s d")
+        o += pipe([(385, cy - 6), (478, cy - 6)], "pm")
+        o += tag(392, cy, 76, "BSW sal.", f"bf{i}", "%", f"bf{i}")
+    o += pipe([(478, 179), (478, 611)], "pm", False)
+    o += t(215, 678, "Agua libre → pantalla Tratamiento de agua", "s d")
 
     # --- Tanques de cabeza
-    o += t(560, 112, "TANQUES DE CABEZA", "h")
-    o += pipe([(500, 401), (540, 401)])
-    o += pipe([(540, 235), (540, 505)], flow=False)
+    o += t(510, 112, "TK DE CABEZA 300-TK-0001", "h") + t(510, 128, "t. residencia 3–6 h", "s d")
+    o += pipe([(478, 401), (510, 401)], "pm")
+    o += pipe([(510, 235), (510, 505)], "pm", False)
     for j, (y0, nm) in enumerate([(165, "TK CABEZA 1"), (435, "TK CABEZA 2")], 1):
         cy = y0 + 70
-        o += pipe([(540, cy), (620, cy)])
+        o += pipe([(510, cy), (590, cy)], "pm")
         dose_pt(f"rt{j}", f"ENTRADA TANQUE DE CABEZA {j}")
-        o += pump(580, cy, f"rt{j}", "RD", f"rt{j}_r")
-        o += pipe([(730, y0 + 40), (770, y0 + 40)])
-        o += vtank(620, y0, 110, 170, nm)
+        o += pump(550, cy, f"rt{j}", "RD", f"rt{j}_r")
+        o += pipe([(700, y0 + 40), (730, y0 + 40)], "pm")
+        o += vtank(590, y0, 110, 170, nm)
         reb(f"bt{j}", f"REBOSE TK CABEZA {j}", REF["tc"])
-        o += tag(620, y0 + 178, 110, "BSW rebose", f"bt{j}", "%", f"bt{j}")
-    o += pipe([(770, 205), (770, 770)], flow=False)
+        o += tag(590, y0 + 178, 110, "BSW rebose", f"bt{j}", "%", f"bt{j}")
+    o += pipe([(730, 205), (730, 475)], "pm", False)
 
-    # --- Recuperación skim
-    o += pipe([(450, 770), (770, 770)])
-    o += t(300, 758, "Natas recuperadas skim", "s d") + t(300, 776, "{{v:natas}}<tspan class='s d'> BOPD</tspan>", "m b")
-    dose_pt("rsk", "RECUPERACION SKIM TANK")
-    o += pump(640, 770, "rsk", "RD skim", "rsk_r")
-
-    # --- Tratadores
-    o += t(830, 112, "TRATADORES ELECTROSTÁTICOS", "h")
-    o += pipe([(770, 340), (860, 340)])
+    # --- Houttuin → RD tratadores → (recuperación skim) → intercambiador → tratadores
+    o += t(760, 112, "CALENTAMIENTO Y TRATADORES ET", "h") + t(760, 128, "t. residencia 30–60 min", "s d")
+    o += pipe([(730, 340), (905, 340)], "pm")
+    o += cpump(752, 340, "Houttuin")
     dose_pt("rtr", "ENTRADA TRATADORES")
-    o += pump(815, 340, "rtr", "RD", "rtr_r")
-    o += pipe([(860, 190), (860, 500)], flow=False)
+    o += pump(792, 340, "rtr", "RD", "rtr_r")
+    o += hx(832, 340, 50, "HE-0002/0402")
+    o += f"<path d='M866 286 V318' stroke='rgb(222,52,52)' stroke-width='2'/><path d='M861 312 L866 322 L871 312Z' fill='rgb(222,52,52)'/>" + t(872, 296, "vapor", "s d", "start", " style='font-size:10px'")
+    # Skim tank y recuperación de natas (se une antes del intercambiador)
+    o += pipe([(700, 730), (815, 730), (815, 340)], "pm")
+    o += atank(560, 696, 140, 70, "SKIM", "gw", False, "400-TK-0101")
+    dose_pt("rsk", "RECUPERACION SKIM TANK")
+    o += pump(760, 730, "rsk", "RD skim", "rsk_r")
+    o += t(420, 722, "Natas recuperadas", "s d") + t(420, 740, "{{v:natas}}<tspan class='s d'> BOPD</tspan>", "m b")
+    o += pipe([(905, 187), (905, 407)], "pm", False)
     trs = ["0001", "0101", "0201", "0301", "0401", "0501"]
-    for y0 in (170, 400):
-        o += pipe([(860, y0 + 95), (1114, y0 + 95)])
-        o += pipe([(918, y0 + 8), (1140, y0 + 8)])
-    o += pipe([(1140, 176), (1140, 408)], flow=False)
+    rows = [170, 280, 390]
+    for y0 in rows:
+        o += pipe([(905, y0 + 17), (1135, y0 + 17)], "pm", False)
+        o += pipe([(1135, y0 + 17), (1160, y0 + 17)], "pk", False)
+    o += pipe([(1160, 187), (1160, 407)], "pk", False)
     for k, nm in enumerate(trs):
-        col, row = k % 3, k // 3
-        x, y0 = 890 + col * 84, 170 + row * 230
-        o += vtank(x, y0, 56, 120, "")
-        o += t(x + 28, y0 - 8, f"ET-{nm}", "s b", "middle")
-        o += f"<path d='M{x+22} {y0+42} l8 10 l-6 0 l8 12' stroke='rgb(250,210,90)' stroke-width='2' fill='none'/>"
+        col, row = k % 2, k // 2
+        x, y0 = 925 + col * 110, rows[row]
+        o += htreater(x, y0, 100, 34, f"ET-{nm}")
         reb(f"e{nm}", f"REBOSE TRATADOR ET {nm}", REF["tr"])
-        o += tag(x - 8, y0 + 128, 72, "BSW", f"e{nm}", "%", f"e{nm}")
+        o += tag(x + 14, y0 + 40, 72, "BSW", f"e{nm}", "%", f"e{nm}")
 
-    # --- Almacenamiento y fiscalización
-    o += t(1210, 112, "ALMACENAMIENTO Y FISCALIZACIÓN", "h")
+    # --- Crudo tratado → almacenamiento → estación de bombeo
+    o += t(1210, 112, "ALMACENAMIENTO 300-TK-0103/0203", "h")
+    o += t(1210, 150, "Crudo tratado (BS&amp;W &lt; 0,5 %) precalienta el FWKO", "s d") + t(1210, 166, "por el serpentín antes de llegar a almacenamiento.", "s d")
     dose_pt("ral", "ENTRADA ALMACENAMIENTO")
-    o += pipe([(1140, 300), (1190, 300), (1190, 235), (1530, 235)])
-    o += pump(1165, 300, "ral", "RD", "ral_r")
+    o += pipe([(1160, 300), (1190, 300), (1190, 235), (1530, 235)], "pk")
+    o += pump(1175, 300, "ral", "RD", "ral_r")
     for k, tk in enumerate(["TK-103", "TK-203", "TK-303"]):
         x = 1210 + k * 112
-        o += pipe([(x + 45, 235), (x + 45, 267)], flow=False)
-        o += pipe([(x + 45, 561), (x + 45, 595)], flow=False)
+        o += pipe([(x + 45, 235), (x + 45, 267)], "pk", False)
+        o += pipe([(x + 45, 561), (x + 45, 595)], "pk", False)
         o += vtank(x, 267, 92, 210, tk)
         key = "tk" + tk[3:]
         sp.m(key, f'CALCULATE ( [BSW fiscalizado %], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = "{tk}" )',
@@ -329,10 +399,14 @@ def crudo():
              lambda c, tt=tk: mean(c["cc"].loc[c["cc"]["Punto de muestra"] == tt, "Tiempo puesta a punto [h]"]), "0.0")
         sp.c(kp, "max", kp, 12)
         o += tag(x - 4, 527, 100, "Puesta a punto", kp, "h", kp)
-    o += pipe([(1255, 595), (1560, 595)])
-    o += f"<path d='M1560 583 L1584 595 L1560 607Z' fill='rgb(170,105,40)'/>"
-    o += t(1405, 627, "ENTREGA / FISCALIZADO", "h", "middle")
+    o += pipe([(1255, 595), (1560, 595)], "pk")
+    o += f"<path d='M1560 583 L1584 595 L1560 607Z' fill='rgb(10,10,12)' stroke='rgb(150,160,172)'/>"
+    o += t(1580, 625, "→ ESTACIÓN DE BOMBEO RUBIALES", "h", "end")
+    sp.m("temp", "[Average Temperatura]", lambda c: mean(c["cc"]["Temperatura"]), "0")
+    o += tag(1210, 637, 86, "Temp. TK", "temp", "°F", "tempc")
+    sp.c("tempc", "min", "temp", 0, 0)
     o += tag(1305, 637, 200, "BSW fiscalizado · meta ≤ {{v:meta}} %", "bswf", "%", "bswf", True)
+    o += pipelegend(24, 812, [("pr", "Crudo BS&amp;W &gt; 80 % (manifold)"), ("pm", "Crudo en tratamiento"), ("pk", "Crudo tratado &lt; 0,5 %")])
 
     # --- Panel inferior: perfil de deshidratación
     for k in ["corte", "bfw", "btc", "btr", "bswf"]:
@@ -350,7 +424,7 @@ def crudo():
         yy = 754 + i * 34
         o += t(1370, yy, f"{{{{n:{k}}}}}", "l b talm") + t(1404, yy - 1, lab, "s d")
     o += legend(24, 880)
-    o += t(24, 848, "Referencias de BSW por etapa (propuesta, ajustable): FWKO ≤ 25 % · TK cabeza ≤ 8 % · tratadores ≤ 1,5 % · fiscal ≤ 0,5 %", "s d")
+    o += t(24, 848, "Ref. BSW por etapa (propuesta): FWKO ≤ 25 % · TK cabeza ≤ 8 % · tratadores ≤ 1,5 % · fiscal ≤ 0,5 % · t. residencia total ≈ 37 h", "s d")
     o += t(24, 864, "Bomba: verde = ppm real dentro de ±10 % del objetivo · amarillo = 10–25 % · rojo intermitente = > 25 %", "s d")
     o += "</svg>"
     return sp, o
@@ -391,69 +465,73 @@ def agua():
     o += kpi(kx + 618, 14, 196, "RETROLAVADOS", "ret_n", "eventos")
     o += kpi(kx + 824, 14, 196, "RECUPERACIÓN ΔP", "ret_rec", "", "ret_rec")
 
-    # --- FWKO (agua)
-    o += t(20, 118, "FWKO 1–5 · AGUA LIBRE", "h")
-    o += t(56, 140, "RI ent.", "s b d", "middle") + t(300, 140, "RI sal.", "s b d", "middle")
-    ys = [175, 270, 365, 460, 555]
+    # --- FWKO (agua libre) desde el manifold principal CPF-2
+    o += t(20, 112, "MANIFOLD CPF-2 Y FWKO 300-TK-0101", "h") + t(20, 128, "Agua libre · t. residencia 3–6 h", "s d")
+    o += t(56, 146, "RI ent.", "s b d", "middle") + t(300, 146, "RI sal.", "s b d", "middle")
+    o += pipe([(14, 175), (14, 555)], "pr", False)
+    ys = [180, 275, 370, 465, 560]
     for i, y in enumerate(ys, 1):
-        o += pipe([(14, y), (100, y)], "po")
+        o += pipe([(14, y), (100, y)], "pr")
         add_dose(sp, f"ri{i}", f"ENTRADA FWKO {i} (RI)", True); pumps.append(f"ri{i}")
         add_dose(sp, f"ro{i}", f"SALIDA FWKO {i} (RI)", True); pumps.append(f"ro{i}")
         o += pump(56, y, f"ri{i}", "", f"ri{i}_r")
-        o += hvessel(100, y - 24, 150, 48, f"FWKO {i}")
+        o += pipe([(250, y + 10), (390, y + 10)], "pg")
+        o += atank(100, y - 30, 150, 60, f"FWKO {i}")
         sp.m(f"q{i}", f'CALCULATE ( AVERAGEX ( VALUES ( Produccion_Agua[Fecha] ), CALCULATE ( SUM ( Produccion_Agua[Valor] ) ) ), Produccion_Agua[Corriente] = "Agua FWKO {i}" )',
              lambda c, ii=i: daily_avg(c["pa"], c["pa"]["Corriente"] == f"Agua FWKO {ii}"), "#,0")
-        o += t(175, y + 16, "{{v:q%d}}<tspan class='d'> BWPD</tspan>" % i, "s", "middle")
-        o += pipe([(250, y + 10), (390, y + 10)], "pw")
+        o += t(193, y + 23, "{{v:q%d}}<tspan class='d'> BWPD</tspan>" % i, "s", "middle", " style='font-size:10px'")
         o += pump(300, y + 10, f"ro{i}", "", f"ro{i}_r")
         agua_q(sp, f"ow{i}", "ow", [f"SALIDA AGUA FWKO {i}"])
         sp.c(f"ow{i}", "max", f"ow{i}", 400)
         alarms_q.append(f"ow{i}")
         o += tag(320, y - 30, 64, "O/W", f"ow{i}", "", f"ow{i}")
-    o += pipe([(390, 185), (390, 565)], "pw", False)
-    o += t(14, 600, "RI dosificado en ppm sobre agua (objetivo 0,06)", "s d")
+    o += pipe([(390, 190), (390, 610)], "pg", False)
+    o += pipe([(300, 610), (390, 610)], "pg")
+    o += t(296, 614, "Agua TK cabeza 300-TK-0001", "s d", "end")
+    o += t(14, 632, "RI = rompedor inverso, ppm sobre agua (objetivo 0,06)", "s d")
 
-    # --- Skim tanks
-    o += t(420, 118, "SKIM TANKS", "h")
-    o += pipe([(390, 300), (410, 300), (410, 200), (770, 200)], "pw")
+    # --- Ruhr Pumpen → Skim tanks 400-TK-0101 → Flowserve
+    o += t(420, 112, "SKIM TANKS 400-TK-0101", "h") + t(420, 128, "t. residencia 3–6 h", "s d")
+    o += pipe([(390, 200), (770, 200)], "pg")
+    o += cpump(424, 200, "Ruhr Pumpen")
     for k in range(1, 5):
-        x = 430 + (k - 1) * 86
-        o += pipe([(x + 34, 200), (x + 34, 232)], "pw", False)
-        o += vtank(x, 232, 68, 150, f"SKIM {k}", "gw")
+        x = 425 + (k - 1) * 78
+        o += pipe([(x + 31, 200), (x + 31, 232)], "pg", False)
+        o += pipe([(x + 31, 422), (x + 31, 450)], "pg", False)
+        o += atank(x, 232, 62, 150, f"SKIM {k}", "gw", False)
         agua_q(sp, f"sk{k}", "ow", [f"SKIM {k}"])
         sp.c(f"sk{k}", "max", f"sk{k}", 150)
         alarms_q.append(f"sk{k}")
-        o += tag(x - 4, 390, 76, "O/W sal.", f"sk{k}", "", f"sk{k}")
-        o += pipe([(x + 34, 424), (x + 34, 450)], "pw", False)
-    o += pipe([(464, 450), (790, 450)], "pw")
-    o += pipe([(790, 450), (790, 160), (830, 160)], "pw")
+        o += tag(x - 4, 390, 70, "O/W sal.", f"sk{k}", "", f"sk{k}")
+    o += f"<rect x='745' y='232' width='30' height='60' fill='rgb(200,24,60)' stroke='rgb(240,120,140)'/><path d='M745 292 L760 308 L775 292Z' fill='rgb(200,24,60)'/>"
+    o += t(759, 226, "Recup.", "s d", "middle") + t(759, 324, "natas → crudo", "s d", "middle", " style='font-size:10px'")
+    o += pipe([(456, 450), (790, 450), (790, 160), (830, 160)], "pg")
+    o += cpump(700, 450, "Flowserve")
+    o += pipelegend(440, 520, [("pr", "Emulsión del manifold"), ("pg", "Agua aceitosa"), ("pw", "Agua tratada")], True)
 
-    # --- Trenes de flotación
-    o += t(840, 118, "TRENES DE FLOTACIÓN 15–23 · CO / FL / CL", "h")
-    o += pipe([(830, 160), (830, 560)], "pw", False)
+    # --- Flotación WEMCO 400-PK-0101 (trenes 15–23)
+    o += t(840, 112, "FLOTACIÓN WEMCO 400-PK-0101", "h") + t(840, 128, "Trenes 15–23 · CL + FL a la entrada · CO a la salida (t. res. 12 min)", "s d")
+    o += pipe([(830, 160), (830, 560)], "pg", False)
     for k, tr in enumerate(range(15, 24)):
         col, row = k % 3, k // 3
-        x, y = 850 + col * 104, 150 + row * 140
-        o += pipe([(830, y + 30), (x, y + 30)], "pw", False)
-        o += f"<rect x='{x}' y='{y}' width='86' height='60' rx='6' fill='url(#gp)' stroke='rgb(120,134,152)' stroke-width='1.5'/>"
-        for b in range(5):
-            o += f"<circle cx='{x+12+b*15}' cy='{y+50-(b%2)*6}' r='3' fill='rgb(200,230,255)' fill-opacity='.6'/>"
-        o += t(x + 43, y + 20, f"TREN {tr}", "s b", "middle")
-        for j, (ab, nm) in enumerate([("CO", "co"), ("FL", "fl"), ("CL", "cl")]):
+        x, y = 850 + col * 104, 158 + row * 140
+        o += pipe([(830, y + 30), (x, y + 30)], "pg", False)
+        o += wemco(x, y, 86, 60, f"TREN {tr}")
+        for (ab, nm, cx) in [("CL", "cl", x + 14), ("FL", "fl", x + 32), ("CO", "co", x + 72)]:
             key = f"{nm}{tr}"
             add_dose(sp, key, f"TREN {tr} ({ab})", True); pumps.append(key)
-            cx = x + 18 + j * 25
             o += f"<circle cx='{cx}' cy='{y+34}' r='7' class='f{{{{c:{key}}}}}' stroke='rgb(20,25,32)' stroke-width='1.5'/>"
-            o += t(cx, y + 37, ab[0], "s b", "middle", " style='font-size:8px;fill:rgb(20,25,32)'")
+            o += t(cx, y + 37, ab[:2], "s b", "middle", " style='font-size:7px;fill:rgb(20,25,32)'")
         agua_q(sp, f"tr{tr}", "ow", [f"SALIDA TREN {tr}"], "0.0")
         sp.c(f"tr{tr}", "max", f"tr{tr}", 30)
         alarms_q.append(f"tr{tr}")
         o += tag(x, y + 66, 86, "O/W salida", f"tr{tr}", "ppm", f"tr{tr}")
-    o += pipe([(1160, 180), (1160, 520)], "pw", False)
+    o += pipe([(1160, 188), (1160, 528)], "pw", False)
     o += pipe([(1160, 330), (1190, 330)], "pw")
+    o += cpump(1172, 330, "Griswold")
 
     # --- Filtros
-    o += t(1196, 118, "FILTROS · TRENES 14–21", "h")
+    o += t(1206, 112, "FILTROS A/B/C", "h") + t(1206, 128, "Trenes 14–21", "s d")
     o += pipe([(1190, 150), (1190, 560)], "pw", False)
     for k, tr in enumerate(range(14, 22)):
         col, row = k % 2, k // 2
@@ -477,7 +555,7 @@ def agua():
     o += pipe([(1390, 330), (1420, 330)], "pw")
 
     # --- Piscinas
-    o += t(1428, 118, "PISCINAS", "h")
+    o += t(1436, 112, "PISCINAS", "h")
     o += pipe([(1420, 180), (1420, 520)], "pw", False)
     pools = [("PISCINA 0002", "Vertimiento", 150), ("PISCINA 0004", "Vertimiento", 300), ("PISCINA 0005", "Inyección", 450)]
     for pk, (pn, tipo, y) in enumerate(pools):
@@ -503,8 +581,9 @@ def agua():
             xx = x + j * 52
             o += f"<rect x='{xx}' y='{y+62}' width='48' height='34' rx='4' fill='rgb(26,32,41)' class='s{{{{c:{k}}}}}' stroke-width='2'/>"
             o += t(xx + 24, y + 75, lab, "s d", "middle", " style='font-size:9px'") + t(xx + 24, y + 91, f"{{{{v:{k}}}}}", "m b", "middle")
-    o += t(1428, 596, "Vert.: G&amp;A≤1 · SST≤5 · pH 6–9", "s d")
-    o += t(1428, 612, "Iny.: G&amp;A≤5 · SST≤15 · NTU≤50", "s d")
+    o += pipe([(1511, 546), (1511, 590), (1560, 590)], "pw")
+    o += f"<path d='M1560 580 L1584 590 L1560 600Z' fill='rgb(40,122,192)'/>"
+    o += t(1500, 612, "Flowserve vert. → PAD DE INYECCIÓN", "s b", "end")
 
     # --- Inferior: perfil O/W
     for k in ["ow_in", "ow_fw", "ow_sk", "ow_tr", "ow_fi", "ow_pi"]:
@@ -522,11 +601,13 @@ def agua():
     o += tag(1084, 680, 125, "Recuperación ΔP", "ret_rec", "", "ret_rec")
     # barra ΔP
     o += t(814, 750, "ΔP antes vs después (0–20 psi)", "s d")
-    sp.n("bda", "logbar", "dp_a", 1, 20, 330); sp.n("bdd", "logbar", "dp_d", 1, 20, 330)
-    o += f"<rect x='814' y='760' width='330' height='16' rx='3' fill='rgb(40,48,60)'/><rect x='814' y='760' width='{{{{n:bda}}}}' height='16' rx='3' fill='rgb(242,182,46)'/>"
-    o += f"<rect x='814' y='782' width='330' height='16' rx='3' fill='rgb(40,48,60)'/><rect x='814' y='782' width='{{{{n:bdd}}}}' height='16' rx='3' fill='rgb(46,164,94)'/>"
-    o += t(1152, 773, "antes", "s d") + t(1152, 795, "después", "s d")
-    o += t(814, 830, "Escala log · setpoint de retrolavado {{v:dp_sp}} psi · lecho limpio 3 psi", "s d")
+    sp.n("bda", "logbar", "dp_a", 1, 20, 280); sp.n("bdd", "logbar", "dp_d", 1, 20, 280)
+    o += f"<rect x='814' y='760' width='280' height='16' rx='3' fill='rgb(40,48,60)'/><rect x='814' y='760' width='{{{{n:bda}}}}' height='16' rx='3' fill='rgb(242,182,46)'/>"
+    o += f"<rect x='814' y='782' width='280' height='16' rx='3' fill='rgb(40,48,60)'/><rect x='814' y='782' width='{{{{n:bdd}}}}' height='16' rx='3' fill='rgb(46,164,94)'/>"
+    o += t(1100, 773, "antes", "s d") + t(1100, 795, "después", "s d")
+    o += "<rect x='1168' y='726' width='34' height='70' fill='rgb(30,40,200)' stroke='rgb(140,150,240)'/><path d='M1168 796 L1185 820 L1202 796Z' fill='rgb(30,40,200)'/>"
+    o += t(1185, 840, "Decantador", "s d", "middle", " style='font-size:10px'")
+    o += t(814, 830, "Setpoint {{v:dp_sp}} psi · lecho limpio 3 psi", "s d") + t(814, 846, "Agua de retrolavado → decantador → piscina de retrolavado", "s d")
 
     sp.n("al_p", "count", pumps); sp.n("al_q", "count", alarms_q)
     o += f"<rect x='1240' y='640' width='344' height='230' rx='6' class='pn'/>" + t(1254, 662, "RESUMEN DE ALARMAS", "h")
@@ -535,6 +616,7 @@ def agua():
     o += t(1254, 768, "{{v:ret_n}}", "l b") + t(1290, 767, "Retrolavados en el periodo", "s d")
     o += t(1254, 800, "Ref. proceso (propuesta): FWKO O/W ≤ 400 · skim ≤ 150", "s d")
     o += t(1254, 816, "trenes ≤ 30 ppm · filtros ≤ 25 NTU", "s d")
+    o += t(1254, 840, "Vert.: G&amp;A ≤ 1 · SST ≤ 5 · pH 6–9", "s d") + t(1254, 856, "Iny.: G&amp;A ≤ 5 · SST ≤ 15 · NTU ≤ 50", "s d")
     o += legend(24, 892)
     o += "</svg>"
     # 'rem' no se usa en plantilla
