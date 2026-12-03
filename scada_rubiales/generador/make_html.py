@@ -51,7 +51,8 @@ select,.ib{{font:14px "Segoe UI",Arial;min-height:40px;border:1px solid var(--li
 .k b{{display:block;font-size:22px}} .k span{{color:var(--dim);font-size:12px}}
 .cg{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:12px}}
 .cc{{border:1px solid var(--line);border-radius:6px;padding:8px 10px}} .cc h3{{margin:0 0 4px;font-size:14px}}
-.cc svg{{width:100%;height:230px;display:block}} .off{{padding:30px;text-align:center;color:var(--dim);font-size:16px}}
+.cc svg{{width:100%;height:230px;display:block}}
+.screen rect.hot:hover{{stroke:#CC0000;stroke-width:2;stroke-dasharray:4 3;fill:rgba(204,0,0,.05)}} .off{{padding:30px;text-align:center;color:var(--dim);font-size:16px}}
 @media (prefers-reduced-motion:reduce){{.screen svg *{{animation:none!important}}}}
 </style></head><body>
 <header><div class="brand"><span class="logo">HALLIBURTON</span><div><h1>Prueba de campo Rubiales · CPF-2</h1>
@@ -66,7 +67,7 @@ select,.ib{{font:14px "Segoe UI",Arial;min-height:40px;border:1px solid var(--li
 <div class="screen" id="screen"></div>
 <p class="note" id="nota"></p>
 <section class="det" id="det" hidden><div class="dhead"><div><h2 id="dtit">Análisis por equipo</h2>
-<p class="hint">Elija un equipo de esta pantalla para ver sus indicadores y gráficas (fase Prueba, por día). Líneas punteadas = KPI.</p></div>
+<p class="hint">Haga clic en un equipo del diagrama (o elíjalo en la lista) para ver sus indicadores y gráficas (fase Prueba, por día). Líneas punteadas = KPI.</p></div>
 <label><span class="lab">Equipo&nbsp;</span><select id="equipo" aria-label="Equipo"></select></label></div>
 <div class="kp" id="dk"></div><div class="cg" id="dc"></div></section>
 </main>
@@ -147,13 +148,23 @@ const showDet = () => {{
   if (eq.dataset.view !== st.screen) {{ eq.innerHTML = keys.map(k => '<option>' + esc(k) + '</option>').join(''); eq.dataset.view = st.screen; }}
   const d = view[eq.value] || view[keys[0]];
   document.getElementById('dtit').textContent = 'Análisis · ' + eq.value;
+  scr.querySelectorAll('rect.hot').forEach(r => r.classList.toggle('hl', r.dataset.eq === eq.value));
   if (d.off) {{ document.getElementById('dk').innerHTML = ''; document.getElementById('dc').innerHTML = '<div class="off">' + esc(d.off) + '</div>'; return; }}
   document.getElementById('dk').innerHTML = d.kpis.map(k => `<div class="k ${{esc(k[3])}}"><span>${{esc(k[0])}}</span><b>${{fmt(k[1])}} <span>${{esc(k[2])}}</span></b></div>`).join('');
   document.getElementById('dc').innerHTML = d.charts.map(c => `<div class="cc"><h3>${{esc(c.t)}}</h3>${{chart(c)}}</div>`).join('');
 }};
 eq.onchange = showDet;
 const _draw = draw;
-draw = () => {{ _draw(); showDet(); }};
+draw = () => {{
+  _draw();
+  scr.querySelectorAll('rect.hot').forEach(r => {{
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'title'); t.textContent = 'Ver análisis de ' + r.dataset.eq; r.appendChild(t);
+    r.addEventListener('click', () => {{
+      if ([...eq.options].some(o => o.value === r.dataset.eq)) {{ eq.value = r.dataset.eq; showDet(); document.getElementById('det').scrollIntoView({{behavior: 'smooth', block: 'start'}}); }}
+    }});
+  }});
+  showDet();
+}};
 showDet();
 }}
 </script></body></html>

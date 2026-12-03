@@ -131,7 +131,7 @@ VAR _t_owsk = IF ( ISBLANK ( _owsk ), ""—"", FORMAT ( _owsk, ""#,0"" ) )
 VAR _t_o13 = IF ( ISBLANK ( _o13 ), ""—"", FORMAT ( _o13, ""#,0.0"" ) )
 VAR _t_owpi = IF ( ISBLANK ( _owpi ), ""—"", FORMAT ( _owpi, ""0.0"" ) )
 VAR _s0 =
-    ""<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' width='1600' height='900'><style>text{font-family:Segoe UI,Arial,sans-serif;fill:rgb(35,31,32)}.d{fill:rgb(109,110,113)}.s{font-size:11px}.m{font-size:13px}.b{font-weight:600}.l{font-size:16px;font-weight:600}.xl{font-size:24px;font-weight:700}.h{font-size:12px;font-weight:600;letter-spacing:1.5px;fill:rgb(109,110,113)}.eq{fill:rgb(236,237,238);stroke:rgb(88,89,91);stroke-width:1.5}.pn{fill:rgb(255,255,255);stroke:rgb(209,211,212);stroke-width:1}.po{stroke:rgb(170,105,40);stroke-width:6;fill:none}.pw{stroke:rgb(40,122,192);stroke-width:6;fill:none}.pr{stroke:rgb(222,52,52);stroke-width:6;fill:none}.pm{stroke:rgb(150,32,66);stroke-width:6;fill:none}.pk{stroke:rgb(10,10,12);stroke-width:5;fill:none}.pu{stroke:rgb(167,169,172);stroke-width:9;fill:none}.pg{stroke:rgb(140,150,160);stroke-width:6;fill:none}.pq{stroke:rgb(88,89,91);stroke-width:1.5;fill:none;stroke-dasharray:3 3}.fl{stroke:rgb(255,255,255);stroke-opacity:.8;stroke-width:2;fill:none;stroke-dasharray:5 11;animation:f 1.1s linear infinite}@keyframes f{to{stroke-dashoffset:-16}}@keyframes k{50%{opacity:.2}}.fok{fill:rgb(46,133,64)}.fwarn{fill:rgb(242,169,0)}.falm{fill:rgb(204,0,0);animation:k 1s steps(1) infinite}.fnd{fill:rgb(167,169,172)}.sok{stroke:rgb(46,133,64)}.swarn{stroke:rgb(242,169,0)}.salm{stroke:rgb(204,0,0);animation:k 1s steps(1) infinite}.snd{stroke:rgb(167,169,172)}.tok{fill:rgb(30,120,60)}.twarn{fill:rgb(176,120,0)}.talm{fill:rgb(204,0,0)}.tnd{fill:rgb(109,110,113)}</style><defs><linearGradient id='go' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(150,96,42)'/><stop offset='.62' stop-color='rgb(96,60,28)'/><stop offset='.63' stop-color='rgb(36,92,150)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gt' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.22' stop-color='rgb(236,237,238)'/><stop offset='.23' stop-color='rgb(140,90,38)'/><stop offset='.84' stop-color='rgb(92,58,26)'/><stop offset='.85' stop-color='rgb(30,84,140)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gw' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.2' stop-color='rgb(236,237,238)'/><stop offset='.21' stop-color='rgb(120,100,60)'/><stop offset='.3' stop-color='rgb(120,100,60)'/><stop offset='.31' stop-color='rgb(40,110,170)'/><stop offset='1' stop-color='rgb(22,66,118)'/></linearGradient><linearGradient id='gp' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(50,140,200)'/><stop offset='1' stop-color='rgb(24,74,126)'/></linearGradient></defs><rect width='1600' height='900' fill='rgb(246,246,246)'/><rect x='0' y='0' width='1600' height='88' fill='rgb(255,255,255)'/><rect x='0' y='86' width='1600' height='2' fill='rgb(204,0,0)'/><text x='24' y='36' class='l' style='font-size:20px;letter-spacing:.5px'>PLANTA CPF-2 · BALANCE DE MATERIA Y ENERGÍA</text><text x='24' y='62' class='m d'>Corrientes calculadas con la carga del periodo filtrado · esquema CPF-2 Rubiales</text><rect x='560' y='14' width='196' height='58' rx='6' class='pn'/><text x='574' y='33' class='s d'>CARGA DE POZOS</text><text x='574' y='61' class='xl'>""
+    ""<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' width='1600' height='900'><style>text{font-family:Segoe UI,Arial,sans-serif;fill:rgb(35,31,32)}.d{fill:rgb(109,110,113)}.s{font-size:11px}.m{font-size:13px}.b{font-weight:600}.l{font-size:16px;font-weight:600}.xl{font-size:24px;font-weight:700}.h{font-size:12px;font-weight:600;letter-spacing:1.5px;fill:rgb(109,110,113)}.eq{fill:rgb(236,237,238);stroke:rgb(88,89,91);stroke-width:1.5}.pn{fill:rgb(255,255,255);stroke:rgb(209,211,212);stroke-width:1}.po{stroke:rgb(170,105,40);stroke-width:6;fill:none}.pw{stroke:rgb(40,122,192);stroke-width:6;fill:none}.pr{stroke:rgb(222,52,52);stroke-width:6;fill:none}.pm{stroke:rgb(150,32,66);stroke-width:6;fill:none}.pk{stroke:rgb(10,10,12);stroke-width:5;fill:none}.pu{stroke:rgb(167,169,172);stroke-width:9;fill:none}.pg{stroke:rgb(140,150,160);stroke-width:6;fill:none}.hot{fill:transparent;cursor:pointer}.hl{stroke:rgb(204,0,0);stroke-width:4;stroke-dasharray:10 5;fill:rgba(204,0,0,.07)}.nh{stroke:none}.pq{stroke:rgb(88,89,91);stroke-width:1.5;fill:none;stroke-dasharray:3 3}.fl{stroke:rgb(255,255,255);stroke-opacity:.8;stroke-width:2;fill:none;stroke-dasharray:5 11;animation:f 1.1s linear infinite}@keyframes f{to{stroke-dashoffset:-16}}@keyframes k{50%{opacity:.2}}.fok{fill:rgb(46,133,64)}.fwarn{fill:rgb(242,169,0)}.falm{fill:rgb(204,0,0);animation:k 1s steps(1) infinite}.fnd{fill:rgb(167,169,172)}.sok{stroke:rgb(46,133,64)}.swarn{stroke:rgb(242,169,0)}.salm{stroke:rgb(204,0,0);animation:k 1s steps(1) infinite}.snd{stroke:rgb(167,169,172)}.tok{fill:rgb(30,120,60)}.twarn{fill:rgb(176,120,0)}.talm{fill:rgb(204,0,0)}.tnd{fill:rgb(109,110,113)}</style><defs><linearGradient id='go' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(150,96,42)'/><stop offset='.62' stop-color='rgb(96,60,28)'/><stop offset='.63' stop-color='rgb(36,92,150)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gt' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.22' stop-color='rgb(236,237,238)'/><stop offset='.23' stop-color='rgb(140,90,38)'/><stop offset='.84' stop-color='rgb(92,58,26)'/><stop offset='.85' stop-color='rgb(30,84,140)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gw' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.2' stop-color='rgb(236,237,238)'/><stop offset='.21' stop-color='rgb(120,100,60)'/><stop offset='.3' stop-color='rgb(120,100,60)'/><stop offset='.31' stop-color='rgb(40,110,170)'/><stop offset='1' stop-color='rgb(22,66,118)'/></linearGradient><linearGradient id='gp' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(50,140,200)'/><stop offset='1' stop-color='rgb(24,74,126)'/></linearGradient></defs><rect width='1600' height='900' fill='rgb(246,246,246)'/><rect x='0' y='0' width='1600' height='88' fill='rgb(255,255,255)'/><rect x='0' y='86' width='1600' height='2' fill='rgb(204,0,0)'/><text x='24' y='36' class='l' style='font-size:20px;letter-spacing:.5px'>PLANTA CPF-2 · BALANCE DE MATERIA Y ENERGÍA</text><text x='24' y='62' class='m d'>Corrientes calculadas con la carga del periodo filtrado · esquema CPF-2 Rubiales</text><rect x='560' y='14' width='196' height='58' rx='6' class='pn'/><text x='574' y='33' class='s d'>CARGA DE POZOS</text><text x='574' y='61' class='xl'>""
     & _t_q1
     & ""<tspan class='m d'> bbl/d</tspan></text><rect x='766' y='14' width='196' height='58' rx='6' class='pn'/><text x='780' y='33' class='s d'>CORTE DE AGUA</text><text x='780' y='61' class='xl'>""
     & _t_bsw1
@@ -313,110 +313,126 @@ RETURN
     ""data:image/svg+xml;utf8,"" & SUBSTITUTE ( SUBSTITUTE ( _svg, ""%"", ""%25"" ), ""#"", ""%23"" )");
 Crear("Calidad_Crudo", "SCADA Crudo SVG", @"// SCADA Crudo SVG · generado automáticamente. Data category = Image URL.
 // Usa solo medidas y columnas que ya existen en Tablero_Diario_Rubiales.
-VAR _prod = [Producción reportada BOPD]
-VAR _natas = [Natas skim BOPD]
-VAR _aguafw = [Agua FWKO BWPD]
-VAR _corte = 100 * DIVIDE ( [Agua FWKO BWPD], [Agua FWKO BWPD] + [Producción reportada BOPD] )
-VAR _ppmg = [PPM rompedor global]
-VAR _ppmgo = CALCULATE ( [PPM global objetivo], KEEPFILTERS ( LEFT ( Dim_Sistemas[Producto], 8 ) = ""Rompedor"" ) )
-VAR _rdgpd = [Rompedor directo GPD]
-VAR _bswf = [BSW fiscalizado %]
-VAR _meta = [Meta BSW %]
-VAR _pap = [Puesta a punto h]
-VAR _bfw = CALCULATE ( [BSW rebose %], Reboses[Grupo] = ""FWKO"" )
-VAR _btc = CALCULATE ( [BSW rebose %], Reboses[Grupo] = ""TANQUES DE CABEZA"" )
-VAR _btr = CALCULATE ( [BSW rebose %], Reboses[Grupo] = ""TRATADORES"" )
-VAR _rf1_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 1"" )
-VAR _rf1_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 1"" )
-VAR _rf1_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 1"" )
-VAR _af1_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 1 (AE)"" )
-VAR _af1_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 1 (AE)"" )
-VAR _af1_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 1 (AE)"" )
-VAR _bf1 = CALCULATE ( [BSW rebose %], Reboses[Equipo] = ""REBOSE FWKO 1"" )
-VAR _ef1 = CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = ""REBOSE FWKO 1"" )
-VAR _rf2_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 2"" )
-VAR _rf2_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 2"" )
-VAR _rf2_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 2"" )
-VAR _af2_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 2 (AE)"" )
-VAR _af2_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 2 (AE)"" )
-VAR _af2_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 2 (AE)"" )
-VAR _bf2 = CALCULATE ( [BSW rebose %], Reboses[Equipo] = ""REBOSE FWKO 2"" )
-VAR _ef2 = CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = ""REBOSE FWKO 2"" )
-VAR _rf3_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 3"" )
-VAR _rf3_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 3"" )
-VAR _rf3_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 3"" )
-VAR _af3_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 3 (AE)"" )
-VAR _af3_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 3 (AE)"" )
-VAR _af3_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 3 (AE)"" )
-VAR _bf3 = CALCULATE ( [BSW rebose %], Reboses[Equipo] = ""REBOSE FWKO 3"" )
-VAR _ef3 = CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = ""REBOSE FWKO 3"" )
-VAR _rf4_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 4"" )
-VAR _rf4_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 4"" )
-VAR _rf4_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 4"" )
-VAR _af4_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 4 (AE)"" )
-VAR _af4_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 4 (AE)"" )
-VAR _af4_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 4 (AE)"" )
-VAR _bf4 = CALCULATE ( [BSW rebose %], Reboses[Equipo] = ""REBOSE FWKO 4"" )
-VAR _ef4 = CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = ""REBOSE FWKO 4"" )
-VAR _rf5_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 5"" )
-VAR _rf5_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 5"" )
-VAR _rf5_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 5"" )
-VAR _af5_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 5 (AE)"" )
-VAR _af5_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 5 (AE)"" )
-VAR _af5_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 5 (AE)"" )
-VAR _bf5 = CALCULATE ( [BSW rebose %], Reboses[Equipo] = ""REBOSE FWKO 5"" )
-VAR _ef5 = CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = ""REBOSE FWKO 5"" )
-VAR _rt1_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""ENTRADA TANQUE DE CABEZA 1"" )
-VAR _rt1_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""ENTRADA TANQUE DE CABEZA 1"" )
-VAR _rt1_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA TANQUE DE CABEZA 1"" )
-VAR _iTKCABEZA1w = CALCULATE ( AVERAGE ( tInterfasesTanques[Colchón de agua (ft)] ), Tanque[Tanque] = ""TK CABEZA 1"" )
-VAR _iTKCABEZA1e = CALCULATE ( AVERAGE ( tInterfasesTanques[Espesor emulsión (in)] ), Tanque[Tanque] = ""TK CABEZA 1"" )
-VAR _iTKCABEZA1o = CALCULATE ( AVERAGE ( tInterfasesTanques[Columna de crudo (ft)] ), Tanque[Tanque] = ""TK CABEZA 1"" )
-VAR _iTKCABEZA1n = CALCULATE ( AVERAGE ( tInterfasesTanques[Nivel total (ft)] ), Tanque[Tanque] = ""TK CABEZA 1"" )
-VAR _bt1 = CALCULATE ( [BSW rebose %], Reboses[Equipo] = ""REBOSE TK CABEZA 1"" )
-VAR _et1 = CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = ""REBOSE TK CABEZA 1"" )
-VAR _rtr_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""ENTRADA TRATADORES"" )
-VAR _rtr_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""ENTRADA TRATADORES"" )
-VAR _rtr_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA TRATADORES"" )
-VAR _rsk_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""RECUPERACION SKIM TANK"" )
-VAR _rsk_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""RECUPERACION SKIM TANK"" )
-VAR _rsk_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""RECUPERACION SKIM TANK"" )
-VAR _e0001 = CALCULATE ( [BSW rebose %], Reboses[Equipo] = ""REBOSE TRATADOR ET 0001"" )
-VAR _m0001 = CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = ""REBOSE TRATADOR ET 0001"" )
-VAR _e0101 = CALCULATE ( [BSW rebose %], Reboses[Equipo] = ""REBOSE TRATADOR ET 0101"" )
-VAR _m0101 = CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = ""REBOSE TRATADOR ET 0101"" )
-VAR _e0201 = CALCULATE ( [BSW rebose %], Reboses[Equipo] = ""REBOSE TRATADOR ET 0201"" )
-VAR _m0201 = CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = ""REBOSE TRATADOR ET 0201"" )
-VAR _e0301 = CALCULATE ( [BSW rebose %], Reboses[Equipo] = ""REBOSE TRATADOR ET 0301"" )
-VAR _m0301 = CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = ""REBOSE TRATADOR ET 0301"" )
-VAR _ral_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""ENTRADA ALMACENAMIENTO"" )
-VAR _ral_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""ENTRADA ALMACENAMIENTO"" )
-VAR _ral_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA ALMACENAMIENTO"" )
-VAR _iTK103w = CALCULATE ( AVERAGE ( tInterfasesTanques[Colchón de agua (ft)] ), Tanque[Tanque] = ""TK-103"" )
-VAR _iTK103e = CALCULATE ( AVERAGE ( tInterfasesTanques[Espesor emulsión (in)] ), Tanque[Tanque] = ""TK-103"" )
-VAR _iTK103o = CALCULATE ( AVERAGE ( tInterfasesTanques[Columna de crudo (ft)] ), Tanque[Tanque] = ""TK-103"" )
-VAR _iTK103n = CALCULATE ( AVERAGE ( tInterfasesTanques[Nivel total (ft)] ), Tanque[Tanque] = ""TK-103"" )
-VAR _tk103 = CALCULATE ( [BSW fiscalizado %], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = ""TK-103"" )
-VAR _tk103c = CALCULATE ( [BSW cliente prom], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = ""TK-103"" )
-VAR _tk103e = CALCULATE ( AVERAGE ( tPerfilCrudo[Emulsión (%)] ), Tanque[Tanque] = ""TK-103"" )
-VAR _tk103p = CALCULATE ( [Puesta a punto h], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = ""TK-103"" )
-VAR _iTK203w = CALCULATE ( AVERAGE ( tInterfasesTanques[Colchón de agua (ft)] ), Tanque[Tanque] = ""TK-203"" )
-VAR _iTK203e = CALCULATE ( AVERAGE ( tInterfasesTanques[Espesor emulsión (in)] ), Tanque[Tanque] = ""TK-203"" )
-VAR _iTK203o = CALCULATE ( AVERAGE ( tInterfasesTanques[Columna de crudo (ft)] ), Tanque[Tanque] = ""TK-203"" )
-VAR _iTK203n = CALCULATE ( AVERAGE ( tInterfasesTanques[Nivel total (ft)] ), Tanque[Tanque] = ""TK-203"" )
-VAR _tk203 = CALCULATE ( [BSW fiscalizado %], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = ""TK-203"" )
-VAR _tk203c = CALCULATE ( [BSW cliente prom], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = ""TK-203"" )
-VAR _tk203e = CALCULATE ( AVERAGE ( tPerfilCrudo[Emulsión (%)] ), Tanque[Tanque] = ""TK-203"" )
-VAR _tk203p = CALCULATE ( [Puesta a punto h], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = ""TK-203"" )
-VAR _iTK303w = CALCULATE ( AVERAGE ( tInterfasesTanques[Colchón de agua (ft)] ), Tanque[Tanque] = ""TK-303"" )
-VAR _iTK303e = CALCULATE ( AVERAGE ( tInterfasesTanques[Espesor emulsión (in)] ), Tanque[Tanque] = ""TK-303"" )
-VAR _iTK303o = CALCULATE ( AVERAGE ( tInterfasesTanques[Columna de crudo (ft)] ), Tanque[Tanque] = ""TK-303"" )
-VAR _iTK303n = CALCULATE ( AVERAGE ( tInterfasesTanques[Nivel total (ft)] ), Tanque[Tanque] = ""TK-303"" )
-VAR _tk303 = CALCULATE ( [BSW fiscalizado %], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = ""TK-303"" )
-VAR _tk303c = CALCULATE ( [BSW cliente prom], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = ""TK-303"" )
-VAR _tk303e = CALCULATE ( AVERAGE ( tPerfilCrudo[Emulsión (%)] ), Tanque[Tanque] = ""TK-303"" )
-VAR _tk303p = CALCULATE ( [Puesta a punto h], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = ""TK-303"" )
-VAR _temp = [Average Temperatura]
+VAR _prod = CALCULATE ( [Producción reportada BOPD], REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _natas = CALCULATE ( [Natas skim BOPD], REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _aguafw = CALCULATE ( [Agua FWKO BWPD], REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _corte = CALCULATE ( 100 * DIVIDE ( [Agua FWKO BWPD], [Agua FWKO BWPD] + [Producción reportada BOPD] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _ppmg = CALCULATE ( [PPM rompedor global], REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _ppmgo = CALCULATE ( CALCULATE ( [PPM global objetivo], KEEPFILTERS ( LEFT ( Dim_Sistemas[Producto], 8 ) = ""Rompedor"" ) ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _rdgpd = CALCULATE ( [Rompedor directo GPD], REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _bswf = CALCULATE ( [BSW fiscalizado %], REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _meta = CALCULATE ( [Meta BSW %], REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _pap = CALCULATE ( [Puesta a punto h], REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _bfw = CALCULATE ( CALCULATE ( [BSW rebose %], Reboses[Grupo] = ""FWKO"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _btc = CALCULATE ( CALCULATE ( [BSW rebose %], Reboses[Grupo] = ""TANQUES DE CABEZA"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _btr = CALCULATE ( CALCULATE ( [BSW rebose %], Reboses[Grupo] = ""TRATADORES"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _rf1_r = CALCULATE ( CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 1"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _rf1_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 1"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _rf1_st = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 1"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _af1_r = CALCULATE ( CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 1 (AE)"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _af1_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 1 (AE)"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _af1_st = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 1 (AE)"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _bf1 = CALCULATE ( CALCULATE ( [BSW rebose %], Reboses[Equipo] = ""REBOSE FWKO 1"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _ef1 = CALCULATE ( CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = ""REBOSE FWKO 1"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _rf2_r = CALCULATE ( CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 2"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _rf2_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 2"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _rf2_st = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 2"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _af2_r = CALCULATE ( CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 2 (AE)"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _af2_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 2 (AE)"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _af2_st = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 2 (AE)"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _bf2 = CALCULATE ( CALCULATE ( [BSW rebose %], Reboses[Equipo] = ""REBOSE FWKO 2"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _ef2 = CALCULATE ( CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = ""REBOSE FWKO 2"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _rf3_r = CALCULATE ( CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 3"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _rf3_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 3"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _rf3_st = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 3"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _af3_r = CALCULATE ( CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 3 (AE)"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _af3_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 3 (AE)"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _af3_st = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 3 (AE)"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _bf3 = CALCULATE ( CALCULATE ( [BSW rebose %], Reboses[Equipo] = ""REBOSE FWKO 3"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _ef3 = CALCULATE ( CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = ""REBOSE FWKO 3"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _rf4_r = CALCULATE ( CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 4"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _rf4_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 4"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _rf4_st = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 4"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _af4_r = CALCULATE ( CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 4 (AE)"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _af4_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 4 (AE)"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _af4_st = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 4 (AE)"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _bf4 = CALCULATE ( CALCULATE ( [BSW rebose %], Reboses[Equipo] = ""REBOSE FWKO 4"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _ef4 = CALCULATE ( CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = ""REBOSE FWKO 4"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _rf5_r = CALCULATE ( CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 5"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _rf5_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 5"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _rf5_st = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 5"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _af5_r = CALCULATE ( CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 5 (AE)"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _af5_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""ENTRADA FWKO 5 (AE)"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _af5_st = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 5 (AE)"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _bf5 = CALCULATE ( CALCULATE ( [BSW rebose %], Reboses[Equipo] = ""REBOSE FWKO 5"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _ef5 = CALCULATE ( CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = ""REBOSE FWKO 5"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _rt1_r = CALCULATE ( CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""ENTRADA TANQUE DE CABEZA 1"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _rt1_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""ENTRADA TANQUE DE CABEZA 1"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _rt1_st = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA TANQUE DE CABEZA 1"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _iTKCABEZA1w = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesTanques[Colchón de agua (ft)] ), Tanque[Tanque] = ""TK CABEZA 1"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _iTKCABEZA1e = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesTanques[Espesor emulsión (in)] ), Tanque[Tanque] = ""TK CABEZA 1"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _iTKCABEZA1o = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesTanques[Columna de crudo (ft)] ), Tanque[Tanque] = ""TK CABEZA 1"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _iTKCABEZA1n = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesTanques[Nivel total (ft)] ), Tanque[Tanque] = ""TK CABEZA 1"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _bt1 = CALCULATE ( CALCULATE ( [BSW rebose %], Reboses[Equipo] = ""REBOSE TK CABEZA 1"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _et1 = CALCULATE ( CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = ""REBOSE TK CABEZA 1"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _rtr_r = CALCULATE ( CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""ENTRADA TRATADORES"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _rtr_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""ENTRADA TRATADORES"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _rtr_st = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA TRATADORES"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _rsk_r = CALCULATE ( CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""RECUPERACION SKIM TANK"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _rsk_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""RECUPERACION SKIM TANK"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _rsk_st = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""RECUPERACION SKIM TANK"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _e0001 = CALCULATE ( CALCULATE ( [BSW rebose %], Reboses[Equipo] = ""REBOSE TRATADOR ET 0001"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _m0001 = CALCULATE ( CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = ""REBOSE TRATADOR ET 0001"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _e0101 = CALCULATE ( CALCULATE ( [BSW rebose %], Reboses[Equipo] = ""REBOSE TRATADOR ET 0101"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _m0101 = CALCULATE ( CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = ""REBOSE TRATADOR ET 0101"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _e0201 = CALCULATE ( CALCULATE ( [BSW rebose %], Reboses[Equipo] = ""REBOSE TRATADOR ET 0201"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _m0201 = CALCULATE ( CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = ""REBOSE TRATADOR ET 0201"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _e0301 = CALCULATE ( CALCULATE ( [BSW rebose %], Reboses[Equipo] = ""REBOSE TRATADOR ET 0301"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _m0301 = CALCULATE ( CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = ""REBOSE TRATADOR ET 0301"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _ral_r = CALCULATE ( CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = ""ENTRADA ALMACENAMIENTO"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _ral_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = ""ENTRADA ALMACENAMIENTO"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _ral_st = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA ALMACENAMIENTO"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _iTK103w = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesTanques[Colchón de agua (ft)] ), Tanque[Tanque] = ""TK-103"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _iTK103e = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesTanques[Espesor emulsión (in)] ), Tanque[Tanque] = ""TK-103"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _iTK103o = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesTanques[Columna de crudo (ft)] ), Tanque[Tanque] = ""TK-103"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _iTK103n = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesTanques[Nivel total (ft)] ), Tanque[Tanque] = ""TK-103"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _tk103 = CALCULATE ( CALCULATE ( [BSW fiscalizado %], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = ""TK-103"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _tk103c = CALCULATE ( CALCULATE ( [BSW cliente prom], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = ""TK-103"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _tk103e = CALCULATE ( CALCULATE ( AVERAGE ( tPerfilCrudo[Emulsión (%)] ), Tanque[Tanque] = ""TK-103"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _tk103p = CALCULATE ( CALCULATE ( [Puesta a punto h], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = ""TK-103"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _iTK203w = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesTanques[Colchón de agua (ft)] ), Tanque[Tanque] = ""TK-203"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _iTK203e = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesTanques[Espesor emulsión (in)] ), Tanque[Tanque] = ""TK-203"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _iTK203o = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesTanques[Columna de crudo (ft)] ), Tanque[Tanque] = ""TK-203"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _iTK203n = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesTanques[Nivel total (ft)] ), Tanque[Tanque] = ""TK-203"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _tk203 = CALCULATE ( CALCULATE ( [BSW fiscalizado %], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = ""TK-203"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _tk203c = CALCULATE ( CALCULATE ( [BSW cliente prom], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = ""TK-203"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _tk203e = CALCULATE ( CALCULATE ( AVERAGE ( tPerfilCrudo[Emulsión (%)] ), Tanque[Tanque] = ""TK-203"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _tk203p = CALCULATE ( CALCULATE ( [Puesta a punto h], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = ""TK-203"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _iTK303w = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesTanques[Colchón de agua (ft)] ), Tanque[Tanque] = ""TK-303"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _iTK303e = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesTanques[Espesor emulsión (in)] ), Tanque[Tanque] = ""TK-303"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _iTK303o = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesTanques[Columna de crudo (ft)] ), Tanque[Tanque] = ""TK-303"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _iTK303n = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesTanques[Nivel total (ft)] ), Tanque[Tanque] = ""TK-303"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _tk303 = CALCULATE ( CALCULATE ( [BSW fiscalizado %], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = ""TK-303"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _tk303c = CALCULATE ( CALCULATE ( [BSW cliente prom], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = ""TK-303"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _tk303e = CALCULATE ( CALCULATE ( AVERAGE ( tPerfilCrudo[Emulsión (%)] ), Tanque[Tanque] = ""TK-303"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _tk303p = CALCULATE ( CALCULATE ( [Puesta a punto h], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = ""TK-303"" ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _temp = CALCULATE ( [Average Temperatura], REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Reboses[Equipo] ), REMOVEFILTERS ( Dim_Sistemas[Sistema] ) )
+VAR _hsFWKO1 = ( ISFILTERED ( Reboses[Equipo] ) && NOT ISEMPTY ( FILTER ( VALUES ( Reboses[Equipo] ), Reboses[Equipo] IN { ""REBOSE FWKO 1"" } ) ) ) || ( ISFILTERED ( Dim_Sistemas[Sistema] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Sistemas[Sistema] ), Dim_Sistemas[Sistema] IN { ""ENTRADA FWKO 1"", ""ENTRADA FWKO 1 (AE)"" } ) ) )
+VAR _hsFWKO2 = ( ISFILTERED ( Reboses[Equipo] ) && NOT ISEMPTY ( FILTER ( VALUES ( Reboses[Equipo] ), Reboses[Equipo] IN { ""REBOSE FWKO 2"" } ) ) ) || ( ISFILTERED ( Dim_Sistemas[Sistema] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Sistemas[Sistema] ), Dim_Sistemas[Sistema] IN { ""ENTRADA FWKO 2"", ""ENTRADA FWKO 2 (AE)"" } ) ) )
+VAR _hsFWKO3 = ( ISFILTERED ( Reboses[Equipo] ) && NOT ISEMPTY ( FILTER ( VALUES ( Reboses[Equipo] ), Reboses[Equipo] IN { ""REBOSE FWKO 3"" } ) ) ) || ( ISFILTERED ( Dim_Sistemas[Sistema] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Sistemas[Sistema] ), Dim_Sistemas[Sistema] IN { ""ENTRADA FWKO 3"", ""ENTRADA FWKO 3 (AE)"" } ) ) )
+VAR _hsFWKO4 = ( ISFILTERED ( Reboses[Equipo] ) && NOT ISEMPTY ( FILTER ( VALUES ( Reboses[Equipo] ), Reboses[Equipo] IN { ""REBOSE FWKO 4"" } ) ) ) || ( ISFILTERED ( Dim_Sistemas[Sistema] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Sistemas[Sistema] ), Dim_Sistemas[Sistema] IN { ""ENTRADA FWKO 4"", ""ENTRADA FWKO 4 (AE)"" } ) ) )
+VAR _hsFWKO5 = ( ISFILTERED ( Reboses[Equipo] ) && NOT ISEMPTY ( FILTER ( VALUES ( Reboses[Equipo] ), Reboses[Equipo] IN { ""REBOSE FWKO 5"" } ) ) ) || ( ISFILTERED ( Dim_Sistemas[Sistema] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Sistemas[Sistema] ), Dim_Sistemas[Sistema] IN { ""ENTRADA FWKO 5"", ""ENTRADA FWKO 5 (AE)"" } ) ) )
+VAR _hsTKCABEZA1 = ( ISFILTERED ( Tanque[Tanque] ) && NOT ISEMPTY ( FILTER ( VALUES ( Tanque[Tanque] ), Tanque[Tanque] IN { ""TK CABEZA 1"" } ) ) ) || ( ISFILTERED ( Reboses[Equipo] ) && NOT ISEMPTY ( FILTER ( VALUES ( Reboses[Equipo] ), Reboses[Equipo] IN { ""REBOSE TK CABEZA 1"" } ) ) ) || ( ISFILTERED ( Dim_Sistemas[Sistema] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Sistemas[Sistema] ), Dim_Sistemas[Sistema] IN { ""ENTRADA TANQUE DE CABEZA 1"" } ) ) )
+VAR _hsTKCABEZA2 = ( ISFILTERED ( Tanque[Tanque] ) && NOT ISEMPTY ( FILTER ( VALUES ( Tanque[Tanque] ), Tanque[Tanque] IN { ""TK CABEZA 2"" } ) ) ) || ( ISFILTERED ( Reboses[Equipo] ) && NOT ISEMPTY ( FILTER ( VALUES ( Reboses[Equipo] ), Reboses[Equipo] IN { ""REBOSE TK CABEZA 2"" } ) ) ) || ( ISFILTERED ( Dim_Sistemas[Sistema] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Sistemas[Sistema] ), Dim_Sistemas[Sistema] IN { ""ENTRADA TANQUE DE CABEZA 2"" } ) ) )
+VAR _hsET0001 = ( ISFILTERED ( Reboses[Equipo] ) && NOT ISEMPTY ( FILTER ( VALUES ( Reboses[Equipo] ), Reboses[Equipo] IN { ""REBOSE TRATADOR ET 0001"" } ) ) )
+VAR _hsET0101 = ( ISFILTERED ( Reboses[Equipo] ) && NOT ISEMPTY ( FILTER ( VALUES ( Reboses[Equipo] ), Reboses[Equipo] IN { ""REBOSE TRATADOR ET 0101"" } ) ) )
+VAR _hsET0201 = ( ISFILTERED ( Reboses[Equipo] ) && NOT ISEMPTY ( FILTER ( VALUES ( Reboses[Equipo] ), Reboses[Equipo] IN { ""REBOSE TRATADOR ET 0201"" } ) ) )
+VAR _hsET0301 = ( ISFILTERED ( Reboses[Equipo] ) && NOT ISEMPTY ( FILTER ( VALUES ( Reboses[Equipo] ), Reboses[Equipo] IN { ""REBOSE TRATADOR ET 0301"" } ) ) )
+VAR _hsET0401 = ( ISFILTERED ( Reboses[Equipo] ) && NOT ISEMPTY ( FILTER ( VALUES ( Reboses[Equipo] ), Reboses[Equipo] IN { ""REBOSE TRATADOR ET 0401"" } ) ) )
+VAR _hsET0501 = ( ISFILTERED ( Reboses[Equipo] ) && NOT ISEMPTY ( FILTER ( VALUES ( Reboses[Equipo] ), Reboses[Equipo] IN { ""REBOSE TRATADOR ET 0501"" } ) ) )
+VAR _hsTK103 = ( ISFILTERED ( Tanque[Tanque] ) && NOT ISEMPTY ( FILTER ( VALUES ( Tanque[Tanque] ), Tanque[Tanque] IN { ""TK-103"" } ) ) )
+VAR _hsTK203 = ( ISFILTERED ( Tanque[Tanque] ) && NOT ISEMPTY ( FILTER ( VALUES ( Tanque[Tanque] ), Tanque[Tanque] IN { ""TK-203"" } ) ) )
+VAR _hsTK303 = ( ISFILTERED ( Tanque[Tanque] ) && NOT ISEMPTY ( FILTER ( VALUES ( Tanque[Tanque] ), Tanque[Tanque] IN { ""TK-303"" } ) ) )
 VAR _c_af1 = IF ( ISBLANK ( _af1_r ) || ISBLANK ( _af1_o ) || _af1_o = 0, ""nd"", VAR _af1_r_dv = ABS ( _af1_r - _af1_o ) / _af1_o RETURN IF ( _af1_r_dv <= 0.10, ""ok"", IF ( _af1_r_dv <= 0.25, ""warn"", ""alm"" ) ) )
 VAR _c_af1_st = IF ( ISBLANK ( _af1_st ), ""nd"", IF ( _af1_st >= 5, ""ok"", IF ( _af1_st >= 2, ""warn"", ""alm"" ) ) )
 VAR _c_af2 = IF ( ISBLANK ( _af2_r ) || ISBLANK ( _af2_o ) || _af2_o = 0, ""nd"", VAR _af2_r_dv = ABS ( _af2_r - _af2_o ) / _af2_o RETURN IF ( _af2_r_dv <= 0.10, ""ok"", IF ( _af2_r_dv <= 0.25, ""warn"", ""alm"" ) ) )
@@ -441,6 +457,22 @@ VAR _c_e0001 = IF ( ISBLANK ( _e0001 ) || ISBLANK ( 1.5 ), ""nd"", IF ( _e0001 <
 VAR _c_e0101 = IF ( ISBLANK ( _e0101 ) || ISBLANK ( 1.5 ), ""nd"", IF ( _e0101 <= 0.85 * 1.5, ""ok"", IF ( _e0101 <= 1.5, ""warn"", ""alm"" ) ) )
 VAR _c_e0201 = IF ( ISBLANK ( _e0201 ) || ISBLANK ( 1.5 ), ""nd"", IF ( _e0201 <= 0.85 * 1.5, ""ok"", IF ( _e0201 <= 1.5, ""warn"", ""alm"" ) ) )
 VAR _c_e0301 = IF ( ISBLANK ( _e0301 ) || ISBLANK ( 1.5 ), ""nd"", IF ( _e0301 <= 0.85 * 1.5, ""ok"", IF ( _e0301 <= 1.5, ""warn"", ""alm"" ) ) )
+VAR _c_hhsET0001 = IF ( _hsET0001, ""hl"", ""nh"" )
+VAR _c_hhsET0101 = IF ( _hsET0101, ""hl"", ""nh"" )
+VAR _c_hhsET0201 = IF ( _hsET0201, ""hl"", ""nh"" )
+VAR _c_hhsET0301 = IF ( _hsET0301, ""hl"", ""nh"" )
+VAR _c_hhsET0401 = IF ( _hsET0401, ""hl"", ""nh"" )
+VAR _c_hhsET0501 = IF ( _hsET0501, ""hl"", ""nh"" )
+VAR _c_hhsFWKO1 = IF ( _hsFWKO1, ""hl"", ""nh"" )
+VAR _c_hhsFWKO2 = IF ( _hsFWKO2, ""hl"", ""nh"" )
+VAR _c_hhsFWKO3 = IF ( _hsFWKO3, ""hl"", ""nh"" )
+VAR _c_hhsFWKO4 = IF ( _hsFWKO4, ""hl"", ""nh"" )
+VAR _c_hhsFWKO5 = IF ( _hsFWKO5, ""hl"", ""nh"" )
+VAR _c_hhsTK103 = IF ( _hsTK103, ""hl"", ""nh"" )
+VAR _c_hhsTK203 = IF ( _hsTK203, ""hl"", ""nh"" )
+VAR _c_hhsTK303 = IF ( _hsTK303, ""hl"", ""nh"" )
+VAR _c_hhsTKCABEZA1 = IF ( _hsTKCABEZA1, ""hl"", ""nh"" )
+VAR _c_hhsTKCABEZA2 = IF ( _hsTKCABEZA2, ""hl"", ""nh"" )
 VAR _c_pap = IF ( ISBLANK ( _pap ) || ISBLANK ( 12 ), ""nd"", IF ( _pap <= 0.85 * 12, ""ok"", IF ( _pap <= 12, ""warn"", ""alm"" ) ) )
 VAR _c_ppmg = IF ( ISBLANK ( _ppmg ) || ISBLANK ( _ppmgo ) || _ppmgo = 0, ""nd"", VAR _ppmg_dv = ABS ( _ppmg - _ppmgo ) / _ppmgo RETURN IF ( _ppmg_dv <= 0.10, ""ok"", IF ( _ppmg_dv <= 0.25, ""warn"", ""alm"" ) ) )
 VAR _c_ral = IF ( ISBLANK ( _ral_r ) || ISBLANK ( _ral_o ) || _ral_o = 0, ""nd"", VAR _ral_r_dv = ABS ( _ral_r - _ral_o ) / _ral_o RETURN IF ( _ral_r_dv <= 0.10, ""ok"", IF ( _ral_r_dv <= 0.25, ""warn"", ""alm"" ) ) )
@@ -566,7 +598,7 @@ VAR _t_bfw = IF ( ISBLANK ( _bfw ), ""—"", FORMAT ( _bfw, ""0.0"" ) )
 VAR _t_btc = IF ( ISBLANK ( _btc ), ""—"", FORMAT ( _btc, ""0.0"" ) )
 VAR _t_btr = IF ( ISBLANK ( _btr ), ""—"", FORMAT ( _btr, ""0.00"" ) )
 VAR _s0 =
-    ""<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' width='1600' height='900'><style>text{font-family:Segoe UI,Arial,sans-serif;fill:rgb(35,31,32)}.d{fill:rgb(109,110,113)}.s{font-size:11px}.m{font-size:13px}.b{font-weight:600}.l{font-size:16px;font-weight:600}.xl{font-size:24px;font-weight:700}.h{font-size:12px;font-weight:600;letter-spacing:1.5px;fill:rgb(109,110,113)}.eq{fill:rgb(236,237,238);stroke:rgb(88,89,91);stroke-width:1.5}.pn{fill:rgb(255,255,255);stroke:rgb(209,211,212);stroke-width:1}.po{stroke:rgb(170,105,40);stroke-width:6;fill:none}.pw{stroke:rgb(40,122,192);stroke-width:6;fill:none}.pr{stroke:rgb(222,52,52);stroke-width:6;fill:none}.pm{stroke:rgb(150,32,66);stroke-width:6;fill:none}.pk{stroke:rgb(10,10,12);stroke-width:5;fill:none}.pu{stroke:rgb(167,169,172);stroke-width:9;fill:none}.pg{stroke:rgb(140,150,160);stroke-width:6;fill:none}.pq{stroke:rgb(88,89,91);stroke-width:1.5;fill:none;stroke-dasharray:3 3}.fl{stroke:rgb(255,255,255);stroke-opacity:.8;stroke-width:2;fill:none;stroke-dasharray:5 11;animation:f 1.1s linear infinite}@keyframes f{to{stroke-dashoffset:-16}}@keyframes k{50%{opacity:.2}}.fok{fill:rgb(46,133,64)}.fwarn{fill:rgb(242,169,0)}.falm{fill:rgb(204,0,0);animation:k 1s steps(1) infinite}.fnd{fill:rgb(167,169,172)}.sok{stroke:rgb(46,133,64)}.swarn{stroke:rgb(242,169,0)}.salm{stroke:rgb(204,0,0);animation:k 1s steps(1) infinite}.snd{stroke:rgb(167,169,172)}.tok{fill:rgb(30,120,60)}.twarn{fill:rgb(176,120,0)}.talm{fill:rgb(204,0,0)}.tnd{fill:rgb(109,110,113)}</style><defs><linearGradient id='go' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(150,96,42)'/><stop offset='.62' stop-color='rgb(96,60,28)'/><stop offset='.63' stop-color='rgb(36,92,150)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gt' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.22' stop-color='rgb(236,237,238)'/><stop offset='.23' stop-color='rgb(140,90,38)'/><stop offset='.84' stop-color='rgb(92,58,26)'/><stop offset='.85' stop-color='rgb(30,84,140)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gw' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.2' stop-color='rgb(236,237,238)'/><stop offset='.21' stop-color='rgb(120,100,60)'/><stop offset='.3' stop-color='rgb(120,100,60)'/><stop offset='.31' stop-color='rgb(40,110,170)'/><stop offset='1' stop-color='rgb(22,66,118)'/></linearGradient><linearGradient id='gp' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(50,140,200)'/><stop offset='1' stop-color='rgb(24,74,126)'/></linearGradient></defs><rect width='1600' height='900' fill='rgb(246,246,246)'/><rect x='0' y='0' width='1600' height='88' fill='rgb(255,255,255)'/><rect x='0' y='86' width='1600' height='2' fill='rgb(204,0,0)'/><text x='24' y='36' class='l' style='font-size:20px;letter-spacing:.5px'>DESHIDRATACIÓN DE CRUDO</text><text x='24' y='62' class='m d'>Prueba de campo Rubiales · RD EXP-EB-10079 · AE MC MX 7-4533</text><rect x='560' y='14' width='196' height='58' rx='6' class='pn'/><text x='574' y='33' class='s d'>PRODUCCIÓN REPORTADA</text><text x='574' y='61' class='xl'>""
+    ""<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' width='1600' height='900'><style>text{font-family:Segoe UI,Arial,sans-serif;fill:rgb(35,31,32)}.d{fill:rgb(109,110,113)}.s{font-size:11px}.m{font-size:13px}.b{font-weight:600}.l{font-size:16px;font-weight:600}.xl{font-size:24px;font-weight:700}.h{font-size:12px;font-weight:600;letter-spacing:1.5px;fill:rgb(109,110,113)}.eq{fill:rgb(236,237,238);stroke:rgb(88,89,91);stroke-width:1.5}.pn{fill:rgb(255,255,255);stroke:rgb(209,211,212);stroke-width:1}.po{stroke:rgb(170,105,40);stroke-width:6;fill:none}.pw{stroke:rgb(40,122,192);stroke-width:6;fill:none}.pr{stroke:rgb(222,52,52);stroke-width:6;fill:none}.pm{stroke:rgb(150,32,66);stroke-width:6;fill:none}.pk{stroke:rgb(10,10,12);stroke-width:5;fill:none}.pu{stroke:rgb(167,169,172);stroke-width:9;fill:none}.pg{stroke:rgb(140,150,160);stroke-width:6;fill:none}.hot{fill:transparent;cursor:pointer}.hl{stroke:rgb(204,0,0);stroke-width:4;stroke-dasharray:10 5;fill:rgba(204,0,0,.07)}.nh{stroke:none}.pq{stroke:rgb(88,89,91);stroke-width:1.5;fill:none;stroke-dasharray:3 3}.fl{stroke:rgb(255,255,255);stroke-opacity:.8;stroke-width:2;fill:none;stroke-dasharray:5 11;animation:f 1.1s linear infinite}@keyframes f{to{stroke-dashoffset:-16}}@keyframes k{50%{opacity:.2}}.fok{fill:rgb(46,133,64)}.fwarn{fill:rgb(242,169,0)}.falm{fill:rgb(204,0,0);animation:k 1s steps(1) infinite}.fnd{fill:rgb(167,169,172)}.sok{stroke:rgb(46,133,64)}.swarn{stroke:rgb(242,169,0)}.salm{stroke:rgb(204,0,0);animation:k 1s steps(1) infinite}.snd{stroke:rgb(167,169,172)}.tok{fill:rgb(30,120,60)}.twarn{fill:rgb(176,120,0)}.talm{fill:rgb(204,0,0)}.tnd{fill:rgb(109,110,113)}</style><defs><linearGradient id='go' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(150,96,42)'/><stop offset='.62' stop-color='rgb(96,60,28)'/><stop offset='.63' stop-color='rgb(36,92,150)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gt' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.22' stop-color='rgb(236,237,238)'/><stop offset='.23' stop-color='rgb(140,90,38)'/><stop offset='.84' stop-color='rgb(92,58,26)'/><stop offset='.85' stop-color='rgb(30,84,140)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gw' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.2' stop-color='rgb(236,237,238)'/><stop offset='.21' stop-color='rgb(120,100,60)'/><stop offset='.3' stop-color='rgb(120,100,60)'/><stop offset='.31' stop-color='rgb(40,110,170)'/><stop offset='1' stop-color='rgb(22,66,118)'/></linearGradient><linearGradient id='gp' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(50,140,200)'/><stop offset='1' stop-color='rgb(24,74,126)'/></linearGradient></defs><rect width='1600' height='900' fill='rgb(246,246,246)'/><rect x='0' y='0' width='1600' height='88' fill='rgb(255,255,255)'/><rect x='0' y='86' width='1600' height='2' fill='rgb(204,0,0)'/><text x='24' y='36' class='l' style='font-size:20px;letter-spacing:.5px'>DESHIDRATACIÓN DE CRUDO</text><text x='24' y='62' class='m d'>Prueba de campo Rubiales · RD EXP-EB-10079 · AE MC MX 7-4533</text><rect x='560' y='14' width='196' height='58' rx='6' class='pn'/><text x='574' y='33' class='s d'>PRODUCCIÓN REPORTADA</text><text x='574' y='61' class='xl'>""
     & _t_prod
     & ""<tspan class='m d'> BOPD</tspan></text><rect x='766' y='14' width='196' height='58' rx='6' class='pn'/><rect x='766' y='14' width='5' height='58' rx='2' class='f""
     & _c_ppmg
@@ -965,165 +997,227 @@ VAR _s9 =
     & FORMAT ( _n_al_b, ""0"" )
     & ""</text><text x='1404' y='821' class='s d'>Etapas con BSW alto</text><text x='1370' y='856' class='l b talm'>""
     & FORMAT ( _n_al_t, ""0"" )
-    & ""</text><text x='1404' y='855' class='s d'>Tanques > meta BSW</text><circle cx='24' cy='880' r='6' class='fok'/><text x='36' y='884' class='s d'>En rango / objetivo ±10 %</text><circle cx='199' cy='880' r='6' class='fwarn'/><text x='211' y='884' class='s d'>Atención</text><circle cx='374' cy='880' r='6' class='falm'/><text x='386' y='884' class='s d'>Alarma</text><circle cx='549' cy='880' r='6' class='fnd'/><text x='561' y='884' class='s d'>Sin dato</text><text x='24' y='848' class='s d'>Ref. BSW por etapa (propuesta): FWKO ≤ 25 % · TK cabeza ≤ 8 % · tratadores ≤ 1,5 % · fiscal ≤ 0,5 % · t. residencia total ≈ 37 h</text><text x='24' y='864' class='s d'>Bomba: verde = ppm real dentro de ±10 % del objetivo · amarillo = 10–25 % · rojo intermitente = > 25 %</text></svg>""
-VAR _svg = _s0 & _s1 & _s2 & _s3 & _s4 & _s5 & _s6 & _s7 & _s8 & _s9
+    & ""</text><text x='1404' y='855' class='s d'>Tanques > meta BSW</text><circle cx='24' cy='880' r='6' class='fok'/><text x='36' y='884' class='s d'>En rango / objetivo ±10 %</text><circle cx='199' cy='880' r='6' class='fwarn'/><text x='211' y='884' class='s d'>Atención</text><circle cx='374' cy='880' r='6' class='falm'/><text x='386' y='884' class='s d'>Alarma</text><circle cx='549' cy='880' r='6' class='fnd'/><text x='561' y='884' class='s d'>Sin dato</text><text x='24' y='848' class='s d'>Ref. BSW por etapa (propuesta): FWKO ≤ 25 % · TK cabeza ≤ 8 % · tratadores ≤ 1,5 % · fiscal ≤ 0,5 % · t. residencia total ≈ 37 h</text><text x='24' y='864' class='s d'>Bomba: verde = ppm real dentro de ±10 % del objetivo · amarillo = 10–25 % · rojo intermitente = > 25 %</text><rect class='hot ""
+    & _c_hhsFWKO1
+    & ""' data-eq='FWKO 1' x='106' y='139' width='370' height='98' rx='8'/><rect class='hot ""
+    & _c_hhsFWKO2
+    & ""' data-eq='FWKO 2' x='106' y='247' width='370' height='98' rx='8'/><rect class='hot ""
+    & _c_hhsFWKO3
+    & ""' data-eq='FWKO 3' x='106' y='355' width='370' height='98' rx='8'/><rect class='hot ""
+    & _c_hhsFWKO4
+    & ""' data-eq='FWKO 4' x='106' y='463' width='370' height='98' rx='8'/><rect class='hot ""
+    & _c_hhsFWKO5
+VAR _s10 =
+    ""' data-eq='FWKO 5' x='106' y='571' width='370' height='98' rx='8'/><rect class='hot ""
+    & _c_hhsTKCABEZA1
+    & ""' data-eq='TK CABEZA 1' x='530' y='139' width='182' height='262' rx='8'/><rect class='hot ""
+    & _c_hhsTKCABEZA2
+    & ""' data-eq='TK CABEZA 2' x='530' y='409' width='182' height='262' rx='8'/><rect class='hot ""
+    & _c_hhsET0001
+    & ""' data-eq='ET-0001' x='917' y='154' width='116' height='112' rx='8'/><rect class='hot ""
+    & _c_hhsET0101
+    & ""' data-eq='ET-0101' x='1027' y='154' width='116' height='112' rx='8'/><rect class='hot ""
+    & _c_hhsET0201
+    & ""' data-eq='ET-0201' x='917' y='264' width='116' height='112' rx='8'/><rect class='hot ""
+    & _c_hhsET0301
+    & ""' data-eq='ET-0301' x='1027' y='264' width='116' height='112' rx='8'/><rect class='hot ""
+    & _c_hhsET0401
+    & ""' data-eq='ET-0401' x='917' y='374' width='116' height='112' rx='8'/><rect class='hot ""
+    & _c_hhsET0501
+    & ""' data-eq='ET-0501' x='1027' y='374' width='116' height='112' rx='8'/><rect class='hot ""
+    & _c_hhsTK103
+    & ""' data-eq='TK-103' x='1202' y='258' width='108' height='334' rx='8'/><rect class='hot ""
+    & _c_hhsTK203
+    & ""' data-eq='TK-203' x='1314' y='258' width='108' height='334' rx='8'/><rect class='hot ""
+    & _c_hhsTK303
+    & ""' data-eq='TK-303' x='1426' y='258' width='108' height='334' rx='8'/></svg>""
+VAR _svg = _s0 & _s1 & _s2 & _s3 & _s4 & _s5 & _s6 & _s7 & _s8 & _s9 & _s10
 RETURN
     ""data:image/svg+xml;utf8,"" & SUBSTITUTE ( SUBSTITUTE ( _svg, ""%"", ""%25"" ), ""#"", ""%23"" )");
 Crear("Calidad_Agua", "SCADA Agua SVG", @"// SCADA Agua SVG · generado automáticamente. Data category = Image URL.
 // Usa solo medidas y columnas que ya existen en Tablero_Diario_Rubiales.
-VAR _aguafw = [Agua FWKO BWPD]
-VAR _aguafl = [Agua a flotación BWPD]
-VAR _ret_n = [N° retrolavados]
-VAR _ret_rec = [Recuperación ΔP %]
-VAR _dp_sp = [Setpoint retrolavado psi]
-VAR _dp_a = [ΔP antes promedio psi]
-VAR _dp_d = [ΔP después promedio psi]
-VAR _ow_in = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Grupo] = ""ENTRADA FWKO"" )
-VAR _ow_fw = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Grupo] = ""FWKO"" )
-VAR _ow_sk = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Grupo] = ""SKIM TANKS"" )
-VAR _ow_tr = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Grupo] = ""TRENES DE FLOTACIÓN"" )
-VAR _ow_fi = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Grupo] = ""FILTROS"" )
-VAR _ow_pi = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Grupo] = ""PISCINAS"" )
-VAR _rem = [Remoción O/W %]
-VAR _ri1_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""ENTRADA FWKO 1 (RI)"" )
-VAR _ri1_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""ENTRADA FWKO 1 (RI)"" )
-VAR _ro1_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""SALIDA FWKO 1 (RI)"" )
-VAR _ro1_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""SALIDA FWKO 1 (RI)"" )
-VAR _q1 = CALCULATE ( AVERAGEX ( VALUES ( Produccion_Agua[Fecha] ), CALCULATE ( SUM ( Produccion_Agua[Valor] ) ) ), Produccion_Agua[Corriente] = ""Agua FWKO 1"" )
-VAR _ow1 = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SALIDA AGUA FWKO 1"" } )
-VAR _ri2_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""ENTRADA FWKO 2 (RI)"" )
-VAR _ri2_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""ENTRADA FWKO 2 (RI)"" )
-VAR _ro2_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""SALIDA FWKO 2 (RI)"" )
-VAR _ro2_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""SALIDA FWKO 2 (RI)"" )
-VAR _q2 = CALCULATE ( AVERAGEX ( VALUES ( Produccion_Agua[Fecha] ), CALCULATE ( SUM ( Produccion_Agua[Valor] ) ) ), Produccion_Agua[Corriente] = ""Agua FWKO 2"" )
-VAR _ow2 = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SALIDA AGUA FWKO 2"" } )
-VAR _ri3_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""ENTRADA FWKO 3 (RI)"" )
-VAR _ri3_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""ENTRADA FWKO 3 (RI)"" )
-VAR _ro3_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""SALIDA FWKO 3 (RI)"" )
-VAR _ro3_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""SALIDA FWKO 3 (RI)"" )
-VAR _q3 = CALCULATE ( AVERAGEX ( VALUES ( Produccion_Agua[Fecha] ), CALCULATE ( SUM ( Produccion_Agua[Valor] ) ) ), Produccion_Agua[Corriente] = ""Agua FWKO 3"" )
-VAR _ow3 = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SALIDA AGUA FWKO 3"" } )
-VAR _ri4_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""ENTRADA FWKO 4 (RI)"" )
-VAR _ri4_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""ENTRADA FWKO 4 (RI)"" )
-VAR _ro4_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""SALIDA FWKO 4 (RI)"" )
-VAR _ro4_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""SALIDA FWKO 4 (RI)"" )
-VAR _q4 = CALCULATE ( AVERAGEX ( VALUES ( Produccion_Agua[Fecha] ), CALCULATE ( SUM ( Produccion_Agua[Valor] ) ) ), Produccion_Agua[Corriente] = ""Agua FWKO 4"" )
-VAR _ow4 = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SALIDA AGUA FWKO 4"" } )
-VAR _ri5_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""ENTRADA FWKO 5 (RI)"" )
-VAR _ri5_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""ENTRADA FWKO 5 (RI)"" )
-VAR _ro5_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""SALIDA FWKO 5 (RI)"" )
-VAR _ro5_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""SALIDA FWKO 5 (RI)"" )
-VAR _q5 = CALCULATE ( AVERAGEX ( VALUES ( Produccion_Agua[Fecha] ), CALCULATE ( SUM ( Produccion_Agua[Valor] ) ) ), Produccion_Agua[Corriente] = ""Agua FWKO 5"" )
-VAR _ow5 = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SALIDA AGUA FWKO 5"" } )
-VAR _kSKIM1l = CALCULATE ( AVERAGE ( tInterfasesSkim[Altura de lodos (ft)] ), Tanque[Tanque] = ""SKIM 1"" )
-VAR _kSKIM1a = CALCULATE ( AVERAGE ( tInterfasesSkim[Agua útil (ft)] ), Tanque[Tanque] = ""SKIM 1"" )
-VAR _kSKIM1e = CALCULATE ( AVERAGE ( tInterfasesSkim[Emulsión (in)] ), Tanque[Tanque] = ""SKIM 1"" )
-VAR _kSKIM1o = CALCULATE ( AVERAGE ( tInterfasesSkim[Aceite libre (in)] ), Tanque[Tanque] = ""SKIM 1"" )
-VAR _sk1 = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SKIM 1"" } )
-VAR _kSKIM2l = CALCULATE ( AVERAGE ( tInterfasesSkim[Altura de lodos (ft)] ), Tanque[Tanque] = ""SKIM 2"" )
-VAR _kSKIM2a = CALCULATE ( AVERAGE ( tInterfasesSkim[Agua útil (ft)] ), Tanque[Tanque] = ""SKIM 2"" )
-VAR _kSKIM2e = CALCULATE ( AVERAGE ( tInterfasesSkim[Emulsión (in)] ), Tanque[Tanque] = ""SKIM 2"" )
-VAR _kSKIM2o = CALCULATE ( AVERAGE ( tInterfasesSkim[Aceite libre (in)] ), Tanque[Tanque] = ""SKIM 2"" )
-VAR _sk2 = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SKIM 2"" } )
-VAR _kSKIM3l = CALCULATE ( AVERAGE ( tInterfasesSkim[Altura de lodos (ft)] ), Tanque[Tanque] = ""SKIM 3"" )
-VAR _kSKIM3a = CALCULATE ( AVERAGE ( tInterfasesSkim[Agua útil (ft)] ), Tanque[Tanque] = ""SKIM 3"" )
-VAR _kSKIM3e = CALCULATE ( AVERAGE ( tInterfasesSkim[Emulsión (in)] ), Tanque[Tanque] = ""SKIM 3"" )
-VAR _kSKIM3o = CALCULATE ( AVERAGE ( tInterfasesSkim[Aceite libre (in)] ), Tanque[Tanque] = ""SKIM 3"" )
-VAR _sk3 = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SKIM 3"" } )
-VAR _kSKIM4l = CALCULATE ( AVERAGE ( tInterfasesSkim[Altura de lodos (ft)] ), Tanque[Tanque] = ""SKIM 4"" )
-VAR _kSKIM4a = CALCULATE ( AVERAGE ( tInterfasesSkim[Agua útil (ft)] ), Tanque[Tanque] = ""SKIM 4"" )
-VAR _kSKIM4e = CALCULATE ( AVERAGE ( tInterfasesSkim[Emulsión (in)] ), Tanque[Tanque] = ""SKIM 4"" )
-VAR _kSKIM4o = CALCULATE ( AVERAGE ( tInterfasesSkim[Aceite libre (in)] ), Tanque[Tanque] = ""SKIM 4"" )
-VAR _sk4 = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SKIM 4"" } )
-VAR _cl15_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 15 (CL)"" )
-VAR _cl15_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 15 (CL)"" )
-VAR _fl15_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 15 (FL)"" )
-VAR _fl15_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 15 (FL)"" )
-VAR _co15_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 15 (CO)"" )
-VAR _co15_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 15 (CO)"" )
-VAR _tr15 = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SALIDA TREN 15"" } )
-VAR _cl16_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 16 (CL)"" )
-VAR _cl16_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 16 (CL)"" )
-VAR _fl16_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 16 (FL)"" )
-VAR _fl16_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 16 (FL)"" )
-VAR _co16_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 16 (CO)"" )
-VAR _co16_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 16 (CO)"" )
-VAR _tr16 = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SALIDA TREN 16"" } )
-VAR _cl17_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 17 (CL)"" )
-VAR _cl17_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 17 (CL)"" )
-VAR _fl17_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 17 (FL)"" )
-VAR _fl17_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 17 (FL)"" )
-VAR _co17_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 17 (CO)"" )
-VAR _co17_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 17 (CO)"" )
-VAR _tr17 = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SALIDA TREN 17"" } )
-VAR _cl18_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 18 (CL)"" )
-VAR _cl18_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 18 (CL)"" )
-VAR _fl18_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 18 (FL)"" )
-VAR _fl18_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 18 (FL)"" )
-VAR _co18_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 18 (CO)"" )
-VAR _co18_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 18 (CO)"" )
-VAR _tr18 = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SALIDA TREN 18"" } )
-VAR _cl19_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 19 (CL)"" )
-VAR _cl19_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 19 (CL)"" )
-VAR _fl19_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 19 (FL)"" )
-VAR _fl19_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 19 (FL)"" )
-VAR _co19_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 19 (CO)"" )
-VAR _co19_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 19 (CO)"" )
-VAR _tr19 = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SALIDA TREN 19"" } )
-VAR _cl20_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 20 (CL)"" )
-VAR _cl20_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 20 (CL)"" )
-VAR _fl20_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 20 (FL)"" )
-VAR _fl20_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 20 (FL)"" )
-VAR _co20_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 20 (CO)"" )
-VAR _co20_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 20 (CO)"" )
-VAR _tr20 = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SALIDA TREN 20"" } )
-VAR _cl21_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 21 (CL)"" )
-VAR _cl21_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 21 (CL)"" )
-VAR _fl21_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 21 (FL)"" )
-VAR _fl21_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 21 (FL)"" )
-VAR _co21_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 21 (CO)"" )
-VAR _co21_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 21 (CO)"" )
-VAR _tr21 = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SALIDA TREN 21"" } )
-VAR _cl22_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 22 (CL)"" )
-VAR _cl22_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 22 (CL)"" )
-VAR _fl22_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 22 (FL)"" )
-VAR _fl22_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 22 (FL)"" )
-VAR _co22_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 22 (CO)"" )
-VAR _co22_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 22 (CO)"" )
-VAR _tr22 = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SALIDA TREN 22"" } )
-VAR _cl23_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 23 (CL)"" )
-VAR _cl23_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 23 (CL)"" )
-VAR _fl23_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 23 (FL)"" )
-VAR _fl23_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 23 (FL)"" )
-VAR _co23_r = CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 23 (CO)"" )
-VAR _co23_o = CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 23 (CO)"" )
-VAR _tr23 = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SALIDA TREN 23"" } )
-VAR _nt14 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 14"", ""FILTRO B TREN 14"", ""FILTRO C TREN 14"" } )
-VAR _rc14 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Tren] = ""TREN 14"" )
-VAR _nt15 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 15"", ""FILTRO B TREN 15"", ""FILTRO C TREN 15"" } )
-VAR _rc15 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Tren] = ""TREN 15"" )
-VAR _nt16 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 16"", ""FILTRO B TREN 16"", ""FILTRO C TREN 16"" } )
-VAR _rc16 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Tren] = ""TREN 16"" )
-VAR _nt17 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 17"", ""FILTRO B TREN 17"", ""FILTRO C TREN 17"" } )
-VAR _rc17 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Tren] = ""TREN 17"" )
-VAR _nt18 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 18"", ""FILTRO B TREN 18"", ""FILTRO C TREN 18"" } )
-VAR _rc18 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Tren] = ""TREN 18"" )
-VAR _nt19 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 19"", ""FILTRO B TREN 19"", ""FILTRO C TREN 19"" } )
-VAR _rc19 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Tren] = ""TREN 19"" )
-VAR _nt20 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 20"", ""FILTRO B TREN 20"", ""FILTRO C TREN 20"" } )
-VAR _rc20 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Tren] = ""TREN 20"" )
-VAR _nt21 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 21"", ""FILTRO B TREN 21"", ""FILTRO C TREN 21"" } )
-VAR _rc21 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Tren] = ""TREN 21"" )
-VAR _p0ow = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""PISCINA 0002"" } )
-VAR _p0ss = CALCULATE ( [SST promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""PISCINA 0002"" } )
-VAR _p0ph = CALCULATE ( [pH promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""PISCINA 0002"" } )
-VAR _p1ow = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""PISCINA 0004"" } )
-VAR _p1ss = CALCULATE ( [SST promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""PISCINA 0004"" } )
-VAR _p1ph = CALCULATE ( [pH promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""PISCINA 0004"" } )
-VAR _p2ow = CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""PISCINA 0005"" } )
-VAR _p2ss = CALCULATE ( [SST promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""PISCINA 0005"" } )
-VAR _p2nt = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""PISCINA 0005"" } )
-VAR _dp_hi = 1.3 * [Setpoint retrolavado psi]
+VAR _aguafw = CALCULATE ( [Agua FWKO BWPD], REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _aguafl = CALCULATE ( [Agua a flotación BWPD], REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ret_n = CALCULATE ( [N° retrolavados], REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ret_rec = CALCULATE ( [Recuperación ΔP %], REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _dp_sp = CALCULATE ( [Setpoint retrolavado psi], REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _dp_a = CALCULATE ( [ΔP antes promedio psi], REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _dp_d = CALCULATE ( [ΔP después promedio psi], REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ow_in = CALCULATE ( CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Grupo] = ""ENTRADA FWKO"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ow_fw = CALCULATE ( CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Grupo] = ""FWKO"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ow_sk = CALCULATE ( CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Grupo] = ""SKIM TANKS"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ow_tr = CALCULATE ( CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Grupo] = ""TRENES DE FLOTACIÓN"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ow_fi = CALCULATE ( CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Grupo] = ""FILTROS"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ow_pi = CALCULATE ( CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Grupo] = ""PISCINAS"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _rem = CALCULATE ( [Remoción O/W %], REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ri1_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""ENTRADA FWKO 1 (RI)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ri1_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""ENTRADA FWKO 1 (RI)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ro1_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""SALIDA FWKO 1 (RI)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ro1_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""SALIDA FWKO 1 (RI)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _q1 = CALCULATE ( CALCULATE ( AVERAGEX ( VALUES ( Produccion_Agua[Fecha] ), CALCULATE ( SUM ( Produccion_Agua[Valor] ) ) ), Produccion_Agua[Corriente] = ""Agua FWKO 1"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ow1 = CALCULATE ( CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SALIDA AGUA FWKO 1"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ri2_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""ENTRADA FWKO 2 (RI)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ri2_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""ENTRADA FWKO 2 (RI)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ro2_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""SALIDA FWKO 2 (RI)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ro2_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""SALIDA FWKO 2 (RI)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _q2 = CALCULATE ( CALCULATE ( AVERAGEX ( VALUES ( Produccion_Agua[Fecha] ), CALCULATE ( SUM ( Produccion_Agua[Valor] ) ) ), Produccion_Agua[Corriente] = ""Agua FWKO 2"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ow2 = CALCULATE ( CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SALIDA AGUA FWKO 2"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ri3_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""ENTRADA FWKO 3 (RI)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ri3_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""ENTRADA FWKO 3 (RI)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ro3_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""SALIDA FWKO 3 (RI)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ro3_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""SALIDA FWKO 3 (RI)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _q3 = CALCULATE ( CALCULATE ( AVERAGEX ( VALUES ( Produccion_Agua[Fecha] ), CALCULATE ( SUM ( Produccion_Agua[Valor] ) ) ), Produccion_Agua[Corriente] = ""Agua FWKO 3"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ow3 = CALCULATE ( CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SALIDA AGUA FWKO 3"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ri4_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""ENTRADA FWKO 4 (RI)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ri4_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""ENTRADA FWKO 4 (RI)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ro4_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""SALIDA FWKO 4 (RI)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ro4_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""SALIDA FWKO 4 (RI)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _q4 = CALCULATE ( CALCULATE ( AVERAGEX ( VALUES ( Produccion_Agua[Fecha] ), CALCULATE ( SUM ( Produccion_Agua[Valor] ) ) ), Produccion_Agua[Corriente] = ""Agua FWKO 4"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ow4 = CALCULATE ( CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SALIDA AGUA FWKO 4"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ri5_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""ENTRADA FWKO 5 (RI)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ri5_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""ENTRADA FWKO 5 (RI)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ro5_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""SALIDA FWKO 5 (RI)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ro5_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""SALIDA FWKO 5 (RI)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _q5 = CALCULATE ( CALCULATE ( AVERAGEX ( VALUES ( Produccion_Agua[Fecha] ), CALCULATE ( SUM ( Produccion_Agua[Valor] ) ) ), Produccion_Agua[Corriente] = ""Agua FWKO 5"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _ow5 = CALCULATE ( CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SALIDA AGUA FWKO 5"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _kSKIM1l = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesSkim[Altura de lodos (ft)] ), Tanque[Tanque] = ""SKIM 1"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _kSKIM1a = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesSkim[Agua útil (ft)] ), Tanque[Tanque] = ""SKIM 1"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _kSKIM1e = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesSkim[Emulsión (in)] ), Tanque[Tanque] = ""SKIM 1"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _kSKIM1o = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesSkim[Aceite libre (in)] ), Tanque[Tanque] = ""SKIM 1"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _sk1 = CALCULATE ( CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SKIM 1"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _kSKIM2l = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesSkim[Altura de lodos (ft)] ), Tanque[Tanque] = ""SKIM 2"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _kSKIM2a = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesSkim[Agua útil (ft)] ), Tanque[Tanque] = ""SKIM 2"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _kSKIM2e = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesSkim[Emulsión (in)] ), Tanque[Tanque] = ""SKIM 2"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _kSKIM2o = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesSkim[Aceite libre (in)] ), Tanque[Tanque] = ""SKIM 2"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _sk2 = CALCULATE ( CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SKIM 2"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _kSKIM3l = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesSkim[Altura de lodos (ft)] ), Tanque[Tanque] = ""SKIM 3"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _kSKIM3a = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesSkim[Agua útil (ft)] ), Tanque[Tanque] = ""SKIM 3"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _kSKIM3e = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesSkim[Emulsión (in)] ), Tanque[Tanque] = ""SKIM 3"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _kSKIM3o = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesSkim[Aceite libre (in)] ), Tanque[Tanque] = ""SKIM 3"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _sk3 = CALCULATE ( CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SKIM 3"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _kSKIM4l = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesSkim[Altura de lodos (ft)] ), Tanque[Tanque] = ""SKIM 4"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _kSKIM4a = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesSkim[Agua útil (ft)] ), Tanque[Tanque] = ""SKIM 4"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _kSKIM4e = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesSkim[Emulsión (in)] ), Tanque[Tanque] = ""SKIM 4"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _kSKIM4o = CALCULATE ( CALCULATE ( AVERAGE ( tInterfasesSkim[Aceite libre (in)] ), Tanque[Tanque] = ""SKIM 4"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _sk4 = CALCULATE ( CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SKIM 4"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _cl15_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 15 (CL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _cl15_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 15 (CL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _fl15_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 15 (FL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _fl15_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 15 (FL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _co15_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 15 (CO)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _co15_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 15 (CO)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _tr15 = CALCULATE ( CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SALIDA TREN 15"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _cl16_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 16 (CL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _cl16_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 16 (CL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _fl16_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 16 (FL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _fl16_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 16 (FL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _co16_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 16 (CO)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _co16_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 16 (CO)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _tr16 = CALCULATE ( CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SALIDA TREN 16"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _cl17_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 17 (CL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _cl17_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 17 (CL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _fl17_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 17 (FL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _fl17_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 17 (FL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _co17_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 17 (CO)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _co17_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 17 (CO)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _tr17 = CALCULATE ( CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SALIDA TREN 17"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _cl18_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 18 (CL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _cl18_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 18 (CL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _fl18_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 18 (FL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _fl18_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 18 (FL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _co18_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 18 (CO)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _co18_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 18 (CO)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _tr18 = CALCULATE ( CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SALIDA TREN 18"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _cl19_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 19 (CL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _cl19_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 19 (CL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _fl19_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 19 (FL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _fl19_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 19 (FL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _co19_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 19 (CO)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _co19_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 19 (CO)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _tr19 = CALCULATE ( CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SALIDA TREN 19"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _cl20_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 20 (CL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _cl20_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 20 (CL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _fl20_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 20 (FL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _fl20_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 20 (FL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _co20_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 20 (CO)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _co20_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 20 (CO)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _tr20 = CALCULATE ( CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SALIDA TREN 20"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _cl21_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 21 (CL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _cl21_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 21 (CL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _fl21_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 21 (FL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _fl21_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 21 (FL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _co21_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 21 (CO)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _co21_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 21 (CO)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _tr21 = CALCULATE ( CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SALIDA TREN 21"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _cl22_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 22 (CL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _cl22_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 22 (CL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _fl22_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 22 (FL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _fl22_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 22 (FL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _co22_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 22 (CO)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _co22_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 22 (CO)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _tr22 = CALCULATE ( CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SALIDA TREN 22"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _cl23_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 23 (CL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _cl23_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 23 (CL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _fl23_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 23 (FL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _fl23_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 23 (FL)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _co23_r = CALCULATE ( CALCULATE ( [PPM real (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 23 (CO)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _co23_o = CALCULATE ( CALCULATE ( [PPM objetivo promedio (agua)], Dim_Sistemas_Agua[Sistema] = ""TREN 23 (CO)"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _tr23 = CALCULATE ( CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""SALIDA TREN 23"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _nt14 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 14"", ""FILTRO B TREN 14"", ""FILTRO C TREN 14"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _rc14 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Tren] = ""TREN 14"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _nt15 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 15"", ""FILTRO B TREN 15"", ""FILTRO C TREN 15"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _rc15 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Tren] = ""TREN 15"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _nt16 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 16"", ""FILTRO B TREN 16"", ""FILTRO C TREN 16"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _rc16 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Tren] = ""TREN 16"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _nt17 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 17"", ""FILTRO B TREN 17"", ""FILTRO C TREN 17"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _rc17 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Tren] = ""TREN 17"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _nt18 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 18"", ""FILTRO B TREN 18"", ""FILTRO C TREN 18"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _rc18 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Tren] = ""TREN 18"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _nt19 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 19"", ""FILTRO B TREN 19"", ""FILTRO C TREN 19"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _rc19 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Tren] = ""TREN 19"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _nt20 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 20"", ""FILTRO B TREN 20"", ""FILTRO C TREN 20"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _rc20 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Tren] = ""TREN 20"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _nt21 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 21"", ""FILTRO B TREN 21"", ""FILTRO C TREN 21"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _rc21 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Tren] = ""TREN 21"" ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _p0ow = CALCULATE ( CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""PISCINA 0002"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _p0ss = CALCULATE ( CALCULATE ( [SST promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""PISCINA 0002"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _p0ph = CALCULATE ( CALCULATE ( [pH promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""PISCINA 0002"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _p1ow = CALCULATE ( CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""PISCINA 0004"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _p1ss = CALCULATE ( CALCULATE ( [SST promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""PISCINA 0004"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _p1ph = CALCULATE ( CALCULATE ( [pH promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""PISCINA 0004"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _p2ow = CALCULATE ( CALCULATE ( [O/W promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""PISCINA 0005"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _p2ss = CALCULATE ( CALCULATE ( [SST promedio ppm], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""PISCINA 0005"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _p2nt = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""PISCINA 0005"" } ), REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _dp_hi = CALCULATE ( 1.3 * [Setpoint retrolavado psi], REMOVEFILTERS ( Dim_Muestras_Agua[Equipo muestra] ), REMOVEFILTERS ( Tanque[Tanque] ), REMOVEFILTERS ( Dim_Sistemas_Agua[Sistema] ) )
+VAR _hsFWKO1 = ( ISFILTERED ( Dim_Muestras_Agua[Equipo muestra] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Muestras_Agua[Equipo muestra] ), Dim_Muestras_Agua[Equipo muestra] IN { ""FWKO 1"" } ) ) ) || ( ISFILTERED ( Dim_Sistemas_Agua[Sistema] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Sistemas_Agua[Sistema] ), Dim_Sistemas_Agua[Sistema] IN { ""ENTRADA FWKO 1 (RI)"", ""SALIDA FWKO 1 (RI)"" } ) ) )
+VAR _hsFWKO2 = ( ISFILTERED ( Dim_Muestras_Agua[Equipo muestra] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Muestras_Agua[Equipo muestra] ), Dim_Muestras_Agua[Equipo muestra] IN { ""FWKO 2"" } ) ) ) || ( ISFILTERED ( Dim_Sistemas_Agua[Sistema] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Sistemas_Agua[Sistema] ), Dim_Sistemas_Agua[Sistema] IN { ""ENTRADA FWKO 2 (RI)"", ""SALIDA FWKO 2 (RI)"" } ) ) )
+VAR _hsFWKO3 = ( ISFILTERED ( Dim_Muestras_Agua[Equipo muestra] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Muestras_Agua[Equipo muestra] ), Dim_Muestras_Agua[Equipo muestra] IN { ""FWKO 3"" } ) ) ) || ( ISFILTERED ( Dim_Sistemas_Agua[Sistema] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Sistemas_Agua[Sistema] ), Dim_Sistemas_Agua[Sistema] IN { ""ENTRADA FWKO 3 (RI)"", ""SALIDA FWKO 3 (RI)"" } ) ) )
+VAR _hsFWKO4 = ( ISFILTERED ( Dim_Muestras_Agua[Equipo muestra] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Muestras_Agua[Equipo muestra] ), Dim_Muestras_Agua[Equipo muestra] IN { ""FWKO 4"" } ) ) ) || ( ISFILTERED ( Dim_Sistemas_Agua[Sistema] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Sistemas_Agua[Sistema] ), Dim_Sistemas_Agua[Sistema] IN { ""ENTRADA FWKO 4 (RI)"", ""SALIDA FWKO 4 (RI)"" } ) ) )
+VAR _hsFWKO5 = ( ISFILTERED ( Dim_Muestras_Agua[Equipo muestra] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Muestras_Agua[Equipo muestra] ), Dim_Muestras_Agua[Equipo muestra] IN { ""FWKO 5"" } ) ) ) || ( ISFILTERED ( Dim_Sistemas_Agua[Sistema] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Sistemas_Agua[Sistema] ), Dim_Sistemas_Agua[Sistema] IN { ""ENTRADA FWKO 5 (RI)"", ""SALIDA FWKO 5 (RI)"" } ) ) )
+VAR _hsSKIM1 = ( ISFILTERED ( Dim_Muestras_Agua[Equipo muestra] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Muestras_Agua[Equipo muestra] ), Dim_Muestras_Agua[Equipo muestra] IN { ""SKIM 1"" } ) ) ) || ( ISFILTERED ( Tanque[Tanque] ) && NOT ISEMPTY ( FILTER ( VALUES ( Tanque[Tanque] ), Tanque[Tanque] IN { ""SKIM 1"" } ) ) )
+VAR _hsSKIM2 = ( ISFILTERED ( Dim_Muestras_Agua[Equipo muestra] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Muestras_Agua[Equipo muestra] ), Dim_Muestras_Agua[Equipo muestra] IN { ""SKIM 2"" } ) ) ) || ( ISFILTERED ( Tanque[Tanque] ) && NOT ISEMPTY ( FILTER ( VALUES ( Tanque[Tanque] ), Tanque[Tanque] IN { ""SKIM 2"" } ) ) )
+VAR _hsSKIM3 = ( ISFILTERED ( Dim_Muestras_Agua[Equipo muestra] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Muestras_Agua[Equipo muestra] ), Dim_Muestras_Agua[Equipo muestra] IN { ""SKIM 3"" } ) ) ) || ( ISFILTERED ( Tanque[Tanque] ) && NOT ISEMPTY ( FILTER ( VALUES ( Tanque[Tanque] ), Tanque[Tanque] IN { ""SKIM 3"" } ) ) )
+VAR _hsSKIM4 = ( ISFILTERED ( Dim_Muestras_Agua[Equipo muestra] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Muestras_Agua[Equipo muestra] ), Dim_Muestras_Agua[Equipo muestra] IN { ""SKIM 4"" } ) ) ) || ( ISFILTERED ( Tanque[Tanque] ) && NOT ISEMPTY ( FILTER ( VALUES ( Tanque[Tanque] ), Tanque[Tanque] IN { ""SKIM 4"" } ) ) )
+VAR _hsTREN15 = ( ISFILTERED ( Dim_Muestras_Agua[Equipo muestra] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Muestras_Agua[Equipo muestra] ), Dim_Muestras_Agua[Equipo muestra] IN { ""TREN 15"" } ) ) ) || ( ISFILTERED ( Dim_Sistemas_Agua[Sistema] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Sistemas_Agua[Sistema] ), Dim_Sistemas_Agua[Sistema] IN { ""TREN 15 (CO)"", ""TREN 15 (FL)"", ""TREN 15 (CL)"" } ) ) )
+VAR _hsTREN16 = ( ISFILTERED ( Dim_Muestras_Agua[Equipo muestra] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Muestras_Agua[Equipo muestra] ), Dim_Muestras_Agua[Equipo muestra] IN { ""TREN 16"" } ) ) ) || ( ISFILTERED ( Dim_Sistemas_Agua[Sistema] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Sistemas_Agua[Sistema] ), Dim_Sistemas_Agua[Sistema] IN { ""TREN 16 (CO)"", ""TREN 16 (FL)"", ""TREN 16 (CL)"" } ) ) )
+VAR _hsTREN17 = ( ISFILTERED ( Dim_Muestras_Agua[Equipo muestra] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Muestras_Agua[Equipo muestra] ), Dim_Muestras_Agua[Equipo muestra] IN { ""TREN 17"" } ) ) ) || ( ISFILTERED ( Dim_Sistemas_Agua[Sistema] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Sistemas_Agua[Sistema] ), Dim_Sistemas_Agua[Sistema] IN { ""TREN 17 (CO)"", ""TREN 17 (FL)"", ""TREN 17 (CL)"" } ) ) )
+VAR _hsTREN18 = ( ISFILTERED ( Dim_Muestras_Agua[Equipo muestra] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Muestras_Agua[Equipo muestra] ), Dim_Muestras_Agua[Equipo muestra] IN { ""TREN 18"" } ) ) ) || ( ISFILTERED ( Dim_Sistemas_Agua[Sistema] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Sistemas_Agua[Sistema] ), Dim_Sistemas_Agua[Sistema] IN { ""TREN 18 (CO)"", ""TREN 18 (FL)"", ""TREN 18 (CL)"" } ) ) )
+VAR _hsTREN19 = ( ISFILTERED ( Dim_Muestras_Agua[Equipo muestra] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Muestras_Agua[Equipo muestra] ), Dim_Muestras_Agua[Equipo muestra] IN { ""TREN 19"" } ) ) ) || ( ISFILTERED ( Dim_Sistemas_Agua[Sistema] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Sistemas_Agua[Sistema] ), Dim_Sistemas_Agua[Sistema] IN { ""TREN 19 (CO)"", ""TREN 19 (FL)"", ""TREN 19 (CL)"" } ) ) )
+VAR _hsTREN20 = ( ISFILTERED ( Dim_Muestras_Agua[Equipo muestra] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Muestras_Agua[Equipo muestra] ), Dim_Muestras_Agua[Equipo muestra] IN { ""TREN 20"" } ) ) ) || ( ISFILTERED ( Dim_Sistemas_Agua[Sistema] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Sistemas_Agua[Sistema] ), Dim_Sistemas_Agua[Sistema] IN { ""TREN 20 (CO)"", ""TREN 20 (FL)"", ""TREN 20 (CL)"" } ) ) )
+VAR _hsTREN21 = ( ISFILTERED ( Dim_Muestras_Agua[Equipo muestra] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Muestras_Agua[Equipo muestra] ), Dim_Muestras_Agua[Equipo muestra] IN { ""TREN 21"" } ) ) ) || ( ISFILTERED ( Dim_Sistemas_Agua[Sistema] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Sistemas_Agua[Sistema] ), Dim_Sistemas_Agua[Sistema] IN { ""TREN 21 (CO)"", ""TREN 21 (FL)"", ""TREN 21 (CL)"" } ) ) )
+VAR _hsTREN22 = ( ISFILTERED ( Dim_Muestras_Agua[Equipo muestra] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Muestras_Agua[Equipo muestra] ), Dim_Muestras_Agua[Equipo muestra] IN { ""TREN 22"" } ) ) ) || ( ISFILTERED ( Dim_Sistemas_Agua[Sistema] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Sistemas_Agua[Sistema] ), Dim_Sistemas_Agua[Sistema] IN { ""TREN 22 (CO)"", ""TREN 22 (FL)"", ""TREN 22 (CL)"" } ) ) )
+VAR _hsTREN23 = ( ISFILTERED ( Dim_Muestras_Agua[Equipo muestra] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Muestras_Agua[Equipo muestra] ), Dim_Muestras_Agua[Equipo muestra] IN { ""TREN 23"" } ) ) ) || ( ISFILTERED ( Dim_Sistemas_Agua[Sistema] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Sistemas_Agua[Sistema] ), Dim_Sistemas_Agua[Sistema] IN { ""TREN 23 (CO)"", ""TREN 23 (FL)"", ""TREN 23 (CL)"" } ) ) )
+VAR _hsFILTROSTREN14 = ( ISFILTERED ( Dim_Muestras_Agua[Equipo muestra] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Muestras_Agua[Equipo muestra] ), Dim_Muestras_Agua[Equipo muestra] IN { ""FILTRO A TREN 14"", ""FILTRO B TREN 14"", ""FILTRO C TREN 14"" } ) ) )
+VAR _hsFILTROSTREN15 = ( ISFILTERED ( Dim_Muestras_Agua[Equipo muestra] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Muestras_Agua[Equipo muestra] ), Dim_Muestras_Agua[Equipo muestra] IN { ""FILTRO A TREN 15"", ""FILTRO B TREN 15"", ""FILTRO C TREN 15"" } ) ) )
+VAR _hsFILTROSTREN16 = ( ISFILTERED ( Dim_Muestras_Agua[Equipo muestra] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Muestras_Agua[Equipo muestra] ), Dim_Muestras_Agua[Equipo muestra] IN { ""FILTRO A TREN 16"", ""FILTRO B TREN 16"", ""FILTRO C TREN 16"" } ) ) )
+VAR _hsFILTROSTREN17 = ( ISFILTERED ( Dim_Muestras_Agua[Equipo muestra] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Muestras_Agua[Equipo muestra] ), Dim_Muestras_Agua[Equipo muestra] IN { ""FILTRO A TREN 17"", ""FILTRO B TREN 17"", ""FILTRO C TREN 17"" } ) ) )
+VAR _hsFILTROSTREN18 = ( ISFILTERED ( Dim_Muestras_Agua[Equipo muestra] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Muestras_Agua[Equipo muestra] ), Dim_Muestras_Agua[Equipo muestra] IN { ""FILTRO A TREN 18"", ""FILTRO B TREN 18"", ""FILTRO C TREN 18"" } ) ) )
+VAR _hsFILTROSTREN19 = ( ISFILTERED ( Dim_Muestras_Agua[Equipo muestra] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Muestras_Agua[Equipo muestra] ), Dim_Muestras_Agua[Equipo muestra] IN { ""FILTRO A TREN 19"", ""FILTRO B TREN 19"", ""FILTRO C TREN 19"" } ) ) )
+VAR _hsFILTROSTREN20 = ( ISFILTERED ( Dim_Muestras_Agua[Equipo muestra] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Muestras_Agua[Equipo muestra] ), Dim_Muestras_Agua[Equipo muestra] IN { ""FILTRO A TREN 20"", ""FILTRO B TREN 20"", ""FILTRO C TREN 20"" } ) ) )
+VAR _hsFILTROSTREN21 = ( ISFILTERED ( Dim_Muestras_Agua[Equipo muestra] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Muestras_Agua[Equipo muestra] ), Dim_Muestras_Agua[Equipo muestra] IN { ""FILTRO A TREN 21"", ""FILTRO B TREN 21"", ""FILTRO C TREN 21"" } ) ) )
+VAR _hsPISCINA0002Vertimiento = ( ISFILTERED ( Dim_Muestras_Agua[Equipo muestra] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Muestras_Agua[Equipo muestra] ), Dim_Muestras_Agua[Equipo muestra] IN { ""PISCINA 0002"" } ) ) )
+VAR _hsPISCINA0004Vertimiento = ( ISFILTERED ( Dim_Muestras_Agua[Equipo muestra] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Muestras_Agua[Equipo muestra] ), Dim_Muestras_Agua[Equipo muestra] IN { ""PISCINA 0004"" } ) ) )
+VAR _hsPISCINA0005Inyección = ( ISFILTERED ( Dim_Muestras_Agua[Equipo muestra] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Muestras_Agua[Equipo muestra] ), Dim_Muestras_Agua[Equipo muestra] IN { ""PISCINA 0005"" } ) ) )
 VAR _c_cl15 = IF ( ISBLANK ( _cl15_r ) || ISBLANK ( _cl15_o ) || _cl15_o = 0, ""nd"", VAR _cl15_r_dv = ABS ( _cl15_r - _cl15_o ) / _cl15_o RETURN IF ( _cl15_r_dv <= 0.10, ""ok"", IF ( _cl15_r_dv <= 0.25, ""warn"", ""alm"" ) ) )
 VAR _c_cl16 = IF ( ISBLANK ( _cl16_r ) || ISBLANK ( _cl16_o ) || _cl16_o = 0, ""nd"", VAR _cl16_r_dv = ABS ( _cl16_r - _cl16_o ) / _cl16_o RETURN IF ( _cl16_r_dv <= 0.10, ""ok"", IF ( _cl16_r_dv <= 0.25, ""warn"", ""alm"" ) ) )
 VAR _c_cl17 = IF ( ISBLANK ( _cl17_r ) || ISBLANK ( _cl17_o ) || _cl17_o = 0, ""nd"", VAR _cl17_r_dv = ABS ( _cl17_r - _cl17_o ) / _cl17_o RETURN IF ( _cl17_r_dv <= 0.10, ""ok"", IF ( _cl17_r_dv <= 0.25, ""warn"", ""alm"" ) ) )
@@ -1153,6 +1247,34 @@ VAR _c_fl20 = IF ( ISBLANK ( _fl20_r ) || ISBLANK ( _fl20_o ) || _fl20_o = 0, ""
 VAR _c_fl21 = IF ( ISBLANK ( _fl21_r ) || ISBLANK ( _fl21_o ) || _fl21_o = 0, ""nd"", VAR _fl21_r_dv = ABS ( _fl21_r - _fl21_o ) / _fl21_o RETURN IF ( _fl21_r_dv <= 0.10, ""ok"", IF ( _fl21_r_dv <= 0.25, ""warn"", ""alm"" ) ) )
 VAR _c_fl22 = IF ( ISBLANK ( _fl22_r ) || ISBLANK ( _fl22_o ) || _fl22_o = 0, ""nd"", VAR _fl22_r_dv = ABS ( _fl22_r - _fl22_o ) / _fl22_o RETURN IF ( _fl22_r_dv <= 0.10, ""ok"", IF ( _fl22_r_dv <= 0.25, ""warn"", ""alm"" ) ) )
 VAR _c_fl23 = IF ( ISBLANK ( _fl23_r ) || ISBLANK ( _fl23_o ) || _fl23_o = 0, ""nd"", VAR _fl23_r_dv = ABS ( _fl23_r - _fl23_o ) / _fl23_o RETURN IF ( _fl23_r_dv <= 0.10, ""ok"", IF ( _fl23_r_dv <= 0.25, ""warn"", ""alm"" ) ) )
+VAR _c_hhsFILTROSTREN14 = IF ( _hsFILTROSTREN14, ""hl"", ""nh"" )
+VAR _c_hhsFILTROSTREN15 = IF ( _hsFILTROSTREN15, ""hl"", ""nh"" )
+VAR _c_hhsFILTROSTREN16 = IF ( _hsFILTROSTREN16, ""hl"", ""nh"" )
+VAR _c_hhsFILTROSTREN17 = IF ( _hsFILTROSTREN17, ""hl"", ""nh"" )
+VAR _c_hhsFILTROSTREN18 = IF ( _hsFILTROSTREN18, ""hl"", ""nh"" )
+VAR _c_hhsFILTROSTREN19 = IF ( _hsFILTROSTREN19, ""hl"", ""nh"" )
+VAR _c_hhsFILTROSTREN20 = IF ( _hsFILTROSTREN20, ""hl"", ""nh"" )
+VAR _c_hhsFILTROSTREN21 = IF ( _hsFILTROSTREN21, ""hl"", ""nh"" )
+VAR _c_hhsFWKO1 = IF ( _hsFWKO1, ""hl"", ""nh"" )
+VAR _c_hhsFWKO2 = IF ( _hsFWKO2, ""hl"", ""nh"" )
+VAR _c_hhsFWKO3 = IF ( _hsFWKO3, ""hl"", ""nh"" )
+VAR _c_hhsFWKO4 = IF ( _hsFWKO4, ""hl"", ""nh"" )
+VAR _c_hhsFWKO5 = IF ( _hsFWKO5, ""hl"", ""nh"" )
+VAR _c_hhsPISCINA0002Vertimiento = IF ( _hsPISCINA0002Vertimiento, ""hl"", ""nh"" )
+VAR _c_hhsPISCINA0004Vertimiento = IF ( _hsPISCINA0004Vertimiento, ""hl"", ""nh"" )
+VAR _c_hhsSKIM1 = IF ( _hsSKIM1, ""hl"", ""nh"" )
+VAR _c_hhsSKIM2 = IF ( _hsSKIM2, ""hl"", ""nh"" )
+VAR _c_hhsSKIM3 = IF ( _hsSKIM3, ""hl"", ""nh"" )
+VAR _c_hhsSKIM4 = IF ( _hsSKIM4, ""hl"", ""nh"" )
+VAR _c_hhsTREN15 = IF ( _hsTREN15, ""hl"", ""nh"" )
+VAR _c_hhsTREN16 = IF ( _hsTREN16, ""hl"", ""nh"" )
+VAR _c_hhsTREN17 = IF ( _hsTREN17, ""hl"", ""nh"" )
+VAR _c_hhsTREN18 = IF ( _hsTREN18, ""hl"", ""nh"" )
+VAR _c_hhsTREN19 = IF ( _hsTREN19, ""hl"", ""nh"" )
+VAR _c_hhsTREN20 = IF ( _hsTREN20, ""hl"", ""nh"" )
+VAR _c_hhsTREN21 = IF ( _hsTREN21, ""hl"", ""nh"" )
+VAR _c_hhsTREN22 = IF ( _hsTREN22, ""hl"", ""nh"" )
+VAR _c_hhsTREN23 = IF ( _hsTREN23, ""hl"", ""nh"" )
 VAR _c_nt14 = IF ( ISBLANK ( _nt14 ) || ISBLANK ( 25 ), ""nd"", IF ( _nt14 <= 0.85 * 25, ""ok"", IF ( _nt14 <= 25, ""warn"", ""alm"" ) ) )
 VAR _c_nt15 = IF ( ISBLANK ( _nt15 ) || ISBLANK ( 25 ), ""nd"", IF ( _nt15 <= 0.85 * 25, ""ok"", IF ( _nt15 <= 25, ""warn"", ""alm"" ) ) )
 VAR _c_nt16 = IF ( ISBLANK ( _nt16 ) || ISBLANK ( 25 ), ""nd"", IF ( _nt16 <= 0.85 * 25, ""ok"", IF ( _nt16 <= 25, ""warn"", ""alm"" ) ) )
@@ -1319,7 +1441,7 @@ VAR _t_dp_a = IF ( ISBLANK ( _dp_a ), ""—"", FORMAT ( _dp_a, ""0.0"" ) )
 VAR _t_dp_d = IF ( ISBLANK ( _dp_d ), ""—"", FORMAT ( _dp_d, ""0.0"" ) )
 VAR _t_dp_sp = IF ( ISBLANK ( _dp_sp ), ""—"", FORMAT ( _dp_sp, ""0"" ) )
 VAR _s0 =
-    ""<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' width='1600' height='900'><style>text{font-family:Segoe UI,Arial,sans-serif;fill:rgb(35,31,32)}.d{fill:rgb(109,110,113)}.s{font-size:11px}.m{font-size:13px}.b{font-weight:600}.l{font-size:16px;font-weight:600}.xl{font-size:24px;font-weight:700}.h{font-size:12px;font-weight:600;letter-spacing:1.5px;fill:rgb(109,110,113)}.eq{fill:rgb(236,237,238);stroke:rgb(88,89,91);stroke-width:1.5}.pn{fill:rgb(255,255,255);stroke:rgb(209,211,212);stroke-width:1}.po{stroke:rgb(170,105,40);stroke-width:6;fill:none}.pw{stroke:rgb(40,122,192);stroke-width:6;fill:none}.pr{stroke:rgb(222,52,52);stroke-width:6;fill:none}.pm{stroke:rgb(150,32,66);stroke-width:6;fill:none}.pk{stroke:rgb(10,10,12);stroke-width:5;fill:none}.pu{stroke:rgb(167,169,172);stroke-width:9;fill:none}.pg{stroke:rgb(140,150,160);stroke-width:6;fill:none}.pq{stroke:rgb(88,89,91);stroke-width:1.5;fill:none;stroke-dasharray:3 3}.fl{stroke:rgb(255,255,255);stroke-opacity:.8;stroke-width:2;fill:none;stroke-dasharray:5 11;animation:f 1.1s linear infinite}@keyframes f{to{stroke-dashoffset:-16}}@keyframes k{50%{opacity:.2}}.fok{fill:rgb(46,133,64)}.fwarn{fill:rgb(242,169,0)}.falm{fill:rgb(204,0,0);animation:k 1s steps(1) infinite}.fnd{fill:rgb(167,169,172)}.sok{stroke:rgb(46,133,64)}.swarn{stroke:rgb(242,169,0)}.salm{stroke:rgb(204,0,0);animation:k 1s steps(1) infinite}.snd{stroke:rgb(167,169,172)}.tok{fill:rgb(30,120,60)}.twarn{fill:rgb(176,120,0)}.talm{fill:rgb(204,0,0)}.tnd{fill:rgb(109,110,113)}</style><defs><linearGradient id='go' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(150,96,42)'/><stop offset='.62' stop-color='rgb(96,60,28)'/><stop offset='.63' stop-color='rgb(36,92,150)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gt' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.22' stop-color='rgb(236,237,238)'/><stop offset='.23' stop-color='rgb(140,90,38)'/><stop offset='.84' stop-color='rgb(92,58,26)'/><stop offset='.85' stop-color='rgb(30,84,140)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gw' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.2' stop-color='rgb(236,237,238)'/><stop offset='.21' stop-color='rgb(120,100,60)'/><stop offset='.3' stop-color='rgb(120,100,60)'/><stop offset='.31' stop-color='rgb(40,110,170)'/><stop offset='1' stop-color='rgb(22,66,118)'/></linearGradient><linearGradient id='gp' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(50,140,200)'/><stop offset='1' stop-color='rgb(24,74,126)'/></linearGradient></defs><rect width='1600' height='900' fill='rgb(246,246,246)'/><rect x='0' y='0' width='1600' height='88' fill='rgb(255,255,255)'/><rect x='0' y='86' width='1600' height='2' fill='rgb(204,0,0)'/><text x='24' y='36' class='l' style='font-size:20px;letter-spacing:.5px'>TRATAMIENTO DE AGUA</text><text x='24' y='62' class='m d'>Prueba de campo Rubiales · RI 7-6148 · CO 7-4295 · FL 7-4240 · CL 7-3882</text><rect x='560' y='14' width='196' height='58' rx='6' class='pn'/><text x='574' y='33' class='s d'>AGUA FWKO</text><text x='574' y='61' class='xl'>""
+    ""<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' width='1600' height='900'><style>text{font-family:Segoe UI,Arial,sans-serif;fill:rgb(35,31,32)}.d{fill:rgb(109,110,113)}.s{font-size:11px}.m{font-size:13px}.b{font-weight:600}.l{font-size:16px;font-weight:600}.xl{font-size:24px;font-weight:700}.h{font-size:12px;font-weight:600;letter-spacing:1.5px;fill:rgb(109,110,113)}.eq{fill:rgb(236,237,238);stroke:rgb(88,89,91);stroke-width:1.5}.pn{fill:rgb(255,255,255);stroke:rgb(209,211,212);stroke-width:1}.po{stroke:rgb(170,105,40);stroke-width:6;fill:none}.pw{stroke:rgb(40,122,192);stroke-width:6;fill:none}.pr{stroke:rgb(222,52,52);stroke-width:6;fill:none}.pm{stroke:rgb(150,32,66);stroke-width:6;fill:none}.pk{stroke:rgb(10,10,12);stroke-width:5;fill:none}.pu{stroke:rgb(167,169,172);stroke-width:9;fill:none}.pg{stroke:rgb(140,150,160);stroke-width:6;fill:none}.hot{fill:transparent;cursor:pointer}.hl{stroke:rgb(204,0,0);stroke-width:4;stroke-dasharray:10 5;fill:rgba(204,0,0,.07)}.nh{stroke:none}.pq{stroke:rgb(88,89,91);stroke-width:1.5;fill:none;stroke-dasharray:3 3}.fl{stroke:rgb(255,255,255);stroke-opacity:.8;stroke-width:2;fill:none;stroke-dasharray:5 11;animation:f 1.1s linear infinite}@keyframes f{to{stroke-dashoffset:-16}}@keyframes k{50%{opacity:.2}}.fok{fill:rgb(46,133,64)}.fwarn{fill:rgb(242,169,0)}.falm{fill:rgb(204,0,0);animation:k 1s steps(1) infinite}.fnd{fill:rgb(167,169,172)}.sok{stroke:rgb(46,133,64)}.swarn{stroke:rgb(242,169,0)}.salm{stroke:rgb(204,0,0);animation:k 1s steps(1) infinite}.snd{stroke:rgb(167,169,172)}.tok{fill:rgb(30,120,60)}.twarn{fill:rgb(176,120,0)}.talm{fill:rgb(204,0,0)}.tnd{fill:rgb(109,110,113)}</style><defs><linearGradient id='go' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(150,96,42)'/><stop offset='.62' stop-color='rgb(96,60,28)'/><stop offset='.63' stop-color='rgb(36,92,150)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gt' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.22' stop-color='rgb(236,237,238)'/><stop offset='.23' stop-color='rgb(140,90,38)'/><stop offset='.84' stop-color='rgb(92,58,26)'/><stop offset='.85' stop-color='rgb(30,84,140)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gw' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.2' stop-color='rgb(236,237,238)'/><stop offset='.21' stop-color='rgb(120,100,60)'/><stop offset='.3' stop-color='rgb(120,100,60)'/><stop offset='.31' stop-color='rgb(40,110,170)'/><stop offset='1' stop-color='rgb(22,66,118)'/></linearGradient><linearGradient id='gp' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(50,140,200)'/><stop offset='1' stop-color='rgb(24,74,126)'/></linearGradient></defs><rect width='1600' height='900' fill='rgb(246,246,246)'/><rect x='0' y='0' width='1600' height='88' fill='rgb(255,255,255)'/><rect x='0' y='86' width='1600' height='2' fill='rgb(204,0,0)'/><text x='24' y='36' class='l' style='font-size:20px;letter-spacing:.5px'>TRATAMIENTO DE AGUA</text><text x='24' y='62' class='m d'>Prueba de campo Rubiales · RI 7-6148 · CO 7-4295 · FL 7-4240 · CL 7-3882</text><rect x='560' y='14' width='196' height='58' rx='6' class='pn'/><text x='574' y='33' class='s d'>AGUA FWKO</text><text x='574' y='61' class='xl'>""
     & _t_aguafw
     & ""<tspan class='m d'> BWPD</tspan></text><rect x='766' y='14' width='196' height='58' rx='6' class='pn'/><text x='780' y='33' class='s d'>AGUA A FLOTACIÓN</text><text x='780' y='61' class='xl'>""
     & _t_aguafl
@@ -1847,167 +1969,241 @@ VAR _s12 =
     & FORMAT ( _n_al_q, ""0"" )
     & ""</text><text x='1290' y='733' class='s d'>Puntos de calidad en atención/alarma</text><text x='1254' y='768' class='l b'>""
     & _t_ret_n
-    & ""</text><text x='1290' y='767' class='s d'>Retrolavados en el periodo</text><text x='1254' y='800' class='s d'>Ref. proceso (propuesta): FWKO O/W ≤ 400 · skim ≤ 150</text><text x='1254' y='816' class='s d'>trenes ≤ 30 ppm · filtros ≤ 25 NTU</text><text x='1254' y='840' class='s d'>Vert.: G&amp;A ≤ 1 · SST ≤ 5 · pH 6–9</text><text x='1254' y='856' class='s d'>Iny.: G&amp;A ≤ 5 · SST ≤ 5 · NTU ≤ 50</text><circle cx='24' cy='892' r='6' class='fok'/><text x='36' y='896' class='s d'>En rango / objetivo ±10 %</text><circle cx='199' cy='892' r='6' class='fwarn'/><text x='211' y='896' class='s d'>Atención</text><circle cx='374' cy='892' r='6' class='falm'/><text x='386' y='896' class='s d'>Alarma</text><circle cx='549' cy='892' r='6' class='fnd'/><text x='561' y='896' class='s d'>Sin dato</text></svg>""
-VAR _svg = _s0 & _s1 & _s2 & _s3 & _s4 & _s5 & _s6 & _s7 & _s8 & _s9 & _s10 & _s11 & _s12
+    & ""</text><text x='1290' y='767' class='s d'>Retrolavados en el periodo</text><text x='1254' y='800' class='s d'>Ref. proceso (propuesta): FWKO O/W ≤ 400 · skim ≤ 150</text><text x='1254' y='816' class='s d'>trenes ≤ 30 ppm · filtros ≤ 25 NTU</text><text x='1254' y='840' class='s d'>Vert.: G&amp;A ≤ 1 · SST ≤ 5 · pH 6–9</text><text x='1254' y='856' class='s d'>Iny.: G&amp;A ≤ 5 · SST ≤ 5 · NTU ≤ 50</text><circle cx='24' cy='892' r='6' class='fok'/><text x='36' y='896' class='s d'>En rango / objetivo ±10 %</text><circle cx='199' cy='892' r='6' class='fwarn'/><text x='211' y='896' class='s d'>Atención</text><circle cx='374' cy='892' r='6' class='falm'/><text x='386' y='896' class='s d'>Alarma</text><circle cx='549' cy='892' r='6' class='fnd'/><text x='561' y='896' class='s d'>Sin dato</text><rect class='hot ""
+    & _c_hhsFWKO1
+    & ""' data-eq='FWKO 1' x='36' y='138' width='352' height='80' rx='8'/><rect class='hot ""
+    & _c_hhsFWKO2
+VAR _s13 =
+    ""' data-eq='FWKO 2' x='36' y='233' width='352' height='80' rx='8'/><rect class='hot ""
+    & _c_hhsFWKO3
+    & ""' data-eq='FWKO 3' x='36' y='328' width='352' height='80' rx='8'/><rect class='hot ""
+    & _c_hhsFWKO4
+    & ""' data-eq='FWKO 4' x='36' y='423' width='352' height='80' rx='8'/><rect class='hot ""
+    & _c_hhsFWKO5
+    & ""' data-eq='FWKO 5' x='36' y='518' width='352' height='80' rx='8'/><rect class='hot ""
+    & _c_hhsSKIM1
+    & ""' data-eq='SKIM 1' x='419' y='222' width='74' height='206' rx='8'/><rect class='hot ""
+    & _c_hhsSKIM2
+    & ""' data-eq='SKIM 2' x='497' y='222' width='74' height='206' rx='8'/><rect class='hot ""
+    & _c_hhsSKIM3
+    & ""' data-eq='SKIM 3' x='575' y='222' width='74' height='206' rx='8'/><rect class='hot ""
+    & _c_hhsSKIM4
+    & ""' data-eq='SKIM 4' x='653' y='222' width='74' height='206' rx='8'/><rect class='hot ""
+    & _c_hhsTREN15
+    & ""' data-eq='TREN 15' x='844' y='144' width='98' height='118' rx='8'/><rect class='hot ""
+    & _c_hhsTREN16
+    & ""' data-eq='TREN 16' x='948' y='144' width='98' height='118' rx='8'/><rect class='hot ""
+    & _c_hhsTREN17
+    & ""' data-eq='TREN 17' x='1052' y='144' width='98' height='118' rx='8'/><rect class='hot ""
+    & _c_hhsTREN18
+    & ""' data-eq='TREN 18' x='844' y='284' width='98' height='118' rx='8'/><rect class='hot ""
+    & _c_hhsTREN19
+    & ""' data-eq='TREN 19' x='948' y='284' width='98' height='118' rx='8'/><rect class='hot ""
+    & _c_hhsTREN20
+    & ""' data-eq='TREN 20' x='1052' y='284' width='98' height='118' rx='8'/><rect class='hot ""
+    & _c_hhsTREN21
+    & ""' data-eq='TREN 21' x='844' y='424' width='98' height='118' rx='8'/><rect class='hot ""
+    & _c_hhsTREN22
+    & ""' data-eq='TREN 22' x='948' y='424' width='98' height='118' rx='8'/><rect class='hot ""
+    & _c_hhsTREN23
+    & ""' data-eq='TREN 23' x='1052' y='424' width='98' height='118' rx='8'/><rect class='hot ""
+    & _c_hhsFILTROSTREN14
+    & ""' data-eq='FILTROS TREN 14' x='1200' y='134' width='92' height='90' rx='8'/><rect class='hot ""
+    & _c_hhsFILTROSTREN15
+    & ""' data-eq='FILTROS TREN 15' x='1292' y='134' width='92' height='90' rx='8'/><rect class='hot ""
+    & _c_hhsFILTROSTREN16
+    & ""' data-eq='FILTROS TREN 16' x='1200' y='238' width='92' height='90' rx='8'/><rect class='hot ""
+    & _c_hhsFILTROSTREN17
+VAR _s14 =
+    ""' data-eq='FILTROS TREN 17' x='1292' y='238' width='92' height='90' rx='8'/><rect class='hot ""
+    & _c_hhsFILTROSTREN18
+    & ""' data-eq='FILTROS TREN 18' x='1200' y='342' width='92' height='90' rx='8'/><rect class='hot ""
+    & _c_hhsFILTROSTREN19
+    & ""' data-eq='FILTROS TREN 19' x='1292' y='342' width='92' height='90' rx='8'/><rect class='hot ""
+    & _c_hhsFILTROSTREN20
+    & ""' data-eq='FILTROS TREN 20' x='1200' y='446' width='92' height='90' rx='8'/><rect class='hot ""
+    & _c_hhsFILTROSTREN21
+    & ""' data-eq='FILTROS TREN 21' x='1292' y='446' width='92' height='90' rx='8'/><rect class='hot ""
+    & _c_hhsPISCINA0002Vertimiento
+    & ""' data-eq='PISCINA 0002 · Vertimiento' x='1430' y='144' width='162' height='108' rx='8'/><rect class='hot ""
+    & _c_hhsPISCINA0004Vertimiento
+    & ""' data-eq='PISCINA 0004 · Vertimiento' x='1430' y='294' width='162' height='108' rx='8'/><rect class='hot {{c:hhsPISCINA0005Inyección}}' data-eq='PISCINA 0005 · Inyección' x='1430' y='444' width='162' height='108' rx='8'/></svg>""
+VAR _svg = _s0 & _s1 & _s2 & _s3 & _s4 & _s5 & _s6 & _s7 & _s8 & _s9 & _s10 & _s11 & _s12 & _s13 & _s14
 RETURN
     ""data:image/svg+xml;utf8,"" & SUBSTITUTE ( SUBSTITUTE ( _svg, ""%"", ""%25"" ), ""#"", ""%23"" )");
 Crear("Retrolavados", "SCADA Retrolavados SVG", @"// SCADA Retro SVG · generado automáticamente. Data category = Image URL.
 // Usa solo medidas y columnas que ya existen en Tablero_Diario_Rubiales.
-VAR _ret_n = [N° retrolavados]
-VAR _ret_rec = [Recuperación ΔP %]
-VAR _carr = [Carrera entre retrolavados h]
-VAR _qpr = [Química por retrolavado gal]
-VAR _remo = [Remojo promedio min]
-VAR _qtot = [Química remojo gal]
-VAR _dpg = [ΔP recuperado por galón]
-VAR _frt = [Filtros retrolavados]
-VAR _dp_sp = [Setpoint retrolavado psi]
-VAR _dp_a = [ΔP antes promedio psi]
-VAR _dp_d = [ΔP después promedio psi]
-VAR _n14 = CALCULATE ( [N° retrolavados], Retrolavados[Tren] = ""TREN 14"" )
-VAR _rA14 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO A TREN 14"" )
-VAR _aA14 = CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 14"" )
-VAR _dA14 = CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 14"" )
-VAR _kA14 = CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO A TREN 14"" )
-VAR _tA14 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 14"" } )
-VAR _rB14 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO B TREN 14"" )
-VAR _aB14 = CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 14"" )
-VAR _dB14 = CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 14"" )
-VAR _kB14 = CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO B TREN 14"" )
-VAR _tB14 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO B TREN 14"" } )
-VAR _rC14 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO C TREN 14"" )
-VAR _aC14 = CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 14"" )
-VAR _dC14 = CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 14"" )
-VAR _kC14 = CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO C TREN 14"" )
-VAR _tC14 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO C TREN 14"" } )
-VAR _n15 = CALCULATE ( [N° retrolavados], Retrolavados[Tren] = ""TREN 15"" )
-VAR _rA15 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO A TREN 15"" )
-VAR _aA15 = CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 15"" )
-VAR _dA15 = CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 15"" )
-VAR _kA15 = CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO A TREN 15"" )
-VAR _tA15 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 15"" } )
-VAR _rB15 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO B TREN 15"" )
-VAR _aB15 = CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 15"" )
-VAR _dB15 = CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 15"" )
-VAR _kB15 = CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO B TREN 15"" )
-VAR _tB15 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO B TREN 15"" } )
-VAR _rC15 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO C TREN 15"" )
-VAR _aC15 = CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 15"" )
-VAR _dC15 = CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 15"" )
-VAR _kC15 = CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO C TREN 15"" )
-VAR _tC15 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO C TREN 15"" } )
-VAR _n16 = CALCULATE ( [N° retrolavados], Retrolavados[Tren] = ""TREN 16"" )
-VAR _rA16 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO A TREN 16"" )
-VAR _aA16 = CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 16"" )
-VAR _dA16 = CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 16"" )
-VAR _kA16 = CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO A TREN 16"" )
-VAR _tA16 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 16"" } )
-VAR _rB16 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO B TREN 16"" )
-VAR _aB16 = CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 16"" )
-VAR _dB16 = CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 16"" )
-VAR _kB16 = CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO B TREN 16"" )
-VAR _tB16 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO B TREN 16"" } )
-VAR _rC16 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO C TREN 16"" )
-VAR _aC16 = CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 16"" )
-VAR _dC16 = CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 16"" )
-VAR _kC16 = CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO C TREN 16"" )
-VAR _tC16 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO C TREN 16"" } )
-VAR _n17 = CALCULATE ( [N° retrolavados], Retrolavados[Tren] = ""TREN 17"" )
-VAR _rA17 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO A TREN 17"" )
-VAR _aA17 = CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 17"" )
-VAR _dA17 = CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 17"" )
-VAR _kA17 = CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO A TREN 17"" )
-VAR _tA17 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 17"" } )
-VAR _rB17 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO B TREN 17"" )
-VAR _aB17 = CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 17"" )
-VAR _dB17 = CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 17"" )
-VAR _kB17 = CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO B TREN 17"" )
-VAR _tB17 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO B TREN 17"" } )
-VAR _rC17 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO C TREN 17"" )
-VAR _aC17 = CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 17"" )
-VAR _dC17 = CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 17"" )
-VAR _kC17 = CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO C TREN 17"" )
-VAR _tC17 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO C TREN 17"" } )
-VAR _n18 = CALCULATE ( [N° retrolavados], Retrolavados[Tren] = ""TREN 18"" )
-VAR _rA18 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO A TREN 18"" )
-VAR _aA18 = CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 18"" )
-VAR _dA18 = CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 18"" )
-VAR _kA18 = CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO A TREN 18"" )
-VAR _tA18 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 18"" } )
-VAR _rB18 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO B TREN 18"" )
-VAR _aB18 = CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 18"" )
-VAR _dB18 = CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 18"" )
-VAR _kB18 = CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO B TREN 18"" )
-VAR _tB18 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO B TREN 18"" } )
-VAR _rC18 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO C TREN 18"" )
-VAR _aC18 = CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 18"" )
-VAR _dC18 = CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 18"" )
-VAR _kC18 = CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO C TREN 18"" )
-VAR _tC18 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO C TREN 18"" } )
-VAR _n19 = CALCULATE ( [N° retrolavados], Retrolavados[Tren] = ""TREN 19"" )
-VAR _rA19 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO A TREN 19"" )
-VAR _aA19 = CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 19"" )
-VAR _dA19 = CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 19"" )
-VAR _kA19 = CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO A TREN 19"" )
-VAR _tA19 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 19"" } )
-VAR _rB19 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO B TREN 19"" )
-VAR _aB19 = CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 19"" )
-VAR _dB19 = CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 19"" )
-VAR _kB19 = CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO B TREN 19"" )
-VAR _tB19 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO B TREN 19"" } )
-VAR _rC19 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO C TREN 19"" )
-VAR _aC19 = CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 19"" )
-VAR _dC19 = CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 19"" )
-VAR _kC19 = CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO C TREN 19"" )
-VAR _tC19 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO C TREN 19"" } )
-VAR _n20 = CALCULATE ( [N° retrolavados], Retrolavados[Tren] = ""TREN 20"" )
-VAR _rA20 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO A TREN 20"" )
-VAR _aA20 = CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 20"" )
-VAR _dA20 = CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 20"" )
-VAR _kA20 = CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO A TREN 20"" )
-VAR _tA20 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 20"" } )
-VAR _rB20 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO B TREN 20"" )
-VAR _aB20 = CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 20"" )
-VAR _dB20 = CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 20"" )
-VAR _kB20 = CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO B TREN 20"" )
-VAR _tB20 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO B TREN 20"" } )
-VAR _rC20 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO C TREN 20"" )
-VAR _aC20 = CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 20"" )
-VAR _dC20 = CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 20"" )
-VAR _kC20 = CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO C TREN 20"" )
-VAR _tC20 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO C TREN 20"" } )
-VAR _n21 = CALCULATE ( [N° retrolavados], Retrolavados[Tren] = ""TREN 21"" )
-VAR _rA21 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO A TREN 21"" )
-VAR _aA21 = CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 21"" )
-VAR _dA21 = CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 21"" )
-VAR _kA21 = CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO A TREN 21"" )
-VAR _tA21 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 21"" } )
-VAR _rB21 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO B TREN 21"" )
-VAR _aB21 = CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 21"" )
-VAR _dB21 = CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 21"" )
-VAR _kB21 = CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO B TREN 21"" )
-VAR _tB21 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO B TREN 21"" } )
-VAR _rC21 = CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO C TREN 21"" )
-VAR _aC21 = CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 21"" )
-VAR _dC21 = CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 21"" )
-VAR _kC21 = CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO C TREN 21"" )
-VAR _tC21 = CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO C TREN 21"" } )
-VAR _c14 = CALCULATE ( [Carrera entre retrolavados h], Retrolavados[Tren] = ""TREN 14"" )
-VAR _q14 = CALCULATE ( [Química por retrolavado gal], Retrolavados[Tren] = ""TREN 14"" )
-VAR _c15 = CALCULATE ( [Carrera entre retrolavados h], Retrolavados[Tren] = ""TREN 15"" )
-VAR _q15 = CALCULATE ( [Química por retrolavado gal], Retrolavados[Tren] = ""TREN 15"" )
-VAR _c16 = CALCULATE ( [Carrera entre retrolavados h], Retrolavados[Tren] = ""TREN 16"" )
-VAR _q16 = CALCULATE ( [Química por retrolavado gal], Retrolavados[Tren] = ""TREN 16"" )
-VAR _c17 = CALCULATE ( [Carrera entre retrolavados h], Retrolavados[Tren] = ""TREN 17"" )
-VAR _q17 = CALCULATE ( [Química por retrolavado gal], Retrolavados[Tren] = ""TREN 17"" )
-VAR _c18 = CALCULATE ( [Carrera entre retrolavados h], Retrolavados[Tren] = ""TREN 18"" )
-VAR _q18 = CALCULATE ( [Química por retrolavado gal], Retrolavados[Tren] = ""TREN 18"" )
-VAR _c19 = CALCULATE ( [Carrera entre retrolavados h], Retrolavados[Tren] = ""TREN 19"" )
-VAR _q19 = CALCULATE ( [Química por retrolavado gal], Retrolavados[Tren] = ""TREN 19"" )
-VAR _c20 = CALCULATE ( [Carrera entre retrolavados h], Retrolavados[Tren] = ""TREN 20"" )
-VAR _q20 = CALCULATE ( [Química por retrolavado gal], Retrolavados[Tren] = ""TREN 20"" )
-VAR _c21 = CALCULATE ( [Carrera entre retrolavados h], Retrolavados[Tren] = ""TREN 21"" )
-VAR _q21 = CALCULATE ( [Química por retrolavado gal], Retrolavados[Tren] = ""TREN 21"" )
+VAR _ret_n = CALCULATE ( [N° retrolavados], REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _ret_rec = CALCULATE ( [Recuperación ΔP %], REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _carr = CALCULATE ( [Carrera entre retrolavados h], REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _qpr = CALCULATE ( [Química por retrolavado gal], REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _remo = CALCULATE ( [Remojo promedio min], REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _qtot = CALCULATE ( [Química remojo gal], REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _dpg = CALCULATE ( [ΔP recuperado por galón], REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _frt = CALCULATE ( [Filtros retrolavados], REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _dp_sp = CALCULATE ( [Setpoint retrolavado psi], REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _dp_a = CALCULATE ( [ΔP antes promedio psi], REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _dp_d = CALCULATE ( [ΔP después promedio psi], REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _n14 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Tren] = ""TREN 14"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _rA14 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO A TREN 14"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _aA14 = CALCULATE ( CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 14"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _dA14 = CALCULATE ( CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 14"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _kA14 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO A TREN 14"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _tA14 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 14"" } ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _rB14 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO B TREN 14"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _aB14 = CALCULATE ( CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 14"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _dB14 = CALCULATE ( CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 14"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _kB14 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO B TREN 14"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _tB14 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO B TREN 14"" } ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _rC14 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO C TREN 14"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _aC14 = CALCULATE ( CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 14"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _dC14 = CALCULATE ( CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 14"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _kC14 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO C TREN 14"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _tC14 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO C TREN 14"" } ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _n15 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Tren] = ""TREN 15"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _rA15 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO A TREN 15"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _aA15 = CALCULATE ( CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 15"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _dA15 = CALCULATE ( CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 15"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _kA15 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO A TREN 15"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _tA15 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 15"" } ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _rB15 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO B TREN 15"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _aB15 = CALCULATE ( CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 15"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _dB15 = CALCULATE ( CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 15"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _kB15 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO B TREN 15"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _tB15 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO B TREN 15"" } ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _rC15 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO C TREN 15"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _aC15 = CALCULATE ( CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 15"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _dC15 = CALCULATE ( CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 15"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _kC15 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO C TREN 15"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _tC15 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO C TREN 15"" } ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _n16 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Tren] = ""TREN 16"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _rA16 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO A TREN 16"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _aA16 = CALCULATE ( CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 16"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _dA16 = CALCULATE ( CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 16"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _kA16 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO A TREN 16"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _tA16 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 16"" } ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _rB16 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO B TREN 16"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _aB16 = CALCULATE ( CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 16"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _dB16 = CALCULATE ( CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 16"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _kB16 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO B TREN 16"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _tB16 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO B TREN 16"" } ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _rC16 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO C TREN 16"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _aC16 = CALCULATE ( CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 16"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _dC16 = CALCULATE ( CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 16"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _kC16 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO C TREN 16"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _tC16 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO C TREN 16"" } ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _n17 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Tren] = ""TREN 17"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _rA17 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO A TREN 17"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _aA17 = CALCULATE ( CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 17"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _dA17 = CALCULATE ( CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 17"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _kA17 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO A TREN 17"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _tA17 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 17"" } ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _rB17 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO B TREN 17"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _aB17 = CALCULATE ( CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 17"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _dB17 = CALCULATE ( CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 17"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _kB17 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO B TREN 17"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _tB17 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO B TREN 17"" } ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _rC17 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO C TREN 17"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _aC17 = CALCULATE ( CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 17"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _dC17 = CALCULATE ( CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 17"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _kC17 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO C TREN 17"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _tC17 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO C TREN 17"" } ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _n18 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Tren] = ""TREN 18"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _rA18 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO A TREN 18"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _aA18 = CALCULATE ( CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 18"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _dA18 = CALCULATE ( CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 18"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _kA18 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO A TREN 18"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _tA18 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 18"" } ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _rB18 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO B TREN 18"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _aB18 = CALCULATE ( CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 18"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _dB18 = CALCULATE ( CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 18"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _kB18 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO B TREN 18"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _tB18 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO B TREN 18"" } ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _rC18 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO C TREN 18"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _aC18 = CALCULATE ( CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 18"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _dC18 = CALCULATE ( CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 18"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _kC18 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO C TREN 18"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _tC18 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO C TREN 18"" } ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _n19 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Tren] = ""TREN 19"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _rA19 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO A TREN 19"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _aA19 = CALCULATE ( CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 19"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _dA19 = CALCULATE ( CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 19"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _kA19 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO A TREN 19"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _tA19 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 19"" } ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _rB19 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO B TREN 19"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _aB19 = CALCULATE ( CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 19"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _dB19 = CALCULATE ( CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 19"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _kB19 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO B TREN 19"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _tB19 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO B TREN 19"" } ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _rC19 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO C TREN 19"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _aC19 = CALCULATE ( CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 19"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _dC19 = CALCULATE ( CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 19"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _kC19 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO C TREN 19"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _tC19 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO C TREN 19"" } ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _n20 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Tren] = ""TREN 20"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _rA20 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO A TREN 20"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _aA20 = CALCULATE ( CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 20"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _dA20 = CALCULATE ( CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 20"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _kA20 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO A TREN 20"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _tA20 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 20"" } ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _rB20 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO B TREN 20"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _aB20 = CALCULATE ( CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 20"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _dB20 = CALCULATE ( CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 20"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _kB20 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO B TREN 20"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _tB20 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO B TREN 20"" } ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _rC20 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO C TREN 20"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _aC20 = CALCULATE ( CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 20"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _dC20 = CALCULATE ( CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 20"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _kC20 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO C TREN 20"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _tC20 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO C TREN 20"" } ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _n21 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Tren] = ""TREN 21"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _rA21 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO A TREN 21"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _aA21 = CALCULATE ( CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 21"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _dA21 = CALCULATE ( CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO A TREN 21"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _kA21 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO A TREN 21"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _tA21 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO A TREN 21"" } ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _rB21 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO B TREN 21"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _aB21 = CALCULATE ( CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 21"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _dB21 = CALCULATE ( CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO B TREN 21"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _kB21 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO B TREN 21"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _tB21 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO B TREN 21"" } ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _rC21 = CALCULATE ( CALCULATE ( [Recuperación ΔP %], Retrolavados[Filtro] = ""FILTRO C TREN 21"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _aC21 = CALCULATE ( CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 21"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _dC21 = CALCULATE ( CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = ""FILTRO C TREN 21"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _kC21 = CALCULATE ( CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = ""FILTRO C TREN 21"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _tC21 = CALCULATE ( CALCULATE ( [NTU promedio], REMOVEFILTERS ( Dim_Muestras_Agua ), Dim_Muestras_Agua[Punto de muestra] IN { ""FILTRO C TREN 21"" } ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _c14 = CALCULATE ( CALCULATE ( [Carrera entre retrolavados h], Retrolavados[Tren] = ""TREN 14"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _q14 = CALCULATE ( CALCULATE ( [Química por retrolavado gal], Retrolavados[Tren] = ""TREN 14"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _c15 = CALCULATE ( CALCULATE ( [Carrera entre retrolavados h], Retrolavados[Tren] = ""TREN 15"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _q15 = CALCULATE ( CALCULATE ( [Química por retrolavado gal], Retrolavados[Tren] = ""TREN 15"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _c16 = CALCULATE ( CALCULATE ( [Carrera entre retrolavados h], Retrolavados[Tren] = ""TREN 16"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _q16 = CALCULATE ( CALCULATE ( [Química por retrolavado gal], Retrolavados[Tren] = ""TREN 16"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _c17 = CALCULATE ( CALCULATE ( [Carrera entre retrolavados h], Retrolavados[Tren] = ""TREN 17"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _q17 = CALCULATE ( CALCULATE ( [Química por retrolavado gal], Retrolavados[Tren] = ""TREN 17"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _c18 = CALCULATE ( CALCULATE ( [Carrera entre retrolavados h], Retrolavados[Tren] = ""TREN 18"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _q18 = CALCULATE ( CALCULATE ( [Química por retrolavado gal], Retrolavados[Tren] = ""TREN 18"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _c19 = CALCULATE ( CALCULATE ( [Carrera entre retrolavados h], Retrolavados[Tren] = ""TREN 19"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _q19 = CALCULATE ( CALCULATE ( [Química por retrolavado gal], Retrolavados[Tren] = ""TREN 19"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _c20 = CALCULATE ( CALCULATE ( [Carrera entre retrolavados h], Retrolavados[Tren] = ""TREN 20"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _q20 = CALCULATE ( CALCULATE ( [Química por retrolavado gal], Retrolavados[Tren] = ""TREN 20"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _c21 = CALCULATE ( CALCULATE ( [Carrera entre retrolavados h], Retrolavados[Tren] = ""TREN 21"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _q21 = CALCULATE ( CALCULATE ( [Química por retrolavado gal], Retrolavados[Tren] = ""TREN 21"" ), REMOVEFILTERS ( Retrolavados[Tren] ), REMOVEFILTERS ( Retrolavados[Filtro] ) )
+VAR _hsTREN14 = ( ISFILTERED ( Retrolavados[Tren] ) && NOT ISEMPTY ( FILTER ( VALUES ( Retrolavados[Tren] ), Retrolavados[Tren] IN { ""TREN 14"" } ) ) ) || ( ISFILTERED ( Retrolavados[Filtro] ) && NOT ISEMPTY ( FILTER ( VALUES ( Retrolavados[Filtro] ), Retrolavados[Filtro] IN { ""FILTRO A TREN 14"", ""FILTRO B TREN 14"", ""FILTRO C TREN 14"" } ) ) )
+VAR _hsTREN15 = ( ISFILTERED ( Retrolavados[Tren] ) && NOT ISEMPTY ( FILTER ( VALUES ( Retrolavados[Tren] ), Retrolavados[Tren] IN { ""TREN 15"" } ) ) ) || ( ISFILTERED ( Retrolavados[Filtro] ) && NOT ISEMPTY ( FILTER ( VALUES ( Retrolavados[Filtro] ), Retrolavados[Filtro] IN { ""FILTRO A TREN 15"", ""FILTRO B TREN 15"", ""FILTRO C TREN 15"" } ) ) )
+VAR _hsTREN16 = ( ISFILTERED ( Retrolavados[Tren] ) && NOT ISEMPTY ( FILTER ( VALUES ( Retrolavados[Tren] ), Retrolavados[Tren] IN { ""TREN 16"" } ) ) ) || ( ISFILTERED ( Retrolavados[Filtro] ) && NOT ISEMPTY ( FILTER ( VALUES ( Retrolavados[Filtro] ), Retrolavados[Filtro] IN { ""FILTRO A TREN 16"", ""FILTRO B TREN 16"", ""FILTRO C TREN 16"" } ) ) )
+VAR _hsTREN17 = ( ISFILTERED ( Retrolavados[Tren] ) && NOT ISEMPTY ( FILTER ( VALUES ( Retrolavados[Tren] ), Retrolavados[Tren] IN { ""TREN 17"" } ) ) ) || ( ISFILTERED ( Retrolavados[Filtro] ) && NOT ISEMPTY ( FILTER ( VALUES ( Retrolavados[Filtro] ), Retrolavados[Filtro] IN { ""FILTRO A TREN 17"", ""FILTRO B TREN 17"", ""FILTRO C TREN 17"" } ) ) )
+VAR _hsTREN18 = ( ISFILTERED ( Retrolavados[Tren] ) && NOT ISEMPTY ( FILTER ( VALUES ( Retrolavados[Tren] ), Retrolavados[Tren] IN { ""TREN 18"" } ) ) ) || ( ISFILTERED ( Retrolavados[Filtro] ) && NOT ISEMPTY ( FILTER ( VALUES ( Retrolavados[Filtro] ), Retrolavados[Filtro] IN { ""FILTRO A TREN 18"", ""FILTRO B TREN 18"", ""FILTRO C TREN 18"" } ) ) )
+VAR _hsTREN19 = ( ISFILTERED ( Retrolavados[Tren] ) && NOT ISEMPTY ( FILTER ( VALUES ( Retrolavados[Tren] ), Retrolavados[Tren] IN { ""TREN 19"" } ) ) ) || ( ISFILTERED ( Retrolavados[Filtro] ) && NOT ISEMPTY ( FILTER ( VALUES ( Retrolavados[Filtro] ), Retrolavados[Filtro] IN { ""FILTRO A TREN 19"", ""FILTRO B TREN 19"", ""FILTRO C TREN 19"" } ) ) )
+VAR _hsTREN20 = ( ISFILTERED ( Retrolavados[Tren] ) && NOT ISEMPTY ( FILTER ( VALUES ( Retrolavados[Tren] ), Retrolavados[Tren] IN { ""TREN 20"" } ) ) ) || ( ISFILTERED ( Retrolavados[Filtro] ) && NOT ISEMPTY ( FILTER ( VALUES ( Retrolavados[Filtro] ), Retrolavados[Filtro] IN { ""FILTRO A TREN 20"", ""FILTRO B TREN 20"", ""FILTRO C TREN 20"" } ) ) )
+VAR _hsTREN21 = ( ISFILTERED ( Retrolavados[Tren] ) && NOT ISEMPTY ( FILTER ( VALUES ( Retrolavados[Tren] ), Retrolavados[Tren] IN { ""TREN 21"" } ) ) ) || ( ISFILTERED ( Retrolavados[Filtro] ) && NOT ISEMPTY ( FILTER ( VALUES ( Retrolavados[Filtro] ), Retrolavados[Filtro] IN { ""FILTRO A TREN 21"", ""FILTRO B TREN 21"", ""FILTRO C TREN 21"" } ) ) )
+VAR _c_hhsTREN14 = IF ( _hsTREN14, ""hl"", ""nh"" )
+VAR _c_hhsTREN15 = IF ( _hsTREN15, ""hl"", ""nh"" )
+VAR _c_hhsTREN16 = IF ( _hsTREN16, ""hl"", ""nh"" )
+VAR _c_hhsTREN17 = IF ( _hsTREN17, ""hl"", ""nh"" )
+VAR _c_hhsTREN18 = IF ( _hsTREN18, ""hl"", ""nh"" )
+VAR _c_hhsTREN19 = IF ( _hsTREN19, ""hl"", ""nh"" )
+VAR _c_hhsTREN20 = IF ( _hsTREN20, ""hl"", ""nh"" )
+VAR _c_hhsTREN21 = IF ( _hsTREN21, ""hl"", ""nh"" )
 VAR _c_rA14 = IF ( ISBLANK ( _rA14 ), ""nd"", IF ( _rA14 >= 0.85, ""ok"", IF ( _rA14 >= 0.75, ""warn"", ""alm"" ) ) )
 VAR _c_rA15 = IF ( ISBLANK ( _rA15 ), ""nd"", IF ( _rA15 >= 0.85, ""ok"", IF ( _rA15 >= 0.75, ""warn"", ""alm"" ) ) )
 VAR _c_rA16 = IF ( ISBLANK ( _rA16 ), ""nd"", IF ( _rA16 >= 0.85, ""ok"", IF ( _rA16 >= 0.75, ""warn"", ""alm"" ) ) )
@@ -2278,7 +2474,7 @@ VAR _t_dpg = IF ( ISBLANK ( _dpg ), ""—"", FORMAT ( _dpg, ""0.00"" ) )
 VAR _t_dp_a = IF ( ISBLANK ( _dp_a ), ""—"", FORMAT ( _dp_a, ""0.0"" ) )
 VAR _t_dp_d = IF ( ISBLANK ( _dp_d ), ""—"", FORMAT ( _dp_d, ""0.0"" ) )
 VAR _s0 =
-    ""<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' width='1600' height='900'><style>text{font-family:Segoe UI,Arial,sans-serif;fill:rgb(35,31,32)}.d{fill:rgb(109,110,113)}.s{font-size:11px}.m{font-size:13px}.b{font-weight:600}.l{font-size:16px;font-weight:600}.xl{font-size:24px;font-weight:700}.h{font-size:12px;font-weight:600;letter-spacing:1.5px;fill:rgb(109,110,113)}.eq{fill:rgb(236,237,238);stroke:rgb(88,89,91);stroke-width:1.5}.pn{fill:rgb(255,255,255);stroke:rgb(209,211,212);stroke-width:1}.po{stroke:rgb(170,105,40);stroke-width:6;fill:none}.pw{stroke:rgb(40,122,192);stroke-width:6;fill:none}.pr{stroke:rgb(222,52,52);stroke-width:6;fill:none}.pm{stroke:rgb(150,32,66);stroke-width:6;fill:none}.pk{stroke:rgb(10,10,12);stroke-width:5;fill:none}.pu{stroke:rgb(167,169,172);stroke-width:9;fill:none}.pg{stroke:rgb(140,150,160);stroke-width:6;fill:none}.pq{stroke:rgb(88,89,91);stroke-width:1.5;fill:none;stroke-dasharray:3 3}.fl{stroke:rgb(255,255,255);stroke-opacity:.8;stroke-width:2;fill:none;stroke-dasharray:5 11;animation:f 1.1s linear infinite}@keyframes f{to{stroke-dashoffset:-16}}@keyframes k{50%{opacity:.2}}.fok{fill:rgb(46,133,64)}.fwarn{fill:rgb(242,169,0)}.falm{fill:rgb(204,0,0);animation:k 1s steps(1) infinite}.fnd{fill:rgb(167,169,172)}.sok{stroke:rgb(46,133,64)}.swarn{stroke:rgb(242,169,0)}.salm{stroke:rgb(204,0,0);animation:k 1s steps(1) infinite}.snd{stroke:rgb(167,169,172)}.tok{fill:rgb(30,120,60)}.twarn{fill:rgb(176,120,0)}.talm{fill:rgb(204,0,0)}.tnd{fill:rgb(109,110,113)}</style><defs><linearGradient id='go' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(150,96,42)'/><stop offset='.62' stop-color='rgb(96,60,28)'/><stop offset='.63' stop-color='rgb(36,92,150)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gt' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.22' stop-color='rgb(236,237,238)'/><stop offset='.23' stop-color='rgb(140,90,38)'/><stop offset='.84' stop-color='rgb(92,58,26)'/><stop offset='.85' stop-color='rgb(30,84,140)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gw' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.2' stop-color='rgb(236,237,238)'/><stop offset='.21' stop-color='rgb(120,100,60)'/><stop offset='.3' stop-color='rgb(120,100,60)'/><stop offset='.31' stop-color='rgb(40,110,170)'/><stop offset='1' stop-color='rgb(22,66,118)'/></linearGradient><linearGradient id='gp' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(50,140,200)'/><stop offset='1' stop-color='rgb(24,74,126)'/></linearGradient></defs><rect width='1600' height='900' fill='rgb(246,246,246)'/><rect x='0' y='0' width='1600' height='88' fill='rgb(255,255,255)'/><rect x='0' y='86' width='1600' height='2' fill='rgb(204,0,0)'/><text x='24' y='36' class='l' style='font-size:20px;letter-spacing:.5px'>RETROLAVADOS DE FILTROS</text><text x='24' y='62' class='m d'>Prueba de campo Rubiales · filtros A/B/C trenes 14–21 · química de remojo</text><rect x='560' y='14' width='196' height='58' rx='6' class='pn'/><text x='574' y='33' class='s d'>RETROLAVADOS</text><text x='574' y='61' class='xl'>""
+    ""<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' width='1600' height='900'><style>text{font-family:Segoe UI,Arial,sans-serif;fill:rgb(35,31,32)}.d{fill:rgb(109,110,113)}.s{font-size:11px}.m{font-size:13px}.b{font-weight:600}.l{font-size:16px;font-weight:600}.xl{font-size:24px;font-weight:700}.h{font-size:12px;font-weight:600;letter-spacing:1.5px;fill:rgb(109,110,113)}.eq{fill:rgb(236,237,238);stroke:rgb(88,89,91);stroke-width:1.5}.pn{fill:rgb(255,255,255);stroke:rgb(209,211,212);stroke-width:1}.po{stroke:rgb(170,105,40);stroke-width:6;fill:none}.pw{stroke:rgb(40,122,192);stroke-width:6;fill:none}.pr{stroke:rgb(222,52,52);stroke-width:6;fill:none}.pm{stroke:rgb(150,32,66);stroke-width:6;fill:none}.pk{stroke:rgb(10,10,12);stroke-width:5;fill:none}.pu{stroke:rgb(167,169,172);stroke-width:9;fill:none}.pg{stroke:rgb(140,150,160);stroke-width:6;fill:none}.hot{fill:transparent;cursor:pointer}.hl{stroke:rgb(204,0,0);stroke-width:4;stroke-dasharray:10 5;fill:rgba(204,0,0,.07)}.nh{stroke:none}.pq{stroke:rgb(88,89,91);stroke-width:1.5;fill:none;stroke-dasharray:3 3}.fl{stroke:rgb(255,255,255);stroke-opacity:.8;stroke-width:2;fill:none;stroke-dasharray:5 11;animation:f 1.1s linear infinite}@keyframes f{to{stroke-dashoffset:-16}}@keyframes k{50%{opacity:.2}}.fok{fill:rgb(46,133,64)}.fwarn{fill:rgb(242,169,0)}.falm{fill:rgb(204,0,0);animation:k 1s steps(1) infinite}.fnd{fill:rgb(167,169,172)}.sok{stroke:rgb(46,133,64)}.swarn{stroke:rgb(242,169,0)}.salm{stroke:rgb(204,0,0);animation:k 1s steps(1) infinite}.snd{stroke:rgb(167,169,172)}.tok{fill:rgb(30,120,60)}.twarn{fill:rgb(176,120,0)}.talm{fill:rgb(204,0,0)}.tnd{fill:rgb(109,110,113)}</style><defs><linearGradient id='go' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(150,96,42)'/><stop offset='.62' stop-color='rgb(96,60,28)'/><stop offset='.63' stop-color='rgb(36,92,150)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gt' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.22' stop-color='rgb(236,237,238)'/><stop offset='.23' stop-color='rgb(140,90,38)'/><stop offset='.84' stop-color='rgb(92,58,26)'/><stop offset='.85' stop-color='rgb(30,84,140)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gw' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.2' stop-color='rgb(236,237,238)'/><stop offset='.21' stop-color='rgb(120,100,60)'/><stop offset='.3' stop-color='rgb(120,100,60)'/><stop offset='.31' stop-color='rgb(40,110,170)'/><stop offset='1' stop-color='rgb(22,66,118)'/></linearGradient><linearGradient id='gp' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(50,140,200)'/><stop offset='1' stop-color='rgb(24,74,126)'/></linearGradient></defs><rect width='1600' height='900' fill='rgb(246,246,246)'/><rect x='0' y='0' width='1600' height='88' fill='rgb(255,255,255)'/><rect x='0' y='86' width='1600' height='2' fill='rgb(204,0,0)'/><text x='24' y='36' class='l' style='font-size:20px;letter-spacing:.5px'>RETROLAVADOS DE FILTROS</text><text x='24' y='62' class='m d'>Prueba de campo Rubiales · filtros A/B/C trenes 14–21 · química de remojo</text><rect x='560' y='14' width='196' height='58' rx='6' class='pn'/><text x='574' y='33' class='s d'>RETROLAVADOS</text><text x='574' y='61' class='xl'>""
     & _t_ret_n
     & ""<tspan class='m d'> eventos</tspan></text><rect x='766' y='14' width='196' height='58' rx='6' class='pn'/><rect x='766' y='14' width='5' height='58' rx='2' class='f""
     & _c_ret_rec
@@ -2911,124 +3107,244 @@ VAR _s15 =
     & _t_dp_a
     & "" → ""
     & _t_dp_d
-    & ""</text><text x='1320' y='835' class='s d'>ΔP promedio antes → después (psi)</text><circle cx='24' cy='886' r='6' class='fok'/><text x='36' y='890' class='s d'>En rango / objetivo ±10 %</text><circle cx='199' cy='886' r='6' class='fwarn'/><text x='211' y='890' class='s d'>Atención</text><circle cx='374' cy='886' r='6' class='falm'/><text x='386' y='890' class='s d'>Alarma</text><circle cx='549' cy='886' r='6' class='fnd'/><text x='561' y='890' class='s d'>Sin dato</text></svg>""
+    & ""</text><text x='1320' y='835' class='s d'>ΔP promedio antes → después (psi)</text><circle cx='24' cy='886' r='6' class='fok'/><text x='36' y='890' class='s d'>En rango / objetivo ±10 %</text><circle cx='199' cy='886' r='6' class='fwarn'/><text x='211' y='890' class='s d'>Atención</text><circle cx='374' cy='886' r='6' class='falm'/><text x='386' y='890' class='s d'>Alarma</text><circle cx='549' cy='886' r='6' class='fnd'/><text x='561' y='890' class='s d'>Sin dato</text><rect class='hot ""
+    & _c_hhsTREN14
+    & ""' data-eq='TREN 14' x='20' y='260' width='188' height='370' rx='8'/><rect class='hot ""
+    & _c_hhsTREN15
+    & ""' data-eq='TREN 15' x='215' y='260' width='188' height='370' rx='8'/><rect class='hot ""
+    & _c_hhsTREN16
+    & ""' data-eq='TREN 16' x='410' y='260' width='188' height='370' rx='8'/><rect class='hot ""
+    & _c_hhsTREN17
+    & ""' data-eq='TREN 17' x='605' y='260' width='188' height='370' rx='8'/><rect class='hot ""
+    & _c_hhsTREN18
+    & ""' data-eq='TREN 18' x='800' y='260' width='188' height='370' rx='8'/><rect class='hot ""
+    & _c_hhsTREN19
+    & ""' data-eq='TREN 19' x='995' y='260' width='188' height='370' rx='8'/><rect class='hot ""
+    & _c_hhsTREN20
+    & ""' data-eq='TREN 20' x='1190' y='260' width='188' height='370' rx='8'/><rect class='hot ""
+    & _c_hhsTREN21
+    & ""' data-eq='TREN 21' x='1385' y='260' width='188' height='370' rx='8'/></svg>""
 VAR _svg = _s0 & _s1 & _s2 & _s3 & _s4 & _s5 & _s6 & _s7 & _s8 & _s9 & _s10 & _s11 & _s12 & _s13 & _s14 & _s15
 RETURN
     ""data:image/svg+xml;utf8,"" & SUBSTITUTE ( SUBSTITUTE ( _svg, ""%"", ""%25"" ), ""#"", ""%23"" )");
 Crear("Registro_Diario", "SCADA Inventario SVG", @"// SCADA Inventario SVG · generado automáticamente. Data category = Image URL.
 // Usa solo medidas y columnas que ya existen en Tablero_Diario_Rubiales.
-VAR _sENTRADAFWKO1RD = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 1"" )
-VAR _gsENTRADAFWKO1RD = CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = ""ENTRADA FWKO 1"" )
-VAR _sENTRADAFWKO2RD = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 2"" )
-VAR _gsENTRADAFWKO2RD = CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = ""ENTRADA FWKO 2"" )
-VAR _sENTRADAFWKO3RD = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 3"" )
-VAR _gsENTRADAFWKO3RD = CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = ""ENTRADA FWKO 3"" )
-VAR _sENTRADAFWKO4RD = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 4"" )
-VAR _gsENTRADAFWKO4RD = CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = ""ENTRADA FWKO 4"" )
-VAR _sENTRADAFWKO5RD = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 5"" )
-VAR _gsENTRADAFWKO5RD = CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = ""ENTRADA FWKO 5"" )
-VAR _sENTRADATANQUEDECABEZA1RD = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA TANQUE DE CABEZA 1"" )
-VAR _gsENTRADATANQUEDECABEZA1RD = CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = ""ENTRADA TANQUE DE CABEZA 1"" )
-VAR _sENTRADATANQUEDECABEZA2RD = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA TANQUE DE CABEZA 2"" )
-VAR _gsENTRADATANQUEDECABEZA2RD = CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = ""ENTRADA TANQUE DE CABEZA 2"" )
-VAR _sENTRADATRATADORESRD = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA TRATADORES"" )
-VAR _gsENTRADATRATADORESRD = CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = ""ENTRADA TRATADORES"" )
-VAR _sRECUPERACIONSKIMTANKRD = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""RECUPERACION SKIM TANK"" )
-VAR _gsRECUPERACIONSKIMTANKRD = CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = ""RECUPERACION SKIM TANK"" )
-VAR _sENTRADAALMACENAMIENTORD = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA ALMACENAMIENTO"" )
-VAR _gsENTRADAALMACENAMIENTORD = CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = ""ENTRADA ALMACENAMIENTO"" )
-VAR _sENTRADAFWKO1AEAE = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 1 (AE)"" )
-VAR _gsENTRADAFWKO1AEAE = CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = ""ENTRADA FWKO 1 (AE)"" )
-VAR _sENTRADAFWKO2AEAE = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 2 (AE)"" )
-VAR _gsENTRADAFWKO2AEAE = CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = ""ENTRADA FWKO 2 (AE)"" )
-VAR _sENTRADAFWKO3AEAE = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 3 (AE)"" )
-VAR _gsENTRADAFWKO3AEAE = CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = ""ENTRADA FWKO 3 (AE)"" )
-VAR _sENTRADAFWKO4AEAE = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 4 (AE)"" )
-VAR _gsENTRADAFWKO4AEAE = CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = ""ENTRADA FWKO 4 (AE)"" )
-VAR _sENTRADAFWKO5AEAE = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 5 (AE)"" )
-VAR _gsENTRADAFWKO5AEAE = CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = ""ENTRADA FWKO 5 (AE)"" )
-VAR _sENTRADAFWKO1RIRI = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""ENTRADA FWKO 1 (RI)"" )
-VAR _gsENTRADAFWKO1RIRI = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""ENTRADA FWKO 1 (RI)"" )
-VAR _sSALIDAFWKO1RIRI = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""SALIDA FWKO 1 (RI)"" )
-VAR _gsSALIDAFWKO1RIRI = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""SALIDA FWKO 1 (RI)"" )
-VAR _sENTRADAFWKO2RIRI = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""ENTRADA FWKO 2 (RI)"" )
-VAR _gsENTRADAFWKO2RIRI = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""ENTRADA FWKO 2 (RI)"" )
-VAR _sSALIDAFWKO2RIRI = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""SALIDA FWKO 2 (RI)"" )
-VAR _gsSALIDAFWKO2RIRI = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""SALIDA FWKO 2 (RI)"" )
-VAR _sENTRADAFWKO3RIRI = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""ENTRADA FWKO 3 (RI)"" )
-VAR _gsENTRADAFWKO3RIRI = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""ENTRADA FWKO 3 (RI)"" )
-VAR _sSALIDAFWKO3RIRI = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""SALIDA FWKO 3 (RI)"" )
-VAR _gsSALIDAFWKO3RIRI = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""SALIDA FWKO 3 (RI)"" )
-VAR _sENTRADAFWKO4RIRI = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""ENTRADA FWKO 4 (RI)"" )
-VAR _gsENTRADAFWKO4RIRI = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""ENTRADA FWKO 4 (RI)"" )
-VAR _sSALIDAFWKO4RIRI = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""SALIDA FWKO 4 (RI)"" )
-VAR _gsSALIDAFWKO4RIRI = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""SALIDA FWKO 4 (RI)"" )
-VAR _sENTRADAFWKO5RIRI = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""ENTRADA FWKO 5 (RI)"" )
-VAR _gsENTRADAFWKO5RIRI = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""ENTRADA FWKO 5 (RI)"" )
-VAR _sSALIDAFWKO5RIRI = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""SALIDA FWKO 5 (RI)"" )
-VAR _gsSALIDAFWKO5RIRI = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""SALIDA FWKO 5 (RI)"" )
-VAR _sTREN15COCO = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 15 (CO)"" )
-VAR _gsTREN15COCO = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 15 (CO)"" )
-VAR _sTREN16COCO = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 16 (CO)"" )
-VAR _gsTREN16COCO = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 16 (CO)"" )
-VAR _sTREN17COCO = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 17 (CO)"" )
-VAR _gsTREN17COCO = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 17 (CO)"" )
-VAR _sTREN18COCO = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 18 (CO)"" )
-VAR _gsTREN18COCO = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 18 (CO)"" )
-VAR _sTREN19COCO = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 19 (CO)"" )
-VAR _gsTREN19COCO = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 19 (CO)"" )
-VAR _sTREN20COCO = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 20 (CO)"" )
-VAR _gsTREN20COCO = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 20 (CO)"" )
-VAR _sTREN21COCO = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 21 (CO)"" )
-VAR _gsTREN21COCO = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 21 (CO)"" )
-VAR _sTREN22COCO = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 22 (CO)"" )
-VAR _gsTREN22COCO = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 22 (CO)"" )
-VAR _sTREN23COCO = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 23 (CO)"" )
-VAR _gsTREN23COCO = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 23 (CO)"" )
-VAR _sTREN15FLFL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 15 (FL)"" )
-VAR _gsTREN15FLFL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 15 (FL)"" )
-VAR _sTREN16FLFL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 16 (FL)"" )
-VAR _gsTREN16FLFL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 16 (FL)"" )
-VAR _sTREN17FLFL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 17 (FL)"" )
-VAR _gsTREN17FLFL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 17 (FL)"" )
-VAR _sTREN18FLFL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 18 (FL)"" )
-VAR _gsTREN18FLFL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 18 (FL)"" )
-VAR _sTREN19FLFL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 19 (FL)"" )
-VAR _gsTREN19FLFL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 19 (FL)"" )
-VAR _sTREN20FLFL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 20 (FL)"" )
-VAR _gsTREN20FLFL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 20 (FL)"" )
-VAR _sTREN21FLFL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 21 (FL)"" )
-VAR _gsTREN21FLFL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 21 (FL)"" )
-VAR _sTREN22FLFL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 22 (FL)"" )
-VAR _gsTREN22FLFL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 22 (FL)"" )
-VAR _sTREN23FLFL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 23 (FL)"" )
-VAR _gsTREN23FLFL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 23 (FL)"" )
-VAR _sTREN15CLCL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 15 (CL)"" )
-VAR _gsTREN15CLCL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 15 (CL)"" )
-VAR _sTREN16CLCL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 16 (CL)"" )
-VAR _gsTREN16CLCL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 16 (CL)"" )
-VAR _sTREN17CLCL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 17 (CL)"" )
-VAR _gsTREN17CLCL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 17 (CL)"" )
-VAR _sTREN18CLCL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 18 (CL)"" )
-VAR _gsTREN18CLCL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 18 (CL)"" )
-VAR _sTREN19CLCL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 19 (CL)"" )
-VAR _gsTREN19CLCL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 19 (CL)"" )
-VAR _sTREN20CLCL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 20 (CL)"" )
-VAR _gsTREN20CLCL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 20 (CL)"" )
-VAR _sTREN21CLCL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 21 (CL)"" )
-VAR _gsTREN21CLCL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 21 (CL)"" )
-VAR _sTREN22CLCL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 22 (CL)"" )
-VAR _gsTREN22CLCL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 22 (CL)"" )
-VAR _sTREN23CLCL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 23 (CL)"" )
-VAR _gsTREN23CLCL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 23 (CL)"" )
-VAR _bod_rd = CALCULATE ( [Existencias bodega gal], Dim_Puntos[Producto] = ""Rompedor EXP-EB-10079"" )
-VAR _bod_ae = CALCULATE ( [Existencias bodega gal], Dim_Puntos[Producto] = ""Antiespumante MC MX 7-4533"" )
-VAR _bRD = CALCULATE ( [Existencias bodega gal], Dim_Puntos[Producto] = ""Rompedor EXP-EB-10079"" )
-VAR _bAE = CALCULATE ( [Existencias bodega gal], Dim_Puntos[Producto] = ""Antiespumante MC MX 7-4533"" )
-VAR _bRI = CALCULATE ( [Existencias bodega gal (agua)], Dim_Puntos_Agua[Producto] = ""Rompedor Inverso MC MX 7-6148"" )
-VAR _bCO = CALCULATE ( [Existencias bodega gal (agua)], Dim_Puntos_Agua[Producto] = ""Coagulante MC MX 7-4295"" )
-VAR _bFL = CALCULATE ( [Existencias bodega gal (agua)], Dim_Puntos_Agua[Producto] = ""Floculante MC MX 7-4240"" )
-VAR _bCL = CALCULATE ( [Existencias bodega gal (agua)], Dim_Puntos_Agua[Producto] = ""Clarificador MC MX 7-3882"" )
+VAR _sENTRADAFWKO1RD = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 1"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAFWKO1RD = CALCULATE ( CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = ""ENTRADA FWKO 1"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADAFWKO2RD = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 2"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAFWKO2RD = CALCULATE ( CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = ""ENTRADA FWKO 2"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADAFWKO3RD = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 3"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAFWKO3RD = CALCULATE ( CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = ""ENTRADA FWKO 3"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADAFWKO4RD = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 4"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAFWKO4RD = CALCULATE ( CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = ""ENTRADA FWKO 4"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADAFWKO5RD = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 5"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAFWKO5RD = CALCULATE ( CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = ""ENTRADA FWKO 5"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADATANQUEDECABEZA1RD = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA TANQUE DE CABEZA 1"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADATANQUEDECABEZA1RD = CALCULATE ( CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = ""ENTRADA TANQUE DE CABEZA 1"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADATANQUEDECABEZA2RD = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA TANQUE DE CABEZA 2"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADATANQUEDECABEZA2RD = CALCULATE ( CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = ""ENTRADA TANQUE DE CABEZA 2"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADATRATADORESRD = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA TRATADORES"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADATRATADORESRD = CALCULATE ( CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = ""ENTRADA TRATADORES"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sRECUPERACIONSKIMTANKRD = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""RECUPERACION SKIM TANK"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsRECUPERACIONSKIMTANKRD = CALCULATE ( CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = ""RECUPERACION SKIM TANK"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADAALMACENAMIENTORD = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA ALMACENAMIENTO"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAALMACENAMIENTORD = CALCULATE ( CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = ""ENTRADA ALMACENAMIENTO"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADAFWKO1AEAE = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 1 (AE)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAFWKO1AEAE = CALCULATE ( CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = ""ENTRADA FWKO 1 (AE)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADAFWKO2AEAE = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 2 (AE)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAFWKO2AEAE = CALCULATE ( CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = ""ENTRADA FWKO 2 (AE)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADAFWKO3AEAE = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 3 (AE)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAFWKO3AEAE = CALCULATE ( CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = ""ENTRADA FWKO 3 (AE)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADAFWKO4AEAE = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 4 (AE)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAFWKO4AEAE = CALCULATE ( CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = ""ENTRADA FWKO 4 (AE)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADAFWKO5AEAE = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = ""ENTRADA FWKO 5 (AE)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAFWKO5AEAE = CALCULATE ( CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = ""ENTRADA FWKO 5 (AE)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADAFWKO1RIRI = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""ENTRADA FWKO 1 (RI)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAFWKO1RIRI = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""ENTRADA FWKO 1 (RI)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sSALIDAFWKO1RIRI = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""SALIDA FWKO 1 (RI)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsSALIDAFWKO1RIRI = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""SALIDA FWKO 1 (RI)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADAFWKO2RIRI = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""ENTRADA FWKO 2 (RI)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAFWKO2RIRI = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""ENTRADA FWKO 2 (RI)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sSALIDAFWKO2RIRI = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""SALIDA FWKO 2 (RI)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsSALIDAFWKO2RIRI = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""SALIDA FWKO 2 (RI)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADAFWKO3RIRI = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""ENTRADA FWKO 3 (RI)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAFWKO3RIRI = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""ENTRADA FWKO 3 (RI)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sSALIDAFWKO3RIRI = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""SALIDA FWKO 3 (RI)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsSALIDAFWKO3RIRI = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""SALIDA FWKO 3 (RI)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADAFWKO4RIRI = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""ENTRADA FWKO 4 (RI)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAFWKO4RIRI = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""ENTRADA FWKO 4 (RI)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sSALIDAFWKO4RIRI = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""SALIDA FWKO 4 (RI)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsSALIDAFWKO4RIRI = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""SALIDA FWKO 4 (RI)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADAFWKO5RIRI = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""ENTRADA FWKO 5 (RI)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAFWKO5RIRI = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""ENTRADA FWKO 5 (RI)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sSALIDAFWKO5RIRI = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""SALIDA FWKO 5 (RI)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsSALIDAFWKO5RIRI = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""SALIDA FWKO 5 (RI)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN15COCO = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 15 (CO)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN15COCO = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 15 (CO)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN16COCO = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 16 (CO)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN16COCO = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 16 (CO)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN17COCO = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 17 (CO)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN17COCO = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 17 (CO)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN18COCO = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 18 (CO)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN18COCO = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 18 (CO)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN19COCO = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 19 (CO)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN19COCO = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 19 (CO)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN20COCO = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 20 (CO)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN20COCO = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 20 (CO)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN21COCO = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 21 (CO)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN21COCO = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 21 (CO)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN22COCO = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 22 (CO)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN22COCO = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 22 (CO)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN23COCO = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 23 (CO)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN23COCO = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 23 (CO)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN15FLFL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 15 (FL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN15FLFL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 15 (FL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN16FLFL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 16 (FL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN16FLFL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 16 (FL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN17FLFL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 17 (FL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN17FLFL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 17 (FL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN18FLFL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 18 (FL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN18FLFL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 18 (FL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN19FLFL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 19 (FL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN19FLFL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 19 (FL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN20FLFL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 20 (FL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN20FLFL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 20 (FL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN21FLFL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 21 (FL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN21FLFL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 21 (FL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN22FLFL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 22 (FL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN22FLFL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 22 (FL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN23FLFL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 23 (FL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN23FLFL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 23 (FL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN15CLCL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 15 (CL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN15CLCL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 15 (CL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN16CLCL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 16 (CL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN16CLCL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 16 (CL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN17CLCL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 17 (CL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN17CLCL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 17 (CL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN18CLCL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 18 (CL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN18CLCL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 18 (CL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN19CLCL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 19 (CL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN19CLCL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 19 (CL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN20CLCL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 20 (CL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN20CLCL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 20 (CL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN21CLCL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 21 (CL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN21CLCL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 21 (CL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN22CLCL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 22 (CL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN22CLCL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 22 (CL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN23CLCL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = ""TREN 23 (CL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN23CLCL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = ""TREN 23 (CL)"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _bod_rd = CALCULATE ( CALCULATE ( [Existencias bodega gal], Dim_Puntos[Producto] = ""Rompedor EXP-EB-10079"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _bod_ae = CALCULATE ( CALCULATE ( [Existencias bodega gal], Dim_Puntos[Producto] = ""Antiespumante MC MX 7-4533"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _bRD = CALCULATE ( CALCULATE ( [Existencias bodega gal], Dim_Puntos[Producto] = ""Rompedor EXP-EB-10079"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _bAE = CALCULATE ( CALCULATE ( [Existencias bodega gal], Dim_Puntos[Producto] = ""Antiespumante MC MX 7-4533"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _bRI = CALCULATE ( CALCULATE ( [Existencias bodega gal (agua)], Dim_Puntos_Agua[Producto] = ""Rompedor Inverso MC MX 7-6148"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _bCO = CALCULATE ( CALCULATE ( [Existencias bodega gal (agua)], Dim_Puntos_Agua[Producto] = ""Coagulante MC MX 7-4295"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _bFL = CALCULATE ( CALCULATE ( [Existencias bodega gal (agua)], Dim_Puntos_Agua[Producto] = ""Floculante MC MX 7-4240"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _bCL = CALCULATE ( CALCULATE ( [Existencias bodega gal (agua)], Dim_Puntos_Agua[Producto] = ""Clarificador MC MX 7-3882"" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _hsENTRADAFWKO1 = ( ISFILTERED ( Dim_Puntos[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos[Punto] ), Dim_Puntos[Punto] IN { ""ENTRADA FWKO 1"" } ) ) )
+VAR _hsENTRADAFWKO2 = ( ISFILTERED ( Dim_Puntos[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos[Punto] ), Dim_Puntos[Punto] IN { ""ENTRADA FWKO 2"" } ) ) )
+VAR _hsENTRADAFWKO3 = ( ISFILTERED ( Dim_Puntos[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos[Punto] ), Dim_Puntos[Punto] IN { ""ENTRADA FWKO 3"" } ) ) )
+VAR _hsENTRADAFWKO4 = ( ISFILTERED ( Dim_Puntos[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos[Punto] ), Dim_Puntos[Punto] IN { ""ENTRADA FWKO 4"" } ) ) )
+VAR _hsENTRADAFWKO5 = ( ISFILTERED ( Dim_Puntos[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos[Punto] ), Dim_Puntos[Punto] IN { ""ENTRADA FWKO 5"" } ) ) )
+VAR _hsENTRADATANQUEDECABEZA1 = ( ISFILTERED ( Dim_Puntos[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos[Punto] ), Dim_Puntos[Punto] IN { ""ENTRADA TANQUE DE CABEZA 1"" } ) ) )
+VAR _hsENTRADATANQUEDECABEZA2 = ( ISFILTERED ( Dim_Puntos[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos[Punto] ), Dim_Puntos[Punto] IN { ""ENTRADA TANQUE DE CABEZA 2"" } ) ) )
+VAR _hsENTRADATRATADORES = ( ISFILTERED ( Dim_Puntos[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos[Punto] ), Dim_Puntos[Punto] IN { ""ENTRADA TRATADORES"" } ) ) )
+VAR _hsRECUPERACIONSKIMTANK = ( ISFILTERED ( Dim_Puntos[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos[Punto] ), Dim_Puntos[Punto] IN { ""RECUPERACION SKIM TANK"" } ) ) )
+VAR _hsENTRADAALMACENAMIENTO = ( ISFILTERED ( Dim_Puntos[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos[Punto] ), Dim_Puntos[Punto] IN { ""ENTRADA ALMACENAMIENTO"" } ) ) )
+VAR _hsENTRADAFWKO1AE = ( ISFILTERED ( Dim_Puntos[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos[Punto] ), Dim_Puntos[Punto] IN { ""ENTRADA FWKO 1 (AE)"" } ) ) )
+VAR _hsENTRADAFWKO2AE = ( ISFILTERED ( Dim_Puntos[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos[Punto] ), Dim_Puntos[Punto] IN { ""ENTRADA FWKO 2 (AE)"" } ) ) )
+VAR _hsENTRADAFWKO3AE = ( ISFILTERED ( Dim_Puntos[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos[Punto] ), Dim_Puntos[Punto] IN { ""ENTRADA FWKO 3 (AE)"" } ) ) )
+VAR _hsENTRADAFWKO4AE = ( ISFILTERED ( Dim_Puntos[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos[Punto] ), Dim_Puntos[Punto] IN { ""ENTRADA FWKO 4 (AE)"" } ) ) )
+VAR _hsENTRADAFWKO5AE = ( ISFILTERED ( Dim_Puntos[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos[Punto] ), Dim_Puntos[Punto] IN { ""ENTRADA FWKO 5 (AE)"" } ) ) )
+VAR _hsENTRADAFWKO1RIagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""ENTRADA FWKO 1 (RI)"" } ) ) )
+VAR _hsSALIDAFWKO1RIagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""SALIDA FWKO 1 (RI)"" } ) ) )
+VAR _hsENTRADAFWKO2RIagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""ENTRADA FWKO 2 (RI)"" } ) ) )
+VAR _hsSALIDAFWKO2RIagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""SALIDA FWKO 2 (RI)"" } ) ) )
+VAR _hsENTRADAFWKO3RIagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""ENTRADA FWKO 3 (RI)"" } ) ) )
+VAR _hsSALIDAFWKO3RIagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""SALIDA FWKO 3 (RI)"" } ) ) )
+VAR _hsENTRADAFWKO4RIagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""ENTRADA FWKO 4 (RI)"" } ) ) )
+VAR _hsSALIDAFWKO4RIagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""SALIDA FWKO 4 (RI)"" } ) ) )
+VAR _hsENTRADAFWKO5RIagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""ENTRADA FWKO 5 (RI)"" } ) ) )
+VAR _hsSALIDAFWKO5RIagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""SALIDA FWKO 5 (RI)"" } ) ) )
+VAR _hsTREN15COagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""TREN 15 (CO)"" } ) ) )
+VAR _hsTREN16COagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""TREN 16 (CO)"" } ) ) )
+VAR _hsTREN17COagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""TREN 17 (CO)"" } ) ) )
+VAR _hsTREN18COagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""TREN 18 (CO)"" } ) ) )
+VAR _hsTREN19COagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""TREN 19 (CO)"" } ) ) )
+VAR _hsTREN20COagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""TREN 20 (CO)"" } ) ) )
+VAR _hsTREN21COagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""TREN 21 (CO)"" } ) ) )
+VAR _hsTREN22COagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""TREN 22 (CO)"" } ) ) )
+VAR _hsTREN23COagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""TREN 23 (CO)"" } ) ) )
+VAR _hsTREN15FLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""TREN 15 (FL)"" } ) ) )
+VAR _hsTREN16FLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""TREN 16 (FL)"" } ) ) )
+VAR _hsTREN17FLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""TREN 17 (FL)"" } ) ) )
+VAR _hsTREN18FLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""TREN 18 (FL)"" } ) ) )
+VAR _hsTREN19FLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""TREN 19 (FL)"" } ) ) )
+VAR _hsTREN20FLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""TREN 20 (FL)"" } ) ) )
+VAR _hsTREN21FLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""TREN 21 (FL)"" } ) ) )
+VAR _hsTREN22FLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""TREN 22 (FL)"" } ) ) )
+VAR _hsTREN23FLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""TREN 23 (FL)"" } ) ) )
+VAR _hsTREN15CLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""TREN 15 (CL)"" } ) ) )
+VAR _hsTREN16CLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""TREN 16 (CL)"" } ) ) )
+VAR _hsTREN17CLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""TREN 17 (CL)"" } ) ) )
+VAR _hsTREN18CLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""TREN 18 (CL)"" } ) ) )
+VAR _hsTREN19CLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""TREN 19 (CL)"" } ) ) )
+VAR _hsTREN20CLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""TREN 20 (CL)"" } ) ) )
+VAR _hsTREN21CLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""TREN 21 (CL)"" } ) ) )
+VAR _hsTREN22CLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""TREN 22 (CL)"" } ) ) )
+VAR _hsTREN23CLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { ""TREN 23 (CL)"" } ) ) )
+VAR _c_hhsENTRADAALMACENAMIENTO = IF ( _hsENTRADAALMACENAMIENTO, ""hl"", ""nh"" )
+VAR _c_hhsENTRADAFWKO1 = IF ( _hsENTRADAFWKO1, ""hl"", ""nh"" )
+VAR _c_hhsENTRADAFWKO1AE = IF ( _hsENTRADAFWKO1AE, ""hl"", ""nh"" )
+VAR _c_hhsENTRADAFWKO1RIagua = IF ( _hsENTRADAFWKO1RIagua, ""hl"", ""nh"" )
+VAR _c_hhsENTRADAFWKO2 = IF ( _hsENTRADAFWKO2, ""hl"", ""nh"" )
+VAR _c_hhsENTRADAFWKO2AE = IF ( _hsENTRADAFWKO2AE, ""hl"", ""nh"" )
+VAR _c_hhsENTRADAFWKO2RIagua = IF ( _hsENTRADAFWKO2RIagua, ""hl"", ""nh"" )
+VAR _c_hhsENTRADAFWKO3 = IF ( _hsENTRADAFWKO3, ""hl"", ""nh"" )
+VAR _c_hhsENTRADAFWKO3AE = IF ( _hsENTRADAFWKO3AE, ""hl"", ""nh"" )
+VAR _c_hhsENTRADAFWKO3RIagua = IF ( _hsENTRADAFWKO3RIagua, ""hl"", ""nh"" )
+VAR _c_hhsENTRADAFWKO4 = IF ( _hsENTRADAFWKO4, ""hl"", ""nh"" )
+VAR _c_hhsENTRADAFWKO4AE = IF ( _hsENTRADAFWKO4AE, ""hl"", ""nh"" )
+VAR _c_hhsENTRADAFWKO4RIagua = IF ( _hsENTRADAFWKO4RIagua, ""hl"", ""nh"" )
+VAR _c_hhsENTRADAFWKO5 = IF ( _hsENTRADAFWKO5, ""hl"", ""nh"" )
+VAR _c_hhsENTRADAFWKO5AE = IF ( _hsENTRADAFWKO5AE, ""hl"", ""nh"" )
+VAR _c_hhsENTRADAFWKO5RIagua = IF ( _hsENTRADAFWKO5RIagua, ""hl"", ""nh"" )
+VAR _c_hhsENTRADATANQUEDECABEZA1 = IF ( _hsENTRADATANQUEDECABEZA1, ""hl"", ""nh"" )
+VAR _c_hhsENTRADATANQUEDECABEZA2 = IF ( _hsENTRADATANQUEDECABEZA2, ""hl"", ""nh"" )
+VAR _c_hhsENTRADATRATADORES = IF ( _hsENTRADATRATADORES, ""hl"", ""nh"" )
+VAR _c_hhsRECUPERACIONSKIMTANK = IF ( _hsRECUPERACIONSKIMTANK, ""hl"", ""nh"" )
+VAR _c_hhsSALIDAFWKO1RIagua = IF ( _hsSALIDAFWKO1RIagua, ""hl"", ""nh"" )
+VAR _c_hhsSALIDAFWKO2RIagua = IF ( _hsSALIDAFWKO2RIagua, ""hl"", ""nh"" )
+VAR _c_hhsSALIDAFWKO3RIagua = IF ( _hsSALIDAFWKO3RIagua, ""hl"", ""nh"" )
+VAR _c_hhsSALIDAFWKO4RIagua = IF ( _hsSALIDAFWKO4RIagua, ""hl"", ""nh"" )
+VAR _c_hhsSALIDAFWKO5RIagua = IF ( _hsSALIDAFWKO5RIagua, ""hl"", ""nh"" )
+VAR _c_hhsTREN15CLagua = IF ( _hsTREN15CLagua, ""hl"", ""nh"" )
+VAR _c_hhsTREN15COagua = IF ( _hsTREN15COagua, ""hl"", ""nh"" )
+VAR _c_hhsTREN15FLagua = IF ( _hsTREN15FLagua, ""hl"", ""nh"" )
+VAR _c_hhsTREN16CLagua = IF ( _hsTREN16CLagua, ""hl"", ""nh"" )
+VAR _c_hhsTREN16COagua = IF ( _hsTREN16COagua, ""hl"", ""nh"" )
+VAR _c_hhsTREN16FLagua = IF ( _hsTREN16FLagua, ""hl"", ""nh"" )
+VAR _c_hhsTREN17CLagua = IF ( _hsTREN17CLagua, ""hl"", ""nh"" )
+VAR _c_hhsTREN17COagua = IF ( _hsTREN17COagua, ""hl"", ""nh"" )
+VAR _c_hhsTREN17FLagua = IF ( _hsTREN17FLagua, ""hl"", ""nh"" )
+VAR _c_hhsTREN18CLagua = IF ( _hsTREN18CLagua, ""hl"", ""nh"" )
+VAR _c_hhsTREN18COagua = IF ( _hsTREN18COagua, ""hl"", ""nh"" )
+VAR _c_hhsTREN18FLagua = IF ( _hsTREN18FLagua, ""hl"", ""nh"" )
+VAR _c_hhsTREN19CLagua = IF ( _hsTREN19CLagua, ""hl"", ""nh"" )
+VAR _c_hhsTREN19COagua = IF ( _hsTREN19COagua, ""hl"", ""nh"" )
+VAR _c_hhsTREN19FLagua = IF ( _hsTREN19FLagua, ""hl"", ""nh"" )
+VAR _c_hhsTREN20CLagua = IF ( _hsTREN20CLagua, ""hl"", ""nh"" )
+VAR _c_hhsTREN20COagua = IF ( _hsTREN20COagua, ""hl"", ""nh"" )
+VAR _c_hhsTREN20FLagua = IF ( _hsTREN20FLagua, ""hl"", ""nh"" )
+VAR _c_hhsTREN21CLagua = IF ( _hsTREN21CLagua, ""hl"", ""nh"" )
+VAR _c_hhsTREN21COagua = IF ( _hsTREN21COagua, ""hl"", ""nh"" )
+VAR _c_hhsTREN21FLagua = IF ( _hsTREN21FLagua, ""hl"", ""nh"" )
+VAR _c_hhsTREN22CLagua = IF ( _hsTREN22CLagua, ""hl"", ""nh"" )
+VAR _c_hhsTREN22COagua = IF ( _hsTREN22COagua, ""hl"", ""nh"" )
+VAR _c_hhsTREN22FLagua = IF ( _hsTREN22FLagua, ""hl"", ""nh"" )
+VAR _c_hhsTREN23CLagua = IF ( _hsTREN23CLagua, ""hl"", ""nh"" )
+VAR _c_hhsTREN23COagua = IF ( _hsTREN23COagua, ""hl"", ""nh"" )
+VAR _c_hhsTREN23FLagua = IF ( _hsTREN23FLagua, ""hl"", ""nh"" )
 VAR _c_sENTRADAALMACENAMIENTORD = IF ( ISBLANK ( _sENTRADAALMACENAMIENTORD ), ""nd"", IF ( _sENTRADAALMACENAMIENTORD >= 5, ""ok"", IF ( _sENTRADAALMACENAMIENTORD >= 2, ""warn"", ""alm"" ) ) )
 VAR _c_sENTRADAFWKO1AEAE = IF ( ISBLANK ( _sENTRADAFWKO1AEAE ), ""nd"", IF ( _sENTRADAFWKO1AEAE >= 5, ""ok"", IF ( _sENTRADAFWKO1AEAE >= 2, ""warn"", ""alm"" ) ) )
 VAR _c_sENTRADAFWKO1RD = IF ( ISBLANK ( _sENTRADAFWKO1RD ), ""nd"", IF ( _sENTRADAFWKO1RD >= 5, ""ok"", IF ( _sENTRADAFWKO1RD >= 2, ""warn"", ""alm"" ) ) )
@@ -3255,7 +3571,7 @@ VAR _t_bCO = IF ( ISBLANK ( _bCO ), ""—"", FORMAT ( _bCO, ""#,0"" ) )
 VAR _t_bFL = IF ( ISBLANK ( _bFL ), ""—"", FORMAT ( _bFL, ""#,0"" ) )
 VAR _t_bCL = IF ( ISBLANK ( _bCL ), ""—"", FORMAT ( _bCL, ""#,0"" ) )
 VAR _s0 =
-    ""<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' width='1600' height='900'><style>text{font-family:Segoe UI,Arial,sans-serif;fill:rgb(35,31,32)}.d{fill:rgb(109,110,113)}.s{font-size:11px}.m{font-size:13px}.b{font-weight:600}.l{font-size:16px;font-weight:600}.xl{font-size:24px;font-weight:700}.h{font-size:12px;font-weight:600;letter-spacing:1.5px;fill:rgb(109,110,113)}.eq{fill:rgb(236,237,238);stroke:rgb(88,89,91);stroke-width:1.5}.pn{fill:rgb(255,255,255);stroke:rgb(209,211,212);stroke-width:1}.po{stroke:rgb(170,105,40);stroke-width:6;fill:none}.pw{stroke:rgb(40,122,192);stroke-width:6;fill:none}.pr{stroke:rgb(222,52,52);stroke-width:6;fill:none}.pm{stroke:rgb(150,32,66);stroke-width:6;fill:none}.pk{stroke:rgb(10,10,12);stroke-width:5;fill:none}.pu{stroke:rgb(167,169,172);stroke-width:9;fill:none}.pg{stroke:rgb(140,150,160);stroke-width:6;fill:none}.pq{stroke:rgb(88,89,91);stroke-width:1.5;fill:none;stroke-dasharray:3 3}.fl{stroke:rgb(255,255,255);stroke-opacity:.8;stroke-width:2;fill:none;stroke-dasharray:5 11;animation:f 1.1s linear infinite}@keyframes f{to{stroke-dashoffset:-16}}@keyframes k{50%{opacity:.2}}.fok{fill:rgb(46,133,64)}.fwarn{fill:rgb(242,169,0)}.falm{fill:rgb(204,0,0);animation:k 1s steps(1) infinite}.fnd{fill:rgb(167,169,172)}.sok{stroke:rgb(46,133,64)}.swarn{stroke:rgb(242,169,0)}.salm{stroke:rgb(204,0,0);animation:k 1s steps(1) infinite}.snd{stroke:rgb(167,169,172)}.tok{fill:rgb(30,120,60)}.twarn{fill:rgb(176,120,0)}.talm{fill:rgb(204,0,0)}.tnd{fill:rgb(109,110,113)}</style><defs><linearGradient id='go' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(150,96,42)'/><stop offset='.62' stop-color='rgb(96,60,28)'/><stop offset='.63' stop-color='rgb(36,92,150)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gt' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.22' stop-color='rgb(236,237,238)'/><stop offset='.23' stop-color='rgb(140,90,38)'/><stop offset='.84' stop-color='rgb(92,58,26)'/><stop offset='.85' stop-color='rgb(30,84,140)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gw' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.2' stop-color='rgb(236,237,238)'/><stop offset='.21' stop-color='rgb(120,100,60)'/><stop offset='.3' stop-color='rgb(120,100,60)'/><stop offset='.31' stop-color='rgb(40,110,170)'/><stop offset='1' stop-color='rgb(22,66,118)'/></linearGradient><linearGradient id='gp' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(50,140,200)'/><stop offset='1' stop-color='rgb(24,74,126)'/></linearGradient></defs><rect width='1600' height='900' fill='rgb(246,246,246)'/><rect x='0' y='0' width='1600' height='88' fill='rgb(255,255,255)'/><rect x='0' y='86' width='1600' height='2' fill='rgb(204,0,0)'/><text x='24' y='36' class='l' style='font-size:20px;letter-spacing:.5px'>INVENTARIO DE QUÍMICA EN PISO</text><text x='24' y='62' class='m d'>Un tote por punto de inyección · nivel = días de stock (0–15 d)</text><rect x='24' y='106' width='10' height='10' fill='rgb(70,170,90)'/><text x='40' y='116' class='h'>ROMPEDOR DIRECTO EXP-EB-10079</text><rect x='40' y='130' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
+    ""<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' width='1600' height='900'><style>text{font-family:Segoe UI,Arial,sans-serif;fill:rgb(35,31,32)}.d{fill:rgb(109,110,113)}.s{font-size:11px}.m{font-size:13px}.b{font-weight:600}.l{font-size:16px;font-weight:600}.xl{font-size:24px;font-weight:700}.h{font-size:12px;font-weight:600;letter-spacing:1.5px;fill:rgb(109,110,113)}.eq{fill:rgb(236,237,238);stroke:rgb(88,89,91);stroke-width:1.5}.pn{fill:rgb(255,255,255);stroke:rgb(209,211,212);stroke-width:1}.po{stroke:rgb(170,105,40);stroke-width:6;fill:none}.pw{stroke:rgb(40,122,192);stroke-width:6;fill:none}.pr{stroke:rgb(222,52,52);stroke-width:6;fill:none}.pm{stroke:rgb(150,32,66);stroke-width:6;fill:none}.pk{stroke:rgb(10,10,12);stroke-width:5;fill:none}.pu{stroke:rgb(167,169,172);stroke-width:9;fill:none}.pg{stroke:rgb(140,150,160);stroke-width:6;fill:none}.hot{fill:transparent;cursor:pointer}.hl{stroke:rgb(204,0,0);stroke-width:4;stroke-dasharray:10 5;fill:rgba(204,0,0,.07)}.nh{stroke:none}.pq{stroke:rgb(88,89,91);stroke-width:1.5;fill:none;stroke-dasharray:3 3}.fl{stroke:rgb(255,255,255);stroke-opacity:.8;stroke-width:2;fill:none;stroke-dasharray:5 11;animation:f 1.1s linear infinite}@keyframes f{to{stroke-dashoffset:-16}}@keyframes k{50%{opacity:.2}}.fok{fill:rgb(46,133,64)}.fwarn{fill:rgb(242,169,0)}.falm{fill:rgb(204,0,0);animation:k 1s steps(1) infinite}.fnd{fill:rgb(167,169,172)}.sok{stroke:rgb(46,133,64)}.swarn{stroke:rgb(242,169,0)}.salm{stroke:rgb(204,0,0);animation:k 1s steps(1) infinite}.snd{stroke:rgb(167,169,172)}.tok{fill:rgb(30,120,60)}.twarn{fill:rgb(176,120,0)}.talm{fill:rgb(204,0,0)}.tnd{fill:rgb(109,110,113)}</style><defs><linearGradient id='go' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(150,96,42)'/><stop offset='.62' stop-color='rgb(96,60,28)'/><stop offset='.63' stop-color='rgb(36,92,150)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gt' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.22' stop-color='rgb(236,237,238)'/><stop offset='.23' stop-color='rgb(140,90,38)'/><stop offset='.84' stop-color='rgb(92,58,26)'/><stop offset='.85' stop-color='rgb(30,84,140)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gw' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.2' stop-color='rgb(236,237,238)'/><stop offset='.21' stop-color='rgb(120,100,60)'/><stop offset='.3' stop-color='rgb(120,100,60)'/><stop offset='.31' stop-color='rgb(40,110,170)'/><stop offset='1' stop-color='rgb(22,66,118)'/></linearGradient><linearGradient id='gp' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(50,140,200)'/><stop offset='1' stop-color='rgb(24,74,126)'/></linearGradient></defs><rect width='1600' height='900' fill='rgb(246,246,246)'/><rect x='0' y='0' width='1600' height='88' fill='rgb(255,255,255)'/><rect x='0' y='86' width='1600' height='2' fill='rgb(204,0,0)'/><text x='24' y='36' class='l' style='font-size:20px;letter-spacing:.5px'>INVENTARIO DE QUÍMICA EN PISO</text><text x='24' y='62' class='m d'>Un tote por punto de inyección · nivel = días de stock (0–15 d)</text><rect x='24' y='106' width='10' height='10' fill='rgb(70,170,90)'/><text x='40' y='116' class='h'>ROMPEDOR DIRECTO EXP-EB-10079</text><rect x='40' y='130' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s""
     & _c_sENTRADAFWKO1RD
     & ""' stroke-width='2.5'/><g transform='translate(44,183) scale(1,-1)'><rect width='52' height='""
     & FORMAT ( _n_hsENTRADAFWKO1RD, ""0"" )
@@ -3822,8 +4138,115 @@ VAR _s13 =
     & FORMAT ( _n_nbCL, ""0"" )
     & ""' height='18' rx='3' fill='rgb(70,170,220)'/><text x='1356' y='804' class='m b'>""
     & _t_bCL
-    & ""<tspan class='s d'> gal</tspan></text><text x='1014' y='846' class='s d'>Escala 0–4.000 gal · tanqueo programado cuando el piso baja de 5 días</text><circle cx='24' cy='886' r='6' class='fok'/><text x='36' y='890' class='s d'>En rango / objetivo ±10 %</text><circle cx='199' cy='886' r='6' class='fwarn'/><text x='211' y='890' class='s d'>Atención</text><circle cx='374' cy='886' r='6' class='falm'/><text x='386' y='890' class='s d'>Alarma</text><circle cx='549' cy='886' r='6' class='fnd'/><text x='561' y='890' class='s d'>Sin dato</text><text x='640' y='890' class='s d'>Borde y número: verde ≥ 5 días · ámbar 2–5 días · rojo &lt; 2 días (umbrales del tablero actual)</text></svg>""
-VAR _svg = _s0 & _s1 & _s2 & _s3 & _s4 & _s5 & _s6 & _s7 & _s8 & _s9 & _s10 & _s11 & _s12 & _s13
+    & ""<tspan class='s d'> gal</tspan></text><text x='1014' y='846' class='s d'>Escala 0–4.000 gal · tanqueo programado cuando el piso baja de 5 días</text><circle cx='24' cy='886' r='6' class='fok'/><text x='36' y='890' class='s d'>En rango / objetivo ±10 %</text><circle cx='199' cy='886' r='6' class='fwarn'/><text x='211' y='890' class='s d'>Atención</text><circle cx='374' cy='886' r='6' class='falm'/><text x='386' y='890' class='s d'>Alarma</text><circle cx='549' cy='886' r='6' class='fnd'/><text x='561' y='890' class='s d'>Sin dato</text><text x='640' y='890' class='s d'>Borde y número: verde ≥ 5 días · ámbar 2–5 días · rojo &lt; 2 días (umbrales del tablero actual)</text><rect class='hot ""
+    & _c_hhsENTRADAFWKO1
+    & ""' data-eq='ENTRADA FWKO 1' x='32' y='118' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsENTRADAFWKO2
+    & ""' data-eq='ENTRADA FWKO 2' x='136' y='118' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsENTRADAFWKO3
+VAR _s14 =
+    ""' data-eq='ENTRADA FWKO 3' x='240' y='118' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsENTRADAFWKO4
+    & ""' data-eq='ENTRADA FWKO 4' x='344' y='118' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsENTRADAFWKO5
+    & ""' data-eq='ENTRADA FWKO 5' x='448' y='118' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsENTRADATANQUEDECABEZA1
+    & ""' data-eq='ENTRADA TANQUE DE CABEZA 1' x='552' y='118' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsENTRADATANQUEDECABEZA2
+    & ""' data-eq='ENTRADA TANQUE DE CABEZA 2' x='656' y='118' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsENTRADATRATADORES
+    & ""' data-eq='ENTRADA TRATADORES' x='760' y='118' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsRECUPERACIONSKIMTANK
+    & ""' data-eq='RECUPERACION SKIM TANK' x='864' y='118' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsENTRADAALMACENAMIENTO
+    & ""' data-eq='ENTRADA ALMACENAMIENTO' x='968' y='118' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsENTRADAFWKO1AE
+    & ""' data-eq='ENTRADA FWKO 1 (AE)' x='32' y='276' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsENTRADAFWKO2AE
+    & ""' data-eq='ENTRADA FWKO 2 (AE)' x='136' y='276' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsENTRADAFWKO3AE
+    & ""' data-eq='ENTRADA FWKO 3 (AE)' x='240' y='276' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsENTRADAFWKO4AE
+    & ""' data-eq='ENTRADA FWKO 4 (AE)' x='344' y='276' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsENTRADAFWKO5AE
+    & ""' data-eq='ENTRADA FWKO 5 (AE)' x='448' y='276' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsENTRADAFWKO1RIagua
+    & ""' data-eq='ENTRADA FWKO 1 (RI) (agua)' x='552' y='276' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsSALIDAFWKO1RIagua
+    & ""' data-eq='SALIDA FWKO 1 (RI) (agua)' x='1072' y='276' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsENTRADAFWKO2RIagua
+    & ""' data-eq='ENTRADA FWKO 2 (RI) (agua)' x='656' y='276' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsSALIDAFWKO2RIagua
+    & ""' data-eq='SALIDA FWKO 2 (RI) (agua)' x='1176' y='276' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsENTRADAFWKO3RIagua
+    & ""' data-eq='ENTRADA FWKO 3 (RI) (agua)' x='760' y='276' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsSALIDAFWKO3RIagua
+    & ""' data-eq='SALIDA FWKO 3 (RI) (agua)' x='1280' y='276' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsENTRADAFWKO4RIagua
+    & ""' data-eq='ENTRADA FWKO 4 (RI) (agua)' x='864' y='276' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsSALIDAFWKO4RIagua
+VAR _s15 =
+    ""' data-eq='SALIDA FWKO 4 (RI) (agua)' x='1384' y='276' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsENTRADAFWKO5RIagua
+    & ""' data-eq='ENTRADA FWKO 5 (RI) (agua)' x='968' y='276' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsSALIDAFWKO5RIagua
+    & ""' data-eq='SALIDA FWKO 5 (RI) (agua)' x='1488' y='276' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsTREN15COagua
+    & ""' data-eq='TREN 15 (CO) (agua)' x='32' y='430' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsTREN16COagua
+    & ""' data-eq='TREN 16 (CO) (agua)' x='136' y='430' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsTREN17COagua
+    & ""' data-eq='TREN 17 (CO) (agua)' x='240' y='430' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsTREN18COagua
+    & ""' data-eq='TREN 18 (CO) (agua)' x='344' y='430' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsTREN19COagua
+    & ""' data-eq='TREN 19 (CO) (agua)' x='448' y='430' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsTREN20COagua
+    & ""' data-eq='TREN 20 (CO) (agua)' x='552' y='430' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsTREN21COagua
+    & ""' data-eq='TREN 21 (CO) (agua)' x='656' y='430' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsTREN22COagua
+    & ""' data-eq='TREN 22 (CO) (agua)' x='760' y='430' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsTREN23COagua
+    & ""' data-eq='TREN 23 (CO) (agua)' x='864' y='430' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsTREN15FLagua
+    & ""' data-eq='TREN 15 (FL) (agua)' x='32' y='576' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsTREN16FLagua
+    & ""' data-eq='TREN 16 (FL) (agua)' x='136' y='576' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsTREN17FLagua
+    & ""' data-eq='TREN 17 (FL) (agua)' x='240' y='576' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsTREN18FLagua
+    & ""' data-eq='TREN 18 (FL) (agua)' x='344' y='576' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsTREN19FLagua
+    & ""' data-eq='TREN 19 (FL) (agua)' x='448' y='576' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsTREN20FLagua
+    & ""' data-eq='TREN 20 (FL) (agua)' x='552' y='576' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsTREN21FLagua
+    & ""' data-eq='TREN 21 (FL) (agua)' x='656' y='576' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsTREN22FLagua
+    & ""' data-eq='TREN 22 (FL) (agua)' x='760' y='576' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsTREN23FLagua
+VAR _s16 =
+    ""' data-eq='TREN 23 (FL) (agua)' x='864' y='576' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsTREN15CLagua
+    & ""' data-eq='TREN 15 (CL) (agua)' x='32' y='722' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsTREN16CLagua
+    & ""' data-eq='TREN 16 (CL) (agua)' x='136' y='722' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsTREN17CLagua
+    & ""' data-eq='TREN 17 (CL) (agua)' x='240' y='722' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsTREN18CLagua
+    & ""' data-eq='TREN 18 (CL) (agua)' x='344' y='722' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsTREN19CLagua
+    & ""' data-eq='TREN 19 (CL) (agua)' x='448' y='722' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsTREN20CLagua
+    & ""' data-eq='TREN 20 (CL) (agua)' x='552' y='722' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsTREN21CLagua
+    & ""' data-eq='TREN 21 (CL) (agua)' x='656' y='722' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsTREN22CLagua
+    & ""' data-eq='TREN 22 (CL) (agua)' x='760' y='722' width='76' height='124' rx='8'/><rect class='hot ""
+    & _c_hhsTREN23CLagua
+    & ""' data-eq='TREN 23 (CL) (agua)' x='864' y='722' width='76' height='124' rx='8'/></svg>""
+VAR _svg = _s0 & _s1 & _s2 & _s3 & _s4 & _s5 & _s6 & _s7 & _s8 & _s9 & _s10 & _s11 & _s12 & _s13 & _s14 & _s15 & _s16
 RETURN
     ""data:image/svg+xml;utf8,"" & SUBSTITUTE ( SUBSTITUTE ( _svg, ""%"", ""%25"" ), ""#"", ""%23"" )");
 if (Model.Tables["Calidad_Crudo"].Measures.Contains("SCADA Planta SVG")) Model.Tables["Calidad_Crudo"].Measures["SCADA Planta SVG"].Delete();

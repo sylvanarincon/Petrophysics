@@ -12,10 +12,14 @@ class Spec:
         self.cls = {}      # key -> (rule, args)
         self.num = {}      # key -> (rule, args)
         self.order = []
+        self.rf = []          # columnas de selección que el diagrama ignora (el diagrama siempre muestra la planta)
+        self.nowrap = set()
 
     # ---------- registro ----------
-    def m(self, key, dax, py, fmt="0.0"):
+    def m(self, key, dax, py, fmt="0.0", wrap=True):
         assert key not in self.raw, key
+        if not wrap:
+            self.nowrap.add(key)
         self.raw[key] = (dax, py, fmt)
         self.order.append(key)
         return key
@@ -71,6 +75,8 @@ def rule_py(rule, args, val):
         if not isnum(v):
             return "nd"
         return "ok" if v >= args[1] else ("warn" if v >= args[2] else "alm")
+    if rule == "flag":                      # selección del usuario -> resaltado
+        return "hl" if val(args[0]) else "nh"
     if rule == "range":                     # valor, lo, hi
         v = val(args[0])
         if not isnum(v):
@@ -116,6 +122,8 @@ def rule_dax(rule, args):
     if rule == "min":
         v = V(args[0])
         return f'IF ( ISBLANK ( {v} ), "nd", IF ( {v} >= {args[1]}, "ok", IF ( {v} >= {args[2]}, "warn", "alm" ) ) )'
+    if rule == "flag":
+        return f'IF ( {V(args[0])}, "hl", "nh" )'
     if rule == "range":
         v = V(args[0])
         return f'IF ( ISBLANK ( {v} ), "nd", IF ( {v} >= {args[1]} && {v} <= {args[2]}, "ok", "alm" ) )'
@@ -197,7 +205,10 @@ def build_dax(tpl, spec, name):
              "// Usa solo medidas y columnas que ya existen en Tablero_Diario_Rubiales."]
     for k in spec.order:
         if True:  # se emiten todas: las derivadas pueden depender de cualquier base
-            lines.append(f"VAR {V(k)} = {spec.raw[k][0]}")
+            expr = spec.raw[k][0]
+            if spec.rf and k not in spec.nowrap:
+                expr = f"CALCULATE ( {expr}, " + ", ".join(f"REMOVEFILTERS ( {col} )" for col in spec.rf) + " )"
+            lines.append(f"VAR {V(k)} = {expr}")
     for k in sorted(need_cls):
         lines.append(f"VAR _c_{k} = {rule_dax(*spec.cls[k])}")
     for k in used_n:

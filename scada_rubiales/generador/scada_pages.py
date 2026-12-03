@@ -47,7 +47,7 @@ def page(files, tpl, base, idx, title, sub, ent, meas, sliders, kpis, right, bot
         w = (W - (len(sliders) - 1) * 10) // len(sliders)
         for i, (f, h, single, filt) in enumerate(sliders):
             n = pg.add(slicer(tpl["fase"], f, h, single), X0 + i * (w + 10), 150, w, 58, f"esl{i}", filt)
-            inter.append((n, svg))
+            # sin bloqueo: la medida SVG lee la selección para resaltar el equipo e ignora el filtro en sus valores
     yk = 218 if sliders else 150
     if kpis:
         w = (W - (len(kpis) - 1) * 8) // len(kpis)

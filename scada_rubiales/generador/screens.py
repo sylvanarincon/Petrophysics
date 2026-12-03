@@ -15,6 +15,7 @@ STYLE = (
     ".pn{fill:rgb(28,34,43);stroke:rgb(52,62,76);stroke-width:1}"
     ".po{stroke:rgb(170,105,40);stroke-width:6;fill:none}.pw{stroke:rgb(40,122,192);stroke-width:6;fill:none}"
     ".pr{stroke:rgb(222,52,52);stroke-width:6;fill:none}.pm{stroke:rgb(150,32,66);stroke-width:6;fill:none}.pk{stroke:rgb(10,10,12);stroke-width:5;fill:none}.pu{stroke:rgb(150,160,172);stroke-width:9;fill:none}.pg{stroke:rgb(150,165,180);stroke-width:6;fill:none}"
+    ".hot{fill:transparent;cursor:pointer}.hl{stroke:rgb(204,0,0);stroke-width:4;stroke-dasharray:10 5;fill:rgba(204,0,0,.07)}.nh{stroke:none}"
     ".pq{stroke:rgb(120,134,152);stroke-width:1.5;fill:none;stroke-dasharray:3 3}"
     ".fl{stroke:rgb(255,255,255);stroke-opacity:.45;stroke-width:2;fill:none;stroke-dasharray:5 11;animation:f 1.1s linear infinite}"
     "@keyframes f{to{stroke-dashoffset:-16}}@keyframes k{50%{opacity:.2}}"
@@ -200,6 +201,20 @@ def pipelegend(x, y, items, vertical=False):
         xx, yy = (x, y + i * 18) if vertical else (x + i * 230, y)
         s += (f"<path d='M{xx} {yy} h26' class='pu'/>" if k == "pk" else "") + f"<path d='M{xx} {yy} h26' class='{k}'/>" + t(xx + 34, yy + 4, lab, "s d")
     return s
+
+
+def sel(col, vals):
+    vs = ", ".join(f'"{v}"' for v in vals)
+    return f"( ISFILTERED ( {col} ) && NOT ISEMPTY ( FILTER ( VALUES ( {col} ), {col} IN {{ {vs} }} ) ) )"
+
+
+def hot(sp, eq, conds, x, y, w, h):
+    """Zona clicable/resaltable de un equipo. conds: [(columna, [valores])]."""
+    k = "hs" + "".join(ch for ch in eq if ch.isalnum())
+    if k not in sp.raw:
+        sp.m(k, " || ".join(sel(col, v) for col, v in conds), lambda c: False, "0", wrap=False)
+        sp.c("h" + k, "flag", k)
+    return f"<rect class='hot {{{{c:h{k}}}}}' data-eq='{eq}' x='{x}' y='{y}' width='{w}' height='{h}' rx='8'/>"
 
 
 # ================================================================== MÉTRICAS
@@ -462,6 +477,20 @@ def crudo():
     o += legend(24, 880)
     o += t(24, 848, "Ref. BSW por etapa (propuesta): FWKO ≤ 25 % · TK cabeza ≤ 8 % · tratadores ≤ 1,5 % · fiscal ≤ 0,5 % · t. residencia total ≈ 37 h", "s d")
     o += t(24, 864, "Bomba: verde = ppm real dentro de ±10 % del objetivo · amarillo = 10–25 % · rojo intermitente = > 25 %", "s d")
+    # zonas clicables / resaltado del equipo elegido
+    sp.rf = ["Tanque[Tanque]", "Reboses[Equipo]", "Dim_Sistemas[Sistema]"]
+    H = ""
+    for i, cy in enumerate(ys, 1):
+        H += hot(sp, f"FWKO {i}", [("Reboses[Equipo]", [f"REBOSE FWKO {i}"]), ("Dim_Sistemas[Sistema]", [f"ENTRADA FWKO {i}", f"ENTRADA FWKO {i} (AE)"])], 106, cy - 46, 370, 98)
+    for j, y0 in [(1, 165), (2, 435)]:
+        H += hot(sp, f"TK CABEZA {j}", [("Tanque[Tanque]", [f"TK CABEZA {j}"]), ("Reboses[Equipo]", [f"REBOSE TK CABEZA {j}"]),
+                                         ("Dim_Sistemas[Sistema]", [f"ENTRADA TANQUE DE CABEZA {j}"])], 530, y0 - 26, 182, 262)
+    for k, nm in enumerate(trs):
+        x, y0 = 925 + (k % 2) * 110, rows[k // 2]
+        H += hot(sp, f"ET-{nm}", [("Reboses[Equipo]", [f"REBOSE TRATADOR ET {nm}"])], x - 8, y0 - 16, 116, 112)
+    for k, tk in enumerate(["TK-103", "TK-203", "TK-303"]):
+        H += hot(sp, tk, [("Tanque[Tanque]", [tk])], 1202 + k * 112, 258, 108, 334)
+    o += H
     o += "</svg>"
     return sp, o
 
@@ -654,6 +683,23 @@ def agua():
     o += t(1254, 816, "trenes ≤ 30 ppm · filtros ≤ 25 NTU", "s d")
     o += t(1254, 840, "Vert.: G&amp;A ≤ 1 · SST ≤ 5 · pH 6–9", "s d") + t(1254, 856, "Iny.: G&amp;A ≤ 5 · SST ≤ 5 · NTU ≤ 50", "s d")
     o += legend(24, 892)
+    # zonas clicables / resaltado del equipo elegido
+    sp.rf = ["Dim_Muestras_Agua[Equipo muestra]", "Tanque[Tanque]", "Dim_Sistemas_Agua[Sistema]"]
+    EQ = "Dim_Muestras_Agua[Equipo muestra]"
+    H = ""
+    for i, y in enumerate(ys, 1):
+        H += hot(sp, f"FWKO {i}", [(EQ, [f"FWKO {i}"]), ("Dim_Sistemas_Agua[Sistema]", [f"ENTRADA FWKO {i} (RI)", f"SALIDA FWKO {i} (RI)"])], 36, y - 42, 352, 80)
+    for k in range(1, 5):
+        H += hot(sp, f"SKIM {k}", [(EQ, [f"SKIM {k}"]), ("Tanque[Tanque]", [f"SKIM {k}"])], 425 + (k - 1) * 78 - 6, 222, 74, 206)
+    for k, tr in enumerate(range(15, 24)):
+        x, y = 850 + (k % 3) * 104, 158 + (k // 3) * 140
+        H += hot(sp, f"TREN {tr}", [(EQ, [f"TREN {tr}"]), ("Dim_Sistemas_Agua[Sistema]", [f"TREN {tr} ({a})" for a in ("CO", "FL", "CL")])], x - 6, y - 14, 98, 118)
+    for k, tr in enumerate(range(14, 22)):
+        x, y = 1206 + (k % 2) * 92, 140 + (k // 2) * 104
+        H += hot(sp, f"FILTROS TREN {tr}", [(EQ, [f"FILTRO {l} TREN {tr}" for l in "ABC"])], x - 6, y - 6, 92, 90)
+    for pn, tipo, y in pools:
+        H += hot(sp, f"{pn} · {tipo}", [(EQ, [pn])], 1430, y - 6, 162, 108)
+    o += H
     o += "</svg>"
     # 'rem' no se usa en plantilla
     return sp, o

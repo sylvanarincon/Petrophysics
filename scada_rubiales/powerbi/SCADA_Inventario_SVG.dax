@@ -1,117 +1,221 @@
 // SCADA Inventario SVG · generado automáticamente. Data category = Image URL.
 // Usa solo medidas y columnas que ya existen en Tablero_Diario_Rubiales.
-VAR _sENTRADAFWKO1RD = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA FWKO 1" )
-VAR _gsENTRADAFWKO1RD = CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "ENTRADA FWKO 1" )
-VAR _sENTRADAFWKO2RD = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA FWKO 2" )
-VAR _gsENTRADAFWKO2RD = CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "ENTRADA FWKO 2" )
-VAR _sENTRADAFWKO3RD = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA FWKO 3" )
-VAR _gsENTRADAFWKO3RD = CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "ENTRADA FWKO 3" )
-VAR _sENTRADAFWKO4RD = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA FWKO 4" )
-VAR _gsENTRADAFWKO4RD = CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "ENTRADA FWKO 4" )
-VAR _sENTRADAFWKO5RD = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA FWKO 5" )
-VAR _gsENTRADAFWKO5RD = CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "ENTRADA FWKO 5" )
-VAR _sENTRADATANQUEDECABEZA1RD = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA TANQUE DE CABEZA 1" )
-VAR _gsENTRADATANQUEDECABEZA1RD = CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "ENTRADA TANQUE DE CABEZA 1" )
-VAR _sENTRADATANQUEDECABEZA2RD = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA TANQUE DE CABEZA 2" )
-VAR _gsENTRADATANQUEDECABEZA2RD = CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "ENTRADA TANQUE DE CABEZA 2" )
-VAR _sENTRADATRATADORESRD = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA TRATADORES" )
-VAR _gsENTRADATRATADORESRD = CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "ENTRADA TRATADORES" )
-VAR _sRECUPERACIONSKIMTANKRD = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "RECUPERACION SKIM TANK" )
-VAR _gsRECUPERACIONSKIMTANKRD = CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "RECUPERACION SKIM TANK" )
-VAR _sENTRADAALMACENAMIENTORD = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA ALMACENAMIENTO" )
-VAR _gsENTRADAALMACENAMIENTORD = CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "ENTRADA ALMACENAMIENTO" )
-VAR _sENTRADAFWKO1AEAE = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA FWKO 1 (AE)" )
-VAR _gsENTRADAFWKO1AEAE = CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "ENTRADA FWKO 1 (AE)" )
-VAR _sENTRADAFWKO2AEAE = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA FWKO 2 (AE)" )
-VAR _gsENTRADAFWKO2AEAE = CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "ENTRADA FWKO 2 (AE)" )
-VAR _sENTRADAFWKO3AEAE = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA FWKO 3 (AE)" )
-VAR _gsENTRADAFWKO3AEAE = CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "ENTRADA FWKO 3 (AE)" )
-VAR _sENTRADAFWKO4AEAE = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA FWKO 4 (AE)" )
-VAR _gsENTRADAFWKO4AEAE = CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "ENTRADA FWKO 4 (AE)" )
-VAR _sENTRADAFWKO5AEAE = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA FWKO 5 (AE)" )
-VAR _gsENTRADAFWKO5AEAE = CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "ENTRADA FWKO 5 (AE)" )
-VAR _sENTRADAFWKO1RIRI = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "ENTRADA FWKO 1 (RI)" )
-VAR _gsENTRADAFWKO1RIRI = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "ENTRADA FWKO 1 (RI)" )
-VAR _sSALIDAFWKO1RIRI = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "SALIDA FWKO 1 (RI)" )
-VAR _gsSALIDAFWKO1RIRI = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "SALIDA FWKO 1 (RI)" )
-VAR _sENTRADAFWKO2RIRI = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "ENTRADA FWKO 2 (RI)" )
-VAR _gsENTRADAFWKO2RIRI = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "ENTRADA FWKO 2 (RI)" )
-VAR _sSALIDAFWKO2RIRI = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "SALIDA FWKO 2 (RI)" )
-VAR _gsSALIDAFWKO2RIRI = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "SALIDA FWKO 2 (RI)" )
-VAR _sENTRADAFWKO3RIRI = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "ENTRADA FWKO 3 (RI)" )
-VAR _gsENTRADAFWKO3RIRI = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "ENTRADA FWKO 3 (RI)" )
-VAR _sSALIDAFWKO3RIRI = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "SALIDA FWKO 3 (RI)" )
-VAR _gsSALIDAFWKO3RIRI = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "SALIDA FWKO 3 (RI)" )
-VAR _sENTRADAFWKO4RIRI = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "ENTRADA FWKO 4 (RI)" )
-VAR _gsENTRADAFWKO4RIRI = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "ENTRADA FWKO 4 (RI)" )
-VAR _sSALIDAFWKO4RIRI = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "SALIDA FWKO 4 (RI)" )
-VAR _gsSALIDAFWKO4RIRI = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "SALIDA FWKO 4 (RI)" )
-VAR _sENTRADAFWKO5RIRI = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "ENTRADA FWKO 5 (RI)" )
-VAR _gsENTRADAFWKO5RIRI = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "ENTRADA FWKO 5 (RI)" )
-VAR _sSALIDAFWKO5RIRI = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "SALIDA FWKO 5 (RI)" )
-VAR _gsSALIDAFWKO5RIRI = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "SALIDA FWKO 5 (RI)" )
-VAR _sTREN15COCO = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 15 (CO)" )
-VAR _gsTREN15COCO = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 15 (CO)" )
-VAR _sTREN16COCO = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 16 (CO)" )
-VAR _gsTREN16COCO = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 16 (CO)" )
-VAR _sTREN17COCO = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 17 (CO)" )
-VAR _gsTREN17COCO = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 17 (CO)" )
-VAR _sTREN18COCO = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 18 (CO)" )
-VAR _gsTREN18COCO = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 18 (CO)" )
-VAR _sTREN19COCO = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 19 (CO)" )
-VAR _gsTREN19COCO = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 19 (CO)" )
-VAR _sTREN20COCO = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 20 (CO)" )
-VAR _gsTREN20COCO = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 20 (CO)" )
-VAR _sTREN21COCO = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 21 (CO)" )
-VAR _gsTREN21COCO = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 21 (CO)" )
-VAR _sTREN22COCO = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 22 (CO)" )
-VAR _gsTREN22COCO = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 22 (CO)" )
-VAR _sTREN23COCO = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 23 (CO)" )
-VAR _gsTREN23COCO = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 23 (CO)" )
-VAR _sTREN15FLFL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 15 (FL)" )
-VAR _gsTREN15FLFL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 15 (FL)" )
-VAR _sTREN16FLFL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 16 (FL)" )
-VAR _gsTREN16FLFL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 16 (FL)" )
-VAR _sTREN17FLFL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 17 (FL)" )
-VAR _gsTREN17FLFL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 17 (FL)" )
-VAR _sTREN18FLFL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 18 (FL)" )
-VAR _gsTREN18FLFL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 18 (FL)" )
-VAR _sTREN19FLFL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 19 (FL)" )
-VAR _gsTREN19FLFL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 19 (FL)" )
-VAR _sTREN20FLFL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 20 (FL)" )
-VAR _gsTREN20FLFL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 20 (FL)" )
-VAR _sTREN21FLFL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 21 (FL)" )
-VAR _gsTREN21FLFL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 21 (FL)" )
-VAR _sTREN22FLFL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 22 (FL)" )
-VAR _gsTREN22FLFL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 22 (FL)" )
-VAR _sTREN23FLFL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 23 (FL)" )
-VAR _gsTREN23FLFL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 23 (FL)" )
-VAR _sTREN15CLCL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 15 (CL)" )
-VAR _gsTREN15CLCL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 15 (CL)" )
-VAR _sTREN16CLCL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 16 (CL)" )
-VAR _gsTREN16CLCL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 16 (CL)" )
-VAR _sTREN17CLCL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 17 (CL)" )
-VAR _gsTREN17CLCL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 17 (CL)" )
-VAR _sTREN18CLCL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 18 (CL)" )
-VAR _gsTREN18CLCL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 18 (CL)" )
-VAR _sTREN19CLCL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 19 (CL)" )
-VAR _gsTREN19CLCL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 19 (CL)" )
-VAR _sTREN20CLCL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 20 (CL)" )
-VAR _gsTREN20CLCL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 20 (CL)" )
-VAR _sTREN21CLCL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 21 (CL)" )
-VAR _gsTREN21CLCL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 21 (CL)" )
-VAR _sTREN22CLCL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 22 (CL)" )
-VAR _gsTREN22CLCL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 22 (CL)" )
-VAR _sTREN23CLCL = CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 23 (CL)" )
-VAR _gsTREN23CLCL = CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 23 (CL)" )
-VAR _bod_rd = CALCULATE ( [Existencias bodega gal], Dim_Puntos[Producto] = "Rompedor EXP-EB-10079" )
-VAR _bod_ae = CALCULATE ( [Existencias bodega gal], Dim_Puntos[Producto] = "Antiespumante MC MX 7-4533" )
-VAR _bRD = CALCULATE ( [Existencias bodega gal], Dim_Puntos[Producto] = "Rompedor EXP-EB-10079" )
-VAR _bAE = CALCULATE ( [Existencias bodega gal], Dim_Puntos[Producto] = "Antiespumante MC MX 7-4533" )
-VAR _bRI = CALCULATE ( [Existencias bodega gal (agua)], Dim_Puntos_Agua[Producto] = "Rompedor Inverso MC MX 7-6148" )
-VAR _bCO = CALCULATE ( [Existencias bodega gal (agua)], Dim_Puntos_Agua[Producto] = "Coagulante MC MX 7-4295" )
-VAR _bFL = CALCULATE ( [Existencias bodega gal (agua)], Dim_Puntos_Agua[Producto] = "Floculante MC MX 7-4240" )
-VAR _bCL = CALCULATE ( [Existencias bodega gal (agua)], Dim_Puntos_Agua[Producto] = "Clarificador MC MX 7-3882" )
+VAR _sENTRADAFWKO1RD = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA FWKO 1" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAFWKO1RD = CALCULATE ( CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "ENTRADA FWKO 1" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADAFWKO2RD = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA FWKO 2" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAFWKO2RD = CALCULATE ( CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "ENTRADA FWKO 2" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADAFWKO3RD = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA FWKO 3" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAFWKO3RD = CALCULATE ( CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "ENTRADA FWKO 3" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADAFWKO4RD = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA FWKO 4" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAFWKO4RD = CALCULATE ( CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "ENTRADA FWKO 4" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADAFWKO5RD = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA FWKO 5" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAFWKO5RD = CALCULATE ( CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "ENTRADA FWKO 5" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADATANQUEDECABEZA1RD = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA TANQUE DE CABEZA 1" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADATANQUEDECABEZA1RD = CALCULATE ( CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "ENTRADA TANQUE DE CABEZA 1" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADATANQUEDECABEZA2RD = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA TANQUE DE CABEZA 2" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADATANQUEDECABEZA2RD = CALCULATE ( CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "ENTRADA TANQUE DE CABEZA 2" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADATRATADORESRD = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA TRATADORES" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADATRATADORESRD = CALCULATE ( CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "ENTRADA TRATADORES" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sRECUPERACIONSKIMTANKRD = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "RECUPERACION SKIM TANK" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsRECUPERACIONSKIMTANKRD = CALCULATE ( CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "RECUPERACION SKIM TANK" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADAALMACENAMIENTORD = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA ALMACENAMIENTO" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAALMACENAMIENTORD = CALCULATE ( CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "ENTRADA ALMACENAMIENTO" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADAFWKO1AEAE = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA FWKO 1 (AE)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAFWKO1AEAE = CALCULATE ( CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "ENTRADA FWKO 1 (AE)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADAFWKO2AEAE = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA FWKO 2 (AE)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAFWKO2AEAE = CALCULATE ( CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "ENTRADA FWKO 2 (AE)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADAFWKO3AEAE = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA FWKO 3 (AE)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAFWKO3AEAE = CALCULATE ( CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "ENTRADA FWKO 3 (AE)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADAFWKO4AEAE = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA FWKO 4 (AE)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAFWKO4AEAE = CALCULATE ( CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "ENTRADA FWKO 4 (AE)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADAFWKO5AEAE = CALCULATE ( CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA FWKO 5 (AE)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAFWKO5AEAE = CALCULATE ( CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "ENTRADA FWKO 5 (AE)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADAFWKO1RIRI = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "ENTRADA FWKO 1 (RI)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAFWKO1RIRI = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "ENTRADA FWKO 1 (RI)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sSALIDAFWKO1RIRI = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "SALIDA FWKO 1 (RI)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsSALIDAFWKO1RIRI = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "SALIDA FWKO 1 (RI)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADAFWKO2RIRI = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "ENTRADA FWKO 2 (RI)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAFWKO2RIRI = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "ENTRADA FWKO 2 (RI)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sSALIDAFWKO2RIRI = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "SALIDA FWKO 2 (RI)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsSALIDAFWKO2RIRI = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "SALIDA FWKO 2 (RI)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADAFWKO3RIRI = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "ENTRADA FWKO 3 (RI)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAFWKO3RIRI = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "ENTRADA FWKO 3 (RI)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sSALIDAFWKO3RIRI = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "SALIDA FWKO 3 (RI)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsSALIDAFWKO3RIRI = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "SALIDA FWKO 3 (RI)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADAFWKO4RIRI = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "ENTRADA FWKO 4 (RI)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAFWKO4RIRI = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "ENTRADA FWKO 4 (RI)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sSALIDAFWKO4RIRI = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "SALIDA FWKO 4 (RI)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsSALIDAFWKO4RIRI = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "SALIDA FWKO 4 (RI)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sENTRADAFWKO5RIRI = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "ENTRADA FWKO 5 (RI)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsENTRADAFWKO5RIRI = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "ENTRADA FWKO 5 (RI)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sSALIDAFWKO5RIRI = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "SALIDA FWKO 5 (RI)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsSALIDAFWKO5RIRI = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "SALIDA FWKO 5 (RI)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN15COCO = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 15 (CO)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN15COCO = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 15 (CO)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN16COCO = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 16 (CO)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN16COCO = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 16 (CO)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN17COCO = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 17 (CO)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN17COCO = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 17 (CO)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN18COCO = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 18 (CO)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN18COCO = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 18 (CO)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN19COCO = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 19 (CO)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN19COCO = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 19 (CO)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN20COCO = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 20 (CO)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN20COCO = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 20 (CO)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN21COCO = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 21 (CO)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN21COCO = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 21 (CO)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN22COCO = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 22 (CO)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN22COCO = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 22 (CO)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN23COCO = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 23 (CO)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN23COCO = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 23 (CO)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN15FLFL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 15 (FL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN15FLFL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 15 (FL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN16FLFL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 16 (FL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN16FLFL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 16 (FL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN17FLFL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 17 (FL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN17FLFL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 17 (FL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN18FLFL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 18 (FL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN18FLFL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 18 (FL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN19FLFL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 19 (FL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN19FLFL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 19 (FL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN20FLFL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 20 (FL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN20FLFL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 20 (FL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN21FLFL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 21 (FL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN21FLFL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 21 (FL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN22FLFL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 22 (FL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN22FLFL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 22 (FL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN23FLFL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 23 (FL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN23FLFL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 23 (FL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN15CLCL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 15 (CL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN15CLCL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 15 (CL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN16CLCL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 16 (CL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN16CLCL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 16 (CL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN17CLCL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 17 (CL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN17CLCL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 17 (CL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN18CLCL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 18 (CL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN18CLCL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 18 (CL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN19CLCL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 19 (CL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN19CLCL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 19 (CL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN20CLCL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 20 (CL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN20CLCL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 20 (CL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN21CLCL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 21 (CL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN21CLCL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 21 (CL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN22CLCL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 22 (CL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN22CLCL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 22 (CL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _sTREN23CLCL = CALCULATE ( CALCULATE ( [Días de stock piso exacto (agua)], Dim_Puntos_Agua[Punto] = "TREN 23 (CL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _gsTREN23CLCL = CALCULATE ( CALCULATE ( [Existencias piso gal (agua)], Dim_Puntos_Agua[Punto] = "TREN 23 (CL)" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _bod_rd = CALCULATE ( CALCULATE ( [Existencias bodega gal], Dim_Puntos[Producto] = "Rompedor EXP-EB-10079" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _bod_ae = CALCULATE ( CALCULATE ( [Existencias bodega gal], Dim_Puntos[Producto] = "Antiespumante MC MX 7-4533" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _bRD = CALCULATE ( CALCULATE ( [Existencias bodega gal], Dim_Puntos[Producto] = "Rompedor EXP-EB-10079" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _bAE = CALCULATE ( CALCULATE ( [Existencias bodega gal], Dim_Puntos[Producto] = "Antiespumante MC MX 7-4533" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _bRI = CALCULATE ( CALCULATE ( [Existencias bodega gal (agua)], Dim_Puntos_Agua[Producto] = "Rompedor Inverso MC MX 7-6148" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _bCO = CALCULATE ( CALCULATE ( [Existencias bodega gal (agua)], Dim_Puntos_Agua[Producto] = "Coagulante MC MX 7-4295" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _bFL = CALCULATE ( CALCULATE ( [Existencias bodega gal (agua)], Dim_Puntos_Agua[Producto] = "Floculante MC MX 7-4240" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _bCL = CALCULATE ( CALCULATE ( [Existencias bodega gal (agua)], Dim_Puntos_Agua[Producto] = "Clarificador MC MX 7-3882" ), REMOVEFILTERS ( Dim_Puntos[Punto] ), REMOVEFILTERS ( Dim_Puntos_Agua[Punto] ) )
+VAR _hsENTRADAFWKO1 = ( ISFILTERED ( Dim_Puntos[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos[Punto] ), Dim_Puntos[Punto] IN { "ENTRADA FWKO 1" } ) ) )
+VAR _hsENTRADAFWKO2 = ( ISFILTERED ( Dim_Puntos[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos[Punto] ), Dim_Puntos[Punto] IN { "ENTRADA FWKO 2" } ) ) )
+VAR _hsENTRADAFWKO3 = ( ISFILTERED ( Dim_Puntos[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos[Punto] ), Dim_Puntos[Punto] IN { "ENTRADA FWKO 3" } ) ) )
+VAR _hsENTRADAFWKO4 = ( ISFILTERED ( Dim_Puntos[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos[Punto] ), Dim_Puntos[Punto] IN { "ENTRADA FWKO 4" } ) ) )
+VAR _hsENTRADAFWKO5 = ( ISFILTERED ( Dim_Puntos[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos[Punto] ), Dim_Puntos[Punto] IN { "ENTRADA FWKO 5" } ) ) )
+VAR _hsENTRADATANQUEDECABEZA1 = ( ISFILTERED ( Dim_Puntos[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos[Punto] ), Dim_Puntos[Punto] IN { "ENTRADA TANQUE DE CABEZA 1" } ) ) )
+VAR _hsENTRADATANQUEDECABEZA2 = ( ISFILTERED ( Dim_Puntos[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos[Punto] ), Dim_Puntos[Punto] IN { "ENTRADA TANQUE DE CABEZA 2" } ) ) )
+VAR _hsENTRADATRATADORES = ( ISFILTERED ( Dim_Puntos[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos[Punto] ), Dim_Puntos[Punto] IN { "ENTRADA TRATADORES" } ) ) )
+VAR _hsRECUPERACIONSKIMTANK = ( ISFILTERED ( Dim_Puntos[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos[Punto] ), Dim_Puntos[Punto] IN { "RECUPERACION SKIM TANK" } ) ) )
+VAR _hsENTRADAALMACENAMIENTO = ( ISFILTERED ( Dim_Puntos[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos[Punto] ), Dim_Puntos[Punto] IN { "ENTRADA ALMACENAMIENTO" } ) ) )
+VAR _hsENTRADAFWKO1AE = ( ISFILTERED ( Dim_Puntos[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos[Punto] ), Dim_Puntos[Punto] IN { "ENTRADA FWKO 1 (AE)" } ) ) )
+VAR _hsENTRADAFWKO2AE = ( ISFILTERED ( Dim_Puntos[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos[Punto] ), Dim_Puntos[Punto] IN { "ENTRADA FWKO 2 (AE)" } ) ) )
+VAR _hsENTRADAFWKO3AE = ( ISFILTERED ( Dim_Puntos[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos[Punto] ), Dim_Puntos[Punto] IN { "ENTRADA FWKO 3 (AE)" } ) ) )
+VAR _hsENTRADAFWKO4AE = ( ISFILTERED ( Dim_Puntos[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos[Punto] ), Dim_Puntos[Punto] IN { "ENTRADA FWKO 4 (AE)" } ) ) )
+VAR _hsENTRADAFWKO5AE = ( ISFILTERED ( Dim_Puntos[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos[Punto] ), Dim_Puntos[Punto] IN { "ENTRADA FWKO 5 (AE)" } ) ) )
+VAR _hsENTRADAFWKO1RIagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "ENTRADA FWKO 1 (RI)" } ) ) )
+VAR _hsSALIDAFWKO1RIagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "SALIDA FWKO 1 (RI)" } ) ) )
+VAR _hsENTRADAFWKO2RIagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "ENTRADA FWKO 2 (RI)" } ) ) )
+VAR _hsSALIDAFWKO2RIagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "SALIDA FWKO 2 (RI)" } ) ) )
+VAR _hsENTRADAFWKO3RIagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "ENTRADA FWKO 3 (RI)" } ) ) )
+VAR _hsSALIDAFWKO3RIagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "SALIDA FWKO 3 (RI)" } ) ) )
+VAR _hsENTRADAFWKO4RIagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "ENTRADA FWKO 4 (RI)" } ) ) )
+VAR _hsSALIDAFWKO4RIagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "SALIDA FWKO 4 (RI)" } ) ) )
+VAR _hsENTRADAFWKO5RIagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "ENTRADA FWKO 5 (RI)" } ) ) )
+VAR _hsSALIDAFWKO5RIagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "SALIDA FWKO 5 (RI)" } ) ) )
+VAR _hsTREN15COagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "TREN 15 (CO)" } ) ) )
+VAR _hsTREN16COagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "TREN 16 (CO)" } ) ) )
+VAR _hsTREN17COagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "TREN 17 (CO)" } ) ) )
+VAR _hsTREN18COagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "TREN 18 (CO)" } ) ) )
+VAR _hsTREN19COagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "TREN 19 (CO)" } ) ) )
+VAR _hsTREN20COagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "TREN 20 (CO)" } ) ) )
+VAR _hsTREN21COagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "TREN 21 (CO)" } ) ) )
+VAR _hsTREN22COagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "TREN 22 (CO)" } ) ) )
+VAR _hsTREN23COagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "TREN 23 (CO)" } ) ) )
+VAR _hsTREN15FLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "TREN 15 (FL)" } ) ) )
+VAR _hsTREN16FLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "TREN 16 (FL)" } ) ) )
+VAR _hsTREN17FLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "TREN 17 (FL)" } ) ) )
+VAR _hsTREN18FLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "TREN 18 (FL)" } ) ) )
+VAR _hsTREN19FLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "TREN 19 (FL)" } ) ) )
+VAR _hsTREN20FLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "TREN 20 (FL)" } ) ) )
+VAR _hsTREN21FLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "TREN 21 (FL)" } ) ) )
+VAR _hsTREN22FLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "TREN 22 (FL)" } ) ) )
+VAR _hsTREN23FLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "TREN 23 (FL)" } ) ) )
+VAR _hsTREN15CLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "TREN 15 (CL)" } ) ) )
+VAR _hsTREN16CLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "TREN 16 (CL)" } ) ) )
+VAR _hsTREN17CLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "TREN 17 (CL)" } ) ) )
+VAR _hsTREN18CLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "TREN 18 (CL)" } ) ) )
+VAR _hsTREN19CLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "TREN 19 (CL)" } ) ) )
+VAR _hsTREN20CLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "TREN 20 (CL)" } ) ) )
+VAR _hsTREN21CLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "TREN 21 (CL)" } ) ) )
+VAR _hsTREN22CLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "TREN 22 (CL)" } ) ) )
+VAR _hsTREN23CLagua = ( ISFILTERED ( Dim_Puntos_Agua[Punto] ) && NOT ISEMPTY ( FILTER ( VALUES ( Dim_Puntos_Agua[Punto] ), Dim_Puntos_Agua[Punto] IN { "TREN 23 (CL)" } ) ) )
+VAR _c_hhsENTRADAALMACENAMIENTO = IF ( _hsENTRADAALMACENAMIENTO, "hl", "nh" )
+VAR _c_hhsENTRADAFWKO1 = IF ( _hsENTRADAFWKO1, "hl", "nh" )
+VAR _c_hhsENTRADAFWKO1AE = IF ( _hsENTRADAFWKO1AE, "hl", "nh" )
+VAR _c_hhsENTRADAFWKO1RIagua = IF ( _hsENTRADAFWKO1RIagua, "hl", "nh" )
+VAR _c_hhsENTRADAFWKO2 = IF ( _hsENTRADAFWKO2, "hl", "nh" )
+VAR _c_hhsENTRADAFWKO2AE = IF ( _hsENTRADAFWKO2AE, "hl", "nh" )
+VAR _c_hhsENTRADAFWKO2RIagua = IF ( _hsENTRADAFWKO2RIagua, "hl", "nh" )
+VAR _c_hhsENTRADAFWKO3 = IF ( _hsENTRADAFWKO3, "hl", "nh" )
+VAR _c_hhsENTRADAFWKO3AE = IF ( _hsENTRADAFWKO3AE, "hl", "nh" )
+VAR _c_hhsENTRADAFWKO3RIagua = IF ( _hsENTRADAFWKO3RIagua, "hl", "nh" )
+VAR _c_hhsENTRADAFWKO4 = IF ( _hsENTRADAFWKO4, "hl", "nh" )
+VAR _c_hhsENTRADAFWKO4AE = IF ( _hsENTRADAFWKO4AE, "hl", "nh" )
+VAR _c_hhsENTRADAFWKO4RIagua = IF ( _hsENTRADAFWKO4RIagua, "hl", "nh" )
+VAR _c_hhsENTRADAFWKO5 = IF ( _hsENTRADAFWKO5, "hl", "nh" )
+VAR _c_hhsENTRADAFWKO5AE = IF ( _hsENTRADAFWKO5AE, "hl", "nh" )
+VAR _c_hhsENTRADAFWKO5RIagua = IF ( _hsENTRADAFWKO5RIagua, "hl", "nh" )
+VAR _c_hhsENTRADATANQUEDECABEZA1 = IF ( _hsENTRADATANQUEDECABEZA1, "hl", "nh" )
+VAR _c_hhsENTRADATANQUEDECABEZA2 = IF ( _hsENTRADATANQUEDECABEZA2, "hl", "nh" )
+VAR _c_hhsENTRADATRATADORES = IF ( _hsENTRADATRATADORES, "hl", "nh" )
+VAR _c_hhsRECUPERACIONSKIMTANK = IF ( _hsRECUPERACIONSKIMTANK, "hl", "nh" )
+VAR _c_hhsSALIDAFWKO1RIagua = IF ( _hsSALIDAFWKO1RIagua, "hl", "nh" )
+VAR _c_hhsSALIDAFWKO2RIagua = IF ( _hsSALIDAFWKO2RIagua, "hl", "nh" )
+VAR _c_hhsSALIDAFWKO3RIagua = IF ( _hsSALIDAFWKO3RIagua, "hl", "nh" )
+VAR _c_hhsSALIDAFWKO4RIagua = IF ( _hsSALIDAFWKO4RIagua, "hl", "nh" )
+VAR _c_hhsSALIDAFWKO5RIagua = IF ( _hsSALIDAFWKO5RIagua, "hl", "nh" )
+VAR _c_hhsTREN15CLagua = IF ( _hsTREN15CLagua, "hl", "nh" )
+VAR _c_hhsTREN15COagua = IF ( _hsTREN15COagua, "hl", "nh" )
+VAR _c_hhsTREN15FLagua = IF ( _hsTREN15FLagua, "hl", "nh" )
+VAR _c_hhsTREN16CLagua = IF ( _hsTREN16CLagua, "hl", "nh" )
+VAR _c_hhsTREN16COagua = IF ( _hsTREN16COagua, "hl", "nh" )
+VAR _c_hhsTREN16FLagua = IF ( _hsTREN16FLagua, "hl", "nh" )
+VAR _c_hhsTREN17CLagua = IF ( _hsTREN17CLagua, "hl", "nh" )
+VAR _c_hhsTREN17COagua = IF ( _hsTREN17COagua, "hl", "nh" )
+VAR _c_hhsTREN17FLagua = IF ( _hsTREN17FLagua, "hl", "nh" )
+VAR _c_hhsTREN18CLagua = IF ( _hsTREN18CLagua, "hl", "nh" )
+VAR _c_hhsTREN18COagua = IF ( _hsTREN18COagua, "hl", "nh" )
+VAR _c_hhsTREN18FLagua = IF ( _hsTREN18FLagua, "hl", "nh" )
+VAR _c_hhsTREN19CLagua = IF ( _hsTREN19CLagua, "hl", "nh" )
+VAR _c_hhsTREN19COagua = IF ( _hsTREN19COagua, "hl", "nh" )
+VAR _c_hhsTREN19FLagua = IF ( _hsTREN19FLagua, "hl", "nh" )
+VAR _c_hhsTREN20CLagua = IF ( _hsTREN20CLagua, "hl", "nh" )
+VAR _c_hhsTREN20COagua = IF ( _hsTREN20COagua, "hl", "nh" )
+VAR _c_hhsTREN20FLagua = IF ( _hsTREN20FLagua, "hl", "nh" )
+VAR _c_hhsTREN21CLagua = IF ( _hsTREN21CLagua, "hl", "nh" )
+VAR _c_hhsTREN21COagua = IF ( _hsTREN21COagua, "hl", "nh" )
+VAR _c_hhsTREN21FLagua = IF ( _hsTREN21FLagua, "hl", "nh" )
+VAR _c_hhsTREN22CLagua = IF ( _hsTREN22CLagua, "hl", "nh" )
+VAR _c_hhsTREN22COagua = IF ( _hsTREN22COagua, "hl", "nh" )
+VAR _c_hhsTREN22FLagua = IF ( _hsTREN22FLagua, "hl", "nh" )
+VAR _c_hhsTREN23CLagua = IF ( _hsTREN23CLagua, "hl", "nh" )
+VAR _c_hhsTREN23COagua = IF ( _hsTREN23COagua, "hl", "nh" )
+VAR _c_hhsTREN23FLagua = IF ( _hsTREN23FLagua, "hl", "nh" )
 VAR _c_sENTRADAALMACENAMIENTORD = IF ( ISBLANK ( _sENTRADAALMACENAMIENTORD ), "nd", IF ( _sENTRADAALMACENAMIENTORD >= 5, "ok", IF ( _sENTRADAALMACENAMIENTORD >= 2, "warn", "alm" ) ) )
 VAR _c_sENTRADAFWKO1AEAE = IF ( ISBLANK ( _sENTRADAFWKO1AEAE ), "nd", IF ( _sENTRADAFWKO1AEAE >= 5, "ok", IF ( _sENTRADAFWKO1AEAE >= 2, "warn", "alm" ) ) )
 VAR _c_sENTRADAFWKO1RD = IF ( ISBLANK ( _sENTRADAFWKO1RD ), "nd", IF ( _sENTRADAFWKO1RD >= 5, "ok", IF ( _sENTRADAFWKO1RD >= 2, "warn", "alm" ) ) )
@@ -338,7 +442,7 @@ VAR _t_bCO = IF ( ISBLANK ( _bCO ), "—", FORMAT ( _bCO, "#,0" ) )
 VAR _t_bFL = IF ( ISBLANK ( _bFL ), "—", FORMAT ( _bFL, "#,0" ) )
 VAR _t_bCL = IF ( ISBLANK ( _bCL ), "—", FORMAT ( _bCL, "#,0" ) )
 VAR _s0 =
-    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' width='1600' height='900'><style>text{font-family:Segoe UI,Arial,sans-serif;fill:rgb(35,31,32)}.d{fill:rgb(109,110,113)}.s{font-size:11px}.m{font-size:13px}.b{font-weight:600}.l{font-size:16px;font-weight:600}.xl{font-size:24px;font-weight:700}.h{font-size:12px;font-weight:600;letter-spacing:1.5px;fill:rgb(109,110,113)}.eq{fill:rgb(236,237,238);stroke:rgb(88,89,91);stroke-width:1.5}.pn{fill:rgb(255,255,255);stroke:rgb(209,211,212);stroke-width:1}.po{stroke:rgb(170,105,40);stroke-width:6;fill:none}.pw{stroke:rgb(40,122,192);stroke-width:6;fill:none}.pr{stroke:rgb(222,52,52);stroke-width:6;fill:none}.pm{stroke:rgb(150,32,66);stroke-width:6;fill:none}.pk{stroke:rgb(10,10,12);stroke-width:5;fill:none}.pu{stroke:rgb(167,169,172);stroke-width:9;fill:none}.pg{stroke:rgb(140,150,160);stroke-width:6;fill:none}.pq{stroke:rgb(88,89,91);stroke-width:1.5;fill:none;stroke-dasharray:3 3}.fl{stroke:rgb(255,255,255);stroke-opacity:.8;stroke-width:2;fill:none;stroke-dasharray:5 11;animation:f 1.1s linear infinite}@keyframes f{to{stroke-dashoffset:-16}}@keyframes k{50%{opacity:.2}}.fok{fill:rgb(46,133,64)}.fwarn{fill:rgb(242,169,0)}.falm{fill:rgb(204,0,0);animation:k 1s steps(1) infinite}.fnd{fill:rgb(167,169,172)}.sok{stroke:rgb(46,133,64)}.swarn{stroke:rgb(242,169,0)}.salm{stroke:rgb(204,0,0);animation:k 1s steps(1) infinite}.snd{stroke:rgb(167,169,172)}.tok{fill:rgb(30,120,60)}.twarn{fill:rgb(176,120,0)}.talm{fill:rgb(204,0,0)}.tnd{fill:rgb(109,110,113)}</style><defs><linearGradient id='go' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(150,96,42)'/><stop offset='.62' stop-color='rgb(96,60,28)'/><stop offset='.63' stop-color='rgb(36,92,150)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gt' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.22' stop-color='rgb(236,237,238)'/><stop offset='.23' stop-color='rgb(140,90,38)'/><stop offset='.84' stop-color='rgb(92,58,26)'/><stop offset='.85' stop-color='rgb(30,84,140)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gw' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.2' stop-color='rgb(236,237,238)'/><stop offset='.21' stop-color='rgb(120,100,60)'/><stop offset='.3' stop-color='rgb(120,100,60)'/><stop offset='.31' stop-color='rgb(40,110,170)'/><stop offset='1' stop-color='rgb(22,66,118)'/></linearGradient><linearGradient id='gp' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(50,140,200)'/><stop offset='1' stop-color='rgb(24,74,126)'/></linearGradient></defs><rect width='1600' height='900' fill='rgb(246,246,246)'/><rect x='0' y='0' width='1600' height='88' fill='rgb(255,255,255)'/><rect x='0' y='86' width='1600' height='2' fill='rgb(204,0,0)'/><text x='24' y='36' class='l' style='font-size:20px;letter-spacing:.5px'>INVENTARIO DE QUÍMICA EN PISO</text><text x='24' y='62' class='m d'>Un tote por punto de inyección · nivel = días de stock (0–15 d)</text><rect x='24' y='106' width='10' height='10' fill='rgb(70,170,90)'/><text x='40' y='116' class='h'>ROMPEDOR DIRECTO EXP-EB-10079</text><rect x='40' y='130' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s"
+    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' width='1600' height='900'><style>text{font-family:Segoe UI,Arial,sans-serif;fill:rgb(35,31,32)}.d{fill:rgb(109,110,113)}.s{font-size:11px}.m{font-size:13px}.b{font-weight:600}.l{font-size:16px;font-weight:600}.xl{font-size:24px;font-weight:700}.h{font-size:12px;font-weight:600;letter-spacing:1.5px;fill:rgb(109,110,113)}.eq{fill:rgb(236,237,238);stroke:rgb(88,89,91);stroke-width:1.5}.pn{fill:rgb(255,255,255);stroke:rgb(209,211,212);stroke-width:1}.po{stroke:rgb(170,105,40);stroke-width:6;fill:none}.pw{stroke:rgb(40,122,192);stroke-width:6;fill:none}.pr{stroke:rgb(222,52,52);stroke-width:6;fill:none}.pm{stroke:rgb(150,32,66);stroke-width:6;fill:none}.pk{stroke:rgb(10,10,12);stroke-width:5;fill:none}.pu{stroke:rgb(167,169,172);stroke-width:9;fill:none}.pg{stroke:rgb(140,150,160);stroke-width:6;fill:none}.hot{fill:transparent;cursor:pointer}.hl{stroke:rgb(204,0,0);stroke-width:4;stroke-dasharray:10 5;fill:rgba(204,0,0,.07)}.nh{stroke:none}.pq{stroke:rgb(88,89,91);stroke-width:1.5;fill:none;stroke-dasharray:3 3}.fl{stroke:rgb(255,255,255);stroke-opacity:.8;stroke-width:2;fill:none;stroke-dasharray:5 11;animation:f 1.1s linear infinite}@keyframes f{to{stroke-dashoffset:-16}}@keyframes k{50%{opacity:.2}}.fok{fill:rgb(46,133,64)}.fwarn{fill:rgb(242,169,0)}.falm{fill:rgb(204,0,0);animation:k 1s steps(1) infinite}.fnd{fill:rgb(167,169,172)}.sok{stroke:rgb(46,133,64)}.swarn{stroke:rgb(242,169,0)}.salm{stroke:rgb(204,0,0);animation:k 1s steps(1) infinite}.snd{stroke:rgb(167,169,172)}.tok{fill:rgb(30,120,60)}.twarn{fill:rgb(176,120,0)}.talm{fill:rgb(204,0,0)}.tnd{fill:rgb(109,110,113)}</style><defs><linearGradient id='go' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(150,96,42)'/><stop offset='.62' stop-color='rgb(96,60,28)'/><stop offset='.63' stop-color='rgb(36,92,150)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gt' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.22' stop-color='rgb(236,237,238)'/><stop offset='.23' stop-color='rgb(140,90,38)'/><stop offset='.84' stop-color='rgb(92,58,26)'/><stop offset='.85' stop-color='rgb(30,84,140)'/><stop offset='1' stop-color='rgb(22,62,110)'/></linearGradient><linearGradient id='gw' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(236,237,238)'/><stop offset='.2' stop-color='rgb(236,237,238)'/><stop offset='.21' stop-color='rgb(120,100,60)'/><stop offset='.3' stop-color='rgb(120,100,60)'/><stop offset='.31' stop-color='rgb(40,110,170)'/><stop offset='1' stop-color='rgb(22,66,118)'/></linearGradient><linearGradient id='gp' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='rgb(50,140,200)'/><stop offset='1' stop-color='rgb(24,74,126)'/></linearGradient></defs><rect width='1600' height='900' fill='rgb(246,246,246)'/><rect x='0' y='0' width='1600' height='88' fill='rgb(255,255,255)'/><rect x='0' y='86' width='1600' height='2' fill='rgb(204,0,0)'/><text x='24' y='36' class='l' style='font-size:20px;letter-spacing:.5px'>INVENTARIO DE QUÍMICA EN PISO</text><text x='24' y='62' class='m d'>Un tote por punto de inyección · nivel = días de stock (0–15 d)</text><rect x='24' y='106' width='10' height='10' fill='rgb(70,170,90)'/><text x='40' y='116' class='h'>ROMPEDOR DIRECTO EXP-EB-10079</text><rect x='40' y='130' width='60' height='56' rx='3' fill='rgb(250,250,250)' class='s"
     & _c_sENTRADAFWKO1RD
     & "' stroke-width='2.5'/><g transform='translate(44,183) scale(1,-1)'><rect width='52' height='"
     & FORMAT ( _n_hsENTRADAFWKO1RD, "0" )
@@ -905,7 +1009,114 @@ VAR _s13 =
     & FORMAT ( _n_nbCL, "0" )
     & "' height='18' rx='3' fill='rgb(70,170,220)'/><text x='1356' y='804' class='m b'>"
     & _t_bCL
-    & "<tspan class='s d'> gal</tspan></text><text x='1014' y='846' class='s d'>Escala 0–4.000 gal · tanqueo programado cuando el piso baja de 5 días</text><circle cx='24' cy='886' r='6' class='fok'/><text x='36' y='890' class='s d'>En rango / objetivo ±10 %</text><circle cx='199' cy='886' r='6' class='fwarn'/><text x='211' y='890' class='s d'>Atención</text><circle cx='374' cy='886' r='6' class='falm'/><text x='386' y='890' class='s d'>Alarma</text><circle cx='549' cy='886' r='6' class='fnd'/><text x='561' y='890' class='s d'>Sin dato</text><text x='640' y='890' class='s d'>Borde y número: verde ≥ 5 días · ámbar 2–5 días · rojo &lt; 2 días (umbrales del tablero actual)</text></svg>"
-VAR _svg = _s0 & _s1 & _s2 & _s3 & _s4 & _s5 & _s6 & _s7 & _s8 & _s9 & _s10 & _s11 & _s12 & _s13
+    & "<tspan class='s d'> gal</tspan></text><text x='1014' y='846' class='s d'>Escala 0–4.000 gal · tanqueo programado cuando el piso baja de 5 días</text><circle cx='24' cy='886' r='6' class='fok'/><text x='36' y='890' class='s d'>En rango / objetivo ±10 %</text><circle cx='199' cy='886' r='6' class='fwarn'/><text x='211' y='890' class='s d'>Atención</text><circle cx='374' cy='886' r='6' class='falm'/><text x='386' y='890' class='s d'>Alarma</text><circle cx='549' cy='886' r='6' class='fnd'/><text x='561' y='890' class='s d'>Sin dato</text><text x='640' y='890' class='s d'>Borde y número: verde ≥ 5 días · ámbar 2–5 días · rojo &lt; 2 días (umbrales del tablero actual)</text><rect class='hot "
+    & _c_hhsENTRADAFWKO1
+    & "' data-eq='ENTRADA FWKO 1' x='32' y='118' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsENTRADAFWKO2
+    & "' data-eq='ENTRADA FWKO 2' x='136' y='118' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsENTRADAFWKO3
+VAR _s14 =
+    "' data-eq='ENTRADA FWKO 3' x='240' y='118' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsENTRADAFWKO4
+    & "' data-eq='ENTRADA FWKO 4' x='344' y='118' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsENTRADAFWKO5
+    & "' data-eq='ENTRADA FWKO 5' x='448' y='118' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsENTRADATANQUEDECABEZA1
+    & "' data-eq='ENTRADA TANQUE DE CABEZA 1' x='552' y='118' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsENTRADATANQUEDECABEZA2
+    & "' data-eq='ENTRADA TANQUE DE CABEZA 2' x='656' y='118' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsENTRADATRATADORES
+    & "' data-eq='ENTRADA TRATADORES' x='760' y='118' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsRECUPERACIONSKIMTANK
+    & "' data-eq='RECUPERACION SKIM TANK' x='864' y='118' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsENTRADAALMACENAMIENTO
+    & "' data-eq='ENTRADA ALMACENAMIENTO' x='968' y='118' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsENTRADAFWKO1AE
+    & "' data-eq='ENTRADA FWKO 1 (AE)' x='32' y='276' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsENTRADAFWKO2AE
+    & "' data-eq='ENTRADA FWKO 2 (AE)' x='136' y='276' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsENTRADAFWKO3AE
+    & "' data-eq='ENTRADA FWKO 3 (AE)' x='240' y='276' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsENTRADAFWKO4AE
+    & "' data-eq='ENTRADA FWKO 4 (AE)' x='344' y='276' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsENTRADAFWKO5AE
+    & "' data-eq='ENTRADA FWKO 5 (AE)' x='448' y='276' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsENTRADAFWKO1RIagua
+    & "' data-eq='ENTRADA FWKO 1 (RI) (agua)' x='552' y='276' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsSALIDAFWKO1RIagua
+    & "' data-eq='SALIDA FWKO 1 (RI) (agua)' x='1072' y='276' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsENTRADAFWKO2RIagua
+    & "' data-eq='ENTRADA FWKO 2 (RI) (agua)' x='656' y='276' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsSALIDAFWKO2RIagua
+    & "' data-eq='SALIDA FWKO 2 (RI) (agua)' x='1176' y='276' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsENTRADAFWKO3RIagua
+    & "' data-eq='ENTRADA FWKO 3 (RI) (agua)' x='760' y='276' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsSALIDAFWKO3RIagua
+    & "' data-eq='SALIDA FWKO 3 (RI) (agua)' x='1280' y='276' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsENTRADAFWKO4RIagua
+    & "' data-eq='ENTRADA FWKO 4 (RI) (agua)' x='864' y='276' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsSALIDAFWKO4RIagua
+VAR _s15 =
+    "' data-eq='SALIDA FWKO 4 (RI) (agua)' x='1384' y='276' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsENTRADAFWKO5RIagua
+    & "' data-eq='ENTRADA FWKO 5 (RI) (agua)' x='968' y='276' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsSALIDAFWKO5RIagua
+    & "' data-eq='SALIDA FWKO 5 (RI) (agua)' x='1488' y='276' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsTREN15COagua
+    & "' data-eq='TREN 15 (CO) (agua)' x='32' y='430' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsTREN16COagua
+    & "' data-eq='TREN 16 (CO) (agua)' x='136' y='430' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsTREN17COagua
+    & "' data-eq='TREN 17 (CO) (agua)' x='240' y='430' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsTREN18COagua
+    & "' data-eq='TREN 18 (CO) (agua)' x='344' y='430' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsTREN19COagua
+    & "' data-eq='TREN 19 (CO) (agua)' x='448' y='430' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsTREN20COagua
+    & "' data-eq='TREN 20 (CO) (agua)' x='552' y='430' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsTREN21COagua
+    & "' data-eq='TREN 21 (CO) (agua)' x='656' y='430' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsTREN22COagua
+    & "' data-eq='TREN 22 (CO) (agua)' x='760' y='430' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsTREN23COagua
+    & "' data-eq='TREN 23 (CO) (agua)' x='864' y='430' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsTREN15FLagua
+    & "' data-eq='TREN 15 (FL) (agua)' x='32' y='576' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsTREN16FLagua
+    & "' data-eq='TREN 16 (FL) (agua)' x='136' y='576' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsTREN17FLagua
+    & "' data-eq='TREN 17 (FL) (agua)' x='240' y='576' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsTREN18FLagua
+    & "' data-eq='TREN 18 (FL) (agua)' x='344' y='576' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsTREN19FLagua
+    & "' data-eq='TREN 19 (FL) (agua)' x='448' y='576' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsTREN20FLagua
+    & "' data-eq='TREN 20 (FL) (agua)' x='552' y='576' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsTREN21FLagua
+    & "' data-eq='TREN 21 (FL) (agua)' x='656' y='576' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsTREN22FLagua
+    & "' data-eq='TREN 22 (FL) (agua)' x='760' y='576' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsTREN23FLagua
+VAR _s16 =
+    "' data-eq='TREN 23 (FL) (agua)' x='864' y='576' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsTREN15CLagua
+    & "' data-eq='TREN 15 (CL) (agua)' x='32' y='722' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsTREN16CLagua
+    & "' data-eq='TREN 16 (CL) (agua)' x='136' y='722' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsTREN17CLagua
+    & "' data-eq='TREN 17 (CL) (agua)' x='240' y='722' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsTREN18CLagua
+    & "' data-eq='TREN 18 (CL) (agua)' x='344' y='722' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsTREN19CLagua
+    & "' data-eq='TREN 19 (CL) (agua)' x='448' y='722' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsTREN20CLagua
+    & "' data-eq='TREN 20 (CL) (agua)' x='552' y='722' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsTREN21CLagua
+    & "' data-eq='TREN 21 (CL) (agua)' x='656' y='722' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsTREN22CLagua
+    & "' data-eq='TREN 22 (CL) (agua)' x='760' y='722' width='76' height='124' rx='8'/><rect class='hot "
+    & _c_hhsTREN23CLagua
+    & "' data-eq='TREN 23 (CL) (agua)' x='864' y='722' width='76' height='124' rx='8'/></svg>"
+VAR _svg = _s0 & _s1 & _s2 & _s3 & _s4 & _s5 & _s6 & _s7 & _s8 & _s9 & _s10 & _s11 & _s12 & _s13 & _s14 & _s15 & _s16
 RETURN
     "data:image/svg+xml;utf8," & SUBSTITUTE ( SUBSTITUTE ( _svg, "%", "%25" ), "#", "%23" )

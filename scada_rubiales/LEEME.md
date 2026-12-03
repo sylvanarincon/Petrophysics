@@ -4,7 +4,7 @@ El tablero usa la paleta corporativa de Halliburton: rojo `#CC0000`, negro `#231
 
 | Archivo | Para qué |
 |---|---|
-| `Tablero_Rubiales.html` | Ábrelo con doble clic; funciona sin internet y sin Power BI. Trae las 6 secciones de gerencia (todavía con la organización anterior) y el SCADA de planta con selector de vista y de día. En cada vista SCADA eliges un equipo (por ejemplo TK-103 o Piscina 0005) y ves sus indicadores y gráficas con las líneas de KPI. |
+| `Tablero_Rubiales.html` | Ábrelo con doble clic; funciona sin internet y sin Power BI. Trae las 6 secciones de gerencia (todavía con la organización anterior) y el SCADA de planta con selector de vista y de día. En cada vista SCADA **haces clic sobre un equipo del diagrama** (o lo eliges en la lista): se marca en rojo y abajo aparecen sus indicadores y gráficas con las líneas de KPI. |
 | `powerbi/Tablero_Diario_Rubiales_SCADA.pbix` | El informe de Power BI: SCADA de planta, 9 páginas de gráficas según tu Word y tus 16 hojas originales. **No se sube a GitHub** porque contiene los datos del modelo. |
 | `powerbi/Crear_medidas_SCADA.csx` | Script de Tabular Editor para la página SCADA: crea la tabla del selector de planta y las medidas SVG |
 | `powerbi/Tema_Halliburton_Rubiales.json` | Tema corporativo (ya viene aplicado en el .pbix) |
@@ -22,7 +22,7 @@ El modelo lee `Reporte Tratamiento Quimico Rubiales.xlsm` desde el SharePoint `h
    - Abre Herramientas externas › Tabular Editor › C# Script.
    - Pega `Crear_medidas_SCADA.csx`, ejecútalo con F5 y guarda con Ctrl+S.
    - El script crea las medidas `SCADA Balance/Crudo/Agua/Retrolavados/Inventario SVG` y `Días de stock piso a consumo real` (crudo y agua).
-   - En cada página SCADA, los selectores de equipo filtran el panel de análisis, pero el diagrama siempre muestra la planta completa.
+   - En cada página SCADA, los selectores de equipo filtran el panel de análisis. El diagrama sigue mostrando la planta completa, pero **resalta con un recuadro rojo punteado el equipo elegido**: FWKO, TK de cabeza, tratador o tanque en crudo; FWKO, skim, tren, filtros o piscina en agua; tren en retrolavados; tote en inventario. En Power BI el equipo se elige con el selector, porque no se puede hacer clic dentro de la imagen.
 3. Si algo no abre o se ve vacío, mándame una captura del mensaje.
 
 ## Páginas del informe (según "Mejoras en el pbix")

@@ -1,5 +1,5 @@
 from core import Spec
-from screens import (svg_open, header, kpi, tag, t, pipe, cpump, wemco, legend, pipelegend, mean, daily_avg, agua_q)
+from screens import (hot, svg_open, header, kpi, tag, t, pipe, cpump, wemco, legend, pipelegend, mean, daily_avg, agua_q)
 
 
 def _rec(d):
@@ -136,6 +136,9 @@ def retro():
         yy = 716 + i * 30
         o += t(1186, yy, v, cl) + t(1320, yy - 1, lab, "s d")
     o += legend(24, 886)
+    sp.rf = ["Retrolavados[Tren]", "Retrolavados[Filtro]"]
+    for i, tr in enumerate(range(14, 22)):
+        o += hot(sp, f"TREN {tr}", [("Retrolavados[Tren]", [f"TREN {tr}"]), ("Retrolavados[Filtro]", [f"FILTRO {l} TREN {tr}" for l in "ABC"])], 20 + i * 195, 260, 188, 370)
     o += "</svg>"
     return sp, o
 
@@ -181,6 +184,7 @@ def inventario():
     o = svg_open()
     o += header("INVENTARIO DE QUÍMICA EN PISO", "Un tote por punto de inyección · nivel = días de stock (0–15 d)")
     keys_c, keys_a = [], []
+    HOTS = []
 
     def point(code, punto, label, x, y):
         _, _, color, agua = PROD[code]
@@ -193,6 +197,7 @@ def inventario():
             sp.m("g" + k, f'CALCULATE ( [Existencias piso gal], Dim_Puntos[Punto] = "{punto}" )', lambda c, p=punto: stock_any(c, p, False)[0], "#,0")
         sp.c(k, "min", k, 5, 2)
         sp.n("h" + k, "linbar", k, 15, 50)
+        HOTS.append((punto + (" (agua)" if agua else ""), "Dim_Puntos_Agua[Punto]" if agua else "Dim_Puntos[Punto]", punto, x, y))
         (keys_a if agua else keys_c).append(k)
         return tote(x, y, color, k, label)
 
@@ -251,5 +256,8 @@ def inventario():
     o += t(1014, 846, "Escala 0–4.000 gal · tanqueo programado cuando el piso baja de 5 días", "s d")
     o += legend(24, 886)
     o += t(640, 890, "Borde y número: verde ≥ 5 días · ámbar 2–5 días · rojo &lt; 2 días (umbrales del tablero actual)", "s d")
+    sp.rf = ["Dim_Puntos[Punto]", "Dim_Puntos_Agua[Punto]"]
+    for eqn, col, punto, x, y in HOTS:
+        o += hot(sp, eqn, [(col, [punto])], x - 8, y - 12, 76, 124)
     o += "</svg>"
     return sp, o
