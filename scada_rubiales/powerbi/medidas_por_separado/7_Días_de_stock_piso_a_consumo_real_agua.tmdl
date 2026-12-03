@@ -1,0 +1,9 @@
+createOrReplace
+
+	ref table Registro_Diario_Agua
+
+		measure 'Días de stock piso a consumo real (agua)' = ```
+				DIVIDE ( [Existencias piso gal (agua)], [Consumo promedio GPD (agua)] )
+				```
+			formatString: 0.0
+			displayFolder: Inventario

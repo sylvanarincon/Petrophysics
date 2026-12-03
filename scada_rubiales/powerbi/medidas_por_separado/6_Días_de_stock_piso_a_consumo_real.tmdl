@@ -1,0 +1,9 @@
+createOrReplace
+
+	ref table Registro_Diario
+
+		measure 'Días de stock piso a consumo real' = ```
+				DIVIDE ( [Existencias piso gal], [Consumo promedio GPD] )
+				```
+			formatString: 0.0
+			displayFolder: Inventario
