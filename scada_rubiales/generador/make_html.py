@@ -1,5 +1,7 @@
 """Tablero HTML autónomo (Halliburton): 6 secciones de gerencia + SCADA de planta con selector de vista y periodo."""
 import json, sys
+import pandas as pd
+import detail
 D, OUT = sys.argv[1], sys.argv[2]
 data = json.load(open(f"{D}/out/_proto_data.json", encoding="utf-8"))
 secs = [("g1", "Crudo", "gx01crudo00000000001"), ("g2", "Agua", "gx02agua000000000001"), ("g3", "Retrolavados", "gx03retrolavados0001"),
@@ -8,7 +10,10 @@ for k, _, f in secs:
     data["screens"][k] = {"static": open(f"{D}/out/maqueta_{f}.svg", encoding="utf-8").read()}
 vistas = [("balance", "1 · Planta CPF-2 y balance de materia y energía"), ("crudo", "2 · Crudo"), ("agua", "3 · Agua"),
           ("retro", "4 · Retrolavados"), ("inventario", "5 · Inventario de química")]
-js = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+T = {k: pd.read_csv(f"{D}/data/{k}.csv") for k in ["Historico_PPM", "Historico_PPM_Agua", "Reboses", "Calidad_Crudo", "Calidad_Agua", "Produccion_Agua", "Produccion_Crudo",
+     "Retrolavados", "tPerfilCrudo", "tInterfasesTanques", "tInterfasesSkim", "tPerfilSkim", "tSkimES", "Registro_Diario", "Registro_Diario_Agua", "Dim_Puntos", "Dim_Puntos_Agua"]}
+data["detail"] = detail.build(T)
+js = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace("</", "<\\/")
 btns = "".join(f'<button data-s="{k}" aria-pressed="{str(k == "g1").lower()}">{n}</button>' for k, n, _ in secs)
 opts = "".join(f'<option value="{k}">{n}</option>' for k, n in vistas)
 html = f"""<!doctype html>
@@ -37,6 +42,16 @@ select,.ib{{font:14px "Segoe UI",Arial;min-height:40px;border:1px solid var(--li
 .screen{{background:#fff;border:1px solid var(--line);border-radius:8px;overflow-x:auto}}
 .screen svg{{display:block;width:100%;height:auto;min-width:900px}}
 .note{{color:var(--dim);font-size:13px;margin:8px 0 0}}
+.det{{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px}}
+.det h2{{margin:0 0 4px;font-size:20px}} .det .hint{{color:var(--dim);margin:0 0 12px;font-size:13px}}
+.dhead{{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:10px}}
+.kp{{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}}
+.k{{border:1px solid var(--line);border-left:5px solid #A7A9AC;border-radius:6px;padding:8px 12px}}
+.k.ok{{border-left-color:#2E8540}} .k.warn{{border-left-color:#F2A900}} .k.alm{{border-left-color:#CC0000}}
+.k b{{display:block;font-size:22px}} .k span{{color:var(--dim);font-size:12px}}
+.cg{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:12px}}
+.cc{{border:1px solid var(--line);border-radius:6px;padding:8px 10px}} .cc h3{{margin:0 0 4px;font-size:14px}}
+.cc svg{{width:100%;height:230px;display:block}} .off{{padding:30px;text-align:center;color:var(--dim);font-size:16px}}
 @media (prefers-reduced-motion:reduce){{.screen svg *{{animation:none!important}}}}
 </style></head><body>
 <header><div class="brand"><span class="logo">HALLIBURTON</span><div><h1>Prueba de campo Rubiales · CPF-2</h1>
@@ -50,6 +65,10 @@ select,.ib{{font:14px "Segoe UI",Arial;min-height:40px;border:1px solid var(--li
 <button class="ib" id="play">Reproducir días</button></span></div>
 <div class="screen" id="screen"></div>
 <p class="note" id="nota"></p>
+<section class="det" id="det" hidden><div class="dhead"><div><h2 id="dtit">Análisis por equipo</h2>
+<p class="hint">Elija un equipo de esta pantalla para ver sus indicadores y gráficas (fase Prueba, por día). Líneas punteadas = KPI.</p></div>
+<label><span class="lab">Equipo&nbsp;</span><select id="equipo" aria-label="Equipo"></select></label></div>
+<div class="kp" id="dk"></div><div class="cg" id="dc"></div></section>
 </main>
 <script>const DATA = {js};</script>
 <script>
@@ -59,7 +78,7 @@ const st = {{screen: 'g1', period: 'prueba', timer: null}};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}})[c]);
 sel.innerHTML = DATA.periods.map(p => '<option value="' + esc(p[0]) + '">' + esc(p[1]) + '</option>').join('');
 sel.value = 'prueba';
-const draw = () => {{
+let draw = () => {{
   const s = DATA.screens[st.screen];
   const scada = !s.static;
   document.getElementById('perwrap').hidden = !scada;
@@ -89,6 +108,53 @@ document.getElementById('prev').onclick = () => {{ stop(); step(-1); }};
 document.getElementById('next').onclick = () => {{ stop(); step(1); }};
 play.onclick = () => {{ if (st.timer) return stop(); play.textContent = 'Pausa'; step(1); st.timer = setInterval(() => step(1), 900); }};
 draw();
+const PAL = ['#CC0000','#231F20','#A7A9AC','#F2A900','#2E8540','#4A90C2'];
+const eq = document.getElementById('equipo'), det = document.getElementById('det');
+const fmt = v => v === null || v === undefined ? '—' : (typeof v === 'number' ? v.toLocaleString('es-CO', {{maximumFractionDigits: Math.abs(v) < 10 ? 2 : (Math.abs(v) < 1000 ? 1 : 0)}}) : esc(v));
+const chart = c => {{
+  const W = 560, H = 230, L = 46, R = 10, Tp = 26, B = 34, w = W - L - R, h = H - Tp - B;
+  const vals = c.s.flatMap(s => s.v).filter(v => v !== null && (!c.log || v > 0)).concat(c.kpi.map(k => k[0]));
+  if (!vals.length) return '<svg viewBox="0 0 560 230"><text x="280" y="120" text-anchor="middle" fill="#6D6E71">Sin datos en el periodo</text></svg>';
+  let lo = c.log ? Math.min(...vals) / 1.5 : Math.min(0, ...vals), hi = Math.max(...vals) * 1.12;
+  const yv = v => c.log ? Tp + h - h * (Math.log10(v) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo)) : Tp + h - h * (v - lo) / (hi - lo || 1);
+  const n = c.x.length, xs = i => L + (n <= 1 ? w / 2 : (c.type === 'bar' ? (i + .5) * w / n : i * w / (n - 1)));
+  let s = '<svg viewBox="0 0 560 230" role="img">';
+  const ticks = c.log ? [0.01,0.1,1,10,100,1000,10000].filter(t => t >= lo && t <= hi) : [0,1,2,3,4].map(i => lo + (hi - lo) * i / 4);
+  ticks.forEach(t => {{ const y = yv(t); s += `<line x1="${{L}}" x2="${{W-R}}" y1="${{y}}" y2="${{y}}" stroke="#E6E6E6"/><text x="${{L-6}}" y="${{y+4}}" font-size="10" text-anchor="end" fill="#6D6E71">${{fmt(+t.toPrecision(3))}}</text>`; }});
+  const step = Math.max(1, Math.ceil(n / 8));
+  c.x.forEach((x, i) => {{ if (i % step === 0) s += `<text x="${{xs(i)}}" y="${{H-12}}" font-size="10" text-anchor="middle" fill="#6D6E71">${{esc(String(x).length > 10 ? String(x).slice(5) : String(x))}}</text>`; }});
+  c.s.forEach((se, j) => {{
+    const col = PAL[j % PAL.length];
+    if (c.type === 'bar') {{
+      const bw = w / n / (c.s.length + .5);
+      se.v.forEach((v, i) => {{ if (v === null) return; const y = yv(Math.max(v, c.log ? lo : 0)), y0 = yv(c.log ? lo : Math.max(lo, 0)); s += `<rect x="${{xs(i) - (c.s.length * bw) / 2 + j * bw}}" y="${{Math.min(y, y0)}}" width="${{bw * .9}}" height="${{Math.abs(y0 - y)}}" fill="${{col}}"><title>${{esc(c.x[i])}}: ${{fmt(v)}}</title></rect>`; }});
+    }} else {{
+      let d = '', pen = false;
+      se.v.forEach((v, i) => {{ if (v === null || (c.log && v <= 0)) {{ pen = false; return; }} d += (pen ? 'L' : 'M') + xs(i).toFixed(1) + ' ' + yv(v).toFixed(1) + ' '; pen = true; }});
+      s += `<path d="${{d}}" fill="none" stroke="${{col}}" stroke-width="2"/>`;
+      se.v.forEach((v, i) => {{ if (v !== null && (!c.log || v > 0) && n < 80) s += `<circle cx="${{xs(i)}}" cy="${{yv(v)}}" r="2.5" fill="${{col}}"><title>${{esc(c.x[i])}}: ${{fmt(v)}}</title></circle>`; }});
+    }}
+    s += `<rect x="${{L + j * 120}}" y="6" width="10" height="10" fill="${{col}}"/><text x="${{L + 14 + j * 120}}" y="15" font-size="11" fill="#231F20">${{esc(se.n)}}</text>`;
+  }});
+  c.kpi.forEach(k => {{ const y = yv(k[0]); s += `<line x1="${{L}}" x2="${{W-R}}" y1="${{y}}" y2="${{y}}" stroke="#CC0000" stroke-dasharray="6 4"/><text x="${{W-R}}" y="${{y-4}}" font-size="10" text-anchor="end" fill="#CC0000">${{esc(k[1])}}</text>`; }});
+  return s + '</svg>';
+}};
+const showDet = () => {{
+  const view = DATA.detail[st.screen];
+  if (!view) {{ det.hidden = true; return; }}
+  det.hidden = false;
+  const keys = Object.keys(view);
+  if (eq.dataset.view !== st.screen) {{ eq.innerHTML = keys.map(k => '<option>' + esc(k) + '</option>').join(''); eq.dataset.view = st.screen; }}
+  const d = view[eq.value] || view[keys[0]];
+  document.getElementById('dtit').textContent = 'Análisis · ' + eq.value;
+  if (d.off) {{ document.getElementById('dk').innerHTML = ''; document.getElementById('dc').innerHTML = '<div class="off">' + esc(d.off) + '</div>'; return; }}
+  document.getElementById('dk').innerHTML = d.kpis.map(k => `<div class="k ${{esc(k[3])}}"><span>${{esc(k[0])}}</span><b>${{fmt(k[1])}} <span>${{esc(k[2])}}</span></b></div>`).join('');
+  document.getElementById('dc').innerHTML = d.charts.map(c => `<div class="cc"><h3>${{esc(c.t)}}</h3>${{chart(c)}}</div>`).join('');
+}};
+eq.onchange = showDet;
+const _draw = draw;
+draw = () => {{ _draw(); showDet(); }};
+showDet();
 }}
 </script></body></html>
 """

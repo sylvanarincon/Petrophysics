@@ -1,6 +1,6 @@
 // Tabular Editor 2 o 3 · Herramientas externas > Tabular Editor (con el .pbix abierto)
 // Pestaña C# Script > pegar todo > Ejecutar (F5) > Guardar (Ctrl+S). Se puede ejecutar varias veces.
-// Crea: tabla 'Vista SCADA' (segmentador de planta), 5 medidas SVG y la medida 'SCADA Planta SVG' que muestra la vista elegida.
+// Crea las 5 medidas SVG de las páginas SCADA y las medidas de días de stock al consumo inyectado.
 void Crear(string tabla, string nombre, string dax) {
     var t = Model.Tables[tabla];
     if (t.Measures.Contains(nombre)) t.Measures[nombre].Delete();
@@ -8,7 +8,14 @@ void Crear(string tabla, string nombre, string dax) {
     m.DataCategory = "ImageUrl";
 }
 if (Model.Tables.Contains("Vista SCADA")) Model.Tables["Vista SCADA"].Delete();
-Model.AddCalculatedTable("Vista SCADA", @"DATATABLE ( ""Vista"", STRING, { { ""1 · Planta CPF-2 y balance"" }, { ""2 · Crudo"" }, { ""3 · Agua"" }, { ""4 · Retrolavados"" }, { ""5 · Inventario de química"" } } )");
+void Simple(string tabla, string nombre, string dax, string formato) {
+    var t = Model.Tables[tabla];
+    if (t.Measures.Contains(nombre)) t.Measures[nombre].Delete();
+    var m = t.AddMeasure(nombre, dax, "Inventario");
+    m.FormatString = formato;
+}
+Simple("Registro_Diario", "Días de stock piso a consumo real", "DIVIDE ( [Existencias piso gal], [Consumo promedio GPD] )", "0.0");
+Simple("Registro_Diario_Agua", "Días de stock piso a consumo real (agua)", "DIVIDE ( [Existencias piso gal (agua)], [Consumo promedio GPD (agua)] )", "0.0");
 Crear("Calidad_Crudo", "SCADA Balance SVG", @"// SCADA Balance SVG · generado automáticamente. Data category = Image URL.
 // Usa solo medidas y columnas que ya existen en Tablero_Diario_Rubiales.
 VAR _prod = [Producción reportada BOPD]
@@ -3819,7 +3826,5 @@ VAR _s13 =
 VAR _svg = _s0 & _s1 & _s2 & _s3 & _s4 & _s5 & _s6 & _s7 & _s8 & _s9 & _s10 & _s11 & _s12 & _s13
 RETURN
     ""data:image/svg+xml;utf8,"" & SUBSTITUTE ( SUBSTITUTE ( _svg, ""%"", ""%25"" ), ""#"", ""%23"" )");
-Crear("Calidad_Crudo", "SCADA Planta SVG", @"VAR v = SELECTEDVALUE ( 'Vista SCADA'[Vista], ""1"" )
-RETURN
-    SWITCH ( LEFT ( v, 1 ), ""1"", [SCADA Balance SVG], ""2"", [SCADA Crudo SVG], ""3"", [SCADA Agua SVG], ""4"", [SCADA Retrolavados SVG], ""5"", [SCADA Inventario SVG] )");
-Info("Listo: tabla Vista SCADA y 6 medidas SCADA creadas. Guarde con Ctrl+S y vuelva a Power BI.");
+if (Model.Tables["Calidad_Crudo"].Measures.Contains("SCADA Planta SVG")) Model.Tables["Calidad_Crudo"].Measures["SCADA Planta SVG"].Delete();
+Info("Listo: 5 medidas SCADA y 2 de días de stock a consumo real creadas. Guarde con Ctrl+S y vuelva a Power BI.");

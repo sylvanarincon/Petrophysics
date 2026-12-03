@@ -66,16 +66,21 @@ class Page:
     def __init__(self, files, pid, display):
         self.files, self.pid, self.display, self.z = files, pid, display, 1000
 
-    def add(self, vis, x, y, w, h, key):
+    def add(self, vis, x, y, w, h, key, filt=None):
         self.z += 100
         v = {"$schema": SCHEMA_V, "name": vid(self.pid, key),
              "position": {"x": x, "y": y, "z": self.z, "height": h, "width": w, "tabOrder": self.z}, "visual": vis}
+        if filt:
+            v["filterConfig"] = filt
         self.files[P + f"{self.pid}/visuals/{v['name']}/visual.json"] = json.dumps(v, ensure_ascii=False).encode()
+        return v["name"]
 
-    def save(self):
+    def save(self, interactions=None):
         page = {"$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
                 "name": self.pid, "displayName": self.display, "displayOption": "FitToPage", "height": 1080, "width": 1920,
                 "objects": {"background": [{"properties": {"color": solid(BG), "transparency": lit("0D")}}]}}
+        if interactions:
+            page["visualInteractions"] = [{"source": a, "target": b, "type": "NoFilter"} for a, b in interactions]
         self.files[P + f"{self.pid}/page.json"] = json.dumps(page, ensure_ascii=False).encode()
 
 
@@ -155,13 +160,13 @@ def textbox(title, sub):
         "drillFilterOtherVisuals": True}
 
 
-def button(text, target, active):
+def button(text, target, active, size=12):
     return {"visualType": "actionButton",
             "objects": {"icon": [{"properties": {"shapeType": lit("'blank'")}, "selector": {"id": "default"}}],
                         "outline": [{"properties": {"show": lit("false")}, "selector": {"id": "default"}}],
                         "fill": [{"properties": {"show": lit("true"), "fillColor": solid(RED if active else PANEL), "transparency": lit("0D")}, "selector": {"id": "default"}},
                                  {"properties": {"fillColor": solid("#7F0000")}, "selector": {"id": "hover"}}],
-                        "text": [{"properties": {"show": lit("true"), "text": s(text), "fontColor": solid("#FFFFFF" if active else INK), "fontSize": lit("12D"), "bold": lit("true")}, "selector": {"id": "default"}},
+                        "text": [{"properties": {"show": lit("true"), "text": s(text), "fontColor": solid("#FFFFFF" if active else INK), "fontSize": lit(f"{size}D"), "bold": lit("true")}, "selector": {"id": "default"}},
                                  {"properties": {"fontColor": solid("#FFFFFF")}, "selector": {"id": "hover"}}]},
             "visualContainerObjects": {"visualLink": [{"properties": {"show": lit("true"), "type": lit("'PageNavigation'"), "navigationSection": s(target)}}],
                                        "border": [{"properties": {"show": lit("true"), "color": solid(LINE), "radius": lit("6D")}}]},
@@ -201,8 +206,9 @@ NAV = [("Crudo", "gx01crudo00000000001"), ("Agua", "gx02agua000000000001"), ("Re
 
 def header(pg, files, title, sub, slicers):
     pg.add(textbox(title, sub), 20, 6, 1100, 86, "titulo")
+    step = 1880 // len(NAV)
     for i, (txt, target) in enumerate(NAV):
-        pg.add(button(txt, target, target == pg.pid), 20 + i * 166, 100, 158, 40, "nav" + str(i))
+        pg.add(button(txt, target, target == pg.pid, 11 if len(NAV) > 10 else 12), 20 + i * step, 100, step - 6, 40, "nav" + str(i))
     for (sl, x, w, key) in [(slicers["fecha"], 1150, 470, "sfecha"), (slicers["fase"], 1640, 260, "sfase")]:
         c = copy.deepcopy(sl)
         pg.z += 100

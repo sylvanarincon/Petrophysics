@@ -57,53 +57,15 @@ for name in order:
 assert base_table and fecha_slicer and fase_slicer
 lit, solid, vid = sections.lit, sections.solid, sections.vid
 
-# ------------------------------------------------------------ SCADA · Planta CPF-2 (una página con segmentador de vista)
-pid, title = "sc00scadaplanta00001", "1 · SCADA planta CPF-2"
-pg = sections.Page(files, pid, title)
-pg.add(sections.textbox("SCADA · Planta CPF-2", "Elija la vista: planta y balance de materia y energía, crudo, agua, retrolavados o inventario"), 20, 6, 1100, 86, "titulo")
-for i, (txt, target) in enumerate(sections.NAV):
-    pg.add(sections.button(txt, target, target == pid), 20 + i * 166, 100, 158, 40, "nav" + str(i))
-for sl, y, h, key in [(fecha_slicer, 152, 150, "sfecha"), (fase_slicer, 316, 90, "sfase")]:
-    c = copy.deepcopy(sl); pg.z += 100
-    c["name"] = vid(pid, key)
-    c["position"] = {"x": 20, "y": y, "z": pg.z, "height": h, "width": 250, "tabOrder": pg.z}
-    c["visual"]["objects"].pop("general", None)
-    d = c["visual"]["objects"].get("data", [{}])[0].get("properties", {}); d.pop("startDate", None); d.pop("endDate", None)
-    files[P + f"{pid}/visuals/{c['name']}/visual.json"] = json.dumps(c, ensure_ascii=False).encode()
-# segmentador de vista (tabla 'Vista SCADA' creada por el script de Tabular Editor)
-c = copy.deepcopy(fase_slicer); pg.z += 100
-c["name"] = vid(pid, "svista")
-c["position"] = {"x": 20, "y": 420, "z": pg.z, "height": 300, "width": 250, "tabOrder": pg.z}
-vf = {"Column": {"Expression": {"SourceRef": {"Entity": "Vista SCADA"}}, "Property": "Vista"}}
-c["visual"]["query"] = {"queryState": {"Values": {"projections": [{"field": vf, "queryRef": "Vista SCADA.Vista", "nativeQueryRef": "Vista", "active": True}]}}}
-c["visual"]["objects"] = {"data": [{"properties": {"mode": lit("'Basic'")}}],
-                          "header": [{"properties": {"text": lit("'Vista de planta'"), "bold": lit("true"), "textSize": lit("14D"), "fontColor": solid("#231F20")}}],
-                          "items": [{"properties": {"textSize": lit("13D")}}],
-                          "selection": [{"properties": {"singleSelect": lit("true"), "strictSingleSelect": lit("true")}}]}
-c["visual"].pop("syncGroup", None)
-files[P + f"{pid}/visuals/{c['name']}/visual.json"] = json.dumps(c, ensure_ascii=False).encode()
-tb = copy.deepcopy(base_table)
-tb["name"] = vid(pid, "tabla")
-pg.z += 100
-tb["position"] = {"x": 286, "y": 152, "z": pg.z, "height": 920, "width": 1628, "tabOrder": pg.z}
-ent, meas = "Calidad_Crudo", "SCADA Planta SVG"
-pr = tb["visual"]["query"]["queryState"]["Values"]["projections"][0]
-pr["field"] = {"Measure": {"Expression": {"SourceRef": {"Entity": ent}}, "Property": meas}}
-pr["queryRef"] = f"{ent}.{meas}"; pr["nativeQueryRef"] = meas; pr["displayName"] = " "
-ob = tb["visual"]["objects"]
-g = ob["grid"][0]["properties"]
-g["imageHeight"] = lit("880D"); g["imageWidth"] = lit("1565D"); g["outlineColor"] = solid("#FFFFFF")
-ob["columnHeaders"][0]["properties"].update({"fontColor": solid("#FFFFFF"), "backColor": solid("#FFFFFF"), "fontSize": lit("8D")})
-ob["values"][0]["properties"] = {"backColor": solid("#FFFFFF"), "backColorSecondary": solid("#FFFFFF")}
-ob["columnWidth"] = [{"properties": {"value": lit("1575D")}, "selector": {"metadata": f"{ent}.{meas}"}}]
-tb["visual"]["visualContainerObjects"]["border"][0]["properties"]["show"] = lit("false")
-tb.pop("filterConfig", None)
-files[P + f"{pid}/visuals/{tb['name']}/visual.json"] = json.dumps(tb, ensure_ascii=False).encode()
-pg.save()
-
+# ------------------------------------------------------------ SCADA: 5 páginas con selectores y panel de análisis
+import scada_pages
+sections.MEAS_TABLE["Días de stock piso a consumo real"] = "Registro_Diario"
+sections.MEAS_TABLE["Días de stock piso a consumo real (agua)"] = "Registro_Diario_Agua"
+sections.NAV = [(short, p) for p, _, short in scada_pages.SCADA_PAGES] + [(short, p) for p, _, short in pages2.PAGES[1:]]
+scada_ids = scada_pages.build(files, {"fecha": fecha_slicer, "fase": fase_slicer}, base_table)
 new_sections = pages2.build(files, {"fecha": fecha_slicer, "fase": fase_slicer})
 pages_json = json.loads(files[P + "pages.json"])
-nuevas = [pid] + new_sections
+nuevas = scada_ids + new_sections
 pages_json["pageOrder"] = nuevas + [p for p in pages_json["pageOrder"] if p not in nuevas]
 pages_json["activePageName"] = new_sections[0]
 files[P + "pages.json"] = json.dumps(pages_json, ensure_ascii=False).encode()
