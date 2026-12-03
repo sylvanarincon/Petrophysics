@@ -8,6 +8,7 @@ Uso: python3 build_pbix.py original.pbix tema.json salida.pbix medidas.csv
 import sys, os, json, zipfile, copy, re, hashlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sections
+import pages2
 
 SRC, THEME, OUT, MEASURES_CSV = sys.argv[1:5]
 sections.load_measures(MEASURES_CSV)
@@ -57,7 +58,7 @@ assert base_table and fecha_slicer and fase_slicer
 lit, solid, vid = sections.lit, sections.solid, sections.vid
 
 # ------------------------------------------------------------ SCADA · Planta CPF-2 (una página con segmentador de vista)
-pid, title = "sc00scadaplanta00001", "SCADA · Planta CPF-2"
+pid, title = "sc00scadaplanta00001", "1 · SCADA planta CPF-2"
 pg = sections.Page(files, pid, title)
 pg.add(sections.textbox("SCADA · Planta CPF-2", "Elija la vista: planta y balance de materia y energía, crudo, agua, retrolavados o inventario"), 20, 6, 1100, 86, "titulo")
 for i, (txt, target) in enumerate(sections.NAV):
@@ -100,9 +101,9 @@ tb.pop("filterConfig", None)
 files[P + f"{pid}/visuals/{tb['name']}/visual.json"] = json.dumps(tb, ensure_ascii=False).encode()
 pg.save()
 
-new_sections = sections.build(files, {"fecha": fecha_slicer, "fase": fase_slicer})
+new_sections = pages2.build(files, {"fecha": fecha_slicer, "fase": fase_slicer})
 pages_json = json.loads(files[P + "pages.json"])
-nuevas = new_sections + [pid]
+nuevas = [pid] + new_sections
 pages_json["pageOrder"] = nuevas + [p for p in pages_json["pageOrder"] if p not in nuevas]
 pages_json["activePageName"] = new_sections[0]
 files[P + "pages.json"] = json.dumps(pages_json, ensure_ascii=False).encode()

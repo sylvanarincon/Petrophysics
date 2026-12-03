@@ -20,6 +20,7 @@ VAR _af1_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = "ENTRADA FWKO 1 (AE
 VAR _af1_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = "ENTRADA FWKO 1 (AE)" )
 VAR _af1_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA FWKO 1 (AE)" )
 VAR _bf1 = CALCULATE ( [BSW rebose %], Reboses[Equipo] = "REBOSE FWKO 1" )
+VAR _ef1 = CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = "REBOSE FWKO 1" )
 VAR _rf2_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = "ENTRADA FWKO 2" )
 VAR _rf2_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = "ENTRADA FWKO 2" )
 VAR _rf2_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA FWKO 2" )
@@ -27,6 +28,7 @@ VAR _af2_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = "ENTRADA FWKO 2 (AE
 VAR _af2_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = "ENTRADA FWKO 2 (AE)" )
 VAR _af2_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA FWKO 2 (AE)" )
 VAR _bf2 = CALCULATE ( [BSW rebose %], Reboses[Equipo] = "REBOSE FWKO 2" )
+VAR _ef2 = CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = "REBOSE FWKO 2" )
 VAR _rf3_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = "ENTRADA FWKO 3" )
 VAR _rf3_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = "ENTRADA FWKO 3" )
 VAR _rf3_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA FWKO 3" )
@@ -34,6 +36,7 @@ VAR _af3_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = "ENTRADA FWKO 3 (AE
 VAR _af3_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = "ENTRADA FWKO 3 (AE)" )
 VAR _af3_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA FWKO 3 (AE)" )
 VAR _bf3 = CALCULATE ( [BSW rebose %], Reboses[Equipo] = "REBOSE FWKO 3" )
+VAR _ef3 = CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = "REBOSE FWKO 3" )
 VAR _rf4_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = "ENTRADA FWKO 4" )
 VAR _rf4_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = "ENTRADA FWKO 4" )
 VAR _rf4_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA FWKO 4" )
@@ -41,6 +44,7 @@ VAR _af4_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = "ENTRADA FWKO 4 (AE
 VAR _af4_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = "ENTRADA FWKO 4 (AE)" )
 VAR _af4_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA FWKO 4 (AE)" )
 VAR _bf4 = CALCULATE ( [BSW rebose %], Reboses[Equipo] = "REBOSE FWKO 4" )
+VAR _ef4 = CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = "REBOSE FWKO 4" )
 VAR _rf5_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = "ENTRADA FWKO 5" )
 VAR _rf5_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = "ENTRADA FWKO 5" )
 VAR _rf5_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA FWKO 5" )
@@ -48,6 +52,7 @@ VAR _af5_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = "ENTRADA FWKO 5 (AE
 VAR _af5_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = "ENTRADA FWKO 5 (AE)" )
 VAR _af5_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA FWKO 5 (AE)" )
 VAR _bf5 = CALCULATE ( [BSW rebose %], Reboses[Equipo] = "REBOSE FWKO 5" )
+VAR _ef5 = CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = "REBOSE FWKO 5" )
 VAR _rt1_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = "ENTRADA TANQUE DE CABEZA 1" )
 VAR _rt1_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = "ENTRADA TANQUE DE CABEZA 1" )
 VAR _rt1_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA TANQUE DE CABEZA 1" )
@@ -56,14 +61,7 @@ VAR _iTKCABEZA1e = CALCULATE ( AVERAGE ( tInterfasesTanques[Espesor emulsión (i
 VAR _iTKCABEZA1o = CALCULATE ( AVERAGE ( tInterfasesTanques[Columna de crudo (ft)] ), Tanque[Tanque] = "TK CABEZA 1" )
 VAR _iTKCABEZA1n = CALCULATE ( AVERAGE ( tInterfasesTanques[Nivel total (ft)] ), Tanque[Tanque] = "TK CABEZA 1" )
 VAR _bt1 = CALCULATE ( [BSW rebose %], Reboses[Equipo] = "REBOSE TK CABEZA 1" )
-VAR _rt2_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = "ENTRADA TANQUE DE CABEZA 2" )
-VAR _rt2_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = "ENTRADA TANQUE DE CABEZA 2" )
-VAR _rt2_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA TANQUE DE CABEZA 2" )
-VAR _iTKCABEZA2w = CALCULATE ( AVERAGE ( tInterfasesTanques[Colchón de agua (ft)] ), Tanque[Tanque] = "TK CABEZA 2" )
-VAR _iTKCABEZA2e = CALCULATE ( AVERAGE ( tInterfasesTanques[Espesor emulsión (in)] ), Tanque[Tanque] = "TK CABEZA 2" )
-VAR _iTKCABEZA2o = CALCULATE ( AVERAGE ( tInterfasesTanques[Columna de crudo (ft)] ), Tanque[Tanque] = "TK CABEZA 2" )
-VAR _iTKCABEZA2n = CALCULATE ( AVERAGE ( tInterfasesTanques[Nivel total (ft)] ), Tanque[Tanque] = "TK CABEZA 2" )
-VAR _bt2 = CALCULATE ( [BSW rebose %], Reboses[Equipo] = "REBOSE TK CABEZA 2" )
+VAR _et1 = CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = "REBOSE TK CABEZA 1" )
 VAR _rtr_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = "ENTRADA TRATADORES" )
 VAR _rtr_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = "ENTRADA TRATADORES" )
 VAR _rtr_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA TRATADORES" )
@@ -71,11 +69,13 @@ VAR _rsk_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = "RECUPERACION SKIM 
 VAR _rsk_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = "RECUPERACION SKIM TANK" )
 VAR _rsk_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "RECUPERACION SKIM TANK" )
 VAR _e0001 = CALCULATE ( [BSW rebose %], Reboses[Equipo] = "REBOSE TRATADOR ET 0001" )
+VAR _m0001 = CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = "REBOSE TRATADOR ET 0001" )
 VAR _e0101 = CALCULATE ( [BSW rebose %], Reboses[Equipo] = "REBOSE TRATADOR ET 0101" )
+VAR _m0101 = CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = "REBOSE TRATADOR ET 0101" )
 VAR _e0201 = CALCULATE ( [BSW rebose %], Reboses[Equipo] = "REBOSE TRATADOR ET 0201" )
+VAR _m0201 = CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = "REBOSE TRATADOR ET 0201" )
 VAR _e0301 = CALCULATE ( [BSW rebose %], Reboses[Equipo] = "REBOSE TRATADOR ET 0301" )
-VAR _e0401 = CALCULATE ( [BSW rebose %], Reboses[Equipo] = "REBOSE TRATADOR ET 0401" )
-VAR _e0501 = CALCULATE ( [BSW rebose %], Reboses[Equipo] = "REBOSE TRATADOR ET 0501" )
+VAR _m0301 = CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = "REBOSE TRATADOR ET 0301" )
 VAR _ral_r = CALCULATE ( [PPM real], Dim_Sistemas[Sistema] = "ENTRADA ALMACENAMIENTO" )
 VAR _ral_o = CALCULATE ( [PPM objetivo promedio], Dim_Sistemas[Sistema] = "ENTRADA ALMACENAMIENTO" )
 VAR _ral_st = CALCULATE ( [Días de stock piso exacto], Dim_Puntos[Punto] = "ENTRADA ALMACENAMIENTO" )
@@ -84,18 +84,24 @@ VAR _iTK103e = CALCULATE ( AVERAGE ( tInterfasesTanques[Espesor emulsión (in)] 
 VAR _iTK103o = CALCULATE ( AVERAGE ( tInterfasesTanques[Columna de crudo (ft)] ), Tanque[Tanque] = "TK-103" )
 VAR _iTK103n = CALCULATE ( AVERAGE ( tInterfasesTanques[Nivel total (ft)] ), Tanque[Tanque] = "TK-103" )
 VAR _tk103 = CALCULATE ( [BSW fiscalizado %], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = "TK-103" )
+VAR _tk103c = CALCULATE ( [BSW cliente prom], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = "TK-103" )
+VAR _tk103e = CALCULATE ( AVERAGE ( tPerfilCrudo[Emulsión (%)] ), Tanque[Tanque] = "TK-103" )
 VAR _tk103p = CALCULATE ( [Puesta a punto h], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = "TK-103" )
 VAR _iTK203w = CALCULATE ( AVERAGE ( tInterfasesTanques[Colchón de agua (ft)] ), Tanque[Tanque] = "TK-203" )
 VAR _iTK203e = CALCULATE ( AVERAGE ( tInterfasesTanques[Espesor emulsión (in)] ), Tanque[Tanque] = "TK-203" )
 VAR _iTK203o = CALCULATE ( AVERAGE ( tInterfasesTanques[Columna de crudo (ft)] ), Tanque[Tanque] = "TK-203" )
 VAR _iTK203n = CALCULATE ( AVERAGE ( tInterfasesTanques[Nivel total (ft)] ), Tanque[Tanque] = "TK-203" )
 VAR _tk203 = CALCULATE ( [BSW fiscalizado %], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = "TK-203" )
+VAR _tk203c = CALCULATE ( [BSW cliente prom], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = "TK-203" )
+VAR _tk203e = CALCULATE ( AVERAGE ( tPerfilCrudo[Emulsión (%)] ), Tanque[Tanque] = "TK-203" )
 VAR _tk203p = CALCULATE ( [Puesta a punto h], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = "TK-203" )
 VAR _iTK303w = CALCULATE ( AVERAGE ( tInterfasesTanques[Colchón de agua (ft)] ), Tanque[Tanque] = "TK-303" )
 VAR _iTK303e = CALCULATE ( AVERAGE ( tInterfasesTanques[Espesor emulsión (in)] ), Tanque[Tanque] = "TK-303" )
 VAR _iTK303o = CALCULATE ( AVERAGE ( tInterfasesTanques[Columna de crudo (ft)] ), Tanque[Tanque] = "TK-303" )
 VAR _iTK303n = CALCULATE ( AVERAGE ( tInterfasesTanques[Nivel total (ft)] ), Tanque[Tanque] = "TK-303" )
 VAR _tk303 = CALCULATE ( [BSW fiscalizado %], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = "TK-303" )
+VAR _tk303c = CALCULATE ( [BSW cliente prom], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = "TK-303" )
+VAR _tk303e = CALCULATE ( AVERAGE ( tPerfilCrudo[Emulsión (%)] ), Tanque[Tanque] = "TK-303" )
 VAR _tk303p = CALCULATE ( [Puesta a punto h], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = "TK-303" )
 VAR _temp = [Average Temperatura]
 VAR _c_af1 = IF ( ISBLANK ( _af1_r ) || ISBLANK ( _af1_o ) || _af1_o = 0, "nd", VAR _af1_r_dv = ABS ( _af1_r - _af1_o ) / _af1_o RETURN IF ( _af1_r_dv <= 0.10, "ok", IF ( _af1_r_dv <= 0.25, "warn", "alm" ) ) )
@@ -116,15 +122,12 @@ VAR _c_bf5 = IF ( ISBLANK ( _bf5 ) || ISBLANK ( 25.0 ), "nd", IF ( _bf5 <= 0.85 
 VAR _c_bfw = IF ( ISBLANK ( _bfw ) || ISBLANK ( 25.0 ), "nd", IF ( _bfw <= 0.85 * 25.0, "ok", IF ( _bfw <= 25.0, "warn", "alm" ) ) )
 VAR _c_bswf = IF ( ISBLANK ( _bswf ) || ISBLANK ( _meta ), "nd", IF ( _bswf <= 0.85 * _meta, "ok", IF ( _bswf <= _meta, "warn", "alm" ) ) )
 VAR _c_bt1 = IF ( ISBLANK ( _bt1 ) || ISBLANK ( 8.0 ), "nd", IF ( _bt1 <= 0.85 * 8.0, "ok", IF ( _bt1 <= 8.0, "warn", "alm" ) ) )
-VAR _c_bt2 = IF ( ISBLANK ( _bt2 ) || ISBLANK ( 8.0 ), "nd", IF ( _bt2 <= 0.85 * 8.0, "ok", IF ( _bt2 <= 8.0, "warn", "alm" ) ) )
 VAR _c_btc = IF ( ISBLANK ( _btc ) || ISBLANK ( 8.0 ), "nd", IF ( _btc <= 0.85 * 8.0, "ok", IF ( _btc <= 8.0, "warn", "alm" ) ) )
 VAR _c_btr = IF ( ISBLANK ( _btr ) || ISBLANK ( 1.5 ), "nd", IF ( _btr <= 0.85 * 1.5, "ok", IF ( _btr <= 1.5, "warn", "alm" ) ) )
 VAR _c_e0001 = IF ( ISBLANK ( _e0001 ) || ISBLANK ( 1.5 ), "nd", IF ( _e0001 <= 0.85 * 1.5, "ok", IF ( _e0001 <= 1.5, "warn", "alm" ) ) )
 VAR _c_e0101 = IF ( ISBLANK ( _e0101 ) || ISBLANK ( 1.5 ), "nd", IF ( _e0101 <= 0.85 * 1.5, "ok", IF ( _e0101 <= 1.5, "warn", "alm" ) ) )
 VAR _c_e0201 = IF ( ISBLANK ( _e0201 ) || ISBLANK ( 1.5 ), "nd", IF ( _e0201 <= 0.85 * 1.5, "ok", IF ( _e0201 <= 1.5, "warn", "alm" ) ) )
 VAR _c_e0301 = IF ( ISBLANK ( _e0301 ) || ISBLANK ( 1.5 ), "nd", IF ( _e0301 <= 0.85 * 1.5, "ok", IF ( _e0301 <= 1.5, "warn", "alm" ) ) )
-VAR _c_e0401 = IF ( ISBLANK ( _e0401 ) || ISBLANK ( 1.5 ), "nd", IF ( _e0401 <= 0.85 * 1.5, "ok", IF ( _e0401 <= 1.5, "warn", "alm" ) ) )
-VAR _c_e0501 = IF ( ISBLANK ( _e0501 ) || ISBLANK ( 1.5 ), "nd", IF ( _e0501 <= 0.85 * 1.5, "ok", IF ( _e0501 <= 1.5, "warn", "alm" ) ) )
 VAR _c_pap = IF ( ISBLANK ( _pap ) || ISBLANK ( 12 ), "nd", IF ( _pap <= 0.85 * 12, "ok", IF ( _pap <= 12, "warn", "alm" ) ) )
 VAR _c_ppmg = IF ( ISBLANK ( _ppmg ) || ISBLANK ( _ppmgo ) || _ppmgo = 0, "nd", VAR _ppmg_dv = ABS ( _ppmg - _ppmgo ) / _ppmgo RETURN IF ( _ppmg_dv <= 0.10, "ok", IF ( _ppmg_dv <= 0.25, "warn", "alm" ) ) )
 VAR _c_ral = IF ( ISBLANK ( _ral_r ) || ISBLANK ( _ral_o ) || _ral_o = 0, "nd", VAR _ral_r_dv = ABS ( _ral_r - _ral_o ) / _ral_o RETURN IF ( _ral_r_dv <= 0.10, "ok", IF ( _ral_r_dv <= 0.25, "warn", "alm" ) ) )
@@ -143,40 +146,41 @@ VAR _c_rsk = IF ( ISBLANK ( _rsk_r ) || ISBLANK ( _rsk_o ) || _rsk_o = 0, "nd", 
 VAR _c_rsk_st = IF ( ISBLANK ( _rsk_st ), "nd", IF ( _rsk_st >= 5, "ok", IF ( _rsk_st >= 2, "warn", "alm" ) ) )
 VAR _c_rt1 = IF ( ISBLANK ( _rt1_r ) || ISBLANK ( _rt1_o ) || _rt1_o = 0, "nd", VAR _rt1_r_dv = ABS ( _rt1_r - _rt1_o ) / _rt1_o RETURN IF ( _rt1_r_dv <= 0.10, "ok", IF ( _rt1_r_dv <= 0.25, "warn", "alm" ) ) )
 VAR _c_rt1_st = IF ( ISBLANK ( _rt1_st ), "nd", IF ( _rt1_st >= 5, "ok", IF ( _rt1_st >= 2, "warn", "alm" ) ) )
-VAR _c_rt2 = IF ( ISBLANK ( _rt2_r ) || ISBLANK ( _rt2_o ) || _rt2_o = 0, "nd", VAR _rt2_r_dv = ABS ( _rt2_r - _rt2_o ) / _rt2_o RETURN IF ( _rt2_r_dv <= 0.10, "ok", IF ( _rt2_r_dv <= 0.25, "warn", "alm" ) ) )
-VAR _c_rt2_st = IF ( ISBLANK ( _rt2_st ), "nd", IF ( _rt2_st >= 5, "ok", IF ( _rt2_st >= 2, "warn", "alm" ) ) )
 VAR _c_rtr = IF ( ISBLANK ( _rtr_r ) || ISBLANK ( _rtr_o ) || _rtr_o = 0, "nd", VAR _rtr_r_dv = ABS ( _rtr_r - _rtr_o ) / _rtr_o RETURN IF ( _rtr_r_dv <= 0.10, "ok", IF ( _rtr_r_dv <= 0.25, "warn", "alm" ) ) )
 VAR _c_rtr_st = IF ( ISBLANK ( _rtr_st ), "nd", IF ( _rtr_st >= 5, "ok", IF ( _rtr_st >= 2, "warn", "alm" ) ) )
 VAR _c_tempc = IF ( ISBLANK ( _temp ), "nd", IF ( _temp >= 0, "ok", IF ( _temp >= 0, "warn", "alm" ) ) )
 VAR _c_tk103 = IF ( ISBLANK ( _tk103 ) || ISBLANK ( _meta ), "nd", IF ( _tk103 <= 0.85 * _meta, "ok", IF ( _tk103 <= _meta, "warn", "alm" ) ) )
+VAR _c_tk103c = IF ( ISBLANK ( _tk103c ) || ISBLANK ( _meta ), "nd", IF ( _tk103c <= 0.85 * _meta, "ok", IF ( _tk103c <= _meta, "warn", "alm" ) ) )
+VAR _c_tk103e = IF ( ISBLANK ( _tk103e ), "nd", IF ( _tk103e >= 0, "ok", IF ( _tk103e >= 0, "warn", "alm" ) ) )
 VAR _c_tk103p = IF ( ISBLANK ( _tk103p ) || ISBLANK ( 12 ), "nd", IF ( _tk103p <= 0.85 * 12, "ok", IF ( _tk103p <= 12, "warn", "alm" ) ) )
 VAR _c_tk203 = IF ( ISBLANK ( _tk203 ) || ISBLANK ( _meta ), "nd", IF ( _tk203 <= 0.85 * _meta, "ok", IF ( _tk203 <= _meta, "warn", "alm" ) ) )
+VAR _c_tk203c = IF ( ISBLANK ( _tk203c ) || ISBLANK ( _meta ), "nd", IF ( _tk203c <= 0.85 * _meta, "ok", IF ( _tk203c <= _meta, "warn", "alm" ) ) )
+VAR _c_tk203e = IF ( ISBLANK ( _tk203e ), "nd", IF ( _tk203e >= 0, "ok", IF ( _tk203e >= 0, "warn", "alm" ) ) )
 VAR _c_tk203p = IF ( ISBLANK ( _tk203p ) || ISBLANK ( 12 ), "nd", IF ( _tk203p <= 0.85 * 12, "ok", IF ( _tk203p <= 12, "warn", "alm" ) ) )
 VAR _c_tk303 = IF ( ISBLANK ( _tk303 ) || ISBLANK ( _meta ), "nd", IF ( _tk303 <= 0.85 * _meta, "ok", IF ( _tk303 <= _meta, "warn", "alm" ) ) )
+VAR _c_tk303c = IF ( ISBLANK ( _tk303c ) || ISBLANK ( _meta ), "nd", IF ( _tk303c <= 0.85 * _meta, "ok", IF ( _tk303c <= _meta, "warn", "alm" ) ) )
+VAR _c_tk303e = IF ( ISBLANK ( _tk303e ), "nd", IF ( _tk303e >= 0, "ok", IF ( _tk303e >= 0, "warn", "alm" ) ) )
 VAR _c_tk303p = IF ( ISBLANK ( _tk303p ) || ISBLANK ( 12 ), "nd", IF ( _tk303p <= 0.85 * 12, "ok", IF ( _tk303p <= 12, "warn", "alm" ) ) )
 VAR _n_iTKCABEZA1hw = IF ( ISBLANK ( _iTKCABEZA1w ) || _iTKCABEZA1w <= 0, 0, MAX ( ROUND ( 157 * MIN ( _iTKCABEZA1w, 32.7 ) / 32.7, 0 ), 2 ) )
 VAR _n_iTKCABEZA1he = IF ( ISBLANK ( _iTKCABEZA1e ) || _iTKCABEZA1e <= 0, 0, MAX ( ROUND ( 157 * MIN ( _iTKCABEZA1e, 392.40000000000003 ) / 392.40000000000003, 0 ), 3 ) )
 VAR _n_iTKCABEZA1ho = IF ( ISBLANK ( _iTKCABEZA1o ) || _iTKCABEZA1o <= 0, 0, ROUND ( 157 * MIN ( _iTKCABEZA1o, 32.7 ) / 32.7, 0 ) )
-VAR _n_iTKCABEZA2hw = IF ( ISBLANK ( _iTKCABEZA2w ) || _iTKCABEZA2w <= 0, 0, MAX ( ROUND ( 157 * MIN ( _iTKCABEZA2w, 32.7 ) / 32.7, 0 ), 2 ) )
-VAR _n_iTKCABEZA2he = IF ( ISBLANK ( _iTKCABEZA2e ) || _iTKCABEZA2e <= 0, 0, MAX ( ROUND ( 157 * MIN ( _iTKCABEZA2e, 392.40000000000003 ) / 392.40000000000003, 0 ), 3 ) )
-VAR _n_iTKCABEZA2ho = IF ( ISBLANK ( _iTKCABEZA2o ) || _iTKCABEZA2o <= 0, 0, ROUND ( 157 * MIN ( _iTKCABEZA2o, 32.7 ) / 32.7, 0 ) )
-VAR _n_iTK103hw = IF ( ISBLANK ( _iTK103w ) || _iTK103w <= 0, 0, MAX ( ROUND ( 197 * MIN ( _iTK103w, 38.1 ) / 38.1, 0 ), 2 ) )
-VAR _n_iTK103he = IF ( ISBLANK ( _iTK103e ) || _iTK103e <= 0, 0, MAX ( ROUND ( 197 * MIN ( _iTK103e, 457.20000000000005 ) / 457.20000000000005, 0 ), 3 ) )
-VAR _n_iTK103ho = IF ( ISBLANK ( _iTK103o ) || _iTK103o <= 0, 0, ROUND ( 197 * MIN ( _iTK103o, 38.1 ) / 38.1, 0 ) )
-VAR _n_iTK203hw = IF ( ISBLANK ( _iTK203w ) || _iTK203w <= 0, 0, MAX ( ROUND ( 197 * MIN ( _iTK203w, 38.1 ) / 38.1, 0 ), 2 ) )
-VAR _n_iTK203he = IF ( ISBLANK ( _iTK203e ) || _iTK203e <= 0, 0, MAX ( ROUND ( 197 * MIN ( _iTK203e, 457.20000000000005 ) / 457.20000000000005, 0 ), 3 ) )
-VAR _n_iTK203ho = IF ( ISBLANK ( _iTK203o ) || _iTK203o <= 0, 0, ROUND ( 197 * MIN ( _iTK203o, 38.1 ) / 38.1, 0 ) )
-VAR _n_iTK303hw = IF ( ISBLANK ( _iTK303w ) || _iTK303w <= 0, 0, MAX ( ROUND ( 197 * MIN ( _iTK303w, 38.1 ) / 38.1, 0 ), 2 ) )
-VAR _n_iTK303he = IF ( ISBLANK ( _iTK303e ) || _iTK303e <= 0, 0, MAX ( ROUND ( 197 * MIN ( _iTK303e, 457.20000000000005 ) / 457.20000000000005, 0 ), 3 ) )
-VAR _n_iTK303ho = IF ( ISBLANK ( _iTK303o ) || _iTK303o <= 0, 0, ROUND ( 197 * MIN ( _iTK303o, 38.1 ) / 38.1, 0 ) )
+VAR _n_iTK103hw = IF ( ISBLANK ( _iTK103w ) || _iTK103w <= 0, 0, MAX ( ROUND ( 157 * MIN ( _iTK103w, 38.1 ) / 38.1, 0 ), 2 ) )
+VAR _n_iTK103he = IF ( ISBLANK ( _iTK103e ) || _iTK103e <= 0, 0, MAX ( ROUND ( 157 * MIN ( _iTK103e, 457.20000000000005 ) / 457.20000000000005, 0 ), 3 ) )
+VAR _n_iTK103ho = IF ( ISBLANK ( _iTK103o ) || _iTK103o <= 0, 0, ROUND ( 157 * MIN ( _iTK103o, 38.1 ) / 38.1, 0 ) )
+VAR _n_iTK203hw = IF ( ISBLANK ( _iTK203w ) || _iTK203w <= 0, 0, MAX ( ROUND ( 157 * MIN ( _iTK203w, 38.1 ) / 38.1, 0 ), 2 ) )
+VAR _n_iTK203he = IF ( ISBLANK ( _iTK203e ) || _iTK203e <= 0, 0, MAX ( ROUND ( 157 * MIN ( _iTK203e, 457.20000000000005 ) / 457.20000000000005, 0 ), 3 ) )
+VAR _n_iTK203ho = IF ( ISBLANK ( _iTK203o ) || _iTK203o <= 0, 0, ROUND ( 157 * MIN ( _iTK203o, 38.1 ) / 38.1, 0 ) )
+VAR _n_iTK303hw = IF ( ISBLANK ( _iTK303w ) || _iTK303w <= 0, 0, MAX ( ROUND ( 157 * MIN ( _iTK303w, 38.1 ) / 38.1, 0 ), 2 ) )
+VAR _n_iTK303he = IF ( ISBLANK ( _iTK303e ) || _iTK303e <= 0, 0, MAX ( ROUND ( 157 * MIN ( _iTK303e, 457.20000000000005 ) / 457.20000000000005, 0 ), 3 ) )
+VAR _n_iTK303ho = IF ( ISBLANK ( _iTK303o ) || _iTK303o <= 0, 0, ROUND ( 157 * MIN ( _iTK303o, 38.1 ) / 38.1, 0 ) )
 VAR _n_ncorte = IF ( ISBLANK ( _corte ) || _corte <= 0, 0, ROUND ( 92 * ( LOG10 ( MAX ( MIN ( _corte, 100 ), 0.1 ) ) - LOG10 ( 0.1 ) ) / ( LOG10 ( 100 ) - LOG10 ( 0.1 ) ), 0 ) )
 VAR _n_nbfw = IF ( ISBLANK ( _bfw ) || _bfw <= 0, 0, ROUND ( 92 * ( LOG10 ( MAX ( MIN ( _bfw, 100 ), 0.1 ) ) - LOG10 ( 0.1 ) ) / ( LOG10 ( 100 ) - LOG10 ( 0.1 ) ), 0 ) )
 VAR _n_nbtc = IF ( ISBLANK ( _btc ) || _btc <= 0, 0, ROUND ( 92 * ( LOG10 ( MAX ( MIN ( _btc, 100 ), 0.1 ) ) - LOG10 ( 0.1 ) ) / ( LOG10 ( 100 ) - LOG10 ( 0.1 ) ), 0 ) )
 VAR _n_nbtr = IF ( ISBLANK ( _btr ) || _btr <= 0, 0, ROUND ( 92 * ( LOG10 ( MAX ( MIN ( _btr, 100 ), 0.1 ) ) - LOG10 ( 0.1 ) ) / ( LOG10 ( 100 ) - LOG10 ( 0.1 ) ), 0 ) )
 VAR _n_nbswf = IF ( ISBLANK ( _bswf ) || _bswf <= 0, 0, ROUND ( 92 * ( LOG10 ( MAX ( MIN ( _bswf, 100 ), 0.1 ) ) - LOG10 ( 0.1 ) ) / ( LOG10 ( 100 ) - LOG10 ( 0.1 ) ), 0 ) )
-VAR _n_al_p = IF ( _c_rf1 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_af1 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_rf2 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_af2 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_rf3 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_af3 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_rf4 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_af4 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_rf5 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_af5 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_rt1 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_rt2 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_rtr IN { "warn", "alm" }, 1, 0 ) + IF ( _c_rsk IN { "warn", "alm" }, 1, 0 ) + IF ( _c_ral IN { "warn", "alm" }, 1, 0 )
-VAR _n_al_s = IF ( _c_rf1_st IN { "warn", "alm" }, 1, 0 ) + IF ( _c_af1_st IN { "warn", "alm" }, 1, 0 ) + IF ( _c_rf2_st IN { "warn", "alm" }, 1, 0 ) + IF ( _c_af2_st IN { "warn", "alm" }, 1, 0 ) + IF ( _c_rf3_st IN { "warn", "alm" }, 1, 0 ) + IF ( _c_af3_st IN { "warn", "alm" }, 1, 0 ) + IF ( _c_rf4_st IN { "warn", "alm" }, 1, 0 ) + IF ( _c_af4_st IN { "warn", "alm" }, 1, 0 ) + IF ( _c_rf5_st IN { "warn", "alm" }, 1, 0 ) + IF ( _c_af5_st IN { "warn", "alm" }, 1, 0 ) + IF ( _c_rt1_st IN { "warn", "alm" }, 1, 0 ) + IF ( _c_rt2_st IN { "warn", "alm" }, 1, 0 ) + IF ( _c_rtr_st IN { "warn", "alm" }, 1, 0 ) + IF ( _c_rsk_st IN { "warn", "alm" }, 1, 0 ) + IF ( _c_ral_st IN { "warn", "alm" }, 1, 0 )
-VAR _n_al_b = IF ( _c_bf1 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_bf2 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_bf3 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_bf4 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_bf5 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_bt1 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_bt2 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_e0001 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_e0101 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_e0201 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_e0301 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_e0401 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_e0501 IN { "warn", "alm" }, 1, 0 )
+VAR _n_al_p = IF ( _c_rf1 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_af1 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_rf2 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_af2 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_rf3 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_af3 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_rf4 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_af4 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_rf5 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_af5 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_rt1 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_rtr IN { "warn", "alm" }, 1, 0 ) + IF ( _c_rsk IN { "warn", "alm" }, 1, 0 ) + IF ( _c_ral IN { "warn", "alm" }, 1, 0 )
+VAR _n_al_s = IF ( _c_rf1_st IN { "warn", "alm" }, 1, 0 ) + IF ( _c_af1_st IN { "warn", "alm" }, 1, 0 ) + IF ( _c_rf2_st IN { "warn", "alm" }, 1, 0 ) + IF ( _c_af2_st IN { "warn", "alm" }, 1, 0 ) + IF ( _c_rf3_st IN { "warn", "alm" }, 1, 0 ) + IF ( _c_af3_st IN { "warn", "alm" }, 1, 0 ) + IF ( _c_rf4_st IN { "warn", "alm" }, 1, 0 ) + IF ( _c_af4_st IN { "warn", "alm" }, 1, 0 ) + IF ( _c_rf5_st IN { "warn", "alm" }, 1, 0 ) + IF ( _c_af5_st IN { "warn", "alm" }, 1, 0 ) + IF ( _c_rt1_st IN { "warn", "alm" }, 1, 0 ) + IF ( _c_rtr_st IN { "warn", "alm" }, 1, 0 ) + IF ( _c_rsk_st IN { "warn", "alm" }, 1, 0 ) + IF ( _c_ral_st IN { "warn", "alm" }, 1, 0 )
+VAR _n_al_b = IF ( _c_bf1 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_bf2 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_bf3 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_bf4 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_bf5 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_bt1 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_e0001 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_e0101 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_e0201 IN { "warn", "alm" }, 1, 0 ) + IF ( _c_e0301 IN { "warn", "alm" }, 1, 0 )
 VAR _n_al_t = IF ( _c_tk103 = "alm", 1, 0 ) + IF ( _c_tk203 = "alm", 1, 0 ) + IF ( _c_tk303 = "alm", 1, 0 )
 VAR _t_prod = IF ( ISBLANK ( _prod ), "—", FORMAT ( _prod, "#,0" ) )
 VAR _t_ppmg = IF ( ISBLANK ( _ppmg ), "—", FORMAT ( _ppmg, "0.0" ) )
@@ -187,52 +191,61 @@ VAR _t_corte = IF ( ISBLANK ( _corte ), "—", FORMAT ( _corte, "0.0" ) )
 VAR _t_rf1_r = IF ( ISBLANK ( _rf1_r ), "—", FORMAT ( _rf1_r, "0.0" ) )
 VAR _t_af1_r = IF ( ISBLANK ( _af1_r ), "—", FORMAT ( _af1_r, "0.0" ) )
 VAR _t_bf1 = IF ( ISBLANK ( _bf1 ), "—", FORMAT ( _bf1, "0.0" ) )
+VAR _t_ef1 = IF ( ISBLANK ( _ef1 ), "—", FORMAT ( _ef1, "0.0" ) )
 VAR _t_rf2_r = IF ( ISBLANK ( _rf2_r ), "—", FORMAT ( _rf2_r, "0.0" ) )
 VAR _t_af2_r = IF ( ISBLANK ( _af2_r ), "—", FORMAT ( _af2_r, "0.0" ) )
 VAR _t_bf2 = IF ( ISBLANK ( _bf2 ), "—", FORMAT ( _bf2, "0.0" ) )
+VAR _t_ef2 = IF ( ISBLANK ( _ef2 ), "—", FORMAT ( _ef2, "0.0" ) )
 VAR _t_rf3_r = IF ( ISBLANK ( _rf3_r ), "—", FORMAT ( _rf3_r, "0.0" ) )
 VAR _t_af3_r = IF ( ISBLANK ( _af3_r ), "—", FORMAT ( _af3_r, "0.0" ) )
 VAR _t_bf3 = IF ( ISBLANK ( _bf3 ), "—", FORMAT ( _bf3, "0.0" ) )
+VAR _t_ef3 = IF ( ISBLANK ( _ef3 ), "—", FORMAT ( _ef3, "0.0" ) )
 VAR _t_rf4_r = IF ( ISBLANK ( _rf4_r ), "—", FORMAT ( _rf4_r, "0.0" ) )
 VAR _t_af4_r = IF ( ISBLANK ( _af4_r ), "—", FORMAT ( _af4_r, "0.0" ) )
 VAR _t_bf4 = IF ( ISBLANK ( _bf4 ), "—", FORMAT ( _bf4, "0.0" ) )
+VAR _t_ef4 = IF ( ISBLANK ( _ef4 ), "—", FORMAT ( _ef4, "0.0" ) )
 VAR _t_rf5_r = IF ( ISBLANK ( _rf5_r ), "—", FORMAT ( _rf5_r, "0.0" ) )
 VAR _t_af5_r = IF ( ISBLANK ( _af5_r ), "—", FORMAT ( _af5_r, "0.0" ) )
 VAR _t_bf5 = IF ( ISBLANK ( _bf5 ), "—", FORMAT ( _bf5, "0.0" ) )
+VAR _t_ef5 = IF ( ISBLANK ( _ef5 ), "—", FORMAT ( _ef5, "0.0" ) )
 VAR _t_rt1_r = IF ( ISBLANK ( _rt1_r ), "—", FORMAT ( _rt1_r, "0.0" ) )
 VAR _t_iTKCABEZA1n = IF ( ISBLANK ( _iTKCABEZA1n ), "—", FORMAT ( _iTKCABEZA1n, "0.0" ) )
 VAR _t_iTKCABEZA1e = IF ( ISBLANK ( _iTKCABEZA1e ), "—", FORMAT ( _iTKCABEZA1e, "0" ) )
 VAR _t_iTKCABEZA1w = IF ( ISBLANK ( _iTKCABEZA1w ), "—", FORMAT ( _iTKCABEZA1w, "0.0" ) )
 VAR _t_bt1 = IF ( ISBLANK ( _bt1 ), "—", FORMAT ( _bt1, "0.0" ) )
-VAR _t_rt2_r = IF ( ISBLANK ( _rt2_r ), "—", FORMAT ( _rt2_r, "0.0" ) )
-VAR _t_iTKCABEZA2n = IF ( ISBLANK ( _iTKCABEZA2n ), "—", FORMAT ( _iTKCABEZA2n, "0.0" ) )
-VAR _t_iTKCABEZA2e = IF ( ISBLANK ( _iTKCABEZA2e ), "—", FORMAT ( _iTKCABEZA2e, "0" ) )
-VAR _t_iTKCABEZA2w = IF ( ISBLANK ( _iTKCABEZA2w ), "—", FORMAT ( _iTKCABEZA2w, "0.0" ) )
-VAR _t_bt2 = IF ( ISBLANK ( _bt2 ), "—", FORMAT ( _bt2, "0.0" ) )
+VAR _t_et1 = IF ( ISBLANK ( _et1 ), "—", FORMAT ( _et1, "0.0" ) )
 VAR _t_rtr_r = IF ( ISBLANK ( _rtr_r ), "—", FORMAT ( _rtr_r, "0.0" ) )
 VAR _t_rsk_r = IF ( ISBLANK ( _rsk_r ), "—", FORMAT ( _rsk_r, "0.0" ) )
 VAR _t_natas = IF ( ISBLANK ( _natas ), "—", FORMAT ( _natas, "#,0" ) )
 VAR _t_e0001 = IF ( ISBLANK ( _e0001 ), "—", FORMAT ( _e0001, "0.0" ) )
+VAR _t_m0001 = IF ( ISBLANK ( _m0001 ), "—", FORMAT ( _m0001, "0.0" ) )
 VAR _t_e0101 = IF ( ISBLANK ( _e0101 ), "—", FORMAT ( _e0101, "0.0" ) )
+VAR _t_m0101 = IF ( ISBLANK ( _m0101 ), "—", FORMAT ( _m0101, "0.0" ) )
 VAR _t_e0201 = IF ( ISBLANK ( _e0201 ), "—", FORMAT ( _e0201, "0.0" ) )
+VAR _t_m0201 = IF ( ISBLANK ( _m0201 ), "—", FORMAT ( _m0201, "0.0" ) )
 VAR _t_e0301 = IF ( ISBLANK ( _e0301 ), "—", FORMAT ( _e0301, "0.0" ) )
-VAR _t_e0401 = IF ( ISBLANK ( _e0401 ), "—", FORMAT ( _e0401, "0.0" ) )
-VAR _t_e0501 = IF ( ISBLANK ( _e0501 ), "—", FORMAT ( _e0501, "0.0" ) )
+VAR _t_m0301 = IF ( ISBLANK ( _m0301 ), "—", FORMAT ( _m0301, "0.0" ) )
 VAR _t_ral_r = IF ( ISBLANK ( _ral_r ), "—", FORMAT ( _ral_r, "0.0" ) )
 VAR _t_iTK103n = IF ( ISBLANK ( _iTK103n ), "—", FORMAT ( _iTK103n, "0.0" ) )
 VAR _t_iTK103e = IF ( ISBLANK ( _iTK103e ), "—", FORMAT ( _iTK103e, "0" ) )
 VAR _t_iTK103w = IF ( ISBLANK ( _iTK103w ), "—", FORMAT ( _iTK103w, "0.0" ) )
 VAR _t_tk103 = IF ( ISBLANK ( _tk103 ), "—", FORMAT ( _tk103, "0.00" ) )
+VAR _t_tk103c = IF ( ISBLANK ( _tk103c ), "—", FORMAT ( _tk103c, "0.00" ) )
+VAR _t_tk103e = IF ( ISBLANK ( _tk103e ), "—", FORMAT ( _tk103e, "0.00" ) )
 VAR _t_tk103p = IF ( ISBLANK ( _tk103p ), "—", FORMAT ( _tk103p, "0.0" ) )
 VAR _t_iTK203n = IF ( ISBLANK ( _iTK203n ), "—", FORMAT ( _iTK203n, "0.0" ) )
 VAR _t_iTK203e = IF ( ISBLANK ( _iTK203e ), "—", FORMAT ( _iTK203e, "0" ) )
 VAR _t_iTK203w = IF ( ISBLANK ( _iTK203w ), "—", FORMAT ( _iTK203w, "0.0" ) )
 VAR _t_tk203 = IF ( ISBLANK ( _tk203 ), "—", FORMAT ( _tk203, "0.00" ) )
+VAR _t_tk203c = IF ( ISBLANK ( _tk203c ), "—", FORMAT ( _tk203c, "0.00" ) )
+VAR _t_tk203e = IF ( ISBLANK ( _tk203e ), "—", FORMAT ( _tk203e, "0.00" ) )
 VAR _t_tk203p = IF ( ISBLANK ( _tk203p ), "—", FORMAT ( _tk203p, "0.0" ) )
 VAR _t_iTK303n = IF ( ISBLANK ( _iTK303n ), "—", FORMAT ( _iTK303n, "0.0" ) )
 VAR _t_iTK303e = IF ( ISBLANK ( _iTK303e ), "—", FORMAT ( _iTK303e, "0" ) )
 VAR _t_iTK303w = IF ( ISBLANK ( _iTK303w ), "—", FORMAT ( _iTK303w, "0.0" ) )
 VAR _t_tk303 = IF ( ISBLANK ( _tk303 ), "—", FORMAT ( _tk303, "0.00" ) )
+VAR _t_tk303c = IF ( ISBLANK ( _tk303c ), "—", FORMAT ( _tk303c, "0.00" ) )
+VAR _t_tk303e = IF ( ISBLANK ( _tk303e ), "—", FORMAT ( _tk303e, "0.00" ) )
 VAR _t_tk303p = IF ( ISBLANK ( _tk303p ), "—", FORMAT ( _tk303p, "0.0" ) )
 VAR _t_temp = IF ( ISBLANK ( _temp ), "—", FORMAT ( _temp, "0" ) )
 VAR _t_meta = IF ( ISBLANK ( _meta ), "—", FORMAT ( _meta, "0.0" ) )
@@ -278,10 +291,12 @@ VAR _s0 =
     & _c_bf1
     & "'/><text x='399' y='198' class='s d'>BSW sal.</text><text x='399' y='212' class='l'>"
     & _t_bf1
-    & "<tspan class='s d'> %</tspan></text><path d='M100 293 L215 293' class='pr'/><path d='M100 293 L215 293' class='fl'/><line x1='140' y1='281' x2='140' y2='293' class='pq'/><circle cx='140' cy='271' r='10' class='f"
-    & _c_rf2
+    & "<tspan class='s d'> %</tspan></text><text x='430' y='231' class='s d' text-anchor='middle' style='font-size:10px'>Emul. "
+    & _t_ef1
 VAR _s1 =
-    "' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M136 266 L145 271 L136 276Z' fill='rgb(246,246,246)'/><text x='140' y='257' class='s d' text-anchor='middle'></text><text x='140' y='310' class='s b t"
+    " %</text><path d='M100 293 L215 293' class='pr'/><path d='M100 293 L215 293' class='fl'/><line x1='140' y1='281' x2='140' y2='293' class='pq'/><circle cx='140' cy='271' r='10' class='f"
+    & _c_rf2
+    & "' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M136 266 L145 271 L136 276Z' fill='rgb(246,246,246)'/><text x='140' y='257' class='s d' text-anchor='middle'></text><text x='140' y='310' class='s b t"
     & _c_rf2
     & "' text-anchor='middle'>"
     & _t_rf2_r
@@ -297,7 +312,9 @@ VAR _s1 =
     & _c_bf2
     & "'/><text x='399' y='306' class='s d'>BSW sal.</text><text x='399' y='320' class='l'>"
     & _t_bf2
-    & "<tspan class='s d'> %</tspan></text><path d='M100 401 L215 401' class='pr'/><path d='M100 401 L215 401' class='fl'/><line x1='140' y1='389' x2='140' y2='401' class='pq'/><circle cx='140' cy='379' r='10' class='f"
+    & "<tspan class='s d'> %</tspan></text><text x='430' y='339' class='s d' text-anchor='middle' style='font-size:10px'>Emul. "
+    & _t_ef2
+    & " %</text><path d='M100 401 L215 401' class='pr'/><path d='M100 401 L215 401' class='fl'/><line x1='140' y1='389' x2='140' y2='401' class='pq'/><circle cx='140' cy='379' r='10' class='f"
     & _c_rf3
     & "' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M136 374 L145 379 L136 384Z' fill='rgb(246,246,246)'/><text x='140' y='365' class='s d' text-anchor='middle'></text><text x='140' y='418' class='s b t"
     & _c_rf3
@@ -315,14 +332,16 @@ VAR _s1 =
     & _c_bf3
     & "'/><text x='399' y='414' class='s d'>BSW sal.</text><text x='399' y='428' class='l'>"
     & _t_bf3
-    & "<tspan class='s d'> %</tspan></text><path d='M100 509 L215 509' class='pr'/><path d='M100 509 L215 509' class='fl'/><line x1='140' y1='497' x2='140' y2='509' class='pq'/><circle cx='140' cy='487' r='10' class='f"
+    & "<tspan class='s d'> %</tspan></text><text x='430' y='447' class='s d' text-anchor='middle' style='font-size:10px'>Emul. "
+    & _t_ef3
+VAR _s2 =
+    " %</text><path d='M100 509 L215 509' class='pr'/><path d='M100 509 L215 509' class='fl'/><line x1='140' y1='497' x2='140' y2='509' class='pq'/><circle cx='140' cy='487' r='10' class='f"
     & _c_rf4
     & "' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M136 482 L145 487 L136 492Z' fill='rgb(246,246,246)'/><text x='140' y='473' class='s d' text-anchor='middle'></text><text x='140' y='526' class='s b t"
     & _c_rf4
     & "' text-anchor='middle'>"
     & _t_rf4_r
-VAR _s2 =
-    "</text><line x1='184' y1='497' x2='184' y2='509' class='pq'/><circle cx='184' cy='487' r='10' class='f"
+    & "</text><line x1='184' y1='497' x2='184' y2='509' class='pq'/><circle cx='184' cy='487' r='10' class='f"
     & _c_af4
     & "' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M180 482 L189 487 L180 492Z' fill='rgb(246,246,246)'/><text x='184' y='473' class='s d' text-anchor='middle'></text><text x='184' y='526' class='s b t"
     & _c_af4
@@ -334,7 +353,9 @@ VAR _s2 =
     & _c_bf4
     & "'/><text x='399' y='522' class='s d'>BSW sal.</text><text x='399' y='536' class='l'>"
     & _t_bf4
-    & "<tspan class='s d'> %</tspan></text><path d='M100 617 L215 617' class='pr'/><path d='M100 617 L215 617' class='fl'/><line x1='140' y1='605' x2='140' y2='617' class='pq'/><circle cx='140' cy='595' r='10' class='f"
+    & "<tspan class='s d'> %</tspan></text><text x='430' y='555' class='s d' text-anchor='middle' style='font-size:10px'>Emul. "
+    & _t_ef4
+    & " %</text><path d='M100 617 L215 617' class='pr'/><path d='M100 617 L215 617' class='fl'/><line x1='140' y1='605' x2='140' y2='617' class='pq'/><circle cx='140' cy='595' r='10' class='f"
     & _c_rf5
     & "' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M136 590 L145 595 L136 600Z' fill='rgb(246,246,246)'/><text x='140' y='581' class='s d' text-anchor='middle'></text><text x='140' y='634' class='s b t"
     & _c_rf5
@@ -352,7 +373,10 @@ VAR _s2 =
     & _c_bf5
     & "'/><text x='399' y='630' class='s d'>BSW sal.</text><text x='399' y='644' class='l'>"
     & _t_bf5
-    & "<tspan class='s d'> %</tspan></text><path d='M478 179 L478 611' class='pm'/><text x='215' y='678' class='s d'>Agua libre → pantalla Tratamiento de agua</text><text x='510' y='112' class='h'>TK DE CABEZA 300-TK-0001</text><text x='510' y='128' class='s d'>t. residencia 3–6 h</text><path d='M478 401 L510 401' class='pm'/><path d='M478 401 L510 401' class='fl'/><path d='M510 235 L510 505' class='pm'/><path d='M510 235 L590 235' class='pm'/><path d='M510 235 L590 235' class='fl'/><line x1='550' y1='223' x2='550' y2='235' class='pq'/><circle cx='550' cy='213' r='10' class='f"
+    & "<tspan class='s d'> %</tspan></text><text x='430' y='663' class='s d' text-anchor='middle' style='font-size:10px'>Emul. "
+    & _t_ef5
+VAR _s3 =
+    " %</text><path d='M478 179 L478 611' class='pm'/><text x='215' y='678' class='s d'>Agua libre → pantalla Tratamiento de agua</text><text x='510' y='112' class='h'>TK DE CABEZA 300-TK-0001</text><text x='510' y='128' class='s d'>t. residencia 3–6 h</text><path d='M478 401 L510 401' class='pm'/><path d='M478 401 L510 401' class='fl'/><path d='M510 235 L510 505' class='pm'/><path d='M510 235 L590 235' class='pm'/><path d='M510 235 L590 235' class='fl'/><line x1='550' y1='223' x2='550' y2='235' class='pq'/><circle cx='550' cy='213' r='10' class='f"
     & _c_rt1
     & "' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M546 208 L555 213 L546 218Z' fill='rgb(246,246,246)'/><text x='550' y='199' class='s d' text-anchor='middle'>RD</text><text x='550' y='252' class='s b t"
     & _c_rt1
@@ -362,8 +386,7 @@ VAR _s2 =
     & FORMAT ( _n_iTKCABEZA1hw, "0" )
     & "' fill='rgb(40,110,180)'/><g transform='translate(0,"
     & FORMAT ( _n_iTKCABEZA1hw, "0" )
-VAR _s3 =
-    ")'><rect width='106' height='"
+    & ")'><rect width='106' height='"
     & FORMAT ( _n_iTKCABEZA1he, "0" )
     & "' fill='rgb(196,150,70)'/><g transform='translate(0,"
     & FORMAT ( _n_iTKCABEZA1he, "0" )
@@ -383,38 +406,9 @@ VAR _s3 =
     & _c_bt1
     & "'/><text x='597' y='356' class='s d'>BSW rebose</text><text x='597' y='370' class='l'>"
     & _t_bt1
-    & "<tspan class='s d'> %</tspan></text><path d='M510 505 L590 505' class='pm'/><path d='M510 505 L590 505' class='fl'/><line x1='550' y1='493' x2='550' y2='505' class='pq'/><circle cx='550' cy='483' r='10' class='f"
-    & _c_rt2
-    & "' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M546 478 L555 483 L546 488Z' fill='rgb(246,246,246)'/><text x='550' y='469' class='s d' text-anchor='middle'>RD</text><text x='550' y='522' class='s b t"
-    & _c_rt2
-    & "' text-anchor='middle'>"
-    & _t_rt2_r
-    & "</text><path d='M700 475 L730 475' class='pm'/><path d='M700 475 L730 475' class='fl'/><path d='M590 445 Q645.0 425 700 445 L700 605 L590 605Z' fill='rgb(236,237,238)' stroke='rgb(88,89,91)' stroke-width='1.5'/><g transform='translate(592,604) scale(1,-1)'><rect width='106' height='"
-    & FORMAT ( _n_iTKCABEZA2hw, "0" )
-    & "' fill='rgb(40,110,180)'/><g transform='translate(0,"
-    & FORMAT ( _n_iTKCABEZA2hw, "0" )
-    & ")'><rect width='106' height='"
-    & FORMAT ( _n_iTKCABEZA2he, "0" )
-    & "' fill='rgb(196,150,70)'/><g transform='translate(0,"
-    & FORMAT ( _n_iTKCABEZA2he, "0" )
-    & ")'><rect width='106' height='"
-    & FORMAT ( _n_iTKCABEZA2ho, "0" )
-    & "' fill='rgb(120,78,36)'/><g transform='translate(0,"
-    & FORMAT ( _n_iTKCABEZA2ho, "0" )
-    & ")'></g></g></g></g><text x='645.0' y='429' class='m b' text-anchor='middle'>TK CABEZA 2</text><text x='645.0' y='559' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>Nivel "
-    & _t_iTKCABEZA2n
-VAR _s4 =
-    " ft</text><text x='645.0' y='573' class='s' text-anchor='middle' style='fill:rgb(255,236,190)'>Emul. "
-    & _t_iTKCABEZA2e
-    & " in</text><text x='645.0' y='587' class='s' text-anchor='middle' style='fill:rgb(205,228,250)'>Agua "
-    & _t_iTKCABEZA2w
-    & " ft</text><rect x='590' y='613' width='110' height='34' rx='4' fill='rgb(255,255,255)' class='s"
-    & _c_bt2
-    & "' stroke-width='2'/><circle cx='691' cy='622' r='4' class='f"
-    & _c_bt2
-    & "'/><text x='597' y='626' class='s d'>BSW rebose</text><text x='597' y='640' class='l'>"
-    & _t_bt2
-    & "<tspan class='s d'> %</tspan></text><path d='M730 205 L730 475' class='pm'/><text x='760' y='112' class='h'>CALENTAMIENTO Y TRATADORES ET</text><text x='760' y='128' class='s d'>t. residencia 30–60 min</text><path d='M730 340 L905 340' class='pm'/><path d='M730 340 L905 340' class='fl'/><rect x='735' y='334' width='14' height='12' rx='2' fill='rgb(38,78,190)' stroke='rgb(150,170,230)'/><circle cx='755' cy='340' r='9' fill='rgb(38,78,190)' stroke='rgb(150,170,230)' stroke-width='1.5'/><circle cx='755' cy='340' r='3' fill='rgb(210,220,245)'/><text x='752' y='362' class='s d' text-anchor='middle' style='font-size:10px'>Houttuin</text><line x1='792' y1='328' x2='792' y2='340' class='pq'/><circle cx='792' cy='318' r='10' class='f"
+    & "<tspan class='s d'> %</tspan></text><text x='645' y='391' class='s d' text-anchor='middle'>Emulsión "
+    & _t_et1
+    & " %</text><path d='M510 505 L590 505' class='pm'/><circle cx='550' cy='483' r='10' fill='rgb(167,169,172)'/><text x='550' y='469' class='s d' text-anchor='middle'>RD</text><path d='M590 445 Q645 425 700 445 L700 605 L590 605Z' fill='rgb(236,237,238)' stroke='rgb(167,169,172)' stroke-width='1.5' stroke-dasharray='5 4'/><text x='645' y='429' class='m b d' text-anchor='middle'>TK CABEZA 2</text><rect x='590' y='445' width='110' height='160' fill='rgb(246,246,246)' fill-opacity='.78'/><rect x='583' y='514' width='124' height='22' rx='3' fill='rgb(109,110,113)'/><text x='645.0' y='529.0' class='s b' text-anchor='middle' style='fill:rgb(255,255,255);font-size:10px'>FUERA DE SERVICIO</text><path d='M730 205 L730 475' class='pm'/><text x='760' y='112' class='h'>CALENTAMIENTO Y TRATADORES ET</text><text x='760' y='128' class='s d'>t. residencia 30–60 min</text><path d='M730 340 L905 340' class='pm'/><path d='M730 340 L905 340' class='fl'/><rect x='735' y='334' width='14' height='12' rx='2' fill='rgb(38,78,190)' stroke='rgb(150,170,230)'/><circle cx='755' cy='340' r='9' fill='rgb(38,78,190)' stroke='rgb(150,170,230)' stroke-width='1.5'/><circle cx='755' cy='340' r='3' fill='rgb(210,220,245)'/><text x='752' y='362' class='s d' text-anchor='middle' style='font-size:10px'>Houttuin</text><line x1='792' y1='328' x2='792' y2='340' class='pq'/><circle cx='792' cy='318' r='10' class='f"
     & _c_rtr
     & "' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M788 313 L797 318 L788 323Z' fill='rgb(246,246,246)'/><text x='792' y='304' class='s d' text-anchor='middle'>RD</text><text x='792' y='357' class='s b t"
     & _c_rtr
@@ -422,7 +416,8 @@ VAR _s4 =
     & _t_rtr_r
     & "</text><rect x='832' y='329' width='50' height='22' rx='5' fill='rgb(150,220,235)' stroke='rgb(80,140,160)' stroke-width='1.5'/><rect x='827' y='326' width='6' height='28' fill='rgb(120,122,125)'/><rect x='881' y='326' width='6' height='28' fill='rgb(120,122,125)'/><line x1='847' y1='329' x2='847' y2='322' stroke='rgb(120,122,125)' stroke-width='4'/><line x1='867' y1='351' x2='867' y2='358' stroke='rgb(120,122,125)' stroke-width='4'/><text x='857.0' y='374' class='s d' text-anchor='middle' style='font-size:10px'>HE-0002/0402</text><path d='M866 286 V318' stroke='rgb(222,52,52)' stroke-width='2'/><path d='M861 312 L866 322 L871 312Z' fill='rgb(222,52,52)'/><text x='872' y='296' class='s d' style='font-size:10px'>vapor</text><path d='M700 730 L815 730 L815 340' class='pm'/><path d='M700 730 L815 730 L815 340' class='fl'/><path d='M557 708 L630 696 L703 708Z' fill='rgb(167,169,172)' stroke='rgb(88,89,91)'/><rect x='560' y='708' width='140' height='58' fill='url(#gw)' stroke='rgb(88,89,91)' stroke-width='1.5'/><line x1='563' y1='712' x2='609' y2='766' stroke='rgb(236,237,238)' stroke-width='3' stroke-dasharray='2 2'/><text x='646.8' y='735.0' class='m b' text-anchor='middle' style='fill:rgb(255,255,255)'>SKIM</text><text x='646.8' y='752.0' class='s' text-anchor='middle' style='font-size:9px'>400-TK-0101</text><line x1='760' y1='718' x2='760' y2='730' class='pq'/><circle cx='760' cy='708' r='10' class='f"
     & _c_rsk
-    & "' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M756 703 L765 708 L756 713Z' fill='rgb(246,246,246)'/><text x='760' y='694' class='s d' text-anchor='middle'>RD skim</text><text x='760' y='747' class='s b t"
+VAR _s4 =
+    "' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M756 703 L765 708 L756 713Z' fill='rgb(246,246,246)'/><text x='760' y='694' class='s d' text-anchor='middle'>RD skim</text><text x='760' y='747' class='s b t"
     & _c_rsk
     & "' text-anchor='middle'>"
     & _t_rsk_r
@@ -434,44 +429,40 @@ VAR _s4 =
     & _c_e0001
     & "'/><text x='946' y='223' class='s d'>BSW</text><text x='946' y='237' class='l'>"
     & _t_e0001
-    & "<tspan class='s d'> %</tspan></text><rect x='1065' y='158' width='40' height='8' fill='rgb(120,122,125)'/><rect x='1053' y='165' width='64' height='6' fill='rgb(240,220,40)'/><rect x='1035' y='170' width='100' height='34' rx='17' fill='url(#go)' stroke='rgb(88,89,91)' stroke-width='1.5'/><text x='1085.0' y='185.0' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>ET-0101</text><rect x='1049' y='210' width='72' height='34' rx='4' fill='rgb(255,255,255)' class='s"
+    & "<tspan class='s d'> %</tspan></text><text x='975' y='258' class='s d' text-anchor='middle' style='font-size:10px'>Emul. "
+    & _t_m0001
+    & " %</text><rect x='1065' y='158' width='40' height='8' fill='rgb(120,122,125)'/><rect x='1053' y='165' width='64' height='6' fill='rgb(240,220,40)'/><rect x='1035' y='170' width='100' height='34' rx='17' fill='url(#go)' stroke='rgb(88,89,91)' stroke-width='1.5'/><text x='1085.0' y='185.0' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>ET-0101</text><rect x='1049' y='210' width='72' height='34' rx='4' fill='rgb(255,255,255)' class='s"
     & _c_e0101
     & "' stroke-width='2'/><circle cx='1112' cy='219' r='4' class='f"
     & _c_e0101
     & "'/><text x='1056' y='223' class='s d'>BSW</text><text x='1056' y='237' class='l'>"
     & _t_e0101
-    & "<tspan class='s d'> %</tspan></text><rect x='955' y='268' width='40' height='8' fill='rgb(120,122,125)'/><rect x='943' y='275' width='64' height='6' fill='rgb(240,220,40)'/><rect x='925' y='280' width='100' height='34' rx='17' fill='url(#go)' stroke='rgb(88,89,91)' stroke-width='1.5'/><text x='975.0' y='295.0' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>ET-0201</text><rect x='939' y='320' width='72' height='34' rx='4' fill='rgb(255,255,255)' class='s"
+    & "<tspan class='s d'> %</tspan></text><text x='1085' y='258' class='s d' text-anchor='middle' style='font-size:10px'>Emul. "
+    & _t_m0101
+    & " %</text><rect x='955' y='268' width='40' height='8' fill='rgb(120,122,125)'/><rect x='943' y='275' width='64' height='6' fill='rgb(240,220,40)'/><rect x='925' y='280' width='100' height='34' rx='17' fill='url(#go)' stroke='rgb(88,89,91)' stroke-width='1.5'/><text x='975.0' y='295.0' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>ET-0201</text><rect x='939' y='320' width='72' height='34' rx='4' fill='rgb(255,255,255)' class='s"
     & _c_e0201
     & "' stroke-width='2'/><circle cx='1002' cy='329' r='4' class='f"
     & _c_e0201
-VAR _s5 =
-    "'/><text x='946' y='333' class='s d'>BSW</text><text x='946' y='347' class='l'>"
+    & "'/><text x='946' y='333' class='s d'>BSW</text><text x='946' y='347' class='l'>"
     & _t_e0201
-    & "<tspan class='s d'> %</tspan></text><rect x='1065' y='268' width='40' height='8' fill='rgb(120,122,125)'/><rect x='1053' y='275' width='64' height='6' fill='rgb(240,220,40)'/><rect x='1035' y='280' width='100' height='34' rx='17' fill='url(#go)' stroke='rgb(88,89,91)' stroke-width='1.5'/><text x='1085.0' y='295.0' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>ET-0301</text><rect x='1049' y='320' width='72' height='34' rx='4' fill='rgb(255,255,255)' class='s"
+    & "<tspan class='s d'> %</tspan></text><text x='975' y='368' class='s d' text-anchor='middle' style='font-size:10px'>Emul. "
+    & _t_m0201
+    & " %</text><rect x='1065' y='268' width='40' height='8' fill='rgb(120,122,125)'/><rect x='1053' y='275' width='64' height='6' fill='rgb(240,220,40)'/><rect x='1035' y='280' width='100' height='34' rx='17' fill='url(#go)' stroke='rgb(88,89,91)' stroke-width='1.5'/><text x='1085.0' y='295.0' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>ET-0301</text><rect x='1049' y='320' width='72' height='34' rx='4' fill='rgb(255,255,255)' class='s"
     & _c_e0301
     & "' stroke-width='2'/><circle cx='1112' cy='329' r='4' class='f"
     & _c_e0301
     & "'/><text x='1056' y='333' class='s d'>BSW</text><text x='1056' y='347' class='l'>"
     & _t_e0301
-    & "<tspan class='s d'> %</tspan></text><rect x='955' y='378' width='40' height='8' fill='rgb(120,122,125)'/><rect x='943' y='385' width='64' height='6' fill='rgb(240,220,40)'/><rect x='925' y='390' width='100' height='34' rx='17' fill='url(#go)' stroke='rgb(88,89,91)' stroke-width='1.5'/><text x='975.0' y='405.0' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>ET-0401</text><rect x='939' y='430' width='72' height='34' rx='4' fill='rgb(255,255,255)' class='s"
-    & _c_e0401
-    & "' stroke-width='2'/><circle cx='1002' cy='439' r='4' class='f"
-    & _c_e0401
-    & "'/><text x='946' y='443' class='s d'>BSW</text><text x='946' y='457' class='l'>"
-    & _t_e0401
-    & "<tspan class='s d'> %</tspan></text><rect x='1065' y='378' width='40' height='8' fill='rgb(120,122,125)'/><rect x='1053' y='385' width='64' height='6' fill='rgb(240,220,40)'/><rect x='1035' y='390' width='100' height='34' rx='17' fill='url(#go)' stroke='rgb(88,89,91)' stroke-width='1.5'/><text x='1085.0' y='405.0' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>ET-0501</text><rect x='1049' y='430' width='72' height='34' rx='4' fill='rgb(255,255,255)' class='s"
-    & _c_e0501
-    & "' stroke-width='2'/><circle cx='1112' cy='439' r='4' class='f"
-    & _c_e0501
-    & "'/><text x='1056' y='443' class='s d'>BSW</text><text x='1056' y='457' class='l'>"
-    & _t_e0501
-    & "<tspan class='s d'> %</tspan></text><text x='1210' y='112' class='h'>ALMACENAMIENTO 300-TK-0103/0203</text><text x='1210' y='150' class='s d'>Crudo tratado (BS&amp;W &lt; 0,5 %) precalienta el FWKO</text><text x='1210' y='166' class='s d'>por el serpentín antes de llegar a almacenamiento.</text><path d='M1160 300 L1190 300 L1190 235 L1530 235' class='pu'/><path d='M1160 300 L1190 300 L1190 235 L1530 235' class='pk'/><path d='M1160 300 L1190 300 L1190 235 L1530 235' class='fl'/><line x1='1175' y1='288' x2='1175' y2='300' class='pq'/><circle cx='1175' cy='278' r='10' class='f"
+    & "<tspan class='s d'> %</tspan></text><text x='1085' y='368' class='s d' text-anchor='middle' style='font-size:10px'>Emul. "
+    & _t_m0301
+    & " %</text><rect x='955' y='378' width='40' height='8' fill='rgb(120,122,125)'/><rect x='943' y='385' width='64' height='6' fill='rgb(240,220,40)'/><rect x='925' y='390' width='100' height='34' rx='17' fill='url(#go)' stroke='rgb(88,89,91)' stroke-width='1.5'/><text x='975.0' y='405.0' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>ET-0401</text><rect x='921' y='376' width='108' height='90' fill='rgb(246,246,246)' fill-opacity='.78'/><rect x='913' y='410' width='124' height='22' rx='3' fill='rgb(109,110,113)'/><text x='975.0' y='425.0' class='s b' text-anchor='middle' style='fill:rgb(255,255,255);font-size:10px'>FUERA DE LÍNEA</text><rect x='1065' y='378' width='40' height='8' fill='rgb(120,122,125)'/><rect x='1053' y='385' width='64' height='6' fill='rgb(240,220,40)'/><rect x='1035' y='390' width='100' height='34' rx='17' fill='url(#go)' stroke='rgb(88,89,91)' stroke-width='1.5'/><text x='1085.0' y='405.0' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>ET-0501</text><rect x='1031' y='376' width='108' height='90' fill='rgb(246,246,246)' fill-opacity='.78'/><rect x='1023' y='410' width='124' height='22' rx='3' fill='rgb(109,110,113)'/><text x='1085.0' y='425.0' class='s b' text-anchor='middle' style='fill:rgb(255,255,255);font-size:10px'>FUERA DE LÍNEA</text><text x='1210' y='112' class='h'>ALMACENAMIENTO 300-TK-0103/0203</text><text x='1210' y='150' class='s d'>Crudo tratado (BS&amp;W &lt; 0,5 %) precalienta el FWKO</text><text x='1210' y='166' class='s d'>por el serpentín antes de llegar a almacenamiento.</text><path d='M1160 300 L1190 300 L1190 235 L1530 235' class='pu'/><path d='M1160 300 L1190 300 L1190 235 L1530 235' class='pk'/><path d='M1160 300 L1190 300 L1190 235 L1530 235' class='fl'/><line x1='1175' y1='288' x2='1175' y2='300' class='pq'/><circle cx='1175' cy='278' r='10' class='f"
     & _c_ral
-    & "' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M1171 273 L1180 278 L1171 283Z' fill='rgb(246,246,246)'/><text x='1175' y='264' class='s d' text-anchor='middle'>RD</text><text x='1175' y='317' class='s b t"
+VAR _s5 =
+    "' stroke='rgb(246,246,246)' stroke-width='2'/><path d='M1171 273 L1180 278 L1171 283Z' fill='rgb(246,246,246)'/><text x='1175' y='264' class='s d' text-anchor='middle'>RD</text><text x='1175' y='317' class='s b t"
     & _c_ral
     & "' text-anchor='middle'>"
     & _t_ral_r
-    & "</text><path d='M1255 235 L1255 267' class='pu'/><path d='M1255 235 L1255 267' class='pk'/><path d='M1255 561 L1255 595' class='pu'/><path d='M1255 561 L1255 595' class='pk'/><path d='M1210 277 Q1256.0 257 1302 277 L1302 477 L1210 477Z' fill='rgb(236,237,238)' stroke='rgb(88,89,91)' stroke-width='1.5'/><g transform='translate(1212,476) scale(1,-1)'><rect width='88' height='"
+    & "</text><path d='M1255 235 L1255 267' class='pu'/><path d='M1255 235 L1255 267' class='pk'/><path d='M1255 437 L1255 595' class='pu'/><path d='M1255 437 L1255 595' class='pk'/><path d='M1210 277 Q1256.0 257 1302 277 L1302 437 L1210 437Z' fill='rgb(236,237,238)' stroke='rgb(88,89,91)' stroke-width='1.5'/><g transform='translate(1212,436) scale(1,-1)'><rect width='88' height='"
     & FORMAT ( _n_iTK103hw, "0" )
     & "' fill='rgb(40,110,180)'/><g transform='translate(0,"
     & FORMAT ( _n_iTK103hw, "0" )
@@ -483,26 +474,38 @@ VAR _s5 =
     & FORMAT ( _n_iTK103ho, "0" )
     & "' fill='rgb(120,78,36)'/><g transform='translate(0,"
     & FORMAT ( _n_iTK103ho, "0" )
-    & ")'></g></g></g></g><text x='1256.0' y='261' class='m b' text-anchor='middle'>TK-103</text><text x='1256.0' y='431' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>Nivel "
+    & ")'></g></g></g></g><text x='1256.0' y='291' class='m b' text-anchor='middle'>TK-103</text><text x='1256.0' y='391' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>Nivel "
     & _t_iTK103n
-VAR _s6 =
-    " ft</text><text x='1256.0' y='445' class='s' text-anchor='middle' style='fill:rgb(255,236,190)'>Emul. "
+    & " ft</text><text x='1256.0' y='405' class='s' text-anchor='middle' style='fill:rgb(255,236,190)'>Emul. "
     & _t_iTK103e
-    & " in</text><text x='1256.0' y='459' class='s' text-anchor='middle' style='fill:rgb(205,228,250)'>Agua "
+    & " in</text><text x='1256.0' y='419' class='s' text-anchor='middle' style='fill:rgb(205,228,250)'>Agua "
     & _t_iTK103w
-    & " ft</text><rect x='1206' y='487' width='100' height='34' rx='4' fill='rgb(255,255,255)' class='s"
+    & " ft</text><rect x='1206' y='445' width='100' height='34' rx='4' fill='rgb(255,255,255)' class='s"
     & _c_tk103
-    & "' stroke-width='2'/><circle cx='1297' cy='496' r='4' class='f"
+    & "' stroke-width='2'/><circle cx='1297' cy='454' r='4' class='f"
     & _c_tk103
-    & "'/><text x='1213' y='500' class='s d'>BSW lab</text><text x='1213' y='514' class='l'>"
+    & "'/><text x='1213' y='458' class='s d'>BSW lab.</text><text x='1213' y='472' class='l'>"
     & _t_tk103
-    & "<tspan class='s d'> %</tspan></text><rect x='1206' y='527' width='100' height='34' rx='4' fill='rgb(255,255,255)' class='s"
+    & "<tspan class='s d'> %</tspan></text><rect x='1206' y='481' width='100' height='34' rx='4' fill='rgb(255,255,255)' class='s"
+    & _c_tk103c
+    & "' stroke-width='2'/><circle cx='1297' cy='490' r='4' class='f"
+    & _c_tk103c
+    & "'/><text x='1213' y='494' class='s d'>BSW cliente</text><text x='1213' y='508' class='l'>"
+    & _t_tk103c
+    & "<tspan class='s d'> %</tspan></text><rect x='1206' y='517' width='100' height='34' rx='4' fill='rgb(255,255,255)' class='s"
+    & _c_tk103e
+    & "' stroke-width='2'/><circle cx='1297' cy='526' r='4' class='f"
+    & _c_tk103e
+    & "'/><text x='1213' y='530' class='s d'>Emulsión</text><text x='1213' y='544' class='l'>"
+    & _t_tk103e
+VAR _s6 =
+    "<tspan class='s d'> %</tspan></text><rect x='1206' y='553' width='100' height='34' rx='4' fill='rgb(255,255,255)' class='s"
     & _c_tk103p
-    & "' stroke-width='2'/><circle cx='1297' cy='536' r='4' class='f"
+    & "' stroke-width='2'/><circle cx='1297' cy='562' r='4' class='f"
     & _c_tk103p
-    & "'/><text x='1213' y='540' class='s d'>Puesta a punto</text><text x='1213' y='554' class='l'>"
+    & "'/><text x='1213' y='566' class='s d'>T. fiscalización</text><text x='1213' y='580' class='l'>"
     & _t_tk103p
-    & "<tspan class='s d'> h</tspan></text><path d='M1367 235 L1367 267' class='pu'/><path d='M1367 235 L1367 267' class='pk'/><path d='M1367 561 L1367 595' class='pu'/><path d='M1367 561 L1367 595' class='pk'/><path d='M1322 277 Q1368.0 257 1414 277 L1414 477 L1322 477Z' fill='rgb(236,237,238)' stroke='rgb(88,89,91)' stroke-width='1.5'/><g transform='translate(1324,476) scale(1,-1)'><rect width='88' height='"
+    & "<tspan class='s d'> h</tspan></text><path d='M1367 235 L1367 267' class='pu'/><path d='M1367 235 L1367 267' class='pk'/><path d='M1367 437 L1367 595' class='pu'/><path d='M1367 437 L1367 595' class='pk'/><path d='M1322 277 Q1368.0 257 1414 277 L1414 437 L1322 437Z' fill='rgb(236,237,238)' stroke='rgb(88,89,91)' stroke-width='1.5'/><g transform='translate(1324,436) scale(1,-1)'><rect width='88' height='"
     & FORMAT ( _n_iTK203hw, "0" )
     & "' fill='rgb(40,110,180)'/><g transform='translate(0,"
     & FORMAT ( _n_iTK203hw, "0" )
@@ -514,26 +517,38 @@ VAR _s6 =
     & FORMAT ( _n_iTK203ho, "0" )
     & "' fill='rgb(120,78,36)'/><g transform='translate(0,"
     & FORMAT ( _n_iTK203ho, "0" )
-    & ")'></g></g></g></g><text x='1368.0' y='261' class='m b' text-anchor='middle'>TK-203</text><text x='1368.0' y='431' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>Nivel "
+    & ")'></g></g></g></g><text x='1368.0' y='291' class='m b' text-anchor='middle'>TK-203</text><text x='1368.0' y='391' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>Nivel "
     & _t_iTK203n
-    & " ft</text><text x='1368.0' y='445' class='s' text-anchor='middle' style='fill:rgb(255,236,190)'>Emul. "
+    & " ft</text><text x='1368.0' y='405' class='s' text-anchor='middle' style='fill:rgb(255,236,190)'>Emul. "
     & _t_iTK203e
-    & " in</text><text x='1368.0' y='459' class='s' text-anchor='middle' style='fill:rgb(205,228,250)'>Agua "
+    & " in</text><text x='1368.0' y='419' class='s' text-anchor='middle' style='fill:rgb(205,228,250)'>Agua "
     & _t_iTK203w
-    & " ft</text><rect x='1318' y='487' width='100' height='34' rx='4' fill='rgb(255,255,255)' class='s"
+    & " ft</text><rect x='1318' y='445' width='100' height='34' rx='4' fill='rgb(255,255,255)' class='s"
     & _c_tk203
-    & "' stroke-width='2'/><circle cx='1409' cy='496' r='4' class='f"
+    & "' stroke-width='2'/><circle cx='1409' cy='454' r='4' class='f"
     & _c_tk203
-    & "'/><text x='1325' y='500' class='s d'>BSW lab</text><text x='1325' y='514' class='l'>"
+    & "'/><text x='1325' y='458' class='s d'>BSW lab.</text><text x='1325' y='472' class='l'>"
     & _t_tk203
+    & "<tspan class='s d'> %</tspan></text><rect x='1318' y='481' width='100' height='34' rx='4' fill='rgb(255,255,255)' class='s"
+    & _c_tk203c
+    & "' stroke-width='2'/><circle cx='1409' cy='490' r='4' class='f"
+    & _c_tk203c
+    & "'/><text x='1325' y='494' class='s d'>BSW cliente</text><text x='1325' y='508' class='l'>"
+    & _t_tk203c
+    & "<tspan class='s d'> %</tspan></text><rect x='1318' y='517' width='100' height='34' rx='4' fill='rgb(255,255,255)' class='s"
+    & _c_tk203e
+    & "' stroke-width='2'/><circle cx='1409' cy='526' r='4' class='f"
+    & _c_tk203e
 VAR _s7 =
-    "<tspan class='s d'> %</tspan></text><rect x='1318' y='527' width='100' height='34' rx='4' fill='rgb(255,255,255)' class='s"
+    "'/><text x='1325' y='530' class='s d'>Emulsión</text><text x='1325' y='544' class='l'>"
+    & _t_tk203e
+    & "<tspan class='s d'> %</tspan></text><rect x='1318' y='553' width='100' height='34' rx='4' fill='rgb(255,255,255)' class='s"
     & _c_tk203p
-    & "' stroke-width='2'/><circle cx='1409' cy='536' r='4' class='f"
+    & "' stroke-width='2'/><circle cx='1409' cy='562' r='4' class='f"
     & _c_tk203p
-    & "'/><text x='1325' y='540' class='s d'>Puesta a punto</text><text x='1325' y='554' class='l'>"
+    & "'/><text x='1325' y='566' class='s d'>T. fiscalización</text><text x='1325' y='580' class='l'>"
     & _t_tk203p
-    & "<tspan class='s d'> h</tspan></text><path d='M1479 235 L1479 267' class='pu'/><path d='M1479 235 L1479 267' class='pk'/><path d='M1479 561 L1479 595' class='pu'/><path d='M1479 561 L1479 595' class='pk'/><path d='M1434 277 Q1480.0 257 1526 277 L1526 477 L1434 477Z' fill='rgb(236,237,238)' stroke='rgb(88,89,91)' stroke-width='1.5'/><g transform='translate(1436,476) scale(1,-1)'><rect width='88' height='"
+    & "<tspan class='s d'> h</tspan></text><path d='M1479 235 L1479 267' class='pu'/><path d='M1479 235 L1479 267' class='pk'/><path d='M1479 437 L1479 595' class='pu'/><path d='M1479 437 L1479 595' class='pk'/><path d='M1434 277 Q1480.0 257 1526 277 L1526 437 L1434 437Z' fill='rgb(236,237,238)' stroke='rgb(88,89,91)' stroke-width='1.5'/><g transform='translate(1436,436) scale(1,-1)'><rect width='88' height='"
     & FORMAT ( _n_iTK303hw, "0" )
     & "' fill='rgb(40,110,180)'/><g transform='translate(0,"
     & FORMAT ( _n_iTK303hw, "0" )
@@ -545,30 +560,42 @@ VAR _s7 =
     & FORMAT ( _n_iTK303ho, "0" )
     & "' fill='rgb(120,78,36)'/><g transform='translate(0,"
     & FORMAT ( _n_iTK303ho, "0" )
-    & ")'></g></g></g></g><text x='1480.0' y='261' class='m b' text-anchor='middle'>TK-303</text><text x='1480.0' y='431' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>Nivel "
+    & ")'></g></g></g></g><text x='1480.0' y='291' class='m b' text-anchor='middle'>TK-303</text><text x='1480.0' y='391' class='s b' text-anchor='middle' style='fill:rgb(255,255,255)'>Nivel "
     & _t_iTK303n
-    & " ft</text><text x='1480.0' y='445' class='s' text-anchor='middle' style='fill:rgb(255,236,190)'>Emul. "
+    & " ft</text><text x='1480.0' y='405' class='s' text-anchor='middle' style='fill:rgb(255,236,190)'>Emul. "
     & _t_iTK303e
-    & " in</text><text x='1480.0' y='459' class='s' text-anchor='middle' style='fill:rgb(205,228,250)'>Agua "
+    & " in</text><text x='1480.0' y='419' class='s' text-anchor='middle' style='fill:rgb(205,228,250)'>Agua "
     & _t_iTK303w
-    & " ft</text><rect x='1430' y='487' width='100' height='34' rx='4' fill='rgb(255,255,255)' class='s"
+    & " ft</text><rect x='1430' y='445' width='100' height='34' rx='4' fill='rgb(255,255,255)' class='s"
     & _c_tk303
-    & "' stroke-width='2'/><circle cx='1521' cy='496' r='4' class='f"
+    & "' stroke-width='2'/><circle cx='1521' cy='454' r='4' class='f"
     & _c_tk303
-    & "'/><text x='1437' y='500' class='s d'>BSW lab</text><text x='1437' y='514' class='l'>"
+    & "'/><text x='1437' y='458' class='s d'>BSW lab.</text><text x='1437' y='472' class='l'>"
     & _t_tk303
-    & "<tspan class='s d'> %</tspan></text><rect x='1430' y='527' width='100' height='34' rx='4' fill='rgb(255,255,255)' class='s"
+    & "<tspan class='s d'> %</tspan></text><rect x='1430' y='481' width='100' height='34' rx='4' fill='rgb(255,255,255)' class='s"
+    & _c_tk303c
+    & "' stroke-width='2'/><circle cx='1521' cy='490' r='4' class='f"
+    & _c_tk303c
+    & "'/><text x='1437' y='494' class='s d'>BSW cliente</text><text x='1437' y='508' class='l'>"
+    & _t_tk303c
+    & "<tspan class='s d'> %</tspan></text><rect x='1430' y='517' width='100' height='34' rx='4' fill='rgb(255,255,255)' class='s"
+    & _c_tk303e
+VAR _s8 =
+    "' stroke-width='2'/><circle cx='1521' cy='526' r='4' class='f"
+    & _c_tk303e
+    & "'/><text x='1437' y='530' class='s d'>Emulsión</text><text x='1437' y='544' class='l'>"
+    & _t_tk303e
+    & "<tspan class='s d'> %</tspan></text><rect x='1430' y='553' width='100' height='34' rx='4' fill='rgb(255,255,255)' class='s"
     & _c_tk303p
-    & "' stroke-width='2'/><circle cx='1521' cy='536' r='4' class='f"
+    & "' stroke-width='2'/><circle cx='1521' cy='562' r='4' class='f"
     & _c_tk303p
-    & "'/><text x='1437' y='540' class='s d'>Puesta a punto</text><text x='1437' y='554' class='l'>"
+    & "'/><text x='1437' y='566' class='s d'>T. fiscalización</text><text x='1437' y='580' class='l'>"
     & _t_tk303p
     & "<tspan class='s d'> h</tspan></text><path d='M1255 595 L1560 595' class='pu'/><path d='M1255 595 L1560 595' class='pk'/><path d='M1255 595 L1560 595' class='fl'/><path d='M1560 583 L1584 595 L1560 607Z' fill='rgb(10,10,12)' stroke='rgb(167,169,172)'/><text x='1580' y='625' class='h' text-anchor='end'>→ ESTACIÓN DE BOMBEO RUBIALES</text><rect x='1210' y='637' width='86' height='34' rx='4' fill='rgb(255,255,255)' class='s"
     & _c_tempc
     & "' stroke-width='2'/><circle cx='1287' cy='646' r='4' class='f"
     & _c_tempc
-VAR _s8 =
-    "'/><text x='1217' y='650' class='s d'>Temp. TK</text><text x='1217' y='664' class='l'>"
+    & "'/><text x='1217' y='650' class='s d'>Temp. TK</text><text x='1217' y='664' class='l'>"
     & _t_temp
     & "<tspan class='s d'> °F</tspan></text><rect x='1305' y='637' width='200' height='40' rx='4' fill='rgb(255,255,255)' class='s"
     & _c_bswf
@@ -594,7 +621,8 @@ VAR _s8 =
     & _t_bfw
     & "</text><g transform='translate(1074,860) scale(1,-1)'><rect x='0' y='0' width='53' height='"
     & FORMAT ( _n_nbtc, "0" )
-    & "' rx='3' class='f"
+VAR _s9 =
+    "' rx='3' class='f"
     & _c_btc
     & "'/></g><text x='1100.0' y='876' class='s d' text-anchor='middle'>TK cabeza</text><text x='1100' y='854' class='m b' text-anchor='middle' transform='translate(0,-"
     & FORMAT ( _n_nbtc, "0" )
@@ -608,8 +636,7 @@ VAR _s8 =
     & FORMAT ( _n_nbtr, "0" )
     & ")'>"
     & _t_btr
-VAR _s9 =
-    "</text><g transform='translate(1250,860) scale(1,-1)'><rect x='0' y='0' width='53' height='"
+    & "</text><g transform='translate(1250,860) scale(1,-1)'><rect x='0' y='0' width='53' height='"
     & FORMAT ( _n_nbswf, "0" )
     & "' rx='3' class='f"
     & _c_bswf
@@ -619,7 +646,7 @@ VAR _s9 =
     & _t_bswf
     & "</text><rect x='1356' y='700' width='228' height='186' rx='6' class='pn'/><text x='1370' y='722' class='h'>RESUMEN DE ALARMAS</text><text x='1370' y='754' class='l b talm'>"
     & FORMAT ( _n_al_p, "0" )
-    & "</text><text x='1404' y='753' class='s d'>Bombas fuera de ±10 % (de 15)</text><text x='1370' y='788' class='l b talm'>"
+    & "</text><text x='1404' y='753' class='s d'>Bombas fuera de ±10 % (de 14)</text><text x='1370' y='788' class='l b talm'>"
     & FORMAT ( _n_al_s, "0" )
     & "</text><text x='1404' y='787' class='s d'>Puntos con stock &lt; 5 d</text><text x='1370' y='822' class='l b talm'>"
     & FORMAT ( _n_al_b, "0" )

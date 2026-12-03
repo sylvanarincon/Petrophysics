@@ -290,6 +290,14 @@ def crudo():
         sp.m(key, f'CALCULATE ( [BSW rebose %], Reboses[Grupo] = "{g}" )', lambda c, gg=g: mean(c["reb"].loc[c["reb"]["Grupo"] == gg, "BSW"]), fmt)
         sp.c(key, "max", key, ref)
 
+    def remul(key, eq):
+        sp.m(key, f'CALCULATE ( [Emulsión rebose %], Reboses[Equipo] = "{eq}" )', lambda c, e=eq: mean(c["reb"].loc[c["reb"]["Equipo"] == e, "Emulsión"]), "0.0")
+
+    def offline(x, y, w, h, label="FUERA DE LÍNEA"):
+        return (f"<rect x='{x}' y='{y}' width='{w}' height='{h}' fill='rgb(246,246,246)' fill-opacity='.78'/>"
+                f"<rect x='{x+w/2-62:.0f}' y='{y+h/2-11:.0f}' width='124' height='22' rx='3' fill='rgb(109,110,113)'/>"
+                + t(x + w / 2, y + h / 2 + 4, label, "s b", "middle", " style='fill:rgb(255,255,255);font-size:10px'"))
+
     grp("bfw", "FWKO", REF["fw"]); grp("btc", "TANQUES DE CABEZA", REF["tc"]); grp("btr", "TRATADORES", REF["tr"], "0.00")
 
     pumps, stocks, tanks = [], [], []
@@ -333,6 +341,8 @@ def crudo():
         reb(f"bf{i}", f"REBOSE FWKO {i}", REF["fw"])
         o += pipe([(385, cy - 6), (478, cy - 6)], "pm")
         o += tag(392, cy, 76, "BSW sal.", f"bf{i}", "%", f"bf{i}")
+        remul(f"ef{i}", f"REBOSE FWKO {i}")
+        o += t(430, cy + 46, "Emul. {{v:ef%d}} %%" % i, "s d", "middle", " style='font-size:10px'")
     o += pipe([(478, 179), (478, 611)], "pm", False)
     o += t(215, 678, "Agua libre → pantalla Tratamiento de agua", "s d")
 
@@ -342,6 +352,12 @@ def crudo():
     o += pipe([(510, 235), (510, 505)], "pm", False)
     for j, (y0, nm) in enumerate([(165, "TK CABEZA 1"), (435, "TK CABEZA 2")], 1):
         cy = y0 + 70
+        if j == 2:   # TK cabeza 2 apagado
+            o += pipe([(510, cy), (590, cy)], "pm", False)
+            o += f"<circle cx='550' cy='{cy-22}' r='10' fill='rgb(167,169,172)'/>" + t(550, cy - 36, "RD", "s d", "middle")
+            o += f"<path d='M590 {y0+10} Q645 {y0-10} 700 {y0+10} L700 {y0+170} L590 {y0+170}Z' fill='rgb(236,237,238)' stroke='rgb(167,169,172)' stroke-width='1.5' stroke-dasharray='5 4'/>"
+            o += t(645, y0 - 6, nm, "m b d", "middle") + offline(590, y0 + 10, 110, 160, "FUERA DE SERVICIO")
+            continue
         o += pipe([(510, cy), (590, cy)], "pm")
         dose_pt(f"rt{j}", f"ENTRADA TANQUE DE CABEZA {j}")
         o += pump(550, cy, f"rt{j}", "RD", f"rt{j}_r")
@@ -349,6 +365,8 @@ def crudo():
         o += interf.crude_tank(sp, 590, y0, 110, 170, nm, 32.7)
         reb(f"bt{j}", f"REBOSE TK CABEZA {j}", REF["tc"])
         o += tag(590, y0 + 178, 110, "BSW rebose", f"bt{j}", "%", f"bt{j}")
+        remul(f"et{j}", f"REBOSE TK CABEZA {j}")
+        o += t(645, y0 + 226, "Emulsión {{v:et%d}} %%" % j, "s d", "middle")
     o += pipe([(730, 205), (730, 475)], "pm", False)
 
     # --- Houttuin → RD tratadores → (recuperación skim) → intercambiador → tratadores
@@ -367,6 +385,7 @@ def crudo():
     o += t(420, 722, "Natas recuperadas", "s d") + t(420, 740, "{{v:natas}}<tspan class='s d'> BOPD</tspan>", "m b")
     o += pipe([(905, 187), (905, 407)], "pm", False)
     trs = ["0001", "0101", "0201", "0301", "0401", "0501"]
+    OFF_TR = {"0401", "0501"}
     rows = [170, 280, 390]
     for y0 in rows:
         o += pipe([(905, y0 + 17), (1135, y0 + 17)], "pm", False)
@@ -376,8 +395,13 @@ def crudo():
         col, row = k % 2, k // 2
         x, y0 = 925 + col * 110, rows[row]
         o += htreater(x, y0, 100, 34, f"ET-{nm}")
+        if nm in OFF_TR:
+            o += offline(x - 4, y0 - 14, 108, 90)
+            continue
         reb(f"e{nm}", f"REBOSE TRATADOR ET {nm}", REF["tr"])
         o += tag(x + 14, y0 + 40, 72, "BSW", f"e{nm}", "%", f"e{nm}")
+        remul(f"m{nm}", f"REBOSE TRATADOR ET {nm}")
+        o += t(x + 50, y0 + 88, "Emul. {{v:m%s}} %%" % nm, "s d", "middle", " style='font-size:10px'")
 
     # --- Crudo tratado → almacenamiento → estación de bombeo
     o += t(1210, 112, "ALMACENAMIENTO 300-TK-0103/0203", "h")
@@ -388,19 +412,29 @@ def crudo():
     for k, tk in enumerate(["TK-103", "TK-203", "TK-303"]):
         x = 1210 + k * 112
         o += pipe([(x + 45, 235), (x + 45, 267)], "pk", False)
-        o += pipe([(x + 45, 561), (x + 45, 595)], "pk", False)
-        o += interf.crude_tank(sp, x, 267, 92, 210, tk, 38.1)
+        o += pipe([(x + 45, 437), (x + 45, 595)], "pk", False)
+        o += interf.crude_tank(sp, x, 267, 92, 170, tk, 38.1, inside=True)
         key = "tk" + tk[3:]
         sp.m(key, f'CALCULATE ( [BSW fiscalizado %], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = "{tk}" )',
              lambda c, tt=tk: mean(c["cc"].loc[c["cc"]["Punto de muestra"] == tt, "BSW"]), "0.00")
         sp.c(key, "max", key, "meta")
         tanks.append(key)
-        o += tag(x - 4, 487, 100, "BSW lab", key, "%", key)
+        o += tag(x - 4, 445, 100, "BSW lab.", key, "%", key)
+        kc = key + "c"
+        sp.m(kc, f'CALCULATE ( [BSW cliente prom], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = "{tk}" )',
+             lambda c, tt=tk: mean(c["cc"].loc[c["cc"]["Punto de muestra"] == tt, "BSW cliente"]), "0.00")
+        sp.c(kc, "max", kc, "meta")
+        o += tag(x - 4, 481, 100, "BSW cliente", kc, "%", kc)
+        ke = key + "e"
+        sp.m(ke, f'CALCULATE ( AVERAGE ( tPerfilCrudo[Emulsión (%)] ), Tanque[Tanque] = "{tk}" )',
+             lambda c, tt=tk: mean(c["pcr"].loc[c["pcr"]["Tanque"] == tt, "Emulsión (%)"]) if "pcr" in c else None, "0.00")
+        sp.c(ke, "min", ke, 0, 0)
+        o += tag(x - 4, 517, 100, "Emulsión", ke, "%", ke)
         kp = key + "p"
         sp.m(kp, f'CALCULATE ( [Puesta a punto h], REMOVEFILTERS ( Dim_Puntos_Muestra ), Calidad_Crudo[Punto de muestra] = "{tk}" )',
              lambda c, tt=tk: mean(c["cc"].loc[c["cc"]["Punto de muestra"] == tt, "Tiempo puesta a punto [h]"]), "0.0")
         sp.c(kp, "max", kp, 12)
-        o += tag(x - 4, 527, 100, "Puesta a punto", kp, "h", kp)
+        o += tag(x - 4, 553, 100, "T. fiscalización", kp, "h", kp)
     o += pipe([(1255, 595), (1560, 595)], "pk")
     o += f"<path d='M1560 583 L1584 595 L1560 607Z' fill='rgb(10,10,12)' stroke='rgb(150,160,172)'/>"
     o += t(1580, 625, "→ ESTACIÓN DE BOMBEO RUBIALES", "h", "end")
@@ -419,7 +453,7 @@ def crudo():
 
     # --- Alarmas
     sp.n("al_p", "count", pumps); sp.n("al_s", "count", stocks); sp.n("al_t", "countalm", tanks)
-    sp.n("al_b", "count", [f"bf{i}" for i in range(1, 6)] + ["bt1", "bt2"] + [f"e{n}" for n in trs])
+    sp.n("al_b", "count", [f"bf{i}" for i in range(1, 6)] + ["bt1"] + [f"e{n}" for n in trs if n not in OFF_TR])
     o += f"<rect x='1356' y='700' width='228' height='186' rx='6' class='pn'/>" + t(1370, 722, "RESUMEN DE ALARMAS", "h")
     for i, (k, lab) in enumerate([("al_p", f"Bombas fuera de ±10 % (de {len(pumps)})"), ("al_s", "Puntos con stock &lt; 5 d"),
                                   ("al_b", "Etapas con BSW alto"), ("al_t", "Tanques > meta BSW")]):
@@ -576,7 +610,7 @@ def agua():
         else:
             agua_q(sp, b + "nt", "ntu", [pn], "0.0")
             sp.c(b + "nt", "max", b + "nt", 50)
-            sp.c(b + "ow", "max", b + "ow", 5); sp.c(b + "ss", "max", b + "ss", 15)
+            sp.c(b + "ow", "max", b + "ow", 5); sp.c(b + "ss", "max", b + "ss", 5)
             third = (b + "nt", "NTU", "")
         alarms_q += [b + "ow", b + "ss", third[0]]
         for j, (k, lab) in enumerate([(b + "ow", "G&amp;A"), (b + "ss", "SST"), (third[0], third[1])]):
@@ -618,7 +652,7 @@ def agua():
     o += t(1254, 768, "{{v:ret_n}}", "l b") + t(1290, 767, "Retrolavados en el periodo", "s d")
     o += t(1254, 800, "Ref. proceso (propuesta): FWKO O/W ≤ 400 · skim ≤ 150", "s d")
     o += t(1254, 816, "trenes ≤ 30 ppm · filtros ≤ 25 NTU", "s d")
-    o += t(1254, 840, "Vert.: G&amp;A ≤ 1 · SST ≤ 5 · pH 6–9", "s d") + t(1254, 856, "Iny.: G&amp;A ≤ 5 · SST ≤ 15 · NTU ≤ 50", "s d")
+    o += t(1254, 840, "Vert.: G&amp;A ≤ 1 · SST ≤ 5 · pH 6–9", "s d") + t(1254, 856, "Iny.: G&amp;A ≤ 5 · SST ≤ 5 · NTU ≤ 50", "s d")
     o += legend(24, 892)
     o += "</svg>"
     # 'rem' no se usa en plantilla

@@ -203,7 +203,7 @@ VAR _c_p1ph = IF ( ISBLANK ( _p1ph ), "nd", IF ( _p1ph >= 6 && _p1ph <= 9, "ok",
 VAR _c_p1ss = IF ( ISBLANK ( _p1ss ) || ISBLANK ( 5 ), "nd", IF ( _p1ss <= 0.85 * 5, "ok", IF ( _p1ss <= 5, "warn", "alm" ) ) )
 VAR _c_p2nt = IF ( ISBLANK ( _p2nt ) || ISBLANK ( 50 ), "nd", IF ( _p2nt <= 0.85 * 50, "ok", IF ( _p2nt <= 50, "warn", "alm" ) ) )
 VAR _c_p2ow = IF ( ISBLANK ( _p2ow ) || ISBLANK ( 5 ), "nd", IF ( _p2ow <= 0.85 * 5, "ok", IF ( _p2ow <= 5, "warn", "alm" ) ) )
-VAR _c_p2ss = IF ( ISBLANK ( _p2ss ) || ISBLANK ( 15 ), "nd", IF ( _p2ss <= 0.85 * 15, "ok", IF ( _p2ss <= 15, "warn", "alm" ) ) )
+VAR _c_p2ss = IF ( ISBLANK ( _p2ss ) || ISBLANK ( 5 ), "nd", IF ( _p2ss <= 0.85 * 5, "ok", IF ( _p2ss <= 5, "warn", "alm" ) ) )
 VAR _c_rc14 = IF ( ISBLANK ( _rc14 ), "nd", IF ( _rc14 >= 0.85, "ok", IF ( _rc14 >= 0.75, "warn", "alm" ) ) )
 VAR _c_rc15 = IF ( ISBLANK ( _rc15 ), "nd", IF ( _rc15 >= 0.85, "ok", IF ( _rc15 >= 0.75, "warn", "alm" ) ) )
 VAR _c_rc16 = IF ( ISBLANK ( _rc16 ), "nd", IF ( _rc16 >= 0.85, "ok", IF ( _rc16 >= 0.75, "warn", "alm" ) ) )
@@ -876,7 +876,7 @@ VAR _s12 =
     & FORMAT ( _n_al_q, "0" )
     & "</text><text x='1290' y='733' class='s d'>Puntos de calidad en atención/alarma</text><text x='1254' y='768' class='l b'>"
     & _t_ret_n
-    & "</text><text x='1290' y='767' class='s d'>Retrolavados en el periodo</text><text x='1254' y='800' class='s d'>Ref. proceso (propuesta): FWKO O/W ≤ 400 · skim ≤ 150</text><text x='1254' y='816' class='s d'>trenes ≤ 30 ppm · filtros ≤ 25 NTU</text><text x='1254' y='840' class='s d'>Vert.: G&amp;A ≤ 1 · SST ≤ 5 · pH 6–9</text><text x='1254' y='856' class='s d'>Iny.: G&amp;A ≤ 5 · SST ≤ 15 · NTU ≤ 50</text><circle cx='24' cy='892' r='6' class='fok'/><text x='36' y='896' class='s d'>En rango / objetivo ±10 %</text><circle cx='199' cy='892' r='6' class='fwarn'/><text x='211' y='896' class='s d'>Atención</text><circle cx='374' cy='892' r='6' class='falm'/><text x='386' y='896' class='s d'>Alarma</text><circle cx='549' cy='892' r='6' class='fnd'/><text x='561' y='896' class='s d'>Sin dato</text></svg>"
+    & "</text><text x='1290' y='767' class='s d'>Retrolavados en el periodo</text><text x='1254' y='800' class='s d'>Ref. proceso (propuesta): FWKO O/W ≤ 400 · skim ≤ 150</text><text x='1254' y='816' class='s d'>trenes ≤ 30 ppm · filtros ≤ 25 NTU</text><text x='1254' y='840' class='s d'>Vert.: G&amp;A ≤ 1 · SST ≤ 5 · pH 6–9</text><text x='1254' y='856' class='s d'>Iny.: G&amp;A ≤ 5 · SST ≤ 5 · NTU ≤ 50</text><circle cx='24' cy='892' r='6' class='fok'/><text x='36' y='896' class='s d'>En rango / objetivo ±10 %</text><circle cx='199' cy='892' r='6' class='fwarn'/><text x='211' y='896' class='s d'>Atención</text><circle cx='374' cy='892' r='6' class='falm'/><text x='386' y='896' class='s d'>Alarma</text><circle cx='549' cy='892' r='6' class='fnd'/><text x='561' y='896' class='s d'>Sin dato</text></svg>"
 VAR _svg = _s0 & _s1 & _s2 & _s3 & _s4 & _s5 & _s6 & _s7 & _s8 & _s9 & _s10 & _s11 & _s12
 RETURN
     "data:image/svg+xml;utf8," & SUBSTITUTE ( SUBSTITUTE ( _svg, "%", "%25" ), "#", "%23" )

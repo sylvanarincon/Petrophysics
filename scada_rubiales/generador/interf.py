@@ -33,7 +33,7 @@ def _stack(x, base, w, layers):
     return s + close + "</g>"
 
 
-def crude_tank(sp, x, y, w, h, name, H):
+def crude_tank(sp, x, y, w, h, name, H, inside=False):
     """Tanque de crudo (TK cabeza / almacenamiento): agua, emulsión y crudo a escala."""
     k = "i" + "".join(ch for ch in name if ch.isalnum())
     T = "tInterfasesTanques"
@@ -47,7 +47,7 @@ def crude_tank(sp, x, y, w, h, name, H):
     sp.n(k + "he", "linbar", k + "e", H * 12, hb, 3)
     sp.n(k + "ho", "linbar", k + "o", H, hb)
     s += _stack(x + 2, y + h - 1, w - 4, [(k + "hw", WAT), (k + "he", EMU), (k + "ho", OIL)])
-    s += t(x + w / 2, y - 6, name, "m b", "middle")
+    s += t(x + w / 2, y + 24 if inside else y - 6, name, "m b", "middle")
     s += t(x + w / 2, y + h - 46, "Nivel {{v:%sn}} ft" % k, "s b", "middle", " style='fill:rgb(255,255,255)'")
     s += t(x + w / 2, y + h - 32, "Emul. {{v:%se}} in" % k, "s", "middle", " style='fill:rgb(255,236,190)'")
     s += t(x + w / 2, y + h - 18, "Agua {{v:%sw}} ft" % k, "s", "middle", " style='fill:rgb(205,228,250)'")
