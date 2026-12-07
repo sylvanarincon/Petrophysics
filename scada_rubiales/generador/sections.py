@@ -173,6 +173,28 @@ def button(text, target, active, size=12):
             "drillFilterOtherVisuals": True}
 
 
+def navlabel(text, active, size=12):
+    """Etiqueta visible del botón (cuadro de texto): rojo Halliburton si es la página actual."""
+    return {"visualType": "textbox", "objects": {"general": [{"properties": {"paragraphs": [
+        {"textRuns": [{"value": text, "textStyle": {"fontSize": f"{size}pt", "fontWeight": "bold", "color": "#FFFFFF" if active else INK}}],
+         "horizontalTextAlignment": "center"}]}}]},
+        "visualContainerObjects": {"background": [{"properties": {"show": lit("true"), "color": solid(RED if active else PANEL), "transparency": lit("0D")}}],
+                                   "border": [{"properties": {"show": lit("true"), "color": solid(RED if active else LINE), "radius": lit("6D")}}],
+                                   "padding": [{"properties": {"top": lit("6D"), "bottom": lit("0D"), "left": lit("2D"), "right": lit("2D")}}]},
+        "drillFilterOtherVisuals": True}
+
+
+def navbutton(target):
+    """Botón transparente encima de la etiqueta: solo navega."""
+    return {"visualType": "actionButton",
+            "objects": {"icon": [{"properties": {"shapeType": lit("'blank'")}, "selector": {"id": "default"}}],
+                        "outline": [{"properties": {"show": lit("false")}, "selector": {"id": "default"}}],
+                        "fill": [{"properties": {"show": lit("false")}, "selector": {"id": "default"}}]},
+            "visualContainerObjects": {"visualLink": [{"properties": {"show": lit("true"), "type": lit("'PageNavigation'"), "navigationSection": s(target)}}],
+                                       "background": [{"properties": {"show": lit("false")}}], "border": [{"properties": {"show": lit("false")}}]},
+            "drillFilterOtherVisuals": True}
+
+
 def clone(files, page, vname, mapping=None, title=None):
     v = json.loads(files[P + f"{page}/visuals/{vname}/visual.json"])
     vis = v["visual"]
@@ -208,7 +230,9 @@ def header(pg, files, title, sub, slicers):
     pg.add(textbox(title, sub), 20, 6, 1100, 86, "titulo")
     step = 1880 // len(NAV)
     for i, (txt, target) in enumerate(NAV):
-        pg.add(button(txt, target, target == pg.pid, 11 if len(NAV) > 10 else 12), 20 + i * step, 100, step - 6, 40, "nav" + str(i))
+        x = 20 + i * step
+        pg.add(navlabel(txt, target == pg.pid, 11 if len(NAV) > 10 else 12), x, 100, step - 6, 40, "navl" + str(i))
+        pg.add(navbutton(target), x, 100, step - 6, 40, "nav" + str(i))
     for (sl, x, w, key) in [(slicers["fecha"], 1150, 470, "sfecha"), (slicers["fase"], 1640, 260, "sfase")]:
         c = copy.deepcopy(sl)
         pg.z += 100
