@@ -85,6 +85,10 @@ Las páginas 3 (dosificación) y 9 (clarificación) no cambian. Después siguen 
 - **Alarmas más grandes**: el número de cada tarjeta del resumen de alarmas va a 18–30 pt según el espacio, con título de 11 pt.
 - **Totes de inventario** llenos con el **color del producto** (nunca azul); el semáforo de días sigue en el número. Clarificador pasa a color café.
 
+## Tablas nuevas de la Power App
+
+`tNivelesFWKO`, `tNivelesTratadores`, `tNovedades` y las columnas `Lado filtro` / `Producto remojo` de Retrolavados ya están conectadas en las páginas (al final de cada una). Para activarlas hay que crear las consultas una vez en Power BI Desktop: ver `powerbi/consultas_nuevas/LEEME_consultas.md`.
+
 ## Pendiente o con limitación
 
 - **Interfase de los FWKO y tratadores:** el Excel no trae nivel de interfase ni volumen de estos equipos, así que no se puede calcular su tiempo de residencia ni su bullet de interfase (mm). Si se agregan filas FWKO 1–5 en la hoja de interfases y su volumen en la hoja Tanque, el tablero los toma.
