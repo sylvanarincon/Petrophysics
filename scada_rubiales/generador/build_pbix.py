@@ -38,6 +38,22 @@ for name in order:
     if name.startswith(P) and name.endswith(".json"):
         files[name] = recolor(files[name].decode("utf-8-sig")).encode("utf-8")
 files["Report/StaticResources/RegisteredResources/HPC_Rojo_Corporativo.json"] = open(THEME, "rb").read()
+# Tema base sin azules: si Power BI no carga el tema personalizado, igual quedan colores Halliburton
+import theme_hal
+_hal = json.loads(open(THEME, "rb").read())
+for name in order:
+    if name.startswith("Report/StaticResources/SharedResources/BaseThemes/") and name.endswith(".json"):
+        bt = json.loads(files[name].decode("utf-8-sig"))
+        if "dataColors" in bt:
+            bt["dataColors"] = _hal["dataColors"]
+        txt = json.dumps(bt, ensure_ascii=False)
+        def _hx(m):
+            rgb = "rgb(%d,%d,%d)" % tuple(int(m.group(0)[i:i + 2], 16) for i in (1, 3, 5))
+            new = theme_hal._no_blue(re.match(r".*", rgb))
+            if new == rgb:
+                return m.group(0)
+            return "#%02X%02X%02X" % tuple(int(v) for v in re.findall(r"\d+", new))
+        files[name] = re.sub(r"#[0-9A-Fa-f]{6}\b", _hx, txt).encode("utf-8")
 for name in order:
     if name.startswith("Report/StaticResources/RegisteredResources/") and name.endswith(".svg"):
         files[name] = files[name].replace(b'stroke="currentColor"', b'stroke="#CC0000"')

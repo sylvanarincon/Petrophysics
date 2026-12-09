@@ -40,10 +40,12 @@ def image_visual(name):
             "drillFilterOtherVisuals": True}
 
 
-def diagram(files, pg, key, fn, crop=900, min_fs=0, nzero=False, y=150):
-    """Dibuja el diagrama (imagen) y sus tarjetas en vivo. Devuelve (nombres de tarjetas, y final)."""
+def diagram(files, pg, key, fn, crop=900, min_fs=0, nzero=False, y=150, covers=(), cover_fn=None):
+    """Dibuja el diagrama (imagen), sus tarjetas en vivo y las gráficas nativas que tapan los paneles internos.
+    covers: [(x, y, w, h, visual, clave[, filtro])] en coordenadas del SVG (1600 de ancho)."""
     sp, tpl = fn()
     tpl = theme_hal.apply(tpl)
+    covers = list(covers) + (cover_fn(sp, tpl) if cover_fn else [])
     st, ov = N.convert(sp, tpl, ctx(), crop, min_fs, nzero)
     st = st.replace("viewBox='0 0 1600 900' width='1600' height='900'", f"viewBox='0 0 1600 {crop}' width='1600' height='{crop}'", 1)
     name = f"SCADA_{key}.png"
@@ -51,8 +53,66 @@ def diagram(files, pg, key, fn, crop=900, min_fs=0, nzero=False, y=150):
     N.register_image(files, name, png)
     h = int(round(crop * K))
     pg.add(image_visual(name), 20, y, 1880, h, "img" + key)
-    cards = N.place_overlays(pg, sp, ov, ctx(), 20, y, K, key)
-    return cards, y + h
+    inside = lambda o: any(c[0] <= o["cx"] <= c[0] + c[2] and c[1] <= o["cy"] <= c[1] + c[3] for c in covers)
+    names = []
+    for i, c in enumerate(covers):
+        names.append(pg.add(c[4], int(20 + c[0] * K), int(y + c[1] * K), int(c[2] * K), int(c[3] * K), f"{key}cv{c[5]}", c[6] if len(c) > 6 else None))
+    cards = N.place_overlays(pg, sp, [o for o in ov if not inside(o)], ctx(), 20, y, K, key)
+    return cards + names, y + h
+
+
+def panel(title):
+    """Fondo blanco con título (tapa un panel del diagrama)."""
+    v = stext(title, "", 12)
+    v["visualContainerObjects"] = {"background": [{"properties": {"show": lit("true"), "color": solid("#FFFFFF"), "transparency": lit("0D")}}],
+                                   "border": [{"properties": {"show": lit("true"), "color": solid("#D1D3D4"), "radius": lit("6D")}}]}
+    return v
+
+
+def mini(measure, title, rule=None, dec=0, pt=16):
+    v = kcard(measure, title, rule, dec, pt)
+    v["visualContainerObjects"]["title"][0]["properties"]["fontSize"] = lit("9D")
+    return v
+
+
+def alarm_panel(x, y, w, h, title, items, key):
+    """Panel 'RESUMEN DE ALARMAS' nativo: fondo + tarjetas 2 x n."""
+    out = [(x, y, w, h, panel(title), key + "bg")]
+    n = (len(items) + 1) // 2; cw = (w - 30) / 2; ch = (h - 40 - (n - 1) * 8) / n
+    for i, it in enumerate(items):
+        out.append((x + 10 + (i % 2) * (cw + 10), y + 32 + (i // 2) * (ch + 8), cw, ch, mini(*it), f"{key}{i}"))
+    return out
+
+
+def tote_chart(field, filters, color, salt):
+    """Nivel del tote en vivo: columna 0–15 días, rojo < 2 d, ámbar < 5 d, color del producto si está bien."""
+    fill = {"expr": {"Conditional": {"Cases": [{"Condition": N.cmp(3, field, N.L(2)), "Value": {"Literal": {"Value": f"'{RED}'"}}},
+                                               {"Condition": N.cmp(3, field, N.L(5)), "Value": {"Literal": {"Value": f"'{AMBER}'"}}}],
+                                     "DefaultValue": {"Literal": {"Value": f"'{color}'"}}}}}
+    v = {"visualType": "clusteredColumnChart",
+         "query": {"queryState": {"Y": {"projections": [{"field": field, "queryRef": N.qref(field), "nativeQueryRef": "Días"}]}}},
+         "objects": {"valueAxis": [{"properties": {"show": lit("false"), "start": lit("0D"), "end": lit("15D"), "gridlineShow": lit("false")}}],
+                     "categoryAxis": [{"properties": {"show": lit("false"), "innerPadding": lit("0D")}}],
+                     "legend": [{"properties": {"show": lit("false")}}], "labels": [{"properties": {"show": lit("false")}}],
+                     "dataPoint": [{"properties": {"fill": {"solid": {"color": fill}}}, "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}]}}]},
+         "visualContainerObjects": {"background": [{"properties": {"show": lit("false")}}], "border": [{"properties": {"show": lit("false")}}],
+                                    "title": [{"properties": {"show": lit("false")}}], "dropShadow": [{"properties": {"show": lit("false")}}],
+                                    "padding": [{"properties": {"top": lit("0D"), "bottom": lit("0D"), "left": lit("0D"), "right": lit("0D")}}]},
+         "drillFilterOtherVisuals": True}
+    return v
+
+
+def tote_covers(sp, tpl):
+    out = []
+    for m in re.finditer(r"<g transform='translate\((\d+),(\d+)\) scale\(1,-1\)'><rect width='52' height='\{\{n:h(\w+)\}\}' fill='([^']+)'", tpl):
+        x, yb, k, col = int(m.group(1)), int(m.group(2)), m.group(3), m.group(4)
+        parsed = N.parse_dax(sp.raw[k][0])
+        if not parsed:
+            continue
+        rgb = [int(v) for v in re.findall(r"\d+", col)]
+        hexc = "#%02X%02X%02X" % tuple(rgb[:3])
+        out.append((x - 2, yb - 52, 56, 54, tote_chart(parsed[0], None, hexc, k), "t" + k, N.filter_config(parsed[1], "t" + k)))
+    return out
 
 
 # ----------------------------------------------------------------------------- tarjetas KPI con color
@@ -134,6 +194,76 @@ def vcalc_table(title, cols, calcs):
     return v
 
 
+def not_blank(ent, col, salt):
+    return {"filters": [{"name": "nb" + vid(salt, col)[:10], "field": C(ent, col), "type": "Advanced",
+                         "filter": {"Version": 2, "From": [{"Name": "t", "Entity": ent, "Type": 0}],
+                                    "Where": [{"Condition": {"Not": {"Expression": {"In": {"Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "t"}}, "Property": col}}],
+                                                                                          "Values": [[{"Literal": {"Value": "null"}}], [{"Literal": {"Value": "''"}}]]}}}}}]}}]}
+
+
+def AVG(ent, col):
+    return {"Aggregation": {"Expression": C(ent, col), "Function": 1}}
+
+
+def stacked(title, cat, ys, colors, filt_vals=None):
+    v = chart("columnChart", title, cat, ys, labels=True)
+    v["objects"]["dataPoint"] = [{"properties": {"fill": solid(c)}, "selector": {"metadata": S.ref(f)}} for (f, _), c in zip(ys, colors)]
+    return v
+
+
+CRUDE_TANKS = ["TK CABEZA 1", "TK CABEZA 2", "TK-103", "TK-203", "TK-303"]
+SKIMS = ["SKIM 1", "SKIM 2", "SKIM 3", "SKIM 4"]
+
+
+def interfaces_section(pg, y, tag):
+    """Interfases en vivo: perfil apilado de cada tanque (crudo / emulsión / colchón) + tarjetas con alerta."""
+    y = section(pg, y, "Interfases de tanques · crudo", "Columna de crudo, emulsión y colchón de agua por tanque (última medición del periodo) · tarjetas: colchón ≤ 1,5 ft, emulsión ≤ 8 in")
+    tq = "tInterfasesTanques"; sk = "tInterfasesSkim"
+    y, _ = row(pg, y, [(stacked("Perfil de interfases por tanque (ft): crudo · emulsión · colchón", (C("Tanque", "Tanque"), "Tanque"),
+                                [(AVG(tq, "Colchón de agua (ft)"), "Colchón agua ft"), (AVG(tq, "Espesor emulsión (ft)"), "Emulsión ft"), (AVG(tq, "Columna de crudo (ft)"), "Crudo ft")],
+                                ["#A7A9AC", "#F2A900", "#231F20"]), tag + "itk", 3, in_filter("Tanque", "Tanque", CRUDE_TANKS)),
+                       (stacked("Skim tanks (ft): lodos · agua útil", (C("Tanque", "Tanque"), "Skim"),
+                                [(AVG(sk, "Altura de lodos (ft)"), "Lodos ft"), (AVG(sk, "Agua útil (ft)"), "Agua útil ft")], ["#6D6E71", "#D1D3D4"]), tag + "isk", 2,
+                        in_filter("Tanque", "Tanque", SKIMS)),
+                       (chart("clusteredColumnChart", "Skims: nata, aceite libre y emulsión (in)", (C("Tanque", "Tanque"), "Skim"),
+                              [(AVG(sk, "Nata total (in)"), "Nata in"), (AVG(sk, "Aceite libre (in)"), "Aceite libre in"), (AVG(sk, "Emulsión (in)"), "Emulsión in")]), tag + "isn", 2,
+                        in_filter("Tanque", "Tanque", SKIMS))], h=300)
+    items = []
+    for tk in ["TK CABEZA 1", "TK-103", "TK-203", "TK-303"]:
+        items.append((kcard("Colchon Agua ft", f"{tk} · colchón ft", ("max", 1.5, 1.0), 2, 18), tag + "c" + tk, 1, in_filter("Tanque", "Tanque", [tk])))
+        items.append((kcard("Emulsion Tanque in", f"{tk} · emulsión in", ("max", 8, 6), 1, 18), tag + "e" + tk, 1, in_filter("Tanque", "Tanque", [tk])))
+    y, n1 = row(pg, y, items, h=84, gap=8)
+    items = [(kcard("Nata Total in", f"{s_} · nata in", ("max", 12, 8), 1, 18), tag + "n" + s_, 1, in_filter("Tanque", "Tanque", [s_])) for s_ in SKIMS]
+    items += [(kcard("Tiempo residencia skim h", f"{s_} · tR h", ("min", 3, 3.5), 1, 18), tag + "r" + s_, 1, in_filter("Tanque", "Tanque", [s_])) for s_ in SKIMS]
+    y, n2 = row(pg, y, items, h=84, gap=8)
+    return y, n1 + n2
+
+
+STAGES = [("Entrada FWKO", ["ENTRADA FWKO"], None), ("Salida FWKO", ["FWKO"], 400), ("Skim tanks", ["SKIM TANKS"], 150),
+          ("Entrada trenes", ["ENTRADA TRENES"], 150), ("Salida trenes", ["TRENES DE FLOTACIÓN"], 30), ("Filtros", ["FILTROS"], 10)]
+
+
+def water_bullets(pg, y, tag):
+    """Indicadores de agua por etapa (O/W, SST, NTU, pH) con alerta, más la piscina 0005 frente al KPI de inyección."""
+    y = section(pg, y, "Tratamiento de agua · indicadores por etapa", "O/W, SST, turbidez y pH de cada etapa · referencia de proceso: FWKO ≤ 400, skim ≤ 150, trenes ≤ 30, filtros ≤ 10 ppm · piscina 0005 = KPI de inyección")
+    names = []
+    for var, lab, dec in [("O/W promedio ppm", "O/W ppm", 0), ("SST promedio ppm", "SST ppm", 1), ("NTU promedio", "NTU", 1), ("pH promedio", "pH", 1)]:
+        items = []
+        for st, grp, lim in STAGES:
+            rule = ("max", lim) if (lim and var == "O/W promedio ppm") else (("max", 25, 20) if (var == "NTU promedio" and st == "Filtros") else None)
+            items.append((kcard(var, f"{st} · {lab}", rule, dec, 18), f"{tag}{var[:3]}{st}", 1, in_filter("Dim_Muestras_Agua", "Grupo", grp)))
+        prule = {"O/W promedio ppm": ("max", 5, 4), "SST promedio ppm": ("max", 5, 4), "NTU promedio": ("max", 50, 40), "pH promedio": None}[var]
+        items.append((kcard(var, f"Piscina 0005 · {lab}", prule, dec, 18), f"{tag}{var[:3]}p5", 1, in_filter("Dim_Muestras_Agua", "Punto de muestra", ["PISCINA 0005"])))
+        y, n = row(pg, y, items, h=80, gap=8)
+        names += n
+    y, n = row(pg, y, [(kcard("Iny G&A valor", "Piscina 0005 · G&A · KPI ≤ 5", ("max", 5, 4), 1, 20), tag + "ga", 1),
+                       (kcard("Iny SST valor", "Piscina 0005 · SST · KPI ≤ 5", ("max", 5, 4), 1, 20), tag + "ss", 1),
+                       (kcard("Iny turbidez valor", "Piscina 0005 · turbidez · KPI ≤ 50", ("max", 50, 40), 1, 20), tag + "nt", 1),
+                       (kcard("Remocion OW %", "Remoción O/W en skims", None, 1, 20), tag + "rm", 1),
+                       (kcard("Agua a flotación BWPD", "Agua a flotación · BWPD", None, 0, 20), tag + "af", 1)], h=84, gap=8)
+    return y, names + n
+
+
 TPL = {}
 
 
@@ -155,6 +285,9 @@ def build(files, tpl):
                        (kcard("BSW fiscalizado %", "BSW fiscalizado · KPI ≤ 0,5 %", ("max", 0.5, 0.4), 2), "p5", 1), (kcard("Puesta a punto h", "Fiscalización · KPI ≤ 12 h", ("max", 12, 10)), "p6", 1),
                        (kcard("Iny G&A valor", "G&A inyección · KPI ≤ 5", ("max", 5, 4)), "p7", 1), (kcard("Iny SST valor", "SST inyección · KPI ≤ 5", ("max", 5, 4)), "p8", 1)], h=104)
     cards_rd, y = diagram(files, pg, "rd_planta", screens4.planta, y=y)
+    y, ni = interfaces_section(pg, y + 10, "rd")
+    y, nw = water_bullets(pg, y, "rd")
+    cards_rd += ni + nw
     y = section(pg, y + 10, "Química inyectada en todos los puntos de aplicación", "Crudo y agua · por producto · GPD inyectado y ppm real frente al objetivo")
     y, _ = row(pg, y, [(table("Crudo · química por punto", [(C("Dim_Sistemas", "Producto"), "Producto"), (C("Dim_Sistemas", "Sistema"), "Punto"),
                                                             (M("Consumo químico GPD"), "GPD"), (M("PPM real"), "ppm real"), (M("PPM objetivo promedio"), "ppm objetivo"),
@@ -168,14 +301,11 @@ def build(files, tpl):
                               sort=(C("Etapas_Crudo", "Orden"), "Ascending"), colors=1, extra=reflines(BSWL)), "gq3", 1),
                        (chart("clusteredColumnChart", "O/W por etapa del día (ppm, log) · KPI iny 5", (C("Dim_Muestras_Agua", "Grupo"), "Etapa"), [(M("O/W promedio ppm"), "O/W")], log=True,
                               legend=False, sort=(C("Dim_Muestras_Agua", "Orden grupo"), "Ascending"), extra=reflines((5, "KPI iny 5", RED))), "gq4", 1)], h=300)
-    y = section(pg, y, "Observaciones y resumen del día", "Escriba aquí las novedades del turno (doble clic en Power BI Desktop): cambios de dosis, equipos fuera de servicio, tanqueos y acciones")
-    obs = stext("Observaciones del día", "• Crudo: \n• Agua: \n• Retrolavados: \n• Química / tanqueos: \n• Acciones y recomendaciones: ", 13)
-    obs["visualContainerObjects"] = {"background": [{"properties": {"show": lit("true"), "color": solid("#FFFFFF")}}],
-                                     "border": [{"properties": {"show": lit("true"), "color": solid("#D1D3D4"), "radius": lit("6D")}}]}
-    pg.add(obs, 20, y, 1240, 220, "obs")
-    pg.add(table("Observaciones registradas en el Excel (interfases)", [(C("tInterfasesTanques", "Tanque"), "Tanque"), (C("tInterfasesTanques", "Observaciones"), "Observación")]),
-           1274, y, 626, 220, "obsx")
-    y += 240
+    y = section(pg, y, "Novedades operativas del día", "Lo que se registró en el Excel (Calidad_Crudo › Novedades operativas y comentarios; interfases › observaciones) para la fecha elegida")
+    y, _ = row(pg, y, [(table("Novedades operativas registradas", [(C("Calidad_Crudo", "Fecha"), "Fecha"), (C("Calidad_Crudo", "Novedades Operativas"), "Novedad operativa"),
+                                                                   (C("Calidad_Crudo", "Comentarios"), "Comentarios")]), "nov", 3, not_blank("Calidad_Crudo", "Novedades Operativas", "nov")),
+                       (table("Observaciones de interfases y perfiles", [(C("tInterfasesTanques", "Tanque"), "Tanque"), (C("tInterfasesTanques", "Observaciones"), "Observación")]), "obsx", 2,
+                        not_blank("tInterfasesTanques", "Observaciones", "obsx"))], h=300)
     finish(pg, y, [], cards_rd)
     out.append(pid)
 
@@ -184,7 +314,10 @@ def build(files, tpl):
     pg = Page(files, pid, name)
     S.header(pg, files, "SCADA · Planta CPF-2", "Crudo y agua en un solo diagrama · cada número es una tarjeta en vivo: verde en rango, ámbar atención, rojo fuera de KPI", tpl)
     cards, y = diagram(files, pg, "planta", screens4.planta)
-    y = section(pg, y + 10, "Tendencias de carga y calidad", "Filtre por fecha en el encabezado")
+    y, ni = interfaces_section(pg, y + 10, "pl")
+    y, nw = water_bullets(pg, y, "pl")
+    cards += ni + nw
+    y = section(pg, y, "Tendencias de carga y calidad", "Filtre por fecha en el encabezado")
     y, _ = row(pg, y, [(chart("lineClusteredColumnComboChart", "Carga diaria: agua FWKO y a flotación (BWPD) vs crudo (BOPD)", F,
                               [(M("Agua FWKO BWPD"), "Agua FWKO"), (M("Agua a flotación BWPD"), "A flotación")], y2=[(M("Producción reportada BOPD"), "Crudo BOPD")], labels=False), "carga", 3),
                        (chart("clusteredColumnChart", "BSW por etapa (%, log) · KPI 0,5 %", (C("Etapas_Crudo", "Etapa"), "Etapa"), [(M("BSW etapa %"), "BSW")],
@@ -201,7 +334,11 @@ def build(files, tpl):
     pid, name, _ = SCADA_PAGES[2]
     pg = Page(files, pid, name)
     S.header(pg, files, "SCADA · Deshidratación de crudo", "Valores en vivo sobre el diagrama · debajo: alertas, tiempos de residencia y análisis por equipo, tanque y punto de inyección", tpl)
-    cards, y = diagram(files, pg, "crudo", screens.crudo)
+    cards, y = diagram(files, pg, "crudo", screens.crudo, covers=[
+        (820, 700, 520, 186, chart("clusteredColumnChart", "Perfil de deshidratación · BSW % por etapa (escala log)", (C("Etapas_Crudo", "Etapa"), "Etapa"), [(M("BSW etapa %"), "BSW")],
+                                   log=True, legend=False, sort=(C("Etapas_Crudo", "Orden"), "Ascending"), colors=1, extra=reflines(BSWL)), "perf")] +
+        alarm_panel(1356, 700, 228, 186, "RESUMEN DE ALARMAS", [("Puntos en alerta", "Puntos con stock bajo", ("max", 0.5, 0.1)), ("Tanques Fondo Fuera Limite", "Tanques fondo > límite", ("max", 0.5, 0.1)),
+                                                                ("Alertas Drenaje", "Drenando emulsión", ("max", 0.5, 0.1)), ("BSW fiscalizado %", "BSW fiscalizado %", ("max", 0.5, 0.4), 2)], "al"))
     y = section(pg, y + 10, "Alertas de BSW contra KPI", "FWKO → TK cabeza 1: rojo > 25 % (no debe entrar a TK cabeza), ámbar > 20 % · TK cabeza ≤ 8 % · tratadores ≤ 1,5 % · fiscalizado ≤ 0,5 %")
     fw = []
     for i in range(1, 6):
@@ -257,7 +394,16 @@ def build(files, tpl):
     pid, name, _ = SCADA_PAGES[3]
     pg = Page(files, pid, name)
     S.header(pg, files, "SCADA · Tratamiento de agua", "FWKO → skim → flotación → filtros → piscina 0005 (0002 y 0004 fuera de servicio) · KPI inyección G&A ≤ 5, SST ≤ 5, NTU ≤ 50", tpl)
-    cards, y = diagram(files, pg, "agua", screens.agua, crop=636)
+    cards, y = diagram(files, pg, "agua", screens.agua, covers=[
+        (20, 640, 760, 230, chart("clusteredColumnChart", "Remoción de aceite en agua · O/W ppm por etapa (escala log)", (C("Dim_Muestras_Agua", "Grupo"), "Etapa"),
+                                  [(M("O/W promedio ppm"), "O/W")], log=True, legend=False, sort=(C("Dim_Muestras_Agua", "Orden grupo"), "Ascending"),
+                                  extra=reflines((5, "Límite inyección 5 ppm", RED))), "rem"),
+        (800, 640, 420, 230, chart("clusteredBarChart", "Retrolavados de filtros · ΔP antes vs después (psi)", (C("Retrolavados", "Tren"), "Tren"),
+                                   [(M("ΔP antes promedio psi"), "Antes"), (M("ΔP después promedio psi"), "Después")], labels=False, colors=3,
+                                   sort=(C("Retrolavados", "Tren"), "Ascending")), "retp")] +
+        alarm_panel(1240, 640, 344, 230, "RESUMEN DE ALARMAS", [("Puntos en alerta (agua)", "Puntos con stock bajo", ("max", 0.5, 0.1)), ("Iny G&A valor", "G&A piscina 0005", ("max", 5, 4), 1),
+                                                                ("Iny SST valor", "SST piscina 0005", ("max", 5, 4), 1), ("Iny turbidez valor", "NTU piscina 0005", ("max", 50, 40), 1),
+                                                                ("N° retrolavados", "Retrolavados", None), ("Recuperación ΔP %", "Recuperación ΔP", ("min", 0.85, 0.9), 2)], "al"))
     y = section(pg, y + 10, "KPI de inyección (piscina 0005) y remoción", "Rojo fuera de KPI · ámbar ≥ 80 % del límite")
     y, kn = row(pg, y, [(kcard("Iny G&A valor", "G&A inyección · ≤ 5 ppm", ("max", 5, 4)), "k1", 1), (kcard("Iny SST valor", "SST inyección · ≤ 5 ppm", ("max", 5, 4)), "k2", 1),
                         (kcard("Iny turbidez valor", "Turbidez inyección · ≤ 50 NTU", ("max", 50, 40)), "k3", 1), (kcard("O/W promedio ppm", "O/W promedio · ppm", None), "k4", 1),
@@ -298,7 +444,15 @@ def build(files, tpl):
     pid, name, _ = SCADA_PAGES[4]
     pg = Page(files, pid, name)
     S.header(pg, files, "SCADA · Retrolavados", "Filtros A/B/C de los trenes 1–21 (el Excel trae datos de los trenes 14–21; los demás muestran —) · eficiencia y química", tpl)
-    cards, y = diagram(files, pg, "retro", screens2.retro, crop=676, min_fs=10, nzero=True)
+    cards, y = diagram(files, pg, "retro", screens2.retro, min_fs=10, nzero=True, covers=[
+        (20, 684, 560, 200, chart("clusteredColumnChart", "Eficiencia: recuperación de ΔP por tren (%) · KPI ≥ 85 %", (C("Retrolavados", "Tren"), "Tren"),
+                                  [(M("Recuperación ΔP %"), "Recuperación")], legend=False, sort=(C("Retrolavados", "Tren"), "Ascending"),
+                                  extra={"dataPoint": gradient(M("Recuperación ΔP %"), 0.75, 0.85, 0.95)}), "efi"),
+        (596, 684, 560, 200, chart("clusteredColumnChart", "Química de remojo por retrolavado (gal) por tren", (C("Retrolavados", "Tren"), "Tren"),
+                                   [(M("Química por retrolavado gal"), "gal")], legend=False, sort=(C("Retrolavados", "Tren"), "Ascending"), colors=1), "qui")] +
+        alarm_panel(1172, 664, 408, 200, "RESUMEN", [("Filtros retrolavados", "Filtros retrolavados", None), ("Química remojo gal", "Galones de remojo", None),
+                                                     ("ΔP recuperado por galón", "psi por galón", None, 2), ("ΔP antes promedio psi", "ΔP antes (psi)", ("max", 15, 13), 1),
+                                                     ("ΔP después promedio psi", "ΔP después (psi)", ("max", 5, 4), 1), ("Recuperación ΔP %", "Recuperación ΔP", ("min", 0.85, 0.9), 2)], "al"))
     y = section(pg, y + 10, "Análisis por tren y filtro", "Los selectores filtran solo las gráficas")
     y, sl = slicers(pg, y, [(C("Retrolavados", "Tren"), "Tren", False), (C("Retrolavados", "Filtro"), "Filtro", False), (C("Retrolavados", "Lado"), "Lado (A/B/C)", False)])
     y, _ = row(pg, y, [(chart("clusteredColumnChart", "Eficiencia: recuperación de ΔP por tren · KPI ≥ 85 %", (C("Retrolavados", "Tren"), "Tren"), [(M("Recuperación ΔP %"), "Recuperación")],
@@ -321,7 +475,14 @@ def build(files, tpl):
     pid, name, _ = SCADA_PAGES[5]
     pg = Page(files, pid, name)
     S.header(pg, files, "SCADA · Inventario de química", "Un tote por punto: días de stock a dosis programada y galones en piso (verde ≥ 5 d · ámbar 2–5 d · rojo < 2 d)", tpl)
-    cards, y = diagram(files, pg, "inventario", screens2.inventario, nzero=True)
+    cards, y = diagram(files, pg, "inventario", screens2.inventario, nzero=True, cover_fn=tote_covers, covers=[
+        (560, 14, 196, 58, mini("Puntos en alerta", "PUNTOS EN ALERTA · CRUDO", ("max", 0.5, 0.1), 0, 20), "alc"),
+        (766, 14, 196, 58, mini("Puntos en alerta (agua)", "PUNTOS EN ALERTA · AGUA", ("max", 0.5, 0.1), 0, 20), "ala"),
+        (972, 14, 196, 58, mini("Menor días de stock piso", "MENOR STOCK EN PISO (d)", ("min", 2, 5), 0, 20), "mnd"),
+        (1000, 440, 580, 205, chart("clusteredBarChart", "Bodega · existencias por producto · crudo (gal)", (C("Dim_Puntos", "Producto"), "Producto"),
+                                    [(M("Existencias bodega gal"), "gal")], legend=False, colors=1), "bodc"),
+        (1000, 655, 580, 205, chart("clusteredBarChart", "Bodega · existencias por producto · agua (gal)", (C("Dim_Puntos_Agua", "Producto"), "Producto"),
+                                    [(M("Existencias bodega gal (agua)"), "gal")], legend=False, colors=5), "boda")])
     y = section(pg, y + 10, "Análisis por punto de aplicación", "Los selectores filtran solo las gráficas")
     y, sl = slicers(pg, y, [(C("Dim_Puntos", "Punto"), "Punto (crudo)", False), (C("Dim_Puntos", "Producto"), "Producto (crudo)", False),
                             (C("Dim_Puntos_Agua", "Punto"), "Punto (agua)", False), (C("Dim_Puntos_Agua", "Producto"), "Producto (agua)", False)])
@@ -329,6 +490,12 @@ def build(files, tpl):
                        (chart("lineChart", "Consumo inyectado vs dosis programada (GPD)", F, [(M("Consumo promedio GPD"), "Inyectado crudo"), (M("Dosis programada GPD"), "Programado crudo"),
                                                                                           (M("Consumo promedio GPD (agua)"), "Inyectado agua"), (M("Dosis programada GPD (agua)"), "Programado agua")],
                               labels=False), "cons", 1)])
+    y, _ = row(pg, y, [(chart("clusteredBarChart", "Proyección de alertas · días de stock en piso · crudo (rojo ≤ 2, ámbar ≤ 5)", (C("Dim_Puntos", "Punto"), "Punto"),
+                              [(M("Días de stock piso exacto"), "Días")], legend=False, sort=(M("Días de stock piso exacto"), "Ascending"),
+                              extra={"dataPoint": gradient(M("Días de stock piso exacto"), 2, 5, 10)}), "pac", 1),
+                       (chart("clusteredBarChart", "Proyección de alertas · días de stock en piso · agua (rojo ≤ 2, ámbar ≤ 5)", (C("Dim_Puntos_Agua", "Punto"), "Punto"),
+                              [(M("Días de stock piso exacto (agua)"), "Días")], legend=False, sort=(M("Días de stock piso exacto (agua)"), "Ascending"),
+                              extra={"dataPoint": gradient(M("Días de stock piso exacto (agua)"), 2, 5, 10)}), "paa", 1)], h=560)
     y, _ = row(pg, y, [(vcalc_table("Días de stock a consumo inyectado · crudo (cálculo en la tabla)", [(C("Dim_Puntos", "Punto"), "Punto"), (M("Existencias piso gal"), "Piso gal"),
                                     (M("Consumo promedio GPD"), "Inyectado GPD"), (M("Días de stock piso exacto"), "Días a dosis prog.")],
                                     [("Días a consumo real", "DIVIDE([Piso gal], [Inyectado GPD])")]), "dcr", 1),

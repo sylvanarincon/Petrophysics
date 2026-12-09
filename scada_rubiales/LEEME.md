@@ -24,6 +24,10 @@ El modelo lee `Reporte Tratamiento Quimico Rubiales.xlsm` desde el SharePoint `h
 3. Las páginas SCADA y algunas hojas son **altas**: baja con la rueda del ratón para ver alertas, tiempos de residencia y gráficas.
 4. Si algo no abre o se ve vacío, mándame una captura del mensaje.
 
+## Colores
+
+Nada en azul: gráficas, diagramas y tema usan rojo, negro, grises y ámbar de Halliburton (verde solo para "en rango"). El agua en los diagramas va en gris. Los colores de cada serie quedan fijos en cada gráfica, así que se ven igual aunque Power BI no cargue el tema.
+
 ## Cómo funcionan las pantallas SCADA
 
 - El diagrama es una imagen fija de la planta. **Cada número encima es una tarjeta en vivo** con su filtro de equipo:
@@ -31,6 +35,7 @@ El modelo lee `Reporte Tratamiento Quimico Rubiales.xlsm` desde el SharePoint `h
   - **ámbar**: cerca del límite (≥ 85 % del KPI, o entre ±10 y ±25 % del objetivo en las bombas);
   - **rojo**: fuera de KPI.
 - Las tarjetas responden a la **fecha y la fase** del encabezado.
+- Los paneles internos de antes (perfil de deshidratación, remoción de O/W, retrolavados, eficiencia, resumen de alarmas, bodega y alertas de inventario) siguen en su lugar, ahora como gráficas y tarjetas nativas en vivo.
 - Los selectores de equipo, tanque, punto de inyección y producto están **debajo del diagrama**. Solo filtran las gráficas de análisis, porque el diagrama siempre muestra la planta completa.
 - En Power BI no se puede hacer clic dentro de la imagen para elegir un equipo; eso solo funciona en la vista HTML.
 
@@ -38,12 +43,13 @@ El modelo lee `Reporte Tratamiento Quimico Rubiales.xlsm` desde el SharePoint `h
 
 | Página | Qué trae |
 |---|---|
-| **Reporte diario** (nueva) | Elige un día en la fecha. Trae:<ul><li>Tarjetas de producción de crudo, agua FWKO, agua a flotación y natas, más los KPI de BSW, fiscalización, G&A y SST.</li><li>La planta completa con valores en vivo.</li><li>Tablas de química inyectada en **todos los puntos de crudo y agua** (producto, punto, GPD, ppm real, ppm objetivo y desviación), con GPD por producto.</li><li>BSW y O/W por etapa del día.</li><li>Un cuadro de **observaciones** para escribir en Desktop y las observaciones registradas en el Excel.</li></ul> |
+| **Reporte diario** (nueva) | Además: **interfases de tanques** (perfil crudo / emulsión / colchón por tanque y lodos / agua útil / nata de skims, con tarjetas de alerta), **indicadores de agua por etapa** (O/W, SST, NTU y pH desde entrada FWKO hasta piscina 0005) y **novedades operativas** tomadas del Excel (Calidad_Crudo › Novedades operativas y comentarios; observaciones de interfases). |
+| ↳ detalle | Elige un día en la fecha. Trae:<ul><li>Tarjetas de producción de crudo, agua FWKO, agua a flotación y natas, más los KPI de BSW, fiscalización, G&A y SST.</li><li>La planta completa con valores en vivo.</li><li>Tablas de química inyectada en **todos los puntos de crudo y agua** (producto, punto, GPD, ppm real, ppm objetivo y desviación), con GPD por producto.</li><li>BSW y O/W por etapa del día.</li><li>Un cuadro de **observaciones** para escribir en Desktop y las observaciones registradas en el Excel.</li></ul> |
 | SCADA · Planta CPF-2 | Planta completa en un solo diagrama, sin balance de energía ni tabla de corrientes. Muestra FWKO 1–5, TK cabeza, Houttuin, HE, tratadores, TK 103/203/303, skims, trenes DAF 15–23, filtros y piscina 0005, con cargas y variables instantáneas. Debajo: tendencias de carga, BSW y O/W. |
 | SCADA · Deshidratación de crudo | Diagrama en vivo y debajo:<ul><li>**Alertas FWKO → TK cabeza 1**: rojo si el BSW de salida del FWKO pasa de 25 % (no debe entrar a TK cabeza), ámbar si pasa de 20 %.</li><li>Alertas del sistema: salida FWKO, TK cabeza ≤ 8 %, tratadores ≤ 1,5 %, fiscalizado ≤ 0,5 %, fiscalización ≤ 12 h.</li><li>**Tiempos de residencia**: TK cabeza y almacenamiento (llenado + fiscalización), con skims en tarjeta.</li><li>Selectores: equipo (FWKO 1–5, TK cabeza, tratadores), tanque (TK cabeza 1, TK-103/203/303), etapa/tanque, punto de inyección y producto.</li><li>Gráficas: BSW por hora, BSW y emulsión por equipo, sistema, perfil, interfases, dosis por punto, producto por punto y fiscalización por recibo.</li></ul> |
 | SCADA · Tratamiento de agua | Sistema completo FWKO → skim → flotación → filtros → **piscina 0005**; las piscinas 0002 y 0004 aparecen fuera de servicio. Debajo:<ul><li>KPI de inyección con alerta: G&A ≤ 5, SST ≤ 5, NTU ≤ 50.</li><li>Selectores: equipo, skim, punto de aplicación y **tipo de producto**.</li><li>Gráficas tren por tren y skim por skim, piscina 0005 y producto vs punto.</li><li>Sección de **química consumida en retrolavados**, con tabla de proyección a 1, 7 y 30 días por tren.</li></ul> |
 | SCADA · Retrolavados | Matriz de los **trenes 1–21** (filtros A/B/C). El Excel solo trae datos de los trenes 14–21; los demás muestran —. Debajo:<ul><li>Selectores de tren, filtro y lado.</li><li>**Eficiencia**: recuperación de ΔP por tren, psi por galón y ΔP antes/después.</li><li>Recuperación por filtro, química y remojo, y dispersión por evento.</li></ul> |
-| SCADA · Inventario de química | Totes de los puntos con días de stock y galones en vivo. Tabla de **días de stock a consumo inyectado**, calculada en la propia tabla. |
+| SCADA · Inventario de química | Como antes: **cada tote se llena según su nivel** (columna en vivo 0–15 días; rojo < 2 d, ámbar < 5 d, color del producto si está bien), tarjetas de puntos en alerta y bodega por producto. Debajo, la **proyección de alertas** (días de stock por punto con semáforo) y la tabla de días a consumo inyectado. |
 | 2 · Crudo · Multivariable | "Rebose" = **muestra tomada a la salida** de cada FWKO, TK cabeza y tratador. Se agregó el selector de **tanque de almacenamiento** (TK 103/203/303). |
 | 4 · Calidad y fiscalización | Nuevo selector **sistema / equipo / tanque de fiscalización**, que incluye TK 103/203/303, con su gráfica de BSW diario. |
 | 5 · Inventarios y tanqueos | Nueva sección abajo: **puntos críticos por tanquear** (≤ 5 días) de crudo y agua, y tabla de galones y próximo tanqueo. |

@@ -1,18 +1,18 @@
 {
-  "name": "Halliburton · Rubiales",
+  "name": "Halliburton Rubiales",
   "dataColors": [
     "#CC0000",
     "#231F20",
-    "#6D6E71",
-    "#F2A900",
-    "#2E8540",
     "#A7A9AC",
+    "#F2A900",
     "#7F0000",
-    "#4A90C2",
+    "#6D6E71",
     "#E06666",
     "#3C3C3C",
     "#B5B7BA",
-    "#8C6D1F"
+    "#8C6D1F",
+    "#F28B82",
+    "#2E8540"
   ],
   "foreground": "#231F20",
   "foregroundNeutralSecondary": "#6D6E71",

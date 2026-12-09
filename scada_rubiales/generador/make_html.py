@@ -109,7 +109,7 @@ document.getElementById('prev').onclick = () => {{ stop(); step(-1); }};
 document.getElementById('next').onclick = () => {{ stop(); step(1); }};
 play.onclick = () => {{ if (st.timer) return stop(); play.textContent = 'Pausa'; step(1); st.timer = setInterval(() => step(1), 900); }};
 draw();
-const PAL = ['#CC0000','#231F20','#A7A9AC','#F2A900','#2E8540','#4A90C2'];
+const PAL = ['#CC0000','#231F20','#A7A9AC','#F2A900','#7F0000','#6D6E71','#E06666','#3C3C3C'];
 const eq = document.getElementById('equipo'), det = document.getElementById('det');
 const fmt = v => v === null || v === undefined ? '—' : (typeof v === 'number' ? v.toLocaleString('es-CO', {{maximumFractionDigits: Math.abs(v) < 10 ? 2 : (Math.abs(v) < 1000 ? 1 : 0)}}) : esc(v));
 const chart = c => {{

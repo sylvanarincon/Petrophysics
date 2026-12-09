@@ -1,9 +1,9 @@
 """Páginas gerenciales con gráficas nativas de Power BI (no necesitan medidas nuevas).
 Se llama desde build_pbix.py con el diccionario de archivos del .pbix ya recoloreado."""
-import json, copy, hashlib, csv
+import json, os, copy, hashlib, csv
 
 BG, PANEL, LINE, INK, DIM, RED = "#F4F4F4", "#FFFFFF", "#D1D3D4", "#231F20", "#6D6E71", "#CC0000"
-PAL = ["#CC0000", "#231F20", "#A7A9AC", "#F2A900", "#2E8540", "#4A90C2"]
+PAL = ["#CC0000", "#231F20", "#A7A9AC", "#F2A900", "#7F0000", "#6D6E71", "#E06666", "#3C3C3C", "#B5B7BA", "#8C6D1F", "#F28B82", "#D1D3D4"]
 SCHEMA_V = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json"
 P = "Report/definition/pages/"
 
@@ -106,6 +106,25 @@ def series_colors(fields, start=0):
     return [{"properties": {"fill": solid(PAL[(start + i) % len(PAL)])}, "selector": {"metadata": ref(f)}} for i, f in enumerate(fields)]
 
 
+SERIES_DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
+
+
+def series_value_colors(col, start=0):
+    """Color fijo (paleta Halliburton) para cada valor de la serie: no depende del tema."""
+    c = col["Column"]; ent = c["Expression"]["SourceRef"]["Entity"]; prop = c["Property"]
+    try:
+        import pandas as pd
+        vals = sorted(pd.read_csv(os.path.join(SERIES_DATA, ent + ".csv"))[prop].dropna().astype(str).unique().tolist())
+    except Exception:
+        vals = []
+    out = [{"properties": {"fill": solid(PAL[start % len(PAL)])}}]
+    for i, v in enumerate(vals[:40]):
+        out.append({"properties": {"fill": solid(PAL[(start + i) % len(PAL)])},
+                    "selector": {"data": [{"scopeId": {"Comparison": {"ComparisonKind": 0, "Left": col,
+                                                                      "Right": {"Literal": {"Value": "'" + v.replace("'", "''") + "'"}}}}}]}})
+    return out
+
+
 def chart(vtype, title, cat, ys, y2=None, series=None, log=False, labels=True, legend=True, colors=0, sort=None, extra=None):
     qs = {"Category": {"projections": [proj(cat[0], cat[1], True)]},
           "Y": {"projections": [proj(f, d) for f, d in ys]}}
@@ -115,7 +134,10 @@ def chart(vtype, title, cat, ys, y2=None, series=None, log=False, labels=True, l
         qs["Series"] = {"projections": [proj(series[0], series[1])]}
     objs = axes(log, labels, legend)
     if not series:
-        objs["dataPoint"] = series_colors([f for f, _ in ys] + [f for f, _ in (y2 or [])], colors)
+        flds = [f for f, _ in ys] + [f for f, _ in (y2 or [])]
+        objs["dataPoint"] = [{"properties": {"fill": solid(PAL[colors % len(PAL)])}}] + series_colors(flds, colors)
+    else:
+        objs["dataPoint"] = series_value_colors(series[0], colors)
     if vtype in ("lineChart", "lineClusteredColumnComboChart"):
         objs["lineStyles"] = [{"properties": {"strokeWidth": lit("3D"), "showMarker": lit("true")}}]
     if extra:
