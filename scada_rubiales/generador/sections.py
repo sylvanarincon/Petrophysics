@@ -154,7 +154,7 @@ def gradient(field, lo, mid, hi, colors=("#CC0000", "#F2A900", "#2E8540")):
         "mid": {"color": {"Literal": {"Value": f"'{colors[1]}'"}}, "value": {"Literal": {"Value": f"{mid}D"}}},
         "max": {"color": {"Literal": {"Value": f"'{colors[2]}'"}}, "value": {"Literal": {"Value": f"{hi}D"}}},
         "nullColoringStrategy": {"strategy": {"Literal": {"Value": "'noColor'"}}}}}}}}}}},
-        "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}]}}]
+        "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}], "metadata": ref(field)}}]
 
 
 def refline(value, label, color="#CC0000"):

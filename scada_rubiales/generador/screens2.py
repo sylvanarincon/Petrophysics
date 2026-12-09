@@ -143,7 +143,7 @@ PROD = {"RD": ("Rompedor directo EXP-EB-10079", "Rompedor EXP-EB-10079", "rgb(70
         "RI": ("Rompedor inverso MC MX 7-6148", "Rompedor Inverso MC MX 7-6148", "rgb(150,95,225)", True),
         "CO": ("Coagulante MC MX 7-4295", "Coagulante MC MX 7-4295", "rgb(230,130,50)", True),
         "FL": ("Floculante MC MX 7-4240", "Floculante MC MX 7-4240", "rgb(225,195,60)", True),
-        "CL": ("Clarificador MC MX 7-3882", "Clarificador MC MX 7-3882", "rgb(70,170,220)", True)}
+        "CL": ("Clarificador MC MX 7-3882", "Clarificador MC MX 7-3882", "rgb(150,110,70)", True)}
 
 
 def stock_any(c, punto, agua):

@@ -196,6 +196,14 @@ def wemco(x, y, w, h, name):
     return s + t(x + w / 2, y + 15, name, "s b", "middle")
 
 
+def wemco_s(x, y, w, h, name, fs=9):
+    """Celda DAF compacta (trenes 1–21)."""
+    s = f"<rect x='{x}' y='{y}' width='{w}' height='{h}' rx='6' fill='url(#gp)' stroke='rgb(150,110,230)' stroke-width='1.5'/>"
+    for b in range(4):
+        s += f"<circle cx='{x+8+b*(w-16)/3:.0f}' cy='{y+h-5}' r='2' fill='rgb(200,230,255)' fill-opacity='.6'/>"
+    return s + t(x + w / 2, y + 12, name, "s b", "middle", f" style='font-size:{fs}px'")
+
+
 def pipelegend(x, y, items, vertical=False):
     s = ""
     for i, (k, lab) in enumerate(items):
@@ -501,6 +509,9 @@ def crudo():
 
 
 # ================================================================== AGUA
+TRENES = list(range(1, 22))   # trenes DAF 1–21 (el Excel hoy trae datos de 14–23)
+
+
 def agua():
     sp = Spec()
     sp.m("aguafw", "[Agua FWKO BWPD]", lambda c: daily_avg(c["pa"], c["pa"]["Corriente"].str.startswith("Agua FWKO")), "#,0")
@@ -579,36 +590,37 @@ def agua():
     o += cpump(700, 450, "Flowserve")
     o += pipelegend(440, 520, [("pr", "Emulsión del manifold"), ("pg", "Agua aceitosa"), ("pw", "Agua tratada")], True)
 
-    # --- Flotación WEMCO 400-PK-0101 (trenes 15–23)
-    o += t(840, 112, "FLOTACIÓN WEMCO 400-PK-0101", "h") + t(840, 128, "Trenes 15–23 · CL + FL a la entrada · CO a la salida (t. res. 12 min)", "s d")
-    o += pipe([(830, 160), (830, 560)], "pg", False)
-    for k, tr in enumerate(range(15, 24)):
-        col, row = k % 3, k // 3
-        x, y = 850 + col * 104, 158 + row * 140
-        o += pipe([(830, y + 30), (x, y + 30)], "pg", False)
-        o += wemco(x, y, 86, 60, f"TREN {tr}")
-        for (ab, nm, cx) in [("CL", "cl", x + 14), ("FL", "fl", x + 32), ("CO", "co", x + 72)]:
+    # --- Flotación WEMCO 400-PK-0101 (trenes 1–21)
+    o += t(840, 112, "FLOTACIÓN WEMCO 400-PK-0101", "h") + t(840, 128, "Trenes 1–21 · CL + FL a la entrada · CO a la salida (t. res. 12 min)", "s d")
+    o += pipe([(830, 160), (830, 600)], "pg", False)
+    for k, tr in enumerate(TRENES):
+        col, row = k % 4, k // 4
+        x, y = 846 + col * 77, 142 + row * 80
+        if col == 0:
+            o += pipe([(830, y + 18), (x, y + 18)], "pg", False)
+        o += wemco_s(x, y, 74, 36, f"TREN {tr}", 10)
+        for (ab, nm, cx) in [("CL", "cl", x + 12), ("FL", "fl", x + 28), ("CO", "co", x + 62)]:
             key = f"{nm}{tr}"
             add_dose(sp, key, f"TREN {tr} ({ab})", True); pumps.append(key)
-            o += f"<circle cx='{cx}' cy='{y+34}' r='7' class='f{{{{c:{key}}}}}' stroke='rgb(20,25,32)' stroke-width='1.5'/>"
-            o += t(cx, y + 37, ab[:2], "s b", "middle", " style='font-size:7px;fill:rgb(20,25,32)'")
+            o += f"<circle cx='{cx}' cy='{y+24}' r='6' class='f{{{{c:{key}}}}}' stroke='rgb(20,25,32)' stroke-width='1'/>"
+            o += t(cx, y + 27, ab[:2], "s b", "middle", " style='font-size:6px;fill:rgb(20,25,32)'")
         agua_q(sp, f"tr{tr}", "ow", [f"SALIDA TREN {tr}"], "0.0")
         sp.c(f"tr{tr}", "max", f"tr{tr}", 30)
         alarms_q.append(f"tr{tr}")
-        o += tag(x, y + 66, 86, "O/W salida", f"tr{tr}", "ppm", f"tr{tr}")
-    o += pipe([(1160, 188), (1160, 528)], "pw", False)
+        o += tag(x, y + 39, 74, "O/W sal.", f"tr{tr}", "", f"tr{tr}")
+    o += pipe([(1160, 160), (1160, 600)], "pw", False)
     o += pipe([(1160, 330), (1190, 330)], "pw")
     o += cpump(1172, 330, "Griswold")
 
     # --- Filtros
-    o += t(1206, 112, "FILTROS A/B/C", "h") + t(1206, 128, "Trenes 14–21", "s d")
-    o += pipe([(1190, 150), (1190, 560)], "pw", False)
-    for k, tr in enumerate(range(14, 22)):
-        col, row = k % 2, k // 2
-        x, y = 1206 + col * 92, 140 + row * 104
-        o += f"<rect x='{x}' y='{y}' width='80' height='44' rx='4' class='eq'/>"
-        o += f"<path d='M{x+4} {y+30} h72' stroke='rgb(170,150,100)' stroke-width='8' stroke-opacity='.7'/>"
-        o += t(x + 8, y + 17, f"F-{tr}", "s b")
+    o += t(1206, 112, "FILTROS A/B/C", "h") + t(1206, 128, "Trenes 1–21 · NTU · rec. ΔP", "s d")
+    o += pipe([(1190, 150), (1190, 600)], "pw", False)
+    for k, tr in enumerate(TRENES):
+        col, row = k % 3, k // 3
+        x, y = 1204 + col * 62, 140 + row * 64
+        o += f"<rect x='{x}' y='{y}' width='58' height='20' rx='4' class='eq'/>"
+        o += f"<path d='M{x+3} {y+16} h52' stroke='rgb(170,150,100)' stroke-width='4' stroke-opacity='.7'/>"
+        o += t(x + 5, y + 13, f"F-{tr}", "s b", "start", " style='font-size:10px'")
         agua_q(sp, f"nt{tr}", "ntu", [f"FILTRO {l} TREN {tr}" for l in "ABC"], "0.0")
         sp.c(f"nt{tr}", "max", f"nt{tr}", 25)
         alarms_q.append(f"nt{tr}")
@@ -618,11 +630,11 @@ def agua():
                  c["rt"][(c["rt"]["Tren"] == f"TREN {tt}") & c["rt"]["ΔP antes [psi]"].notna() & c["rt"]["ΔP después [psi]"].notna() & (c["rt"]["ΔP antes [psi]"] > 3)]), "0%")
         sp.c(dk, "min", dk, 0.85, 0.75)
         alarms_q.append(dk)
-        o += f"<circle cx='{x+70}' cy='{y+12}' r='5' class='f{{{{c:{dk}}}}}'/>"
-        o += t(x, y + 60, "NTU <tspan class='b t{{c:nt%d}}'>{{v:nt%d}}</tspan>" % (tr, tr), "s d")
-        o += t(x, y + 75, "Rec. ΔP <tspan class='b t{{c:rc%d}}'>{{v:rc%d}}</tspan>" % (tr, tr), "s d")
-    o += t(1206, 572, "● recuperación ΔP por retrolavado", "s d") + t(1206, 586, "verde ≥ 85 · ámbar 75–85 · rojo &lt; 75", "s d")
-    o += pipe([(1390, 330), (1420, 330)], "pw")
+        o += f"<circle cx='{x+50}' cy='{y+9}' r='4' class='f{{{{c:{dk}}}}}'/>"
+        o += t(x, y + 36, "NTU <tspan class='b t{{c:nt%d}}'>{{v:nt%d}}</tspan>" % (tr, tr), "s d")
+        o += t(x, y + 54, "ΔP <tspan class='b t{{c:rc%d}}'>{{v:rc%d}}</tspan>" % (tr, tr), "s d")
+    o += t(1206, 600, "● rec. ΔP: verde ≥ 85 · ámbar 75–85 · rojo &lt; 75", "s d", "start", " style='font-size:10px'")
+    o += pipe([(1394, 330), (1420, 330)], "pw")
 
     # --- Piscinas
     o += t(1436, 112, "PISCINAS", "h")
@@ -700,12 +712,12 @@ def agua():
         H += hot(sp, f"FWKO {i}", [(EQ, [f"FWKO {i}"]), ("Dim_Sistemas_Agua[Sistema]", [f"ENTRADA FWKO {i} (RI)", f"SALIDA FWKO {i} (RI)"])], 36, y - 42, 352, 80)
     for k in range(1, 5):
         H += hot(sp, f"SKIM {k}", [(EQ, [f"SKIM {k}"]), ("Tanque[Tanque]", [f"SKIM {k}"])], 425 + (k - 1) * 78 - 6, 222, 74, 206)
-    for k, tr in enumerate(range(15, 24)):
-        x, y = 850 + (k % 3) * 104, 158 + (k // 3) * 140
-        H += hot(sp, f"TREN {tr}", [(EQ, [f"TREN {tr}"]), ("Dim_Sistemas_Agua[Sistema]", [f"TREN {tr} ({a})" for a in ("CO", "FL", "CL")])], x - 6, y - 14, 98, 118)
-    for k, tr in enumerate(range(14, 22)):
-        x, y = 1206 + (k % 2) * 92, 140 + (k // 2) * 104
-        H += hot(sp, f"FILTROS TREN {tr}", [(EQ, [f"FILTRO {l} TREN {tr}" for l in "ABC"])], x - 6, y - 6, 92, 90)
+    for k, tr in enumerate(TRENES):
+        x, y = 846 + (k % 4) * 77, 142 + (k // 4) * 80
+        H += hot(sp, f"TREN {tr}", [(EQ, [f"TREN {tr}"]), ("Dim_Sistemas_Agua[Sistema]", [f"TREN {tr} ({a})" for a in ("CO", "FL", "CL")])], x - 2, y - 2, 78, 78)
+    for k, tr in enumerate(TRENES):
+        x, y = 1204 + (k % 3) * 62, 140 + (k // 3) * 64
+        H += hot(sp, f"FILTROS TREN {tr}", [(EQ, [f"FILTRO {l} TREN {tr}" for l in "ABC"])], x - 2, y - 2, 62, 62)
     for pn, tipo, y in pools:
         H += hot(sp, f"{pn} · {tipo}", [(EQ, [pn])], 1430, y - 6, 162, 108)
     o += H

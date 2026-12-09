@@ -1,6 +1,6 @@
 """Planta CPF-2 · vista general (sin balance de energía ni tabla de corrientes): toda la planta con variables y cargas."""
 from core import Spec
-from screens import (svg_open, header, kpi, tag, t, pipe, cpump, hx, htreater, atank, wemco, pipelegend, mean, daily_avg, agua_q)
+from screens import (svg_open, header, kpi, tag, t, pipe, cpump, hx, htreater, atank, wemco, wemco_s, pipelegend, mean, daily_avg, agua_q)
 import interf
 
 
@@ -122,25 +122,25 @@ def planta():
     o += pipe([(300, 760), (600, 760)], "pg") + cpump(560, 760, "Flowserve")
     o += tag(286, 776, 150, "Agua a flotación (BWPD)", "aguafl", "", "aguaflc")
     sp.c("aguaflc", "min", "aguafl", 0, 0)
-    # DAF / trenes 15–23
-    o += t(620, 530, "DAF / WEMCO · TRENES 15–23", "h")
-    o += pipe([(600, 760), (600, 560), (620, 560)], "pg")
-    for k, tr in enumerate(range(15, 24)):
-        col, row = k % 3, k // 3
-        x, y = 620 + col * 96, 545 + row * 104
-        o += wemco(x, y, 86, 40, f"TREN {tr}")
+    # DAF / trenes 1–21
+    o += t(620, 530, "DAF / WEMCO · TRENES 1–21", "h")
+    o += pipe([(600, 760), (600, 560), (612, 560)], "pg")
+    o += pipe([(612, 560), (612, 760)], "pg", False)
+    for k, tr in enumerate(range(1, 22)):
+        col, row = k % 7, k // 7
+        x, y = 620 + col * 50, 545 + row * 104
+        o += wemco_s(x, y, 46, 30, f"TREN {tr}", 9)
         agua_q(sp, f"tr{tr}", "ow", [f"SALIDA TREN {tr}"], "0.0"); sp.c(f"tr{tr}", "max", f"tr{tr}", 30)
-        o += tag(x, y + 46, 86, "O/W ppm", f"tr{tr}", "", f"tr{tr}")
-    o += pipe([(910, 560), (910, 860)], "pw", False) + pipe([(910, 700), (940, 700)], "pw") + cpump(926, 690, "Griswold", True)
-    # Filtros trenes 14–21
-    o += t(950, 530, "FILTROS A/B/C", "h")
-    for k, tr in enumerate(range(14, 22)):
-        col, row = k % 2, k // 2
-        x, y = 950 + col * 100, 545 + row * 80
-        o += f"<rect x='{x}' y='{y}' width='92' height='26' rx='4' fill='rgb(30,40,200)' stroke='rgb(88,89,91)'/>" + t(x + 46, y + 17, f"F-{tr}", "s b", "middle", " style='font-size:10px;fill:rgb(255,255,255)'")
-        agua_q(sp, f"nt{tr}", "ntu", [f"FILTRO {l} TREN {tr}" for l in "ABC"], "0.0"); sp.c(f"nt{tr}", "max", f"nt{tr}", 25)
-        o += tag(x, y + 30, 92, "NTU", f"nt{tr}", "", f"nt{tr}")
-    o += pipe([(1150, 700), (1190, 700)], "pw")
+        o += tag(x, y + 34, 46, "O/W", f"tr{tr}", "", f"tr{tr}")
+    o += pipe([(974, 560), (974, 860)], "pw", False) + pipe([(974, 700), (1000, 700)], "pw") + cpump(986, 690, "Griswold", True)
+    # Filtros trenes 1–21
+    o += t(1004, 530, "FILTROS A/B/C · NTU", "h")
+    for k, tr in enumerate(range(1, 22)):
+        col, row = k % 3, k // 3
+        x, y = 1004 + col * 62, 542 + row * 42
+        agua_q(sp, f"fnt{tr}", "ntu", [f"FILTRO {l} TREN {tr}" for l in "ABC"], "0.0"); sp.c(f"fnt{tr}", "max", f"fnt{tr}", 25)
+        o += tag(x, y, 58, f"F-{tr}", f"fnt{tr}", "", f"fnt{tr}")
+    o += pipe([(1190, 700), (1200, 700)], "pw")
     # Piscinas
     o += t(1200, 530, "PISCINAS", "h")
     for y, pn in [(548, "PISCINA 0002"), (612, "PISCINA 0004")]:

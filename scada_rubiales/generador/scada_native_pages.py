@@ -47,8 +47,10 @@ def diagram(files, pg, key, fn, crop=900, min_fs=0, nzero=False, y=150, covers=(
     n0 = len(interf.TANKS)
     sp, tpl = fn()
     tpl = theme_hal.apply(tpl)
+    blank = "".join(f"<rect x='{c[0]}' y='{c[1]}' width='{c[2]}' height='{c[3]}' rx='6' fill='#FFFFFF'/>" for c in covers)
     covers = list(covers) + (cover_fn(sp, tpl) if cover_fn else []) + (tank_covers(interf.TANKS[n0:], key) if tanks else [])
     st, ov = N.convert(sp, tpl, ctx(), crop, min_fs, nzero)
+    st = st.replace("</svg>", blank + "</svg>") if blank else st
     st = st.replace("viewBox='0 0 1600 900' width='1600' height='900'", f"viewBox='0 0 1600 {crop}' width='1600' height='{crop}'", 1)
     name = f"SCADA_{key}.png"
     png = N.render_png(st, 1600, crop, os.path.join(TMP, name), TMP)
@@ -73,7 +75,9 @@ def panel(title):
 
 def mini(measure, title, rule=None, dec=0, pt=16):
     v = kcard(measure, title, rule, dec, pt)
-    v["visualContainerObjects"]["title"][0]["properties"]["fontSize"] = lit("9D")
+    v["visualContainerObjects"]["title"][0]["properties"]["fontSize"] = lit("11D")
+    v["visualContainerObjects"]["title"][0]["properties"]["fontColor"] = solid(INK)
+    v["visualContainerObjects"]["padding"] = [{"properties": {"top": lit("0D"), "bottom": lit("0D"), "left": lit("4D"), "right": lit("4D")}}]
     return v
 
 
@@ -81,22 +85,21 @@ def alarm_panel(x, y, w, h, title, items, key):
     """Panel 'RESUMEN DE ALARMAS' nativo: fondo + tarjetas 2 x n."""
     out = [(x, y, w, h, panel(title), key + "bg")]
     n = (len(items) + 1) // 2; cw = (w - 30) / 2; ch = (h - 40 - (n - 1) * 8) / n
+    pt = int(max(18, min(30, (ch * K - 24) * 0.6)))      # número grande: legible aunque la página se ajuste al ancho
     for i, it in enumerate(items):
-        out.append((x + 10 + (i % 2) * (cw + 10), y + 32 + (i // 2) * (ch + 8), cw, ch, mini(*it), f"{key}{i}"))
+        it = (list(it) + [None, 0][len(it) - 2:])[:4]
+        out.append((x + 10 + (i % 2) * (cw + 10), y + 32 + (i // 2) * (ch + 8), cw, ch, mini(*it, pt=pt), f"{key}{i}"))
     return out
 
 
 def tote_chart(field, filters, color, salt):
-    """Nivel del tote en vivo: columna 0–15 días, rojo < 2 d, ámbar < 5 d, color del producto si está bien."""
-    fill = {"expr": {"Conditional": {"Cases": [{"Condition": N.cmp(3, field, N.L(2)), "Value": {"Literal": {"Value": f"'{RED}'"}}},
-                                               {"Condition": N.cmp(3, field, N.L(5)), "Value": {"Literal": {"Value": f"'{AMBER}'"}}}],
-                                     "DefaultValue": {"Literal": {"Value": f"'{color}'"}}}}}
+    """Nivel del tote en vivo: columna 0–15 días llena con el color del producto (el semáforo va en el número de días)."""
     v = {"visualType": "clusteredColumnChart",
          "query": {"queryState": {"Y": {"projections": [{"field": field, "queryRef": N.qref(field), "nativeQueryRef": "Días"}]}}},
          "objects": {"valueAxis": [{"properties": {"show": lit("false"), "start": lit("0D"), "end": lit("15D"), "gridlineShow": lit("false")}}],
                      "categoryAxis": [{"properties": {"show": lit("false"), "innerPadding": lit("0D")}}],
                      "legend": [{"properties": {"show": lit("false")}}], "labels": [{"properties": {"show": lit("false")}}],
-                     "dataPoint": [{"properties": {"fill": {"solid": {"color": fill}}}, "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}]}}]},
+                     "dataPoint": [{"properties": {"fill": solid(color)}}, {"properties": {"fill": solid(color)}, "selector": {"metadata": N.qref(field)}}]},
          "visualContainerObjects": {"background": [{"properties": {"show": lit("false")}}], "border": [{"properties": {"show": lit("false")}}],
                                     "title": [{"properties": {"show": lit("false")}}], "dropShadow": [{"properties": {"show": lit("false")}}],
                                     "padding": [{"properties": {"top": lit("0D"), "bottom": lit("0D"), "left": lit("0D"), "right": lit("0D")}}]},

@@ -105,7 +105,8 @@ def bullet(measure, title, lim, warn, tanks, kind="max", dec=None):
                                       "DefaultValue": {"Literal": {"Value": f"'{GREEN}'"}}}}}
     v = chart("clusteredBarChart", title, (C("Tanque", "Tanque"), "Tanque"), [(f, measure)], legend=False, labels=True,
               extra=reflines((lim, f"KPI {lim}", RED), (warn, f"atención {warn}", AMBER)))
-    v["objects"]["dataPoint"] = [{"properties": {"fill": {"solid": {"color": fill}}}, "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}]}}]
+    v["objects"]["dataPoint"] = [{"properties": {"fill": solid(GREEN)}},
+                                 {"properties": {"fill": {"solid": {"color": fill}}}, "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}], "metadata": S.ref(f)}}]
     return v, in_filter("Tanque", "Tanque", tanks)
 
 
