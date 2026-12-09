@@ -37,12 +37,16 @@ def C(ent, col):
 
 
 def ref(field):
+    if "Aggregation" in field:
+        a = field["Aggregation"]; c = a["Expression"]["Column"]
+        fn = {0: "Sum", 1: "Avg", 3: "Min", 4: "Max", 5: "Count"}[a["Function"]]
+        return f'{fn}({c["Expression"]["SourceRef"]["Entity"]}.{c["Property"]})'
     k = "Measure" if "Measure" in field else "Column"
     return f'{field[k]["Expression"]["SourceRef"]["Entity"]}.{field[k]["Property"]}'
 
 
 def proj(field, display=None, active=False):
-    p = {"field": field, "queryRef": ref(field), "nativeQueryRef": display or field[list(field)[0]]["Property"]}
+    p = {"field": field, "queryRef": ref(field), "nativeQueryRef": display or ref(field).split(".")[-1]}
     if display:
         p["displayName"] = display
     if active:
@@ -75,10 +79,13 @@ class Page:
         self.files[P + f"{self.pid}/visuals/{v['name']}/visual.json"] = json.dumps(v, ensure_ascii=False).encode()
         return v["name"]
 
-    def save(self, interactions=None):
+    def save(self, interactions=None, height=1080, bg_image=None):
         page = {"$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
-                "name": self.pid, "displayName": self.display, "displayOption": "FitToPage", "height": 1080, "width": 1920,
+                "name": self.pid, "displayName": self.display, "displayOption": "FitToPage" if height == 1080 else "FitToWidth",
+                "height": height, "width": 1920,
                 "objects": {"background": [{"properties": {"color": solid(BG), "transparency": lit("0D")}}]}}
+        if bg_image:
+            page["objects"]["background"][0]["properties"].update(bg_image)
         if interactions:
             page["visualInteractions"] = [{"source": a, "target": b, "type": "NoFilter"} for a, b in interactions]
         self.files[P + f"{self.pid}/page.json"] = json.dumps(page, ensure_ascii=False).encode()

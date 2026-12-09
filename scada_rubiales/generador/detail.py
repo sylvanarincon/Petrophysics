@@ -188,7 +188,7 @@ def build(T, d0="2026-10-01", d1="2026-11-18"):
     w = pa[pa["Corriente"].str.startswith("Agua FWKO")]; fl = pa[pa["Corriente"] == "Agua total trenes"]
     pr = pc[pc["Corriente"] == "Producción reportada"]; na = pc[pc["Corriente"] == "Recuperación natas skim"]
     g = lambda grp: daily(reb[reb["Grupo"] == grp], "BSW", D)
-    out["balance"] = {"Planta CPF-2": {"kpis": [["Crudo", M(pr.groupby("Fecha")["Valor"].sum()), "BOPD", "ok"], ["Agua FWKO", M(w.groupby("Fecha")["Valor"].sum()), "BWPD", "ok"],
+    out["planta"] = {"Planta CPF-2": {"kpis": [["Crudo", M(pr.groupby("Fecha")["Valor"].sum()), "BOPD", "ok"], ["Agua FWKO", M(w.groupby("Fecha")["Valor"].sum()), "BWPD", "ok"],
                                                 ["A flotación", M(fl.groupby("Fecha")["Valor"].sum()), "BWPD", "ok"], ["Natas", M(na.groupby("Fecha")["Valor"].sum()), "BOPD", "ok"]],
                                        "charts": [ch("Carga de agua: FWKO vs flotación (BWPD)", D, [("Agua FWKO", daily(w, "Valor", D, "sum")), ("A flotación", daily(fl, "Valor", D, "sum"))]),
                                                   ch("Crudo producido (BOPD) y natas recuperadas", D, [("Crudo", daily(pr, "Valor", D, "sum")), ("Natas", daily(na, "Valor", D, "sum"))]),

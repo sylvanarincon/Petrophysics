@@ -8,7 +8,7 @@ secs = [("g1", "Crudo", "gx01crudo00000000001"), ("g2", "Agua", "gx02agua0000000
         ("g4", "Inventarios", "gx04stockinventario1"), ("g5", "Tanqueos", "gx05tanqueos00000001"), ("g6", "Perfiles", "gx06perfiles00000001")]
 for k, _, f in secs:
     data["screens"][k] = {"static": open(f"{D}/out/maqueta_{f}.svg", encoding="utf-8").read()}
-vistas = [("balance", "1 · Planta CPF-2 y balance de materia y energía"), ("crudo", "2 · Crudo"), ("agua", "3 · Agua"),
+vistas = [("planta", "1 · Planta CPF-2 · vista general"), ("crudo", "2 · Crudo"), ("agua", "3 · Agua"),
           ("retro", "4 · Retrolavados"), ("inventario", "5 · Inventario de química")]
 T = {k: pd.read_csv(f"{D}/data/{k}.csv") for k in ["Historico_PPM", "Historico_PPM_Agua", "Reboses", "Calidad_Crudo", "Calidad_Agua", "Produccion_Agua", "Produccion_Crudo",
      "Retrolavados", "tPerfilCrudo", "tInterfasesTanques", "tInterfasesSkim", "tPerfilSkim", "tSkimES", "Registro_Diario", "Registro_Diario_Agua", "Dim_Puntos", "Dim_Puntos_Agua"]}

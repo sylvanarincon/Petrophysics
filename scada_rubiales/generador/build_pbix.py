@@ -58,16 +58,16 @@ assert base_table and fecha_slicer and fase_slicer
 lit, solid, vid = sections.lit, sections.solid, sections.vid
 
 # ------------------------------------------------------------ SCADA: 5 páginas con selectores y panel de análisis
-import scada_pages
-sections.MEAS_TABLE["Días de stock piso a consumo real"] = "Registro_Diario"
-sections.MEAS_TABLE["Días de stock piso a consumo real (agua)"] = "Registro_Diario_Agua"
+import scada_native_pages as scada_pages
 sections.NAV = [(short, p) for p, _, short in scada_pages.SCADA_PAGES] + [(short, p) for p, _, short in pages2.PAGES[1:]]
-scada_ids = scada_pages.build(files, {"fecha": fecha_slicer, "fase": fase_slicer}, base_table)
+scada_ids = scada_pages.build(files, {"fecha": fecha_slicer, "fase": fase_slicer})
 new_sections = pages2.build(files, {"fecha": fecha_slicer, "fase": fase_slicer})
+import pages3
+pages3.build(files)
 pages_json = json.loads(files[P + "pages.json"])
 nuevas = scada_ids + new_sections
 pages_json["pageOrder"] = nuevas + [p for p in pages_json["pageOrder"] if p not in nuevas]
-pages_json["activePageName"] = new_sections[0]
+pages_json["activePageName"] = scada_ids[0]
 files[P + "pages.json"] = json.dumps(pages_json, ensure_ascii=False).encode()
 
 ct = files["[Content_Types].xml"].decode("utf-8-sig")

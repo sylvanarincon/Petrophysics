@@ -129,9 +129,10 @@ def build(files, tpl):
 
     # ------------------------------------------------------------ 2 · CRUDO MULTIVARIABLE POR PUNTO
     pid, name, _ = PAGES[1]; pg = Page(files, pid, name)
-    y = setup(files, pg, "Deshidratación · multivariable por punto", "BSW, % emulsión y sólidos en cada FWKO, TK de cabeza, tratadores y TK 103/203/303",
-              tpl, [(C("Reboses", "Equipo"), "Punto de muestreo", False), (C("Variable_Rebose", "Variable"), "Variable", True),
-                    (C("Serie_Calidad_Crudo", "Serie"), "Etapa / tanque", False)])
+    y = setup(files, pg, "Deshidratación · multivariable por punto", "'Rebose' = muestra tomada a la salida (rebose) de cada FWKO, TK de cabeza y tratador · TK 103/203/303 = muestra del tanque de almacenamiento",
+              tpl, [(C("Reboses", "Equipo"), "Punto de muestreo (salida/rebose del equipo)", False), (C("Variable_Rebose", "Variable"), "Variable", True),
+                    (C("Serie_Calidad_Crudo", "Serie"), "Etapa / tanque (incluye TK 103/203/303)", False),
+                    (C("Dim_Puntos_Muestra", "Punto de muestra"), "Tanque de almacenamiento", False)])
     y = cards(pg, [("Producción reportada BOPD", "Producción · BOPD", "barrel"), ("BSW salida FWKO %", "BSW salida FWKO · %", "droplet"),
                    ("BSW tanques de cabeza %", "BSW TK cabeza · %", "droplet"), ("BSW salida tratadores %", "BSW tratadores · %", "droplet"),
                    ("BSW fiscalizado %", "BSW fiscalizado · %", "check"), ("Puesta a punto h", "Fiscalización · h", "clock"),
@@ -176,15 +177,20 @@ def build(files, tpl):
     # ------------------------------------------------------------ 4 · CALIDAD Y FISCALIZACIÓN
     pid, name, _ = PAGES[3]; pg = Page(files, pid, name)
     y = setup(files, pg, "Calidad del crudo y fiscalización", "BSW lab vs cliente, emulsión, temperatura, viscosidad, BSW por hora y sistema, tiempos de fiscalización y mapa de calor",
-              tpl, [(C("Reboses", "Equipo"), "Sistema / equipo (BSW por hora)", False), (C("Dim_Puntos_Muestra", "Punto de muestra"), "Tanque de fiscalización", False)])
+              tpl, [(C("Reboses", "Equipo"), "Sistema / equipo (BSW por hora)", False),
+                    (C("Serie_Calidad_Crudo", "Serie"), "Sistema / equipo / tanque de fiscalización (diario)", False),
+                    (C("Dim_Puntos_Muestra", "Punto de muestra"), "Tanque de fiscalización", False)])
     (y1, h1), (y2, h2), (y3, h3) = grid(y, [1, 1, 1])
     (xa, wa), (xb, wb) = cols([1, 1])
     pg.add(chart("lineChart", "Multivariable: BSW laboratorio, BSW cliente y % emulsión (%) · KPI 0,5 %", F,
                  [(M("BSW fiscalizado %"), "BSW lab"), (M("BSW cliente prom"), "BSW cliente"), (M("Emulsion Prom"), "% emulsión")], labels=False, extra=reflines(BSWL)), xa, y1, wa, h1, "mvlab")
     pg.add(chart("lineClusteredColumnComboChart", "Temperatura (°F) y viscosidad", F, [(M("Average Viscosidad"), "Viscosidad")],
                  y2=[(M("Average Temperatura"), "Temperatura °F")], labels=False, colors=2), xb, y1, wb, h1, "tvisc")
+    (xa, wa), (xm, wm), (xb, wb) = cols([1, 1, 1])
     pg.add(chart("lineChart", "BSW por hora y sistema (elija FWKO, TK cabeza o tratadores arriba) · escala log", (C("Reboses", "FechaHora"), "Fecha y hora"),
                  [(M("BSW rebose %"), "BSW %")], series=(C("Reboses", "Equipo"), "Equipo"), labels=False, log=True, extra=reflines(BSWL)), xa, y2, wa, h2, "bswhora")
+    pg.add(chart("lineChart", "BSW diario por sistema y tanque de fiscalización TK 103/203/303 (%, log)", F, [(M("Valor serie calidad crudo"), "BSW")],
+                 series=(C("Serie_Calidad_Crudo", "Serie"), "Sistema / tanque"), labels=False, log=True, extra=reflines(BSWL)), xm, y2, wm, h2, "bswserie")
     pg.add(chart("lineClusteredColumnComboChart", "Seguimiento de fiscalización por recibo: llenado y puesta a punto (h) vs BSW (%)", (C("Calidad_Crudo", "Recibo"), "Recibo"),
                  [(M("Tiempo llenado h"), "Llenado h"), (M("Puesta a punto h"), "Fiscalización h")], y2=[(M("BSW fiscalizado %"), "BSW %")], labels=False,
                  extra=reflines((KPI_PAP, "KPI 12 h", RED))), xb, y2, wb, h2, "fiscal")
@@ -278,19 +284,20 @@ def build(files, tpl):
 
     # ------------------------------------------------------------ 8 · AGUA INDICADORES
     pid, name, _ = PAGES[7]; pg = Page(files, pid, name)
-    y = setup(files, pg, "Tratamiento de agua · indicadores contra KPI", "Cargas, química con su referencia en ppm, NTU / O/W / SST / pH en piscinas y remoción de O/W",
-              tpl, [(C("Dim_Muestras_Agua", "Grupo"), "Etapa", False), (C("Dim_Sistemas_Agua", "Producto corto"), "Producto", False)])
+    y = setup(files, pg, "Tratamiento de agua · indicadores contra KPI", "Piscina 0005 (0002 y 0004 fuera de servicio) · detalle por etapa: tren por tren y skim por skim, ligado a producto y punto de inyección",
+              tpl, [(C("Dim_Muestras_Agua", "Grupo"), "Etapa", False), (C("Dim_Muestras_Agua", "Equipo muestra"), "Equipo (tren / skim / filtro)", False),
+                    (C("Dim_Sistemas_Agua", "Producto corto"), "Producto", False), (C("Dim_Sistemas_Agua", "Sistema"), "Punto de inyección", False)])
     y = cards(pg, [("Agua FWKO BWPD", "Carga FWKO · BWPD", "waves"), ("Agua a flotación BWPD", "A flotación · BWPD", "droplets"),
                    ("Rompedor inverso GPD", "RI en línea · GPD", "tube"), ("Coagulante GPD", "Coagulante · GPD", "flask"), ("Floculante GPD", "Floculante · GPD", "flask"),
                    ("Clarificador GPD", "Clarificador · GPD", "flask"), ("N° retrolavados", "Retrolavados", "rotate")], y)
     (y1, h1), (y2, h2) = grid(y, [1, 1])
     (xa, wa), (xb, wb), (xc, wc) = cols([1, 1, 1])
-    pg.add(chart("lineChart", "Grasas y aceites en piscinas (ppm) · KPI inyección ≤ 5, vertimiento ≤ 1", F,
-                 [(M("Iny G&A valor"), "Inyección"), (M("Vert G&A valor"), "Vertimiento")], labels=False, extra=reflines((5, "KPI iny 5 ppm", RED), (1, "KPI vert 1 ppm", AMBER))), xa, y1, wa, h1, "ga")
-    pg.add(chart("lineChart", "Sólidos suspendidos en piscinas (ppm) · KPI ≤ 5", F,
-                 [(M("Iny SST valor"), "Inyección"), (M("Vert SST valor"), "Vertimiento")], labels=False, extra=reflines((5, "KPI 5 ppm", RED))), xb, y1, wb, h1, "sst")
-    pg.add(chart("lineChart", "Turbidez inyección (NTU) · KPI ≤ 50 · y pH vertimiento", F,
-                 [(M("Iny turbidez valor"), "NTU inyección"), (M("Vert pH valor"), "pH vertimiento")], labels=False, extra=reflines((50, "KPI 50 NTU", RED))), xc, y1, wc, h1, "ntu")
+    pg.add(chart("lineChart", "Piscina 0005 (inyección): grasas y aceites (ppm) · KPI ≤ 5", F,
+                 [(M("Iny G&A valor"), "G&A inyección")], labels=False, legend=False, extra=reflines((5, "KPI iny 5 ppm", RED))), xa, y1, wa, h1, "ga")
+    pg.add(chart("lineChart", "Piscina 0005 (inyección): sólidos suspendidos (ppm) · KPI ≤ 5", F,
+                 [(M("Iny SST valor"), "SST inyección")], labels=False, legend=False, extra=reflines((5, "KPI 5 ppm", RED))), xb, y1, wb, h1, "sst")
+    pg.add(chart("lineChart", "Piscina 0005 (inyección): turbidez (NTU) · KPI ≤ 50", F,
+                 [(M("Iny turbidez valor"), "NTU inyección")], labels=False, legend=False, extra=reflines((50, "KPI 50 NTU", RED))), xc, y1, wc, h1, "ntu")
     (xa, wa), (xb, wb), (xc, wc) = cols([2, 2, 3])
     pg.add(chart("clusteredColumnChart", "Remoción de O/W: FWKO → skim → trenes → filtros → piscinas (ppm, log)", (C("Dim_Muestras_Agua", "Grupo"), "Etapa"),
                  [(M("O/W promedio ppm"), "O/W ppm")], log=True, legend=False, sort=(C("Dim_Muestras_Agua", "Orden grupo"), "Ascending"),
@@ -324,8 +331,9 @@ def build(files, tpl):
     # ------------------------------------------------------------ 10 · RETROLAVADOS
     pid, name, _ = PAGES[9]; pg = Page(files, pid, name)
     y = setup(files, pg, "Retrolavados de filtros", "ΔP antes y después por tren, recuperación por filtro, retrolavados por día, química y tiempo de remojo (simulación en SCADA › Retrolavados)",
-              tpl, [(C("Retrolavados", "Tren"), "Tren", False), (C("Retrolavados", "Filtro"), "Filtro", False)])
-    y = cards(pg, [("N° retrolavados", "Retrolavados", "rotate"), ("Recuperación ΔP %", "Recuperación ΔP", "check"), ("Carrera entre retrolavados h", "Carrera · h", "clock"),
+              tpl, [(C("Retrolavados", "Tren"), "Tren (datos del Excel: trenes 14–21)", False), (C("Retrolavados", "Filtro"), "Filtro", False),
+                    (C("Retrolavados", "Lado"), "Lado A/B/C", False)])
+    y = cards(pg, [("N° retrolavados", "Retrolavados", "rotate"), ("Recuperación ΔP %", "Recuperación ΔP", "check"), ("Retrolavados por día", "Retros por día", "clock"),
                    ("ΔP recuperado promedio psi", "ΔP recuperado · psi", "trend"), ("Química por retrolavado gal", "Química por retro · gal", "flask"),
                    ("Remojo promedio min", "Remojo · min", "clock"), ("ΔP recuperado por galón", "psi por galón", "funnel")], y)
     (y1, h1), (y2, h2) = grid(y, [1, 1])

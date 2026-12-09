@@ -40,11 +40,11 @@ def retro():
     sp.m("dp_d", "[ΔP después promedio psi]", lambda c: mean(c["rt"]["ΔP después [psi]"]), "0.0")
 
     o = svg_open()
-    o += header("RETROLAVADOS DE FILTROS", "Prueba de campo Rubiales · filtros A/B/C trenes 14–21 · química de remojo")
+    o += header("RETROLAVADOS DE FILTROS", "Prueba de campo Rubiales · filtros A/B/C trenes 1–21 · química de remojo")
     kx = 560
     o += kpi(kx, 14, 196, "RETROLAVADOS", "ret_n", "eventos")
     o += kpi(kx + 206, 14, 196, "RECUPERACIÓN ΔP", "ret_rec", "", "ret_rec")
-    o += kpi(kx + 412, 14, 196, "CARRERA ENTRE RETROS", "carr", "h")
+    o += kpi(kx + 412, 14, 196, "EFICIENCIA (psi/gal)", "dpg", "")
     o += kpi(kx + 618, 14, 196, "QUÍMICA POR RETRO", "qpr", "gal")
     o += kpi(kx + 824, 14, 196, "REMOJO PROMEDIO", "remo", "min")
 
@@ -69,19 +69,21 @@ def retro():
     o += t(700, 198, "agua de retrolavado", "s d", "start", " style='font-size:10px'")
     o += t(1566, 120, "Setpoint de retrolavado {{v:dp_sp}} psi · lecho limpio 3 psi", "s d", "end")
 
-    # --- Matriz de filtros 8 trenes × A/B/C
-    o += t(20, 248, "FILTROS · ΔP ANTES (ÁMBAR) Y DESPUÉS (VERDE) DEL RETROLAVADO · BORDE = RECUPERACIÓN DE ΔP", "h")
-    gh = 100  # alto del medidor
+    # --- Matriz de filtros: trenes 1–21 × A/B/C (dos filas)
+    o += t(20, 248, "FILTROS TRENES 1–21 · ΔP ANTES (ÁMBAR) Y DESPUÉS (VERDE) · BORDE = RECUPERACIÓN DE ΔP", "h")
+    gh = 64
     filt_cls = []
-    for i, tr in enumerate(range(14, 22)):
-        x0 = 20 + i * 195
-        o += f"<rect x='{x0}' y='260' width='188' height='370' rx='6' class='pn'/>"
-        o += t(x0 + 12, 282, f"TREN {tr}", "m b")
+    TRENES = list(range(1, 22))
+    for i, tr in enumerate(TRENES):
+        row, col = (0, i) if i < 11 else (1, i - 11)
+        x0, y0p = 20 + col * 142, 256 + row * 196
+        o += f"<rect x='{x0}' y='{y0p}' width='136' height='190' rx='6' class='pn'/>"
+        o += t(x0 + 8, y0p + 16, f"TREN {tr}", "s b")
         sp.m(f"n{tr}", f'CALCULATE ( [N° retrolavados], Retrolavados[Tren] = "TREN {tr}" )',
              lambda c, tt=tr: int((c["rt"]["Tren"] == f"TREN {tt}").sum()), "0")
-        o += t(x0 + 176, 282, "{{v:n%d}} retros" % tr, "s d", "end")
+        o += t(x0 + 128, y0p + 16, "{{v:n%d}} retros" % tr, "s d", "end", " style='font-size:10px'")
         for j, L in enumerate("ABC"):
-            fx = x0 + 12 + j * 60
+            fx = x0 + 6 + j * 43
             fid = f"{L}{tr}"
             fil = f"FILTRO {L} TREN {tr}"
             sel = lambda c, f=fil: c["rt"][c["rt"]["Filtro"] == f]
@@ -90,46 +92,37 @@ def retro():
             filt_cls.append(f"r{fid}")
             sp.m(f"a{fid}", f'CALCULATE ( [ΔP antes promedio psi], Retrolavados[Filtro] = "{fil}" )', lambda c, s=sel: mean(s(c)["ΔP antes [psi]"]), "0.0")
             sp.m(f"d{fid}", f'CALCULATE ( [ΔP después promedio psi], Retrolavados[Filtro] = "{fil}" )', lambda c, s=sel: mean(s(c)["ΔP después [psi]"]), "0.0")
-            sp.m(f"k{fid}", f'CALCULATE ( [N° retrolavados], Retrolavados[Filtro] = "{fil}" )', lambda c, s=sel: len(s(c)), "0")
-            agua_q(sp, f"t{fid}", "ntu", [fil], "0")
-            sp.c(f"t{fid}", "max", f"t{fid}", 25)
             sp.n(f"ha{fid}", "linbar", f"a{fid}", 20, gh)
             sp.n(f"hd{fid}", "linbar", f"d{fid}", 20, gh)
-            # vaso del filtro
-            y0 = 296
-            o += f"<rect x='{fx}' y='{y0}' width='48' height='{gh+40}' rx='8' fill='rgb(26,40,110)' class='s{{{{c:r{fid}}}}}' stroke-width='3'/>"
-            o += t(fx + 24, y0 + 15, f"F-{L}", "s b", "middle")
-            base = y0 + 22 + gh
-            o += f"<rect x='{fx+10}' y='{y0+22}' width='28' height='{gh}' fill='rgb(18,24,40)'/>"
-            o += f"<g transform='translate({fx+10},{base}) scale(1,-1)'><rect width='28' height='{{{{n:ha{fid}}}}}' fill='rgb(242,182,46)' fill-opacity='.85'/><rect x='7' width='14' height='{{{{n:hd{fid}}}}}' fill='rgb(46,164,94)'/></g>"
+            y0 = y0p + 24
+            o += f"<rect x='{fx}' y='{y0}' width='36' height='{gh+26}' rx='6' fill='rgb(26,40,110)' class='s{{{{c:r{fid}}}}}' stroke-width='3'/>"
+            o += t(fx + 18, y0 + 12, L, "s b", "middle", " style='font-size:10px;fill:rgb(255,255,255)'")
+            base = y0 + 18 + gh
+            o += f"<rect x='{fx+7}' y='{y0+18}' width='22' height='{gh}' fill='rgb(18,24,40)'/>"
+            o += f"<g transform='translate({fx+7},{base}) scale(1,-1)'><rect width='22' height='{{{{n:ha{fid}}}}}' fill='rgb(242,182,46)' fill-opacity='.85'/><rect x='6' width='10' height='{{{{n:hd{fid}}}}}' fill='rgb(46,164,94)'/></g>"
             ysp = base - gh * 15 / 20
-            o += f"<line x1='{fx+6}' x2='{fx+42}' y1='{ysp:.0f}' y2='{ysp:.0f}' stroke='rgb(230,60,56)' stroke-dasharray='3 2'/>"
-            ylc = base - gh * 3 / 20
-            o += f"<line x1='{fx+6}' x2='{fx+42}' y1='{ylc:.0f}' y2='{ylc:.0f}' stroke='rgb(180,190,200)' stroke-dasharray='2 2'/>"
-            o += f"<rect x='{fx+8}' y='{y0+gh+40}' width='6' height='10' fill='rgb(26,40,110)'/><rect x='{fx+34}' y='{y0+gh+40}' width='6' height='10' fill='rgb(26,40,110)'/>"
-            ty = y0 + gh + 66
-            o += t(fx + 24, ty, "{{v:r%s}}" % fid, "m b t{{c:r%s}}" % fid, "middle")
-            o += t(fx + 24, ty + 16, "{{v:a%s}}→{{v:d%s}}" % (fid, fid), "s", "middle", " style='font-size:10px'")
-            o += t(fx + 24, ty + 31, "NTU <tspan class='t{{c:t%s}}'>{{v:t%s}}</tspan>" % (fid, fid), "s d", "middle", " style='font-size:10px'")
-            o += t(fx + 24, ty + 46, "n = {{v:k%s}}" % fid, "s d", "middle", " style='font-size:10px'")
-    o += t(20, 646, "Medidor: escala 0–20 psi · línea roja = setpoint · línea gris = lecho limpio · texto = recuperación de ΔP, ΔP antes→después (psi), NTU de salida y número de retrolavados", "s d")
+            o += f"<line x1='{fx+3}' x2='{fx+33}' y1='{ysp:.0f}' y2='{ysp:.0f}' stroke='rgb(230,60,56)' stroke-dasharray='3 2'/>"
+            ty = y0 + gh + 44
+            o += t(fx + 18, ty, "{{v:r%s}}" % fid, "s b t{{c:r%s}}" % fid, "middle")
+            o += t(fx + 18, ty + 14, "{{v:a%s}}→{{v:d%s}}" % (fid, fid), "s", "middle", " style='font-size:9px'")
+    o += t(20, 664, "Medidor 0–20 psi · línea roja = setpoint 15 psi · texto = recuperación de ΔP y ΔP antes→después (psi) · trenes sin registros en el Excel muestran —", "s d")
 
     # --- Paneles inferiores
     car_items, q_items = [], []
     for tr in range(14, 22):
-        sp.m(f"c{tr}", f'CALCULATE ( [Carrera entre retrolavados h], Retrolavados[Tren] = "TREN {tr}" )',
-             lambda c, tt=tr: mean(c["rt"].loc[c["rt"]["Tren"] == f"TREN {tt}", "Horas desde anterior"]), "0")
-        sp.n(f"nc{tr}", "linbar", f"c{tr}", 120, 120)
+        sp.m(f"c{tr}", f'CALCULATE ( [Recuperación ΔP %], Retrolavados[Tren] = "TREN {tr}" )',
+             lambda c, tt=tr: _rec(c["rt"][c["rt"]["Tren"] == f"TREN {tt}"]), "0%")
+        sp.n(f"nc{tr}", "linbar", f"c{tr}", 1, 120)
         car_items.append((f"T{tr}", f"c{tr}", f"nc{tr}", None))
         sp.m(f"q{tr}", f'CALCULATE ( [Química por retrolavado gal], Retrolavados[Tren] = "TREN {tr}" )',
              lambda c, tt=tr: mean(c["rt"].loc[c["rt"]["Tren"] == f"TREN {tt}", "Química remojo [gal]"]), "0.0")
         sp.n(f"nq{tr}", "linbar", f"q{tr}", 20, 120)
         q_items.append((f"T{tr}", f"q{tr}", f"nq{tr}", None))
-    o += vbars(20, 664, 560, 200, "CARRERA ENTRE RETROLAVADOS POR TREN (h)", car_items, 120, 120, "h")
-    o += vbars(596, 664, 560, 200, "QUÍMICA DE REMOJO POR RETROLAVADO (gal)", q_items, 20, 120, "gal")
+    o += vbars(20, 684, 560, 200, "EFICIENCIA: RECUPERACIÓN DE ΔP POR TREN (%)", car_items, 1, 120, "%")
+    o += vbars(596, 684, 560, 200, "QUÍMICA DE REMOJO POR RETROLAVADO (gal)", q_items, 20, 120, "gal")
     sp.n("al_f", "count", filt_cls)
     o += f"<rect x='1172' y='664' width='408' height='200' rx='6' class='pn'/>" + t(1186, 686, "RESUMEN", "h")
-    rows = [("{{n:al_f}}", "l b talm", "Filtros con recuperación &lt; 85 % (de 24)"), ("{{v:frt}}", "l b", "Filtros retrolavados en el periodo"),
+    rows = [("{{n:al_f}}", "l b talm", "Filtros con recuperación &lt; 85 % (de 63)"), ("{{v:frt}}", "l b", "Filtros retrolavados en el periodo"),
             ("{{v:qtot}}", "l b", "Galones de química de remojo"), ("{{v:dpg}}", "l b", "psi recuperados por galón"),
             ("{{v:dp_a}} → {{v:dp_d}}", "l b", "ΔP promedio antes → después (psi)")]
     for i, (v, cl, lab) in enumerate(rows):
@@ -137,8 +130,9 @@ def retro():
         o += t(1186, yy, v, cl) + t(1320, yy - 1, lab, "s d")
     o += legend(24, 886)
     sp.rf = ["Retrolavados[Tren]", "Retrolavados[Filtro]"]
-    for i, tr in enumerate(range(14, 22)):
-        o += hot(sp, f"TREN {tr}", [("Retrolavados[Tren]", [f"TREN {tr}"]), ("Retrolavados[Filtro]", [f"FILTRO {l} TREN {tr}" for l in "ABC"])], 20 + i * 195, 260, 188, 370)
+    for i, tr in enumerate(range(1, 22)):
+        row, col = (0, i) if i < 11 else (1, i - 11)
+        o += hot(sp, f"TREN {tr}", [("Retrolavados[Tren]", [f"TREN {tr}"]), ("Retrolavados[Filtro]", [f"FILTRO {l} TREN {tr}" for l in "ABC"])], 20 + col * 142, 256 + row * 196, 136, 190)
     o += "</svg>"
     return sp, o
 
@@ -228,7 +222,8 @@ def inventario():
 
     # KPIs
     sp.n("al_c", "count", keys_c); sp.n("al_a", "count", keys_a); sp.n("cr_c", "countalm", keys_c + keys_a)
-    for x, lab, k, cls in [(560, "PUNTOS EN ALERTA · CRUDO", "al_c", "twarn"), (766, "PUNTOS EN ALERTA · AGUA", "al_a", "twarn"), (972, "PUNTOS CRÍTICOS (&lt; 2 d)", "cr_c", "talm")]:
+    import screens as _S
+    for x, lab, k, cls in ([] if _S.STATIC else [(560, "PUNTOS EN ALERTA · CRUDO", "al_c", "twarn"), (766, "PUNTOS EN ALERTA · AGUA", "al_a", "twarn"), (972, "PUNTOS CRÍTICOS (&lt; 2 d)", "cr_c", "talm")]):
         o += f"<rect x='{x}' y='14' width='196' height='58' rx='6' class='pn'/>" + t(x + 14, 33, lab, "s d") + t(x + 14, 61, "{{n:%s}}<tspan class='m d'> de %s</tspan>" % (k, len(keys_c) if k == "al_c" else (len(keys_a) if k == "al_a" else len(keys_c + keys_a))), "xl " + cls)
     sp.m("bod_rd", 'CALCULATE ( [Existencias bodega gal], Dim_Puntos[Producto] = "Rompedor EXP-EB-10079" )',
          lambda c: (lambda d: None if d.empty else float(d.sort_values("Fecha").iloc[-1]["Existencias bodega [gal]"]))(c["bod"][c["bod"]["Producto"] == "Rompedor EXP-EB-10079"]), "#,0")
@@ -238,7 +233,8 @@ def inventario():
     o += kpi(1384, 14, 196, "BODEGA ANTIESPUMANTE", "bod_ae", "gal")
 
     # Panel bodega por producto (agua)
-    o += f"<rect x='1000' y='440' width='580' height='420' rx='6' class='pn'/>" + t(1014, 462, "BODEGA · EXISTENCIAS POR PRODUCTO (gal)", "h")
+    if not _S.STATIC:
+        o += f"<rect x='1000' y='440' width='580' height='420' rx='6' class='pn'/>" + t(1014, 462, "BODEGA · EXISTENCIAS POR PRODUCTO (gal)", "h")
     for i, code in enumerate(["RD", "AE", "RI", "CO", "FL", "CL"]):
         name, prod, color, agua = PROD[code]
         k = "b" + code
@@ -249,11 +245,14 @@ def inventario():
             sp.m(k, f'CALCULATE ( [Existencias bodega gal], Dim_Puntos[Producto] = "{prod}" )',
                  lambda c, p=prod: (lambda d: None if d.empty else float(d.sort_values("Fecha").iloc[-1]["Existencias bodega [gal]"]))(c["bod"][c["bod"]["Producto"] == p]), "#,0")
         sp.n("n" + k, "linbar", k, 4000, 330)
+        if _S.STATIC:
+            continue
         yy = 492 + i * 58
         o += t(1014, yy, name, "s")
         o += f"<rect x='1014' y='{yy+8}' width='330' height='18' rx='3' fill='rgb(40,48,60)'/><rect x='1014' y='{yy+8}' width='{{{{n:n{k}}}}}' height='18' rx='3' fill='{color}'/>"
         o += t(1356, yy + 22, "{{v:%s}}<tspan class='s d'> gal</tspan>" % k, "m b")
-    o += t(1014, 846, "Escala 0–4.000 gal · tanqueo programado cuando el piso baja de 5 días", "s d")
+    if not _S.STATIC:
+        o += t(1014, 846, "Escala 0–4.000 gal · tanqueo programado cuando el piso baja de 5 días", "s d")
     o += legend(24, 886)
     o += t(640, 890, "Borde y número: verde ≥ 5 días · ámbar 2–5 días · rojo &lt; 2 días (umbrales del tablero actual)", "s d")
     sp.rf = ["Dim_Puntos[Punto]", "Dim_Puntos_Agua[Punto]"]

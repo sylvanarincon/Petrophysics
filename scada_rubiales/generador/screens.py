@@ -4,6 +4,7 @@ import pandas as pd
 from core import Spec
 
 W, H = 1600, 900
+STATIC = False   # True: versión de fondo para Power BI (sin paneles de gráficas internos)
 
 # ------------------------------------------------------------------ estilos
 STYLE = (
@@ -462,18 +463,22 @@ def crudo():
     # --- Panel inferior: perfil de deshidratación
     for k in ["corte", "bfw", "btc", "btr", "bswf"]:
         sp.n("n" + k, "logbar", k, 0.1, 100, 92)
-    o += logbars(820, 700, 520, 186, "PERFIL DE DESHIDRATACIÓN · BSW % (ESCALA LOG)",
-                 [("Entrada", "corte", "ncorte", None), ("Sal. FWKO", "bfw", "nbfw", "bfw"), ("TK cabeza", "btc", "nbtc", "btc"),
-                  ("Tratadores", "btr", "nbtr", "btr"), ("Fiscalizado", "bswf", "nbswf", "bswf")], "%", 0.1, 100, 0.5, "meta 0,5 %")
+    if STATIC:
+        sp.n("al_p", "count", pumps); sp.n("al_s", "count", stocks); sp.n("al_t", "countalm", tanks)
+        sp.n("al_b", "count", [f"bf{i}" for i in range(1, 6)] + ["bt1"] + [f"e{n}" for n in trs if n not in OFF_TR])
+    else:
+      o += logbars(820, 700, 520, 186, "PERFIL DE DESHIDRATACIÓN · BSW % (ESCALA LOG)",
+                   [("Entrada", "corte", "ncorte", None), ("Sal. FWKO", "bfw", "nbfw", "bfw"), ("TK cabeza", "btc", "nbtc", "btc"),
+                    ("Tratadores", "btr", "nbtr", "btr"), ("Fiscalizado", "bswf", "nbswf", "bswf")], "%", 0.1, 100, 0.5, "meta 0,5 %")
 
-    # --- Alarmas
-    sp.n("al_p", "count", pumps); sp.n("al_s", "count", stocks); sp.n("al_t", "countalm", tanks)
-    sp.n("al_b", "count", [f"bf{i}" for i in range(1, 6)] + ["bt1"] + [f"e{n}" for n in trs if n not in OFF_TR])
-    o += f"<rect x='1356' y='700' width='228' height='186' rx='6' class='pn'/>" + t(1370, 722, "RESUMEN DE ALARMAS", "h")
-    for i, (k, lab) in enumerate([("al_p", f"Bombas fuera de ±10 % (de {len(pumps)})"), ("al_s", "Puntos con stock &lt; 5 d"),
-                                  ("al_b", "Etapas con BSW alto"), ("al_t", "Tanques > meta BSW")]):
-        yy = 754 + i * 34
-        o += t(1370, yy, f"{{{{n:{k}}}}}", "l b talm") + t(1404, yy - 1, lab, "s d")
+      # --- Alarmas
+      sp.n("al_p", "count", pumps); sp.n("al_s", "count", stocks); sp.n("al_t", "countalm", tanks)
+      sp.n("al_b", "count", [f"bf{i}" for i in range(1, 6)] + ["bt1"] + [f"e{n}" for n in trs if n not in OFF_TR])
+      o += f"<rect x='1356' y='700' width='228' height='186' rx='6' class='pn'/>" + t(1370, 722, "RESUMEN DE ALARMAS", "h")
+      for i, (k, lab) in enumerate([("al_p", f"Bombas fuera de ±10 % (de {len(pumps)})"), ("al_s", "Puntos con stock &lt; 5 d"),
+                                    ("al_b", "Etapas con BSW alto"), ("al_t", "Tanques > meta BSW")]):
+          yy = 754 + i * 34
+          o += t(1370, yy, f"{{{{n:{k}}}}}", "l b talm") + t(1404, yy - 1, lab, "s d")
     o += legend(24, 880)
     o += t(24, 848, "Ref. BSW por etapa (propuesta): FWKO ≤ 25 % · TK cabeza ≤ 8 % · tratadores ≤ 1,5 % · fiscal ≤ 0,5 % · t. residencia total ≈ 37 h", "s d")
     o += t(24, 864, "Bomba: verde = ppm real dentro de ±10 % del objetivo · amarillo = 10–25 % · rojo intermitente = > 25 %", "s d")
@@ -621,10 +626,14 @@ def agua():
 
     # --- Piscinas
     o += t(1436, 112, "PISCINAS", "h")
-    o += pipe([(1420, 180), (1420, 520)], "pw", False)
+    o += pipe([(1420, 330), (1420, 480)], "pw", False)
     pools = [("PISCINA 0002", "Vertimiento", 150), ("PISCINA 0004", "Vertimiento", 300), ("PISCINA 0005", "Inyección", 450)]
     for pk, (pn, tipo, y) in enumerate(pools):
         x = 1436
+        if pn != "PISCINA 0005":   # 0002 y 0004 inhabilitadas
+            o += f"<path d='M{x} {y} L{x+150} {y} L{x+138} {y+56} L{x+12} {y+56}Z' fill='rgb(236,237,238)' stroke='rgb(167,169,172)' stroke-dasharray='5 4'/>"
+            o += t(x + 75, y + 24, pn, "s b d", "middle") + t(x + 75, y + 44, "FUERA DE SERVICIO", "s d", "middle", " style='font-size:10px'")
+            continue
         o += pipe([(1420, y + 30), (x, y + 30)], "pw", False)
         o += f"<path d='M{x} {y} L{x+150} {y} L{x+138} {y+56} L{x+12} {y+56}Z' fill='url(#gp)' stroke='rgb(120,134,152)' stroke-width='1.5'/>"
         o += t(x + 75, y + 22, pn.replace("PISCINA ", "PISCINA "), "s b", "middle") + t(x + 75, y + 38, tipo.upper(), "s", "middle", " style='font-size:9px'")
