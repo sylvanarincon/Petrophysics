@@ -6,6 +6,7 @@ from sections import M, C, lit, solid, vid, chart, gradient, Page, P, RED
 from pages2 import PAGES, reflines, scatter, table, GREEN, AMBER
 from scada_native_pages import kcard, section, row, note, stext, vcalc_table, in_filter
 import native_scada as N
+import native_scada as N
 
 F = (C("Calendario", "Fecha"), "Fecha")
 BSWL = (0.5, "KPI BSW 0,5 %", RED)
@@ -35,7 +36,7 @@ def resave(files, pg, height):
     files[P + f"{pg.pid}/page.json"] = json.dumps(pj, ensure_ascii=False).encode()
 
 
-def build(files):
+def build(files, tpl):
     # ------------------------------------------------------------ 5 · puntos críticos por tanquear
     pg = reopen(files, 4)
     y = section(pg, 1090, "Puntos críticos por tanquear", "Solo los puntos con 5 días de stock en piso o menos (rojo ≤ 2 d: tanquear hoy · ámbar ≤ 5 d: programar)")
@@ -51,50 +52,10 @@ def build(files):
                         measure_filter("Días de stock piso exacto", 4, 5, "t"))], h=420)
     resave(files, pg, y)
 
-    # ------------------------------------------------------------ 6 · simulación de tanques (bullets con alertas)
-    pg = reopen(files, 5)
-    y = section(pg, 1090, "Simulación de tanques · indicadores con alerta", "Cada tarjeta: verde en rango · ámbar atención · rojo fuera de KPI (BSW ≤ 0,5 % en almacenamiento; TK cabeza ≤ 8 %)")
-    tanks = [("TK CABEZA 1", 8, 6), ("TK-103", 0.5, 0.4), ("TK-203", 0.5, 0.4), ("TK-303", 0.5, 0.4)]
-    w = (1880 - 3 * 14) // 4
-    for i, (tk, lim, warn) in enumerate(tanks):
-        x = 20 + i * (w + 14)
-        pg.add(stext(tk, "", 16), x, y, w, 34, f"tk{i}")
-        items = [("BSW Tope", "BSW tope %", ("max", lim, warn), 2), ("BSW Medio", "BSW medio %", ("max", lim, warn), 2), ("BSW Fondo", "BSW fondo %", ("max", lim * 4, lim * 2), 2),
-                 ("Emulsion Prom", "Emulsión %", ("max", 1.0, 0.5), 2), ("Colchon Agua ft", "Colchón de agua ft", ("max", 2.0, 1.5), 2), ("Emulsion Tanque in", "Emulsión in", ("max", 12, 8), 1),
-                 ("Reposo h", "Reposo h", None, 1), ("Estratificacion pp", "Fondo − tope pp", ("max", 1.0, 0.5), 2)]
-        cw = (w - 10) // 2
-        for j, (m, lab, rule, dec) in enumerate(items):
-            pg.add(kcard(m, lab, rule, dec, 18), x + (j % 2) * (cw + 10), y + 40 + (j // 2) * 92, cw, 84, f"b{i}{j}", in_filter("Tanque", "Tanque", [tk]))
-    y += 40 + 4 * 92 + 10
-    y = note(pg, y, "Lectura de ingeniería (deshidratación)",
-             "• Fondo − tope alto con tope en rango: el tanque estratifica; prolongar reposo y drenar el colchón antes de fiscalizar.\n"
-             "• BSW tope > 0,5 % con emulsión > 1 %: emulsión estable; revisar dosis de rompedor (ppm real vs objetivo en Dosificación) y temperatura de tratadores.\n"
-             "• Colchón > 1,5 ft: drenar; un colchón alto reduce el volumen útil y el tiempo de residencia del crudo.\n"
-             "• Emulsión en interfase creciendo entre perfiles: posible sobredosis o sólidos; contrastar con sólidos % y con el BSW de salida de tratadores.", 120, "ing")
-    resave(files, pg, y)
-
-    # ------------------------------------------------------------ 7 · SCADA de skims
-    pg = reopen(files, 6)
-    y = section(pg, 1090, "SCADA skim tanks · nata, natas recuperadas y tiempo de residencia", "Una columna por skim · rojo/ámbar según espesor de nata y O/W de salida")
-    w = (1880 - 3 * 14) // 4
-    for i in range(4):
-        sk = f"SKIM {i + 1}"; x = 20 + i * (w + 14)
-        pg.add(stext(sk, "", 16), x, y, w, 34, f"sk{i}")
-        items = [("Nata Total in", "Espesor de nata · in", ("max", 12, 8), 1), ("Emulsion Skim in", "Emulsión · in", ("max", 6, 4), 1),
-                 ("% Emulsion en Nata", "% emulsión en nata", ("max", 0.6, 0.45), 2), ("Tiempo residencia skim h", "Tiempo de residencia · h", ("min", 3, 3.5), 1),
-                 ("OW Entrada Skim", "O/W entrada · ppm", None, 0), ("OW Salida Skim", "O/W salida · ppm", ("max", 150, 120), 0)]
-        cw = (w - 10) // 2
-        for j, (m, lab, rule, dec) in enumerate(items):
-            pg.add(kcard(m, lab, rule, dec, 18), x + (j % 2) * (cw + 10), y + 40 + (j // 2) * 92, cw, 84, f"k{i}{j}", in_filter("Tanque", "Tanque", [sk]))
-    y += 40 + 3 * 92 + 10
-    y, _ = row(pg, y, [(kcard("Natas Recuperadas", "Natas recuperadas (todos los skims) · bbl/d", None, 0, 24), "nr", 1),
-                       (kcard("Remocion OW %", "Remoción O/W en skims · %", ("min", 0.5, 0.7), 1, 24), "rm", 1),
-                       (kcard("Dosis skim GPD", "Rompedor en skim · GPD", None, 1, 24), "ds", 1)], h=96)
-    y, _ = row(pg, y, [(chart("clusteredColumnChart", "Espesor de nata y emulsión por skim (in)", (C("Tanque", "Tanque"), "Skim"), [(M("Nata Total in"), "Nata in"), (M("Emulsion Skim in"), "Emulsión in")],
-                              labels=True), "natask", 1, in_filter("Tanque", "Tanque", ["SKIM 1", "SKIM 2", "SKIM 3", "SKIM 4"])),
-                       (chart("clusteredColumnChart", "Tiempo de residencia por skim (h) · referencia 3–6 h", (C("Tanque", "Tanque"), "Skim"), [(M("Tiempo residencia skim h"), "tR h")],
-                              legend=False, extra=reflines((3, "Mín. 3 h", AMBER), (6, "6 h", GREEN))), "trsk", 1, in_filter("Tanque", "Tanque", ["SKIM 1", "SKIM 2", "SKIM 3", "SKIM 4"]))], h=340)
-    resave(files, pg, y)
+    # ------------------------------------------------------------ 6 · SCADA de tanques + bullets
+    rebuild_tanques(files, tpl)
+    # ------------------------------------------------------------ 7 · SCADA de skims + residencia
+    rebuild_skims(files, tpl)
 
     # ------------------------------------------------------------ 8 · detalle por etapa
     pg = reopen(files, 7)
@@ -125,3 +86,99 @@ def build(files):
                                 (M("Química remojo gal"), "Química gal"), (M("Recuperación ΔP %"), "Recuperación"), (M("Remojo promedio min"), "Remojo min")), "sc2", 1),
                        (chart("lineChart", "Costo de química de retrolavado por día (USD)", F, [(M("Costo química USD"), "USD")], legend=False, labels=False), "costo", 1)], h=380)
     resave(files, pg, y)
+
+
+# =============================================================================== hojas 6 y 7 rehechas
+def wipe(files, pid):
+    for k in [k for k in files if k.startswith(P + f"{pid}/visuals/")]:
+        del files[k]
+
+
+def bullet(measure, title, lim, warn, tanks, kind="max", dec=None):
+    """Bullet nativo: una barra por tanque frente a la línea del KPI; rojo fuera, ámbar cerca, verde bien."""
+    f = M(measure)
+    if kind == "max":
+        cases = [(N.cmp(1, f, N.L(lim)), RED), (N.cmp(1, f, N.L(warn)), AMBER)]
+    else:
+        cases = [(N.cmp(3, f, N.L(lim)), RED), (N.cmp(3, f, N.L(warn)), AMBER)]
+    fill = {"expr": {"Conditional": {"Cases": [{"Condition": c, "Value": {"Literal": {"Value": f"'{col}'"}}} for c, col in cases],
+                                      "DefaultValue": {"Literal": {"Value": f"'{GREEN}'"}}}}}
+    v = chart("clusteredBarChart", title, (C("Tanque", "Tanque"), "Tanque"), [(f, measure)], legend=False, labels=True,
+              extra=reflines((lim, f"KPI {lim}", RED), (warn, f"atención {warn}", AMBER)))
+    v["objects"]["dataPoint"] = [{"properties": {"fill": {"solid": {"color": fill}}}, "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}]}}]
+    return v, in_filter("Tanque", "Tanque", tanks)
+
+
+def rebuild_tanques(files, tpl):
+    import pages2, screens5
+    from scada_native_pages import diagram
+    pid, name, _ = PAGES[5]
+    wipe(files, pid)
+    pg = Page(files, pid, name)
+    y = pages2.setup(files, pg, "Perfiles de tanques · simulación SCADA", "TK cabeza 1, TK-103, 203 y 303: interfase en vivo, BSW tope / medio / fondo a su altura y resumen con alertas",
+                     tpl, [(C("Hora", "Etiqueta"), "Hora del perfil (también filtra la simulación)", False)])
+    cards, y = diagram(files, pg, "tanques", screens5.tanques, crop=660, y=y)
+    st = ["TK-103", "TK-203", "TK-303"]
+    y = section(pg, y + 10, "Resumen por tanque en bullets", "Barra = valor del tanque · línea roja = KPI · línea ámbar = atención (almacenamiento: BSW ≤ 0,5 %; TK cabeza en su propia fila, ref. ≤ 8 %)")
+    B = []
+    for m, lab, lim, warn in [("BSW Tope", "BSW tope %", 0.5, 0.4), ("BSW Medio", "BSW medio %", 0.5, 0.4), ("BSW Fondo", "BSW fondo %", 2.0, 1.0),
+                              ("Emulsion Prom", "Emulsión %", 1.0, 0.5), ("Solidos Prom", "Sólidos %", 0.5, 0.3), ("Estratificacion pp", "Fondo − tope pp", 1.0, 0.5),
+                              ("Colchon Agua ft", "Colchón de agua ft", 2.0, 1.5), ("Emulsion Tanque in", "Emulsión en interfase in", 12, 8)]:
+        v, fl = bullet(m, f"{lab} · almacenamiento", lim, warn, st)
+        B.append((v, "bu" + m[:10], 1, fl))
+    y, _ = row(pg, y, B[:4], h=230)
+    y, _ = row(pg, y, B[4:], h=230)
+    cab = []
+    for m, lab, lim, warn in [("BSW Tope", "TK cabeza 1 · BSW tope %", 8, 6), ("BSW Medio", "TK cabeza 1 · BSW medio %", 8, 6), ("BSW Fondo", "TK cabeza 1 · BSW fondo %", 25, 15),
+                              ("Colchon Agua ft", "TK cabeza 1 · colchón ft", 2, 1.5)]:
+        v, fl = bullet(m, lab, lim, warn, ["TK CABEZA 1"])
+        cab.append((v, "bc" + m[:10], 1, fl))
+    y, _ = row(pg, y, cab, h=150)
+    y = note(pg, y, "Lectura de ingeniería (deshidratación y clarificación)",
+             "• Fondo − tope alto con tope en rango: el tanque estratifica; prolongar reposo y drenar el colchón antes de fiscalizar.\n"
+             "• BSW tope > 0,5 % con emulsión > 1 %: emulsión estable; revisar ppm real vs objetivo del rompedor (hoja 3) y temperatura de tratadores.\n"
+             "• Colchón > 1,5 ft: drenar; reduce volumen útil y tiempo de residencia del crudo.\n"
+             "• Alertas de drenaje 'drenando emulsión': cerrar drenaje, el agua drenada arrastra crudo (O/W alto hacia skims).", 120, "ing")
+    y, _ = row(pg, y, [(chart("lineChart", "BSW tope, medio y fondo en el tiempo (%) · KPI 0,5 %", (C("tPerfilCrudo", "FechaHora"), "Fecha y hora"),
+                              [(M("BSW Tope"), "Tope"), (M("BSW Medio"), "Medio"), (M("BSW Fondo"), "Fondo")], labels=False, colors=1, extra=reflines(BSWL)), "tmf", 1),
+                       (chart("lineClusteredColumnComboChart", "Interfases en el tiempo: nivel (ft) vs colchón (ft) y emulsión (in)", (C("tInterfasesTanques", "FechaHora"), "Fecha y hora"),
+                              [(M("Nivel total ft"), "Nivel ft")], y2=[(M("Colchon Agua ft"), "Colchón ft"), (M("Emulsion Tanque in"), "Emulsión in")], labels=False, colors=2), "itm", 1)], h=320)
+    pg.save(height=int(y + 20))
+
+
+def rebuild_skims(files, tpl):
+    import pages2, screens5
+    from scada_native_pages import diagram
+    pid, name, _ = PAGES[6]
+    wipe(files, pid)
+    pg = Page(files, pid, name)
+    y = pages2.setup(files, pg, "Skim tanks 1–4 · SCADA", "Espesor de nata, natas recuperadas, O/W entrada vs salida y cálculo del tiempo de residencia",
+                     tpl, [(C("Hora", "Etiqueta"), "Hora del perfil (también filtra la simulación)", False)])
+    cards, y = diagram(files, pg, "skims", screens5.skims, crop=600, y=y)
+    sk = ["SKIM 1", "SKIM 2", "SKIM 3", "SKIM 4"]
+    y = section(pg, y + 10, "Bullets por skim", "Barra = valor del skim · línea roja = límite · línea ámbar = atención")
+    B = []
+    for m, lab, lim, warn, kind in [("Nata Total in", "Espesor de nata in", 12, 8, "max"), ("Emulsion Skim in", "Emulsión in", 6, 4, "max"),
+                                    ("% Emulsion en Nata", "% emulsión en nata", 0.6, 0.45, "max"), ("OW Salida Skim", "O/W salida ppm", 150, 120, "max"),
+                                    ("Remocion OW %", "Remoción O/W", 0.5, 0.7, "min")]:
+        v, fl = bullet(m, lab, lim, warn, sk, kind)
+        B.append((v, "bu" + m[:10], 1, fl))
+    y, _ = row(pg, y, B, h=240)
+    y = section(pg, y, "Cálculo del tiempo de residencia por skim", "Agua útil (ft) × volumen útil / altura útil = agua en el skim (bbl) · caudal por skim = caudal a skims ÷ 4 · tR = agua ÷ caudal × 24 h (cálculo dentro de la tabla)")
+    y, _ = row(pg, y, [(vcalc_table("Tiempo de residencia por skim",
+                                    [(C("Tanque", "Tanque"), "Skim"), (M("Nivel total ft") if False else {"Aggregation": {"Expression": C("tInterfasesSkim", "Agua útil (ft)"), "Function": 1}}, "Agua útil ft"),
+                                     ({"Aggregation": {"Expression": C("Tanque", "Volumen útil (bbl)"), "Function": 4}}, "Vol útil bbl"),
+                                     ({"Aggregation": {"Expression": C("Tanque", "Altura útil (ft)"), "Function": 4}}, "Altura ft"),
+                                     (M("Caudal agua skims BWPD"), "Caudal skims BWPD"), (M("Nata Total in"), "Nata in"), (M("Natas Recuperadas"), "Natas bbl/d")],
+                                    [("Agua en skim bbl", "[Agua útil ft] * DIVIDE([Vol útil bbl], [Altura ft])"),
+                                     ("Caudal por skim BWPD", "DIVIDE([Caudal skims BWPD], 4)"),
+                                     ("tR h", "DIVIDE([Agua útil ft] * DIVIDE([Vol útil bbl], [Altura ft]) * 24, DIVIDE([Caudal skims BWPD], 4))")]), "tr", 3,
+                        in_filter("Tanque", "Tanque", sk)),
+                       (chart("lineClusteredColumnComboChart", "Natas recuperadas (bbl/d) vs tiempo de residencia (h)", F,
+                              [(M("Natas Recuperadas"), "Natas bbl/d")], y2=[(M("Tiempo residencia skim h"), "tR h"), (M("Nata Total in"), "Nata in")], labels=False), "nat", 2)], h=300)
+    y, _ = row(pg, y, [(chart("clusteredColumnChart", "O/W entrada vs salida por skim (ppm)", (C("Tanque", "Tanque"), "Skim"),
+                              [(M("OW Entrada Skim"), "Entrada"), (M("OW Salida Skim"), "Salida")], extra=reflines((150, "Ref. salida 150", RED))), "es", 1,
+                        in_filter("Tanque", "Tanque", sk)),
+                       (chart("lineChart", "Skim: nata, aceite libre y emulsión en el tiempo (in)", (C("tInterfasesSkim", "FechaHora"), "Fecha y hora"),
+                              [(M("Nata Total in"), "Nata"), (M("Aceite Libre Skim in"), "Aceite libre"), (M("Emulsion Skim in"), "Emulsión")], labels=False, colors=1), "nt", 1)], h=320)
+    pg.save(height=int(y + 20))

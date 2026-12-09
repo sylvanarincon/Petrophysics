@@ -40,12 +40,14 @@ def image_visual(name):
             "drillFilterOtherVisuals": True}
 
 
-def diagram(files, pg, key, fn, crop=900, min_fs=0, nzero=False, y=150, covers=(), cover_fn=None):
+def diagram(files, pg, key, fn, crop=900, min_fs=0, nzero=False, y=150, covers=(), cover_fn=None, tanks=True):
     """Dibuja el diagrama (imagen), sus tarjetas en vivo y las gráficas nativas que tapan los paneles internos.
     covers: [(x, y, w, h, visual, clave[, filtro])] en coordenadas del SVG (1600 de ancho)."""
+    import interf
+    n0 = len(interf.TANKS)
     sp, tpl = fn()
     tpl = theme_hal.apply(tpl)
-    covers = list(covers) + (cover_fn(sp, tpl) if cover_fn else [])
+    covers = list(covers) + (cover_fn(sp, tpl) if cover_fn else []) + (tank_covers(interf.TANKS[n0:], key) if tanks else [])
     st, ov = N.convert(sp, tpl, ctx(), crop, min_fs, nzero)
     st = st.replace("viewBox='0 0 1600 900' width='1600' height='900'", f"viewBox='0 0 1600 {crop}' width='1600' height='{crop}'", 1)
     name = f"SCADA_{key}.png"
@@ -100,6 +102,59 @@ def tote_chart(field, filters, color, salt):
                                     "padding": [{"properties": {"top": lit("0D"), "bottom": lit("0D"), "left": lit("0D"), "right": lit("0D")}}]},
          "drillFilterOtherVisuals": True}
     return v
+
+
+def live_stack(layers, H, tank, salt, labels=False):
+    """Interfase del tanque en vivo: columna apilada 0–H ft (agua / emulsión / crudo) dentro del dibujo del tanque."""
+    ys = [(AVG(ent, col), lab) for ent, col, lab, _ in layers]
+    v = {"visualType": "columnChart",
+         "query": {"queryState": {"Y": {"projections": [S.proj(f, d) for f, d in ys]}}},
+         "objects": {"valueAxis": [{"properties": {"show": lit("false"), "start": lit("0D"), "end": lit(f"{H}D"), "gridlineShow": lit("false")}}],
+                     "categoryAxis": [{"properties": {"show": lit("false"), "innerPadding": lit("0D")}}],
+                     "legend": [{"properties": {"show": lit("false")}}],
+                     "labels": [{"properties": {"show": lit("true" if labels else "false"), "fontSize": lit("7D"), "color": solid("#FFFFFF")}}],
+                     "dataPoint": [{"properties": {"fill": solid(c)}, "selector": {"metadata": S.ref(f)}} for (f, _), (_, _, _, c) in zip(ys, layers)]},
+         "visualContainerObjects": {"background": [{"properties": {"show": lit("true"), "color": solid("#ECEDEE"), "transparency": lit("0D")}}],
+                                    "border": [{"properties": {"show": lit("false")}}], "title": [{"properties": {"show": lit("false")}}],
+                                    "dropShadow": [{"properties": {"show": lit("false")}}],
+                                    "padding": [{"properties": {"top": lit("0D"), "bottom": lit("0D"), "left": lit("0D"), "right": lit("0D")}}]},
+         "drillFilterOtherVisuals": True}
+    return v
+
+
+def tank_label(field, title, dec, rule=None, color="#FFFFFF"):
+    """Valor de interfase escrito dentro del tanque (texto blanco sobre el crudo)."""
+    v = N.card(field, rule_color(field, rule) if rule else {"expr": {"Literal": {"Value": f"'{color}'"}}}, 8, dec)
+    v["visualContainerObjects"]["title"] = [{"properties": {"show": lit("true"), "text": s(title), "fontSize": lit("7D"), "fontColor": solid(color),
+                                                            "alignment": lit("'center'")}}]
+    return v
+
+
+def tank_covers(tanks, key):
+    """Pone la interfase en vivo dentro de cada tanque dibujado (crudo y skim) + sus valores."""
+    out = []
+    TQ, SK = "tInterfasesTanques", "tInterfasesSkim"
+    for i, (kind, name, x, y, w, h, r, H) in enumerate(tanks):
+        if name in ("TK CABEZA 2",):
+            continue
+        filt = in_filter("Tanque", "Tanque", [name])
+        bx, by, bw, bh = x + 2, y + r, w - 4, h - r - 1
+        if kind == "crudo":
+            lay = [(TQ, "Colchón de agua (ft)", "Agua ft", "#286EB4"), (TQ, "Espesor emulsión (ft)", "Emulsión ft", "#C49646"), (TQ, "Columna de crudo (ft)", "Crudo ft", "#784E24")]
+            out.append((bx, by, bw, bh, live_stack(lay, H, name, key + str(i)), f"tk{i}", filt))
+            lh = min(26, bh / 5)
+            yy = by + bh * 0.38
+            for j, (col, lab, dec, rule) in enumerate([("Nivel total (ft)", "Nivel ft", 1, None), ("Interfase emulsión / agua (ft)", "Interfase E/A ft", 2, None),
+                                                      ("Espesor emulsión (in)", "Emulsión in", 0, ("max", 12, 8)), ("Colchón de agua (ft)", "Colchón ft", 2, ("max", 2, 1.5))]):
+                out.append((bx + 2, yy + j * lh, bw - 4, lh, tank_label(AVG(TQ, col), lab, dec, rule), f"tl{i}{j}", filt))
+        else:
+            lay = [(SK, "Altura de lodos (ft)", "Lodos ft", "#6E6050"), (SK, "Agua útil (ft)", "Agua útil ft", "#286EB4")]
+            out.append((bx, by, bw, bh, live_stack(lay, H, name, key + str(i)), f"tk{i}", filt))
+            lh = min(24, bh / 5)
+            yy = by + bh * 0.35
+            for j, (col, lab, dec, rule) in enumerate([("Nata total (in)", "Nata in", 1, ("max", 12, 8)), ("Emulsión (in)", "Emul. in", 1, None), ("Altura de lodos (ft)", "Lodos ft", 1, ("max", 3, 2))]):
+                out.append((bx + 1, yy + j * lh, bw - 2, lh, tank_label(AVG(SK, col), lab, dec, rule), f"tl{i}{j}", filt))
+    return out
 
 
 def tote_covers(sp, tpl):
@@ -284,10 +339,7 @@ def build(files, tpl):
                        (kcard("Agua a flotación BWPD", "Agua a flotación · BWPD", None, 0), "p3", 1), (kcard("Natas skim BOPD", "Natas recuperadas · BOPD", None, 0), "p4", 1),
                        (kcard("BSW fiscalizado %", "BSW fiscalizado · KPI ≤ 0,5 %", ("max", 0.5, 0.4), 2), "p5", 1), (kcard("Puesta a punto h", "Fiscalización · KPI ≤ 12 h", ("max", 12, 10)), "p6", 1),
                        (kcard("Iny G&A valor", "G&A inyección · KPI ≤ 5", ("max", 5, 4)), "p7", 1), (kcard("Iny SST valor", "SST inyección · KPI ≤ 5", ("max", 5, 4)), "p8", 1)], h=104)
-    cards_rd, y = diagram(files, pg, "rd_planta", screens4.planta, y=y)
-    y, ni = interfaces_section(pg, y + 10, "rd")
-    y, nw = water_bullets(pg, y, "rd")
-    cards_rd += ni + nw
+    cards_rd, y = diagram(files, pg, "rd_planta", screens4.planta, y=y, crop=1056)
     y = section(pg, y + 10, "Química inyectada en todos los puntos de aplicación", "Crudo y agua · por producto · GPD inyectado y ppm real frente al objetivo")
     y, _ = row(pg, y, [(table("Crudo · química por punto", [(C("Dim_Sistemas", "Producto"), "Producto"), (C("Dim_Sistemas", "Sistema"), "Punto"),
                                                             (M("Consumo químico GPD"), "GPD"), (M("PPM real"), "ppm real"), (M("PPM objetivo promedio"), "ppm objetivo"),
@@ -313,11 +365,8 @@ def build(files, tpl):
     pid, name, _ = SCADA_PAGES[1]
     pg = Page(files, pid, name)
     S.header(pg, files, "SCADA · Planta CPF-2", "Crudo y agua en un solo diagrama · cada número es una tarjeta en vivo: verde en rango, ámbar atención, rojo fuera de KPI", tpl)
-    cards, y = diagram(files, pg, "planta", screens4.planta)
-    y, ni = interfaces_section(pg, y + 10, "pl")
-    y, nw = water_bullets(pg, y, "pl")
-    cards += ni + nw
-    y = section(pg, y, "Tendencias de carga y calidad", "Filtre por fecha en el encabezado")
+    cards, y = diagram(files, pg, "planta", screens4.planta, crop=1056)
+    y = section(pg, y + 10, "Tendencias de carga y calidad", "Filtre por fecha en el encabezado")
     y, _ = row(pg, y, [(chart("lineClusteredColumnComboChart", "Carga diaria: agua FWKO y a flotación (BWPD) vs crudo (BOPD)", F,
                               [(M("Agua FWKO BWPD"), "Agua FWKO"), (M("Agua a flotación BWPD"), "A flotación")], y2=[(M("Producción reportada BOPD"), "Crudo BOPD")], labels=False), "carga", 3),
                        (chart("clusteredColumnChart", "BSW por etapa (%, log) · KPI 0,5 %", (C("Etapas_Crudo", "Etapa"), "Etapa"), [(M("BSW etapa %"), "BSW")],

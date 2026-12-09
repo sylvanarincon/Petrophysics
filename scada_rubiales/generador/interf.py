@@ -10,6 +10,7 @@ def mean(x):
     import screens
     return screens.mean(x)
 
+TANKS = []   # (tipo, nombre, x, y, w, h, r, H): para poner la interfase en vivo encima en Power BI
 OIL, EMU, WAT, SLU = "rgb(120,78,36)", "rgb(196,150,70)", "rgb(40,110,180)", "rgb(110,96,80)"
 
 
@@ -42,6 +43,7 @@ def crude_tank(sp, x, y, w, h, name, H, inside=False):
     _m(sp, k + "o", T, "Columna de crudo (ft)", "Tanque", name, "0.0", "itq", "Columna de crudo (ft)")
     _m(sp, k + "n", T, "Nivel total (ft)", "Tanque", name, "0.0", "itq", "Nivel total (ft)")
     s, r = _shell(x, y, w, h)
+    TANKS.append(("crudo", name, x, y, w, h, r, H))
     hb = h - r - 3
     sp.n(k + "hw", "linbar", k + "w", H, hb, 2)
     sp.n(k + "he", "linbar", k + "e", H * 12, hb, 3)
@@ -63,6 +65,7 @@ def skim_tank(sp, x, y, w, h, name, H=30.9):
     _m(sp, k + "e", T, "Emulsión (in)", "Skim", name, "0.0", "isk", "Emulsión (in)")
     _m(sp, k + "o", T, "Aceite libre (in)", "Skim", name, "0.0", "isk", "Aceite libre (in)")
     s, r = _shell(x, y, w, h)
+    TANKS.append(("skim", name, x, y, w, h, r, H))
     hb = h - r - 3
     sp.n(k + "hl", "linbar", k + "l", H, hb, 2)
     sp.n(k + "ha", "linbar", k + "a", H, hb)

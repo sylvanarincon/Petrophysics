@@ -153,5 +153,31 @@ def planta():
     o += t(1470, 760, "KPI inyección: G&amp;A ≤ 5 · SST ≤ 5 · NTU ≤ 50 ppm", "s d", "middle", " style='font-size:10px'")
     o += t(1470, 776, "KPI crudo: BSW ≤ 0,5 % · fiscalización ≤ 12 h", "s d", "middle", " style='font-size:10px'")
     o += pipelegend(1360, 820, [("pm", "Crudo en tratamiento"), ("pk", "Crudo tratado"), ("pg", "Agua aceitosa"), ("pw", "Agua tratada")], True)
+
+    # ============================================================ INDICADORES DE AGUA POR ETAPA (franja dentro del diagrama)
+    o += f"<rect x='12' y='898' width='1576' height='150' rx='8' fill='rgb(255,255,255)' stroke='rgb(209,211,212)'/>"
+    o += t(26, 918, "INDICADORES DE AGUA POR ETAPA · O/W · SST · TURBIDEZ · pH", "h")
+    o += t(1574, 918, "Ref. proceso O/W: FWKO ≤ 400 · skim ≤ 150 · trenes ≤ 30 · filtros ≤ 10 · piscina 0005 = KPI inyección (O/W 5 · SST 5 · NTU 50)", "s d", "end", " style='font-size:10px'")
+    stages = [("ENTRADA FWKO", "ENTRADA FWKO", None, None, None), ("SALIDA FWKO", "FWKO", 400, None, None), ("SKIM TANKS", "SKIM TANKS", 150, None, None),
+              ("ENTRADA TRENES", "ENTRADA TRENES", 150, None, None), ("SALIDA TRENES", "TRENES DE FLOTACIÓN", 30, None, None),
+              ("FILTROS", "FILTROS", 10, None, 25), ("PISCINA 0005", ["PISCINA 0005"], 5, 5, 50)]
+    cw = 1556 / len(stages)
+    for i, (lab, grp, low, lsst, lntu) in enumerate(stages):
+        x = 22 + i * cw
+        o += f"<rect x='{x:.0f}' y='928' width='{cw-8:.0f}' height='112' rx='5' fill='rgb(246,246,246)' stroke='rgb(209,211,212)'/>"
+        o += t(x + (cw - 8) / 2, 944, lab, "s b", "middle", " style='font-size:10px'")
+        tw = (cw - 24) / 2
+        for j, (var, vlab, lim, fmt) in enumerate([("ow", "O/W ppm", low, "#,0"), ("sst", "SST ppm", lsst, "0.0"), ("ntu", "NTU", lntu, "0.0"), ("ph", "pH", None, "0.0")]):
+            k = f"st{var}{i}"
+            agua_q(sp, k, var, grp, fmt)
+            if lim:
+                sp.c(k, "max", k, lim)
+            elif var == "ph":
+                sp.c(k, "range", k, 6, 9)
+            else:
+                sp.c(k, "max", k, 1e9)
+            o += tag(x + 4 + (j % 2) * (tw + 8), 950 + (j // 2) * 44, tw, vlab, k, "", k)
+    o = o.replace("viewBox='0 0 1600 900' width='1600' height='900'", "viewBox='0 0 1600 1056' width='1600' height='1056'", 1)
+    o = o.replace("<rect width='1600' height='900'", "<rect width='1600' height='1056'", 1)
     o += "</svg>"
     return sp, o

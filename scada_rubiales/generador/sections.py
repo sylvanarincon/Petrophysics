@@ -214,13 +214,16 @@ def navlabel(text, active, size=12):
 
 
 def navbutton(target):
-    """Botón transparente encima de la etiqueta: solo navega."""
+    """Botón transparente encima de la etiqueta: solo navega (relleno 100 % transparente en todos los estados)."""
+    clear = lambda st, tr: {"properties": {"show": lit("true"), "fillColor": solid("#FFFFFF"), "transparency": lit(f"{tr}D")}, "selector": {"id": st}}
     return {"visualType": "actionButton",
-            "objects": {"icon": [{"properties": {"shapeType": lit("'blank'")}, "selector": {"id": "default"}}],
+            "objects": {"icon": [{"properties": {"shapeType": lit("'blank'"), "show": lit("false")}, "selector": {"id": "default"}}],
                         "outline": [{"properties": {"show": lit("false")}, "selector": {"id": "default"}}],
-                        "fill": [{"properties": {"show": lit("false")}, "selector": {"id": "default"}}]},
+                        "text": [{"properties": {"show": lit("false")}, "selector": {"id": "default"}}],
+                        "fill": [clear("default", 100), clear("hover", 85), clear("press", 70), clear("selected", 100), clear("disabled", 100)]},
             "visualContainerObjects": {"visualLink": [{"properties": {"show": lit("true"), "type": lit("'PageNavigation'"), "navigationSection": s(target)}}],
-                                       "background": [{"properties": {"show": lit("false")}}], "border": [{"properties": {"show": lit("false")}}]},
+                                       "background": [{"properties": {"show": lit("false")}}], "border": [{"properties": {"show": lit("false")}}],
+                                       "dropShadow": [{"properties": {"show": lit("false")}}]},
             "drillFilterOtherVisuals": True}
 
 

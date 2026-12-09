@@ -21,10 +21,8 @@ MAP = {
     "rgb(46,164,94)": "rgb(46,133,64)",
     # acento corporativo
     "rgb(164,38,44)": "rgb(204,0,0)",
-    # productos químicos sin azul ni morado (Halliburton)
-    "rgb(60,180,170)": "rgb(109,110,113)", "rgb(150,95,225)": "rgb(127,0,0)", "rgb(70,170,220)": "rgb(60,60,62)",
-    "rgb(150,110,230)": "rgb(127,0,0)",
 }
+NO_BLUE = False   # el agua de los diagramas SCADA se deja azul (pedido de la usuaria)
 
 
 def _no_blue(m):
@@ -49,8 +47,10 @@ def _no_blue(m):
 
 def apply(tpl):
     out = re.sub(r"rgb\(\d+,\d+,\d+\)", lambda m: MAP.get(m.group(0), m.group(0)), tpl)
-    out = re.sub(r"rgb\(\d+, ?\d+, ?\d+\)", _no_blue, out)
-    out = re.sub(r"#[0-9A-Fa-f]{6}\b", lambda m: _no_blue(re.match(r".*", "rgb(%d,%d,%d)" % tuple(int(m.group(0)[i:i + 2], 16) for i in (1, 3, 5)))) if _no_blue(re.match(r".*", "rgb(%d,%d,%d)" % tuple(int(m.group(0)[i:i + 2], 16) for i in (1, 3, 5)))) != "rgb(%d,%d,%d)" % tuple(int(m.group(0)[i:i + 2], 16) for i in (1, 3, 5)) else m.group(0), out)
+    if NO_BLUE:
+        out = re.sub(r"rgb\(\d+, ?\d+, ?\d+\)", _no_blue, out)
+    if NO_BLUE:
+      out = re.sub(r"#[0-9A-Fa-f]{6}\b", lambda m: _no_blue(re.match(r".*", "rgb(%d,%d,%d)" % tuple(int(m.group(0)[i:i + 2], 16) for i in (1, 3, 5)))) if _no_blue(re.match(r".*", "rgb(%d,%d,%d)" % tuple(int(m.group(0)[i:i + 2], 16) for i in (1, 3, 5)))) != "rgb(%d,%d,%d)" % tuple(int(m.group(0)[i:i + 2], 16) for i in (1, 3, 5)) else m.group(0), out)
     # el trazo de flujo blanco se ve mejor un poco más marcado sobre fondo claro
     out = out.replace("stroke-opacity:.45;stroke-width:2", "stroke-opacity:.8;stroke-width:2")
     return out

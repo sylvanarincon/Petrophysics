@@ -79,7 +79,7 @@ sections.NAV = [(short, p) for p, _, short in scada_pages.SCADA_PAGES] + [(short
 scada_ids = scada_pages.build(files, {"fecha": fecha_slicer, "fase": fase_slicer})
 new_sections = pages2.build(files, {"fecha": fecha_slicer, "fase": fase_slicer})
 import pages3
-pages3.build(files)
+pages3.build(files, {"fecha": fecha_slicer, "fase": fase_slicer})
 pages_json = json.loads(files[P + "pages.json"])
 nuevas = scada_ids + new_sections
 pages_json["pageOrder"] = nuevas + [p for p in pages_json["pageOrder"] if p not in nuevas]
