@@ -192,7 +192,7 @@ const nice = m => {const p=Math.pow(10,Math.floor(Math.log10(m||1)));const f=m/p
   const h=D.tanks.map(t=>t.h).filter(x=>x!=null).sort((a,b)=>a-b),bb=D.tanks.map(t=>t.b).filter(x=>x!=null).sort((a,b)=>a-b);
   const med=a=>a.length?a[Math.floor(a.length/2)]:null;
   tiles.push(`<div class="card tile"><div class="k">Puesta a punto tanques 2022</div><div class="v"><div><b style="color:#58595B">${fmt(med(h))} h</b><span> drenado→a punto</span></div><div><b style="color:#58595B">${fmt(med(bb),2)} %</b><span> BSW</span></div></div>
-     <div class="d">${D.tanks.length} fiscalizaciones · todas ≤ 12 h y ≤ 0,5 %</div></div>`);
+     <div class="d">${D.tanks.length} fiscalizaciones · ${D.tanks.filter(t=>t.h>12).length} pasaron de 12 h · todas ≤ 0,5 %</div></div>`);
   document.getElementById("tiles").innerHTML=tiles.join("");
   document.getElementById("rangos").textContent=`Crudo 2022: ${D.rng.r22[0]} a ${D.rng.r22[1]} · Crudo 2026: ${D.rng.r26[0]} a ${D.rng.r26[1]} · Agua 2022: ${D.rng.a22[0]} a ${D.rng.a22[1]} · Agua y química 2020: 1–12 de marzo.`;
 })();
@@ -357,7 +357,7 @@ document.getElementById("qm").innerHTML="<tr><th>Producto</th><th>Ubicación</th
     `<b>TK cabeza 1 recibe más agua.</b> P50 ${fmt(tk22.p50)} % en 2022 frente a ${fmt(tk26.p50)} % en 2026; dentro de KPI (≤ 8 %) ${pct(tk22.ok)} → ${pct(tk26.ok)}. El exceso de agua de los FWKO se traslada aguas abajo.`,
     `<b>Los tratadores compensan.</b> Su rebose se mantiene alrededor de 0,8–0,9 % en ambos periodos; en 2026 la mayor parte de ese BSW es emulsión (no agua libre), por lo que la química en tratadores es la que define el BSW de salida.`,
     `<b>Composición del BSW en FWKO:</b> más del 90 % es agua libre; la emulsión es baja. Mejorar FWKO depende más de tiempo de residencia, interfase y temperatura que de subir rompedor.`,
-    `<b>Puesta a punto de tanques 2022:</b> mediana de 8,5 h de drenado a punto con BSW fiscal 0,40 %; todas las fiscalizaciones cumplieron ≤ 12 h y ≤ 0,5 %. Es la meta de referencia para la prueba.`].map(x=>`<li>${x}</li>`).join("");
+    `<b>Puesta a punto de tanques 2022:</b> mediana de 8,5 h de drenado a punto con BSW fiscal 0,40 %; todas cumplieron BSW ≤ 0,5 % y solo ${D.tanks.filter(t=>t.h>12).length} pasaron de 12 h. Es la meta de referencia para la prueba.`].map(x=>`<li>${x}</li>`).join("");
   document.getElementById("f-agua").innerHTML=[
     `<b>La flotación DAF hace la mayor remoción.</b> G&A P50 2022 (entrada → salida DAF → filtros): ${rem}. Los DAF remueven ≈ 90 % y los filtros llevan a ~5–6 ppm.`,
     `<b>Agua de inyección al límite.</b> En 2022 solo ~45–50 % de las muestras de filtros cumplía G&amp;A ≤ 5 ppm y ~25–35 % cumplía SST ≤ 5 ppm. En marzo 2020 el G&amp;A de filtros era menor (≈ 3–5 ppm). El SST es el parámetro más difícil de cumplir.`,
