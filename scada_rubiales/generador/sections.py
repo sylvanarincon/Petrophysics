@@ -39,7 +39,7 @@ def C(ent, col):
 def ref(field):
     if "Aggregation" in field:
         a = field["Aggregation"]; c = a["Expression"]["Column"]
-        fn = {0: "Sum", 1: "Avg", 3: "Min", 4: "Max", 5: "Count"}[a["Function"]]
+        fn = {0: "Sum", 1: "Avg", 3: "Min", 4: "Max", 5: "Count", 6: "Median"}[a["Function"]]
         return f'{fn}({c["Expression"]["SourceRef"]["Entity"]}.{c["Property"]})'
     k = "Measure" if "Measure" in field else "Column"
     return f'{field[k]["Expression"]["SourceRef"]["Entity"]}.{field[k]["Property"]}'

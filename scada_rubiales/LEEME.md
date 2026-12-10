@@ -97,3 +97,10 @@ Las páginas 3 (dosificación) y 9 (clarificación) no cambian. Después siguen 
 - **Selector de tanque con FWKO:** la tabla Tanque del modelo no tiene los FWKO. Por eso los FWKO se eligen en el selector "Equipo".
 - **Tiempos de residencia, proyección y días a consumo real:** se calculan con cálculos visuales dentro de la tabla, sin medidas nuevas. Requieren un Power BI Desktop reciente. Si tu versión no los muestra, actualiza Power BI Desktop.
 - **Retrolavados de los trenes 1–13:** no hay registros en el Excel.
+
+## Línea base histórica (antes de la prueba 2027)
+
+- `linea_base/`: tablero HTML, Excel `Linea_Base_Rubiales.xlsx` (2020, 2022 Alberta, 2026) y el ETL que lo genera.
+- En el pbix: páginas **Línea base · Crudo** y **Línea base · Agua**.
+  - Comparan cada periodo contra la captura de la prueba ("Prueba 2027").
+  - Las tablas se crean con `powerbi/consultas_linea_base/` (ver su LEEME).

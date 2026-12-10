@@ -75,15 +75,17 @@ lit, solid, vid = sections.lit, sections.solid, sections.vid
 
 # ------------------------------------------------------------ SCADA: 5 páginas con selectores y panel de análisis
 import scada_native_pages as scada_pages
-sections.NAV = [(short, p) for p, _, short in scada_pages.SCADA_PAGES] + [(short, p) for p, _, short in pages2.PAGES[1:]]
+import pages5
+sections.NAV = [(short, p) for p, _, short in scada_pages.SCADA_PAGES] + [(short, p) for p, _, short in pages2.PAGES[1:]] + [(short, p) for p, _, short in pages5.PAGES]
 scada_ids = scada_pages.build(files, {"fecha": fecha_slicer, "fase": fase_slicer})
 new_sections = pages2.build(files, {"fecha": fecha_slicer, "fase": fase_slicer})
 import pages3
 pages3.build(files, {"fecha": fecha_slicer, "fase": fase_slicer})
 import pages4
 pages4.build(files)
+lb_ids = pages5.build(files, {"fecha": fecha_slicer, "fase": fase_slicer})
 pages_json = json.loads(files[P + "pages.json"])
-nuevas = scada_ids + new_sections
+nuevas = scada_ids + new_sections + lb_ids
 pages_json["pageOrder"] = nuevas + [p for p in pages_json["pageOrder"] if p not in nuevas]
 pages_json["activePageName"] = scada_ids[0]
 files[P + "pages.json"] = json.dumps(pages_json, ensure_ascii=False).encode()
