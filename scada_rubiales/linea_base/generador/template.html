@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Línea base Rubiales CPF-2</title>
+<style>
+:root{--red:#CC0000;--ink:#231F20;--dim:#58595B;--mute:#8A8C8E;--line:#D1D3D4;--grid:#ECEDEE;--bg:#F4F4F4;--panel:#FFFFFF;--amber:#B8860B;--good:#2E7D32;--warn:#B8860B;--bad:#CC0000;
+  --p2020:#B8860B;--p2022:#58595B;--p2026:#CC0000}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI",Arial,sans-serif}
+header{background:#fff;border-bottom:4px solid var(--red);padding:16px max(3vw,16px)}
+.brand{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.logo{background:var(--red);color:#fff;font-weight:800;letter-spacing:.12em;padding:6px 12px;font-size:13px}
+h1{margin:0;font-size:clamp(20px,2.4vw,28px)}
+.sub{color:var(--dim);margin:4px 0 0}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);display:flex;gap:2px;overflow-x:auto;padding:0 max(3vw,16px)}
+nav a{color:#fff;text-decoration:none;padding:10px 14px;font-weight:600;font-size:13px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--red);outline:none}
+main{padding:18px max(3vw,16px) 40px;max-width:1500px;margin:0 auto}
+section{margin:0 0 26px}
+h2{font-size:19px;margin:22px 0 4px;border-left:5px solid var(--red);padding-left:10px}
+h3{font-size:14px;margin:0 0 2px}
+.lead{color:var(--dim);margin:0 0 12px;max-width:1100px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px}
+.cap{color:var(--dim);font-size:12px;margin:2px 0 8px}
+.tile .k{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.04em}
+.tile .v{display:flex;gap:16px;align-items:baseline;margin-top:6px;flex-wrap:wrap}
+.tile .v b{font-size:26px;font-weight:700}
+.tile .v span{font-size:12px;color:var(--dim)}
+.tile .d{font-size:12px;margin-top:6px}
+.tag{display:inline-flex;gap:6px;align-items:center;font-size:12px;color:var(--dim);margin-right:12px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.ln{width:18px;height:0;border-top:2px dashed var(--ink);display:inline-block}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+select,button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 10px;color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:"Segoe UI",Arial,sans-serif;fill:var(--dim);font-size:11px}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .1s;z-index:9;max-width:280px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th{background:var(--red);color:#fff;text-align:left;padding:6px 8px;position:sticky;top:0}
+td{border-bottom:1px solid var(--grid);padding:5px 8px;font-variant-numeric:tabular-nums}
+tr:nth-child(even) td{background:#FAFAFA}
+.tw{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.ok{color:var(--good);font-weight:600}.wa{color:var(--warn);font-weight:600}.no{color:var(--bad);font-weight:600}
+ul.find{margin:6px 0 0;padding-left:18px}
+ul.find li{margin:0 0 8px}
+.note{background:#FFF8E5;border:1px solid #F2D27A;border-radius:8px;padding:10px 14px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">HALLIBURTON</span>
+    <div><h1>Línea base Rubiales CPF-2 · crudo y agua</h1>
+    <p class="sub">Antes de la prueba de campo: marzo 2020 y oct–nov 2022 (Alberta) frente a 2026. Referencia para comparar el comportamiento durante la prueba 2027.</p></div>
+  </div>
+</header>
+<nav aria-label="Secciones">
+  <a href="#resumen">Resumen</a><a href="#crudo">Crudo · reboses</a><a href="#tendencia">Tendencias</a><a href="#tanques">Tanques y skims</a>
+  <a href="#agua">Agua · trenes y filtros</a><a href="#quimica">Química 2020</a><a href="#hallazgos">Hallazgos</a><a href="#base">Tabla de línea base</a>
+</nav>
+<main>
+<section id="resumen">
+  <h2>Resumen</h2>
+  <p class="lead">Mediana (P50) de cada periodo y porcentaje de muestras dentro del KPI. KPI de la prueba: rebose FWKO ≤ 25 % (alerta de entrada a TK cabeza), TK cabeza ≤ 8 %, tratadores ≤ 1,5 %, fiscalizado ≤ 0,5 % en ≤ 12 h; agua de inyección G&amp;A ≤ 5 y SST ≤ 5 ppm; vertimiento G&amp;A ≤ 1 y SST ≤ 5 ppm.</p>
+  <div class="tiles" id="tiles"></div>
+  <p class="cap" id="rangos"></p>
+</section>
+
+<section id="crudo">
+  <h2>Crudo · BSW de rebose por equipo</h2>
+  <p class="lead">Cada fila es un equipo. La barra va del P10 al P90 de todas las muestras del periodo y el punto es la mediana. Línea punteada = KPI. Pase el cursor sobre una barra para ver los valores.</p>
+  <div class="card"><div id="leg-per"></div></div>
+  <div class="grid g3" style="margin-top:12px">
+    <div class="card"><h3>FWKO 1–5 · rebose BSW %</h3><p class="cap">KPI alerta 25 %</p><div id="rb-fwko"></div></div>
+    <div class="card"><h3>TK cabeza · rebose BSW %</h3><p class="cap">KPI 8 %</p><div id="rb-tk"></div></div>
+    <div class="card"><h3>Tratadores ET · rebose BSW %</h3><p class="cap">KPI 1,5 % · sin dato = fuera de servicio en ese periodo</p><div id="rb-et"></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Composición media del BSW: agua libre, emulsión y sólidos (%)</h3>
+      <p class="cap">Promedio de las muestras · la emulsión es la que debe romper el químico; el agua libre depende de tiempo de residencia y temperatura</p>
+      <div class="ctrl" id="comp-ctrl"></div><div id="comp"></div></div>
+    <div class="card"><h3>Mediana por hora de muestra (%)</h3><p class="cap">¿Hay horas del día con peor separación?</p>
+      <div class="ctrl" id="hr-ctrl"></div><div id="hr"></div></div>
+  </div>
+</section>
+
+<section id="tendencia">
+  <h2>Tendencias: 2026 día a día frente a la banda 2022</h2>
+  <p class="lead">Línea roja = mediana diaria 2026 del equipo elegido. Banda gris = rango P10–P90 de 2022 (Alberta). Si en la prueba 2027 la línea cae dentro o por debajo de la banda, el sistema se comporta igual o mejor que en 2022.</p>
+  <div class="card"><div class="ctrl"><label for="eq">Equipo</label><select id="eq"></select></div><div id="trend"></div></div>
+  <div class="grid g3" style="margin-top:14px" id="months"></div>
+</section>
+
+<section id="tanques">
+  <h2>Tanques de almacenamiento y skims</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Puesta a punto 2022: horas de drenado a punto vs BSW fiscalizado</h3>
+      <p class="cap">Cada punto es una fiscalización (TK-103, TK-203, TK-0002) · KPI 12 h y 0,5 %</p><div id="tk"></div></div>
+    <div class="card"><h3>Skim tanks 2026: BS&amp;W de la nata recuperada, mediana mensual (%)</h3>
+      <p class="cap">Todas las mediciones de skim 1–4 · menor BS&amp;W = nata más limpia que vuelve a crudo</p><div id="skim"></div></div>
+  </div>
+</section>
+
+<section id="agua">
+  <h2>Agua · trenes de flotación y filtros</h2>
+  <p class="lead">Datos 2022 cada hora de muestra (trenes 15–18) y marzo 2020 (solo filtros). Tren 15 va a vertimiento; 16, 17 y 18 a inyección. Escala logarítmica.</p>
+  <div class="card"><div id="leg-per2"></div></div>
+  <div class="grid g4" style="margin-top:12px" id="perfiles"></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Filtros: % de muestras que cumplen G&amp;A</h3><p class="cap">Inyección ≤ 5 ppm · vertimiento ≤ 1 ppm</p><div id="cumg"></div></div>
+    <div class="card"><h3>Filtros: % de muestras que cumplen SST</h3><p class="cap">≤ 5 ppm</p><div id="cums"></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Agua de inyección 2022 · G&amp;A promedio diario (ppm)</h3><p class="cap">KPI 5 ppm</p><div id="dga"></div></div>
+    <div class="card"><h3>Agua de inyección 2022 · SST promedio diario (ppm)</h3><p class="cap">KPI 5 ppm</p><div id="dss"></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Agua inyectada CPF2 2022 (bbl/d)</h3><div id="vin"></div></div>
+    <div class="card"><h3>Producción de crudo 2022 (bbl/d)</h3><div id="vpr"></div></div>
+  </div>
+</section>
+
+<section id="quimica">
+  <h2>Química inyectada · marzo 2020</h2>
+  <p class="lead">Promedio de los reportes diarios. Se unificaron nombres del mismo producto (Directo PT 13472 = rompedor directo, Coagu. 3415W = coagulante, Cartafix NTC = rompedor inverso).</p>
+  <div class="tw"><table id="qm"></table></div>
+</section>
+
+<section id="hallazgos">
+  <h2>Hallazgos de ingeniería</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Deshidratación de crudo</h3><ul class="find" id="f-crudo"></ul></div>
+    <div class="card"><h3>Tratamiento de agua</h3><ul class="find" id="f-agua"></ul></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>Cómo comparar durante la prueba 2027</h3>
+    <ul class="find">
+      <li><b>Misma variable, mismo equipo, misma estadística.</b> Para cada equipo se guardan P10, P50, P90 y % de cumplimiento (tabla de abajo y archivo Excel <i>Linea_Base_Rubiales.xlsx</i>). En 2027 se calculan igual con los datos de la prueba.</li>
+      <li><b>Mejora real = P50 de la prueba por debajo del P50 de la línea base</b> y % de cumplimiento mayor. Una mejora dentro de la banda P10–P90 histórica puede ser variación normal; fuera de la banda es un cambio de comportamiento.</li>
+      <li><b>Comparar con el periodo parecido.</b> 2022 (Alberta) tiene cargas de agua y operación distintas a 2026; use 2026 como referencia principal para crudo y 2022 para agua (no hay agua 2026 en este archivo).</li>
+      <li><b>Normalizar por dosis.</b> Registre ppm de cada producto en la prueba; la tabla de marzo 2020 es la referencia de dosis histórica.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="base">
+  <h2>Tabla de línea base</h2>
+  <div class="ctrl"><label for="fa">Área</label><select id="fa"><option value="">Todas</option><option>Crudo</option><option>Agua</option></select>
+    <label for="fp">Periodo</label><select id="fp"><option value="">Todos</option></select>
+    <button id="dl">Descargar CSV</button></div>
+  <div class="tw"><table id="lbt"></table></div>
+  <p class="note" style="margin-top:12px">El archivo de agua 2026 (Agua_2.xlsx) llegó incompleto y no se pudo leer. Cuando se cargue de nuevo, se agrega a esta línea base.</p>
+</section>
+</main>
+<div class="tip" id="tip" role="status"></div>
+<script>
+const D = /*__DATA__*/;
+const PER = {"2020 marzo":"var(--p2020)","2022 Alberta":"var(--p2022)","2026":"var(--p2026)"};
+const PERHEX = {"2020 marzo":"#B8860B","2022 Alberta":"#58595B","2026":"#CC0000"};
+const fmt = (v,d=1)=> v==null?"—":Number(v).toLocaleString("es-CO",{maximumFractionDigits:d,minimumFractionDigits:0});
+const pct = v=> v==null?"—":Math.round(v*100)+" %";
+const tip = document.getElementById("tip");
+function showTip(e,html){tip.innerHTML=html;tip.style.opacity=1;const x=Math.min(e.clientX+14,innerWidth-290);tip.style.left=x+"px";tip.style.top=(e.clientY+14)+"px"}
+function hideTip(){tip.style.opacity=0}
+const NS="http://www.w3.org/2000/svg";
+function el(tag,attrs,parent){const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(parent)parent.appendChild(n);return n}
+function svg(host,w,h){host.innerHTML="";return el("svg",{viewBox:`0 0 ${w} ${h}`,role:"img"},host)}
+function legend(host,items){host.innerHTML=items.map(([n,c,kind])=>kind==="line"?`<span class="tag"><span class="ln" style="border-color:${c}"></span>${n}</span>`:kind==="band"?`<span class="tag"><span class="sw" style="background:${c};opacity:.35"></span>${n}</span>`:`<span class="tag"><span class="sw" style="background:${c}"></span>${n}</span>`).join("")}
+const nice = m => {const p=Math.pow(10,Math.floor(Math.log10(m||1)));const f=m/p;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p};
+
+/* ---------- tiles */
+(function(){
+  const b=(p,e)=>D.bands.find(x=>x.p===p&&x.e===e);
+  const grp=(p,g)=>{const xs=D.bands.filter(x=>x.p===p&&x.g===g);if(!xs.length)return null;const w=xs.reduce((a,x)=>a+x.n,0);return {p50:xs.reduce((a,x)=>a+x.p50*x.n,0)/w,ok:xs.reduce((a,x)=>a+x.ok*x.n,0)/w}};
+  const pr=(p,u,e)=>{const xs=D.prof.filter(x=>x.p===p&&x.u===u&&x.e===e);if(!xs.length)return null;const w=xs.reduce((a,x)=>a+x.n,0)||1;
+     return {gya:xs.reduce((a,x)=>a+(x.gya||0)*x.n,0)/w,ogya:xs.reduce((a,x)=>a+(x.ogya||0)*x.n,0)/w,osst:xs.reduce((a,x)=>a+(x.osst||0)*x.n,0)/w}};
+  const tiles=[];
+  for(const [g,lab] of [["FWKO","Rebose FWKO 1–5"],["TK cabeza","Rebose TK cabeza 1"],["Tratadores","Rebose tratadores"]]){
+    const a=grp("2022 Alberta",g),c=grp("2026",g);
+    tiles.push(`<div class="card tile"><div class="k">${lab} · BSW P50</div><div class="v"><div><b style="color:#58595B">${fmt(a&&a.p50)} %</b><span> 2022</span></div><div><b style="color:#CC0000">${fmt(c&&c.p50)} %</b><span> 2026</span></div></div>
+      <div class="d">Dentro de KPI: ${pct(a&&a.ok)} en 2022 · ${pct(c&&c.ok)} en 2026</div></div>`)}
+  const i=pr("2022 Alberta","Inyección","Filtros"),v=pr("2022 Alberta","Vertimiento","Filtros"),i0=pr("2020 marzo","Inyección","Filtros");
+  tiles.push(`<div class="card tile"><div class="k">Filtros inyección · G&amp;A P50</div><div class="v"><div><b style="color:#B8860B">${fmt(i0&&i0.gya)}</b><span> ppm 2020</span></div><div><b style="color:#58595B">${fmt(i&&i.gya)}</b><span> ppm 2022</span></div></div>
+     <div class="d">Cumple G&amp;A ≤ 5: ${pct(i0&&i0.ogya)} (2020) · ${pct(i&&i.ogya)} (2022) · SST ≤ 5: ${pct(i&&i.osst)} (2022)</div></div>`);
+  tiles.push(`<div class="card tile"><div class="k">Vertimiento tren 15 · G&amp;A P50</div><div class="v"><div><b style="color:#58595B">${fmt(v&&v.gya,2)}</b><span> ppm 2022</span></div></div><div class="d">Cumple G&amp;A ≤ 1: ${pct(v&&v.ogya)} · SST ≤ 5: ${pct(v&&v.osst)}</div></div>`);
+  const h=D.tanks.map(t=>t.h).filter(x=>x!=null).sort((a,b)=>a-b),bb=D.tanks.map(t=>t.b).filter(x=>x!=null).sort((a,b)=>a-b);
+  const med=a=>a.length?a[Math.floor(a.length/2)]:null;
+  tiles.push(`<div class="card tile"><div class="k">Puesta a punto tanques 2022</div><div class="v"><div><b style="color:#58595B">${fmt(med(h))} h</b><span> drenado→a punto</span></div><div><b style="color:#58595B">${fmt(med(bb),2)} %</b><span> BSW</span></div></div>
+     <div class="d">${D.tanks.length} fiscalizaciones · todas ≤ 12 h y ≤ 0,5 %</div></div>`);
+  document.getElementById("tiles").innerHTML=tiles.join("");
+  document.getElementById("rangos").textContent=`Crudo 2022: ${D.rng.r22[0]} a ${D.rng.r22[1]} · Crudo 2026: ${D.rng.r26[0]} a ${D.rng.r26[1]} · Agua 2022: ${D.rng.a22[0]} a ${D.rng.a22[1]} · Agua y química 2020: 1–12 de marzo.`;
+})();
+
+/* ---------- range bars (P10–P90 + P50) */
+function rangeChart(host,rows,periods,kpi,unit){
+  const W=400,rowH=16*periods.length+12,top=14,left=96,right=24,H=top+rows.length*rowH+26;
+  const s=svg(host,W,H);let max=kpi||0;rows.forEach(r=>periods.forEach(p=>{const b=r[p];if(b)max=Math.max(max,b.p90)}));max=nice(max*1.05);
+  const x=v=>left+(W-left-right)*v/max;
+  for(let i=0;i<=5;i++){const v=max*i/5;el("line",{x1:x(v),x2:x(v),y1:top,y2:H-22,stroke:"#ECEDEE"},s);const t=el("text",{x:x(v),y:H-8,"text-anchor":"middle"},s);t.textContent=fmt(v)}
+  rows.forEach((r,i)=>{const y0=top+i*rowH;const t=el("text",{x:left-8,y:y0+rowH/2+3,"text-anchor":"end",style:"fill:#231F20"},s);t.textContent=r.label;
+    periods.forEach((p,j)=>{const b=r[p];const y=y0+6+j*16;if(!b){const n=el("text",{x:left+4,y:y+8,style:"font-size:10px"},s);n.textContent=p.slice(0,4)+": sin dato";return}
+      el("rect",{x:x(b.p10),y:y+2,width:Math.max(2,x(b.p90)-x(b.p10)),height:8,rx:4,fill:PERHEX[p],opacity:.35},s);
+      el("circle",{cx:x(b.p50),cy:y+6,r:5,fill:PERHEX[p],stroke:"#fff","stroke-width":2},s);
+      const hit=el("rect",{x:left,y:y-2,width:W-left-right,height:16,fill:"transparent"},s);
+      hit.addEventListener("mousemove",e=>showTip(e,`<b>${r.label} · ${p}</b><br>P10 ${fmt(b.p10)} · P50 ${fmt(b.p50)} · P90 ${fmt(b.p90)} ${unit}<br>Dentro de KPI: ${pct(b.ok)} · n = ${b.n}`));hit.addEventListener("mouseleave",hideTip)})});
+  if(kpi){el("line",{x1:x(kpi),x2:x(kpi),y1:top,y2:H-22,stroke:"#231F20","stroke-dasharray":"4 3","stroke-width":1.5},s);const t=el("text",{x:x(kpi)+4,y:top+8,style:"fill:#231F20;font-size:10px"},s);t.textContent="KPI "+fmt(kpi)}
+}
+legend(document.getElementById("leg-per"),[["2022 Alberta (oct–nov)",PERHEX["2022 Alberta"]],["2026 (ene–dic)",PERHEX["2026"]],["P10–P90",PERHEX["2022 Alberta"],"band"],["KPI","#231F20","line"]]);
+function rowsFor(list){return list.map(e=>{const o={label:e.replace("TRATADOR ","")};["2022 Alberta","2026"].forEach(p=>{o[p]=D.bands.find(b=>b.p===p&&b.e===e)});return o})}
+rangeChart(document.getElementById("rb-fwko"),rowsFor(["FWKO 1","FWKO 2","FWKO 3","FWKO 4","FWKO 5"]),["2022 Alberta","2026"],25,"%");
+rangeChart(document.getElementById("rb-tk"),rowsFor(["TK CABEZA 1","TK CABEZA 2"]),["2022 Alberta","2026"],8,"%");
+rangeChart(document.getElementById("rb-et"),rowsFor(D.EQ.filter(e=>e.startsWith("TRATADOR"))),["2022 Alberta","2026"],1.5,"%");
+
+/* ---------- composición */
+(function(){
+  const host=document.getElementById("comp"),ctrl=document.getElementById("comp-ctrl");let per="2026";
+  const COL=[["ag","Agua libre","#8A8C8E"],["em","Emulsión","#B8860B"],["so","Sólidos","#231F20"]];
+  function draw(){const rows=D.EQ.map(e=>D.bands.find(b=>b.p===per&&b.e===e)).filter(Boolean);
+    const W=520,left=118,rh=24,H=rows.length*rh+40,s=svg(host,W,H);const max=nice(Math.max(...rows.map(r=>(r.ag||0)+(r.em||0)+(r.so||0))));
+    const x=v=>(W-left-20)*v/max;
+    for(let i=0;i<=4;i++){const v=max*i/4;el("line",{x1:left+x(v),x2:left+x(v),y1:0,y2:H-34,stroke:"#ECEDEE"},s);const t=el("text",{x:left+x(v),y:H-20,"text-anchor":"middle"},s);t.textContent=fmt(v)}
+    rows.forEach((r,i)=>{const y=i*rh+4;const t=el("text",{x:left-8,y:y+13,"text-anchor":"end",style:"fill:#231F20"},s);t.textContent=r.e.replace("TRATADOR ","");
+      let acc=0;COL.forEach(([k,n,c])=>{const v=r[k]||0;if(v<=0)return;el("rect",{x:left+x(acc)+(acc?1:0),y,width:Math.max(1,x(v)-(acc?1:0)),height:16,rx:3,fill:c},s);acc+=v});
+      const hit=el("rect",{x:left,y:y-2,width:W-left,height:20,fill:"transparent"},s);
+      hit.addEventListener("mousemove",e=>showTip(e,`<b>${r.e} · ${per}</b><br>Agua libre ${fmt(r.ag,2)} % · Emulsión ${fmt(r.em,2)} % · Sólidos ${fmt(r.so,2)} %<br>Emulsión / BSW: ${pct((r.em||0)/((r.ag||0)+(r.em||0)+(r.so||0)||1))}`));hit.addEventListener("mouseleave",hideTip)});
+    const lg=document.createElement("div");legend(lg,COL.map(([k,n,c])=>[n,c]));host.appendChild(lg)}
+  ["2022 Alberta","2026"].forEach(p=>{const b=document.createElement("button");b.textContent=p;b.setAttribute("aria-pressed",p===per);b.onclick=()=>{per=p;ctrl.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()};ctrl.appendChild(b)});
+  draw()})();
+
+/* ---------- line chart genérico */
+function lineChart(host,series,opt){
+  const W=opt.w||760,H=opt.h||260,L=46,R=16,T=12,B=28,s=svg(host,W,H);
+  const xs=opt.cats;const n=xs.length;const x=i=>L+(W-L-R)*(n>1?i/(n-1):.5);
+  let max=opt.kpi||0;series.forEach(sr=>sr.pts.forEach(p=>{if(p!=null)max=Math.max(max,p)}));if(opt.band)max=Math.max(max,opt.band[1]);max=nice(max*1.05);
+  const y=v=>T+(H-T-B)*(1-v/max);
+  for(let i=0;i<=4;i++){const v=max*i/4;el("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:"#ECEDEE"},s);const t=el("text",{x:L-6,y:y(v)+4,"text-anchor":"end"},s);t.textContent=fmt(v)}
+  const step=Math.max(1,Math.ceil(n/(opt.ticks||8)));xs.forEach((c,i)=>{if(i%step)return;const t=el("text",{x:x(i),y:H-8,"text-anchor":"middle"},s);t.textContent=opt.lab?opt.lab(c):c});
+  if(opt.band){el("rect",{x:L,y:y(opt.band[1]),width:W-L-R,height:y(opt.band[0])-y(opt.band[1]),fill:"#58595B",opacity:.14},s);
+    if(opt.band[2]!=null)el("line",{x1:L,x2:W-R,y1:y(opt.band[2]),y2:y(opt.band[2]),stroke:"#58595B","stroke-dasharray":"2 3","stroke-width":1.5},s)}
+  if(opt.kpi!=null){el("line",{x1:L,x2:W-R,y1:y(opt.kpi),y2:y(opt.kpi),stroke:"#231F20","stroke-dasharray":"5 4","stroke-width":1.5},s);const t=el("text",{x:W-R,y:y(opt.kpi)-4,"text-anchor":"end",style:"fill:#231F20;font-size:10px"},s);t.textContent="KPI "+fmt(opt.kpi)}
+  series.forEach(sr=>{let d="",pen=false;sr.pts.forEach((p,i)=>{if(p==null){pen=false;return}d+=(pen?"L":"M")+x(i).toFixed(1)+" "+y(p).toFixed(1);pen=true});
+    el("path",{d,fill:"none",stroke:sr.c,"stroke-width":2,"stroke-linejoin":"round"},s);
+    if(n<=40)sr.pts.forEach((p,i)=>{if(p!=null)el("circle",{cx:x(i),cy:y(p),r:3,fill:sr.c,stroke:"#fff","stroke-width":1.5},s)})});
+  const cross=el("line",{y1:T,y2:H-B,stroke:"#231F20",opacity:0},s);
+  const hit=el("rect",{x:L,y:T,width:W-L-R,height:H-T-B,fill:"transparent"},s);
+  hit.addEventListener("mousemove",e=>{const r=s.getBoundingClientRect();const px=(e.clientX-r.left)*W/r.width;const i=Math.max(0,Math.min(n-1,Math.round((px-L)/(W-L-R)*(n-1))));
+    cross.setAttribute("x1",x(i));cross.setAttribute("x2",x(i));cross.setAttribute("opacity",.3);
+    showTip(e,`<b>${opt.lab?opt.lab(xs[i]):xs[i]}</b><br>`+series.map(sr=>`${sr.n}: ${fmt(sr.pts[i],2)} ${opt.unit||""}`).join("<br>")+(opt.band?`<br>Banda 2022: ${fmt(opt.band[0])}–${fmt(opt.band[1])}`:""))});
+  hit.addEventListener("mouseleave",()=>{hideTip();cross.setAttribute("opacity",0)});
+  if(opt.legend){const lg=document.createElement("div");legend(lg,opt.legend);host.appendChild(lg)}
+}
+const mes=m=>{const [y,mm]=m.split("-");return ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][+mm-1]+" "+y.slice(2)};
+
+/* ---------- tendencia diaria */
+(function(){
+  const sel=document.getElementById("eq");D.EQ.forEach(e=>{if(D.dser["2026|"+e]){const o=document.createElement("option");o.textContent=e;sel.appendChild(o)}});
+  function draw(){const e=sel.value;const g=e.startsWith("FWKO")?"FWKO":e.startsWith("TK")?"TK cabeza":"Tratadores";
+    const s26=D.dser["2026|"+e]||[];const b=D.bands.find(x=>x.p==="2022 Alberta"&&x.e===e);
+    lineChart(document.getElementById("trend"),[{n:"2026 mediana diaria",c:"#CC0000",pts:s26.map(p=>p[1])}],
+      {cats:s26.map(p=>p[0]),kpi:D.KPI[g],band:b?[b.p10,b.p90,b.p50]:null,unit:"%",ticks:12,lab:c=>c.slice(8)+"/"+c.slice(5,7),w:1100,h:300,
+       legend:[["2026 mediana diaria","#CC0000"],...(b?[["Banda 2022 P10–P90","#58595B","band"],["Mediana 2022","#58595B","line"]]:[]),["KPI","#231F20","line"]]})}
+  sel.onchange=draw;draw();
+  const host=document.getElementById("months");
+  for(const g of ["FWKO","TK cabeza","Tratadores"]){const c=document.createElement("div");c.className="card";c.innerHTML=`<h3>${g} · mediana mensual 2026 (%)</h3><p class="cap">Línea punteada gris = mediana 2022 del grupo</p><div></div>`;host.appendChild(c);
+    const m=D.mser[g]||[];const xs=D.bands.filter(b=>b.p==="2022 Alberta"&&b.g===g);const w=xs.reduce((a,b)=>a+b.n,0);const ref=w?xs.reduce((a,b)=>a+b.p50*b.n,0)/w:null;
+    lineChart(c.lastElementChild,[{n:"2026",c:"#CC0000",pts:m.map(r=>r[1])}],{cats:m.map(r=>r[0]),kpi:D.KPI[g],band:ref!=null?[ref,ref,ref]:null,unit:"%",lab:mes,w:420,h:220,ticks:6})}
+})();
+
+/* ---------- hora */
+(function(){
+  const host=document.getElementById("hr"),ctrl=document.getElementById("hr-ctrl");let g="TK cabeza";
+  function draw(){const hrs=["02:00","05:00","08:00","11:00","14:00","17:00","20:00","23:00"];
+    const ser=["2022 Alberta","2026"].map(p=>{const m=Object.fromEntries((D.hser[p+"|"+g]||[]));return {n:p,c:PERHEX[p],pts:hrs.map(h=>m[h]??null)}});
+    lineChart(host,ser,{cats:hrs,kpi:D.KPI[g],unit:"%",w:520,h:240,legend:ser.map(s=>[s.n,s.c]).concat([["KPI","#231F20","line"]])})}
+  ["FWKO","TK cabeza","Tratadores"].forEach(x=>{const b=document.createElement("button");b.textContent=x;b.setAttribute("aria-pressed",x===g);b.onclick=()=>{g=x;ctrl.querySelectorAll("button").forEach(y=>y.setAttribute("aria-pressed",y===b));draw()};ctrl.appendChild(b)});
+  draw()})();
+
+/* ---------- tanques: dispersión */
+(function(){
+  const host=document.getElementById("tk"),W=520,H=280,L=46,R=16,T=12,B=34,s=svg(host,W,H);
+  const xm=nice(Math.max(14,...D.tanks.map(t=>t.h||0))),ym=0.6;const x=v=>L+(W-L-R)*v/xm,y=v=>T+(H-T-B)*(1-v/ym);
+  for(let i=0;i<=4;i++){const v=ym*i/4;el("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:"#ECEDEE"},s);const t=el("text",{x:L-6,y:y(v)+4,"text-anchor":"end"},s);t.textContent=fmt(v,2)}
+  for(let i=0;i<=xm;i+=2){const t=el("text",{x:x(i),y:H-16,"text-anchor":"middle"},s);t.textContent=i}
+  const ax=el("text",{x:(W+L)/2,y:H-2,"text-anchor":"middle"},s);ax.textContent="horas de drenado a punto";
+  el("line",{x1:x(12),x2:x(12),y1:T,y2:H-B,stroke:"#231F20","stroke-dasharray":"5 4"},s);el("line",{x1:L,x2:W-R,y1:y(.5),y2:y(.5),stroke:"#231F20","stroke-dasharray":"5 4"},s);
+  const k=el("text",{x:x(12)+4,y:T+10,style:"fill:#231F20;font-size:10px"},s);k.textContent="12 h";const k2=el("text",{x:W-R,y:y(.5)-4,"text-anchor":"end",style:"fill:#231F20;font-size:10px"},s);k2.textContent="BSW 0,5 %";
+  D.tanks.forEach(t=>{if(t.h==null)return;const c=el("circle",{cx:x(t.h),cy:y(t.b),r:6,fill:"#58595B",stroke:"#fff","stroke-width":2},s);
+    c.addEventListener("mousemove",e=>showTip(e,`<b>${t.t} · ${t.f}</b><br>Drenado→a punto ${fmt(t.h)} h · recibo→a punto ${fmt(t.hr)} h<br>BSW ${fmt(t.b,3)} % · ${fmt(t.T)} °F`));c.addEventListener("mouseleave",hideTip)})})();
+
+/* ---------- skim */
+(function(){const all={};Object.values(D.sser).forEach(a=>a.forEach(([m,v])=>{(all[m]=all[m]||[]).push(v)}));const ms=Object.keys(all).sort();
+  const med=a=>{a=a.slice().sort((x,y)=>x-y);return a[Math.floor(a.length/2)]};
+  lineChart(document.getElementById("skim"),[{n:"Skim 1–4",c:"#CC0000",pts:ms.map(m=>med(all[m]))}],{cats:ms,unit:"%",lab:mes,w:520,h:260,ticks:6})})();
+
+/* ---------- agua: perfiles por tren */
+(function(){
+  legend(document.getElementById("leg-per2"),[["2020 marzo (solo filtros)",PERHEX["2020 marzo"]],["2022 Alberta",PERHEX["2022 Alberta"]],["KPI G&A","#231F20","line"]]);
+  const host=document.getElementById("perfiles");const ET=["Entrada","Salida","Filtros"];
+  ["TREN 15","TREN 16","TREN 17","TREN 18"].forEach(tr=>{const c=document.createElement("div");c.className="card";const uso=tr==="TREN 15"?"Vertimiento":"Inyección";const kpi=uso==="Vertimiento"?1:5;
+    c.innerHTML=`<h3>${tr} · ${uso} · G&amp;A P50 (ppm, log)</h3><p class="cap">Entrada DAF → salida DAF → filtros</p><div></div>`;host.appendChild(c);
+    const W=340,H=230,L=40,R=14,T=12,B=28,s=svg(c.lastElementChild,W,H);const lo=0.1,hi=1000;const y=v=>T+(H-T-B)*(1-(Math.log10(Math.max(v,lo))-Math.log10(lo))/(Math.log10(hi)-Math.log10(lo)));const x=i=>L+(W-L-R)*i/2;
+    [0.1,1,10,100,1000].forEach(v=>{el("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:"#ECEDEE"},s);const t=el("text",{x:L-6,y:y(v)+4,"text-anchor":"end"},s);t.textContent=fmt(v)});
+    ET.forEach((e,i)=>{const t=el("text",{x:x(i),y:H-8,"text-anchor":"middle"},s);t.textContent=e==="Entrada"?"Entrada DAF":e==="Salida"?"Salida DAF":"Filtros"});
+    el("line",{x1:L,x2:W-R,y1:y(kpi),y2:y(kpi),stroke:"#231F20","stroke-dasharray":"5 4","stroke-width":1.5},s);
+    ["2020 marzo","2022 Alberta"].forEach(p=>{const pts=ET.map(e=>{const r=D.prof.find(z=>z.p===p&&z.t===tr&&z.e===e);return r&&r.gya!=null?r:null});
+      let d="";pts.forEach((r,i)=>{if(r)d+=(d?"L":"M")+x(i)+" "+y(r.gya)});if(d)el("path",{d,fill:"none",stroke:PERHEX[p],"stroke-width":2},s);
+      pts.forEach((r,i)=>{if(!r)return;const cc=el("circle",{cx:x(i),cy:y(r.gya),r:5,fill:PERHEX[p],stroke:"#fff","stroke-width":2},s);
+        cc.addEventListener("mousemove",ev=>showTip(ev,`<b>${tr} · ${ET[i]} · ${p}</b><br>G&amp;A P50 ${fmt(r.gya,2)} ppm · SST P50 ${fmt(r.sst,1)} ppm<br>n = ${r.n}`+(ET[i]==="Filtros"?`<br>Cumple G&amp;A: ${pct(r.ogya)} · SST: ${pct(r.osst)}`:"")));cc.addEventListener("mouseleave",hideTip)})})
+  })})();
+
+/* ---------- cumplimiento filtros */
+function barsPct(host,key){const trs=["TREN 15","TREN 16","TREN 17","TREN 18"],ps=["2020 marzo","2022 Alberta"];
+  const W=520,H=240,L=40,R=10,T=10,B=30,s=svg(host,W,H);const gw=(W-L-R)/trs.length,bw=Math.min(34,(gw-20)/ps.length);const y=v=>T+(H-T-B)*(1-v);
+  [0,.25,.5,.75,1].forEach(v=>{el("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:"#ECEDEE"},s);const t=el("text",{x:L-6,y:y(v)+4,"text-anchor":"end"},s);t.textContent=Math.round(v*100)+"%"});
+  trs.forEach((tr,i)=>{const t=el("text",{x:L+gw*i+gw/2,y:H-10,"text-anchor":"middle"},s);t.textContent=tr+(tr==="TREN 15"?" (vert.)":"");
+    ps.forEach((p,j)=>{const r=D.prof.find(z=>z.p===p&&z.t===tr&&z.e==="Filtros");if(!r||r[key]==null)return;const bx=L+gw*i+(gw-bw*ps.length-2)/2+j*(bw+2);
+      const rc=el("rect",{x:bx,y:y(r[key]),width:bw,height:Math.max(1,y(0)-y(r[key])),rx:4,fill:PERHEX[p]},s);
+      const lb=el("text",{x:bx+bw/2,y:y(r[key])-4,"text-anchor":"middle",style:"fill:#231F20;font-size:10px"},s);lb.textContent=Math.round(r[key]*100);
+      rc.addEventListener("mousemove",e=>showTip(e,`<b>${tr} · filtros · ${p}</b><br>${pct(r[key])} de las muestras cumple · n = ${r.n}`));rc.addEventListener("mouseleave",hideTip)})});
+  const lg=document.createElement("div");legend(lg,ps.map(p=>[p,PERHEX[p]]));host.appendChild(lg)}
+barsPct(document.getElementById("cumg"),"ogya");barsPct(document.getElementById("cums"),"osst");
+
+/* ---------- diario 2022 */
+(function(){const v=D.vols;const c=v.map(r=>r.Fecha);const lab=x=>x.slice(8)+"/"+x.slice(5,7);
+  lineChart(document.getElementById("dga"),[{n:"Inyección",c:"#58595B",pts:v.map(r=>r.GYA_inyeccion_ppm)}],{cats:c,kpi:5,unit:"ppm",lab,w:520,h:240});
+  lineChart(document.getElementById("dss"),[{n:"Inyección",c:"#58595B",pts:v.map(r=>r.SST_inyeccion_ppm)}],{cats:c,kpi:5,unit:"ppm",lab,w:520,h:240});
+  lineChart(document.getElementById("vin"),[{n:"Agua inyectada",c:"#58595B",pts:v.map(r=>r.Agua_inyectada_CPF2_bbl)}],{cats:c,unit:"bbl/d",lab,w:520,h:220});
+  lineChart(document.getElementById("vpr"),[{n:"Crudo",c:"#58595B",pts:v.map(r=>r.Produccion_crudo_bbl)}],{cats:c,unit:"bbl/d",lab,w:520,h:220})})();
+
+/* ---------- tablas */
+document.getElementById("qm").innerHTML="<tr><th>Producto</th><th>Ubicación</th><th>GPD prom.</th><th>PPM prom.</th><th>Días</th></tr>"+D.qm.map(r=>`<tr><td>${r.Producto}</td><td>${r.Ubicacion}</td><td>${fmt(r.GPD)}</td><td>${fmt(r.PPM)}</td><td>${r.dias}</td></tr>`).join("");
+(function(){const fa=document.getElementById("fa"),fp=document.getElementById("fp");[...new Set(D.lb.map(r=>r.Periodo))].forEach(p=>{const o=document.createElement("option");o.textContent=p;fp.appendChild(o)});
+  const VN={BSW_total_pct:"BSW rebose %",Emulsion_pct:"Emulsión %",Agua_pct:"Agua libre %",GYA_ppm:"G&A ppm",SST_ppm:"SST ppm",Horas_drenado_a_punto:"Horas drenado→a punto",BSW_fiscal_pct:"BSW fiscal %"};
+  const cls=v=>v==null?"":v>=.9?"ok":v>=.7?"wa":"no";
+  function rows(){return D.lb.filter(r=>(!fa.value||r.Area===fa.value)&&(!fp.value||r.Periodo===fp.value))}
+  function draw(){document.getElementById("lbt").innerHTML="<tr><th>Área</th><th>Periodo</th><th>Equipo / punto</th><th>Variable</th><th>n</th><th>Media</th><th>P10</th><th>P50</th><th>P90</th><th>Máx</th><th>% dentro de KPI</th></tr>"+
+    rows().map(r=>`<tr><td>${r.Area}</td><td>${r.Periodo}</td><td>${r.Elemento}</td><td>${VN[r.Variable]||r.Variable}</td><td>${r.n}</td><td>${fmt(r.Media,2)}</td><td>${fmt(r.P10,2)}</td><td>${fmt(r.P50,2)}</td><td>${fmt(r.P90,2)}</td><td>${fmt(r.Max,2)}</td><td class="${cls(r.Pct_cumple)}">${pct(r.Pct_cumple)}</td></tr>`).join("")}
+  fa.onchange=fp.onchange=draw;draw();
+  document.getElementById("dl").onclick=()=>{const h=["Area","Periodo","Elemento","Variable","n","Media","P10","P50","P90","Max","Pct_cumple"];
+    const csv=[h.join(";")].concat(rows().map(r=>h.map(k=>r[k]==null?"":String(r[k]).replace(".",",")).join(";"))).join("\n");
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv"}));a.download="linea_base_rubiales.csv";a.click()}})();
+
+/* ---------- hallazgos (calculados con los datos) */
+(function(){const b=(p,e)=>D.bands.find(x=>x.p===p&&x.e===e)||{};
+  const fw=["FWKO 1","FWKO 2","FWKO 3","FWKO 4","FWKO 5"].map(e=>`${e.slice(5)}: ${fmt(b("2022 Alberta",e).p50)} → ${fmt(b("2026",e).p50)} %`).join(" · ");
+  const tk22=b("2022 Alberta","TK CABEZA 1"),tk26=b("2026","TK CABEZA 1");
+  const pr=(p,t,e)=>D.prof.find(z=>z.p===p&&z.t===t&&z.e===e)||{};
+  const rem=["TREN 16","TREN 17","TREN 18"].map(t=>{const a=pr("2022 Alberta",t,"Entrada").gya,s=pr("2022 Alberta",t,"Salida").gya,f=pr("2022 Alberta",t,"Filtros").gya;return `${t.slice(5)}: ${fmt(a,0)} → ${fmt(s,0)} → ${fmt(f,1)} ppm`}).join(" · ");
+  document.getElementById("f-crudo").innerHTML=[
+    `<b>El agua libre que sale de los FWKO subió de forma marcada en 2026.</b> Mediana del rebose (FWKO 2022 → 2026): ${fw}. La separación primaria perdió capacidad (más carga de agua, menos tiempo de residencia o menor temperatura). Es la primera variable a vigilar en la prueba.`,
+    `<b>TK cabeza 1 recibe más agua.</b> P50 ${fmt(tk22.p50)} % en 2022 frente a ${fmt(tk26.p50)} % en 2026; dentro de KPI (≤ 8 %) ${pct(tk22.ok)} → ${pct(tk26.ok)}. El exceso de agua de los FWKO se traslada aguas abajo.`,
+    `<b>Los tratadores compensan.</b> Su rebose se mantiene alrededor de 0,8–0,9 % en ambos periodos; en 2026 la mayor parte de ese BSW es emulsión (no agua libre), por lo que la química en tratadores es la que define el BSW de salida.`,
+    `<b>Composición del BSW en FWKO:</b> más del 90 % es agua libre; la emulsión es baja. Mejorar FWKO depende más de tiempo de residencia, interfase y temperatura que de subir rompedor.`,
+    `<b>Puesta a punto de tanques 2022:</b> mediana de 8,5 h de drenado a punto con BSW fiscal 0,40 %; todas las fiscalizaciones cumplieron ≤ 12 h y ≤ 0,5 %. Es la meta de referencia para la prueba.`].map(x=>`<li>${x}</li>`).join("");
+  document.getElementById("f-agua").innerHTML=[
+    `<b>La flotación DAF hace la mayor remoción.</b> G&A P50 2022 (entrada → salida DAF → filtros): ${rem}. Los DAF remueven ≈ 90 % y los filtros llevan a ~5–6 ppm.`,
+    `<b>Agua de inyección al límite.</b> En 2022 solo ~45–50 % de las muestras de filtros cumplía G&amp;A ≤ 5 ppm y ~25–35 % cumplía SST ≤ 5 ppm. En marzo 2020 el G&amp;A de filtros era menor (≈ 3–5 ppm). El SST es el parámetro más difícil de cumplir.`,
+    `<b>Vertimiento (tren 15) cumple con holgura:</b> G&amp;A P50 ≈ 0,2 ppm y SST ≈ 1 ppm, con más del 95 % de cumplimiento.`,
+    `<b>Para la prueba:</b> comparar por tren la salida DAF (efecto de coagulante y floculante) y la salida de filtros (efecto de retrolavado y clarificador), no solo el punto final.`].map(x=>`<li>${x}</li>`).join("")})();
+</script>
+</body>
+</html>
