@@ -25,12 +25,62 @@ for name, src, dates in [("LB_AguaDiario", "hAguaDiario", ["Fecha"]), ("LB_Tanqu
     t = pd.read_csv(f"{H}/{src}.csv")
     for c in dates: t[c] = pd.to_datetime(t[c])
     out[name] = t
+# ---- LB_Diario / LB_Bandas / LB_Alertas (misma lógica que las consultas M; aquí solo histórico)
+g = r.groupby(["Periodo", "Fecha", "Equipo"]).agg(Grupo=("Grupo", "first"), BSW=("BSW_pct", "median"), Emul=("Emulsion_pct", "mean"),
+                                                 Agua=("Agua_pct", "mean"), KPI=("KPI_pct", "max"), n=("BSW_pct", "size")).reset_index()
+L = []
+for var, col, k in [("BSW %", "BSW", True), ("Emulsión %", "Emul", False), ("Agua libre %", "Agua", False)]:
+    L.append(pd.DataFrame({"Area": "Crudo", "Grupo": g.Grupo, "Punto": g.Equipo, "Variable": var, "Periodo": g.Periodo, "Fecha": g.Fecha,
+                           "Valor": g[col], "KPI": g.KPI if k else np.nan, "n": g.n}))
+ga = a.groupby(["Periodo", "Fecha", "Tren", "Etapa"]).agg(Uso=("Uso", "first"), GYA=("GYA_ppm", "median"), SST=("SST_ppm", "median"),
+                                                         KG=("KPI_GYA", "max"), n=("Uso", "size")).reset_index()
+corto = ga.Etapa.map({"1 Entrada DAF": "Entrada DAF", "2 Salida DAF": "Salida DAF", "3 Filtros": "Filtros"})
+fil = ga.Etapa == "3 Filtros"
+L.append(pd.DataFrame({"Area": "Agua", "Grupo": ga.Uso, "Punto": ga.Tren + " · " + corto, "Variable": "G&A ppm", "Periodo": ga.Periodo, "Fecha": ga.Fecha,
+                       "Valor": ga.GYA, "KPI": np.where(fil, ga.KG, np.nan), "n": ga.n}))
+L.append(pd.DataFrame({"Area": "Agua", "Grupo": ga.Uso, "Punto": ga.Tren + " · " + corto, "Variable": "SST ppm", "Periodo": ga.Periodo, "Fecha": ga.Fecha,
+                       "Valor": ga.SST, "KPI": np.where(fil, 5.0, np.nan), "n": ga.n}))
+pv = ga.pivot_table(index=["Periodo", "Fecha", "Tren"], columns="Etapa", values="GYA", aggfunc="max").reset_index()
+us = ga.groupby(["Periodo", "Fecha", "Tren"]).Uso.first().reset_index()
+pv = pv.merge(us, on=["Periodo", "Fecha", "Tren"])
+if "1 Entrada DAF" in pv and "2 Salida DAF" in pv:
+    rem = np.where(pv["1 Entrada DAF"] > 0, 100 * (1 - pv["2 Salida DAF"] / pv["1 Entrada DAF"]), np.nan)
+    L.append(pd.DataFrame({"Area": "Agua", "Grupo": pv.Uso, "Punto": pv.Tren + " · DAF", "Variable": "Remoción G&A DAF %", "Periodo": pv.Periodo,
+                           "Fecha": pv.Fecha, "Valor": rem, "KPI": np.nan, "n": 1}))
+d = pd.concat(L).dropna(subset=["Valor"])
+d["Fase"] = np.where(d.Periodo.str.startswith("Prueba"), "Prueba", "Histórico")
+d["Clave"] = d.Area + " | " + d.Punto + " | " + d.Variable
+d["Mejor si"] = np.where(d.Variable.str.startswith("Remoción"), "Mayor", "Menor")
+d["Mes del año"] = d.Fecha.dt.month
+d["Fecha comparable"] = pd.to_datetime("2000-" + d.Fecha.dt.strftime("%m-%d"))
+d["Dentro_KPI_pct"] = np.where(d.KPI.isna(), np.nan, np.where(d.Valor <= d.KPI, 100.0, 0.0))
+out["LB_Diario"] = d
+h = d[d.Fase == "Histórico"]
+def band(x):
+    v = x.Valor; k = x.Dentro_KPI_pct.dropna(); mayor = x["Mejor si"].iloc[0] == "Mayor"
+    return pd.Series({"Area": x.Area.iloc[0], "Grupo": x.Grupo.iloc[0], "Punto": x.Punto.iloc[0], "Variable": x.Variable.iloc[0], "Mejor si": x["Mejor si"].iloc[0],
+                      "Dias": len(v), "P10": v.quantile(.1), "P25": v.quantile(.25), "P50": v.quantile(.5), "P75": v.quantile(.75), "P90": v.quantile(.9),
+                      "Media": v.mean(), "Desv": v.std(), "Min": v.min(), "Max": v.max(), "KPI": x.KPI.max(), "Pct_dias_KPI": k.mean() if len(k) else np.nan,
+                      "Periodos": ", ".join(sorted(x.Periodo.unique())), "Fecha peor dia": x.loc[v.idxmin() if mayor else v.idxmax(), "Fecha"]})
+b = h.reset_index(drop=True).groupby("Clave").apply(band, include_groups=False).reset_index()
+out["LB_Bandas"] = b
+cols = ["Clave", "Area", "Grupo", "Punto", "Variable", "Periodo", "Fecha", "Valor", "Cambio diario", "KPI", "P10", "P50", "P90", "Percentil histórico", "Nivel",
+        "Estado", "Racha", "Día histórico similar", "Periodo similar", "Valor similar", "Valor siguiente", "Comportamiento similar"]
+al = pd.DataFrame({c: pd.Series(dtype="datetime64[ns]" if c in ("Fecha", "Día histórico similar") else "Int64" if c in ("Nivel", "Racha")
+                                else "float64" if c in ("Valor", "Cambio diario", "KPI", "P10", "P50", "P90", "Percentil histórico", "Valor similar", "Valor siguiente")
+                                else "string") for c in cols})
+out["LB_Alertas"] = al
+t = out["LB_Tanques"]
+t["Evento"] = t.Tanque + " · " + pd.to_datetime(t.A_punto).dt.strftime("%d/%m/%Y %H:%M")
+t["Cumple_pct"] = np.where((t.Horas_drenado_a_punto <= 12) & (t.BSW_fiscal_pct <= .5), 100.0, 0.0)
+for n_, t_ in out.items():
+    print(n_, len(t_))
 sc = pd.read_csv(f"{D}/_schema.csv"); sc = sc[~sc.TableName.str.startswith("LB_")]
 rows = []
 for n, t in out.items():
     t.to_csv(f"{D}/{n}.csv", index=False)
     for c in t.columns:
         k = t[c].dtype
-        rows.append((n, c, "datetime64[ns]" if "datetime" in str(k) else "Float64" if k.kind == "f" else "Int64" if k.kind in "iu" else "string"))
+        rows.append((n, c, "datetime64[ns]" if "datetime" in str(k) else "Float64" if k.kind == "f" else "Int64" if (k.kind in "iu" or str(k) == "Int64") else "string"))
     print(n, len(t))
 pd.concat([sc, pd.DataFrame(rows, columns=sc.columns)]).to_csv(f"{D}/_schema.csv", index=False)

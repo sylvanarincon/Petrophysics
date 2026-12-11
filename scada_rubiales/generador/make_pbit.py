@@ -121,6 +121,9 @@ for e in rows("select * from Expression order by ID"):
 read = lambda d, n: open(f"{d}/{n}.m", encoding="utf-8").read()
 mexpr = lambda txt: txt.strip()
 
+nocom0 = lambda txt: "\n".join(l for l in txt.splitlines() if not l.lstrip().startswith("//")).strip()
+exprs.append({"name": "RutaLineaBase", "kind": "m", "expression": nocom0(read(QLB, "RutaLineaBase")), "queryGroup": "Origen",
+              "annotations": [{"name": "PBI_ResultType", "value": "Text"}]})
 exprs.append({"name": "Archivo Linea Base", "kind": "m", "expression": mexpr(read(QLB, "Archivo Linea Base")), "queryGroup": "Origen",
               "annotations": [{"name": "PBI_ResultType", "value": "Binary"}]})
 nocom = lambda txt: "\n".join(l for l in txt.splitlines() if not l.lstrip().startswith("//")).strip()
@@ -163,7 +166,31 @@ new = [new_table("tNivelesFWKO", NIV, mexpr(read(QN, "tNivelesFWKO"))),
 
 # tablas que leen una hoja de Linea_Base_Rubiales.xlsx: columnas = encabezados de la hoja, tipo según la consulta
 wb = openpyxl.load_workbook(XLSX, read_only=True)
-for name, sheet in [("LB_AguaDiario", "hAguaDiario"), ("LB_Tanques", "hTanquesPuntoAPunto"), ("LB_Skim", "hSkimNata"),
+new += [new_table("LB_Tanques", [("Periodo", T), ("Tanque", T), ("Inicio_recibo", DTM), ("Inicio_drenado", DTM), ("A_punto", DTM), ("Fecha", D),
+                                 ("Horas_drenado_a_punto", N), ("Horas_recibo_a_punto", N), ("Temperatura_F", N), ("BSW_fiscal_pct", N), ("Evento", T), ("Cumple_pct", N)],
+                  mexpr(read(QLB, "LB_Tanques"))),
+        new_table("LB_Diario", [("Area", T), ("Grupo", T), ("Punto", T), ("Variable", T), ("Periodo", T), ("Fecha", D), ("Valor", N), ("KPI", N), ("n", I),
+                                ("Fase", T), ("Clave", T), ("Mejor si", T), ("Mes del año", I), ("Fecha comparable", D), ("Dentro_KPI_pct", N)], mexpr(read(QLB, "LB_Diario"))),
+        new_table("LB_Bandas", [("Clave", T), ("Area", T), ("Grupo", T), ("Punto", T), ("Variable", T), ("Mejor si", T), ("Dias", I), ("P10", N), ("P25", N), ("P50", N),
+                                ("P75", N), ("P90", N), ("Media", N), ("Desv", N), ("Min", N), ("Max", N), ("KPI", N), ("Pct_dias_KPI", N), ("Periodos", T),
+                                ("Fecha peor dia", D)], mexpr(read(QLB, "LB_Bandas"))),
+        new_table("LB_Alertas", [("Clave", T), ("Area", T), ("Grupo", T), ("Punto", T), ("Variable", T), ("Periodo", T), ("Fecha", D), ("Valor", N), ("Cambio diario", N),
+                                 ("KPI", N), ("P10", N), ("P50", N), ("P90", N), ("Percentil histórico", N), ("Nivel", I), ("Estado", T), ("Racha", I),
+                                 ("Día histórico similar", D), ("Periodo similar", T), ("Valor similar", N), ("Valor siguiente", N), ("Comportamiento similar", T)],
+                  mexpr(read(QLB, "LB_Alertas")))]
+# medidas DAX de la línea base
+sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
+from lb_measures import MEASURES
+for t in new:
+    ms = [{"name": n, "expression": e, **({"formatString": f} if f else {}), "displayFolder": "Línea base"} for tt, n, e, f in MEASURES if tt == t["name"]]
+    if ms: t["measures"] = ms
+# el valor de Mes del año no se suma
+for t in new:
+    for c in t["columns"]:
+        if c["name"] in ("Mes del año", "Nivel", "Racha", "Dias", "n"): c["summarizeBy"] = "none"
+rels += [{"name": str(uuid.uuid4()), "fromTable": "LB_Diario", "fromColumn": "Clave", "toTable": "LB_Bandas", "toColumn": "Clave"},
+         {"name": str(uuid.uuid4()), "fromTable": "LB_Alertas", "fromColumn": "Clave", "toTable": "LB_Bandas", "toColumn": "Clave"}]
+for name, sheet in [("LB_AguaDiario", "hAguaDiario"), ("LB_Skim", "hSkimNata"),
                     ("LB_Quimica2020", "hQuimica2020"), ("LB_Resumen", "LineaBase")]:
     txt = read(QLB, name)
     lst = lambda k: re.findall(r'"([^"]+)"', re.search(k + r" = \{([^}]*)\}", txt).group(1))
@@ -185,7 +212,7 @@ model_ann = [a for a in ann.get((1, 1), []) if a["name"] != "PBI_ProTooling"]
 for a in model_ann:
     if a["name"] == "PBI_QueryOrder":
         order = json.loads(a["value"])
-        order += [n for n in ["Archivo Linea Base", "InicioPrueba"] + [t["name"] for t in new] if n not in order]
+        order += [n for n in ["RutaLineaBase", "Archivo Linea Base", "InicioPrueba"] + [t["name"] for t in new] if n not in order]
         a["value"] = json.dumps(order, ensure_ascii=False)
 
 mrow = rows("select * from Model")[0]

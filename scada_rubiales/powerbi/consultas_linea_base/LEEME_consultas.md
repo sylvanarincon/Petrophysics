@@ -1,50 +1,62 @@
-# Línea base y consultas nuevas en el Power BI
+# Histórico + prueba de campo + alertas en el Power BI
 
-## Opción A (recomendada): plantilla con todo incorporado
+## Abrir
 
-`powerbi/Tablero_Diario_Rubiales_SCADA_con_consultas.pbit` trae el informe completo y las consultas nuevas ya cargadas en Power Query:
+1. Copie `linea_base/Linea_Base_Rubiales.xlsx` a **`C:\Rubiales\Linea_Base_Rubiales.xlsx`**.
+   Si usa otra carpeta, cambie después el parámetro `RutaLineaBase` en Transformar datos.
+2. Doble clic en `powerbi/Tablero_Diario_Rubiales_SCADA_con_consultas.pbit`. Espere a que carguen todas las tablas.
+3. **Archivo › Guardar como** `Tablero_Diario_Rubiales_SCADA.pbix`.
 
-- `tNivelesFWKO`, `tNivelesTratadores`, `tNovedades` y Retrolavados con Lado filtro y Producto remojo.
-- `LB_Reboses`, `LB_Agua`, `LB_AguaDiario`, `LB_Tanques`, `LB_Skim`, `LB_Quimica2020`, `LB_Resumen`.
-- Los parámetros `Archivo Linea Base` e `InicioPrueba`.
+El Excel de línea base se lee desde su computador, sin SharePoint ni credenciales.
+Los datos de la prueba siguen saliendo del Excel de la Power App (consulta `Archivo Excel`).
 
-Pasos:
+## Páginas nuevas (al final, y en la barra de navegación)
 
-1. Suba `linea_base/Linea_Base_Rubiales.xlsx` a cualquier carpeta del SharePoint **ReporteDiarioCampoRubiales**, el mismo sitio del Excel del reporte diario. La consulta lo busca por nombre.
-2. Doble clic en el `.pbit`. Power BI pide iniciar sesión en SharePoint (cuenta de la organización) y carga todas las tablas.
-3. **Archivo › Guardar como** `Tablero_Diario_Rubiales_SCADA.pbix`. Desde ahí se usa como siempre.
+| Página | Hoja del Excel | Qué compara |
+|---|---|---|
+| Histórico y prueba · Crudo | hReboses, LineaBase | BSW, agua libre, emulsión y sólidos por FWKO, TK cabeza y tratador; mismo calendario; % en KPI; mes y hora |
+| Histórico y prueba · Agua | hAguaTrenes, hAguaDiario, LineaBase | G&A y SST por etapa y tren, remoción DAF, filtros, mismo calendario, carga de agua vs calidad |
+| Histórico y prueba · Tanques, skims y química | hTanquesPuntoAPunto, hSkimNata, hQuimica2020 | Puesta a punto y BSW fiscal (histórico y prueba), nata de skims, dosis 2020 |
+| Alertas de comportamiento | todas | Cada día de prueba de cada punto frente a su histórico, con el día histórico más parecido |
 
-Si alguna tabla de la Power App todavía no existe en el Excel (por ejemplo `tNivelesFWKO`), la consulta devuelve la tabla vacía y no falla.
+## Tablas (consultas)
 
-## Opción B: pegar las consultas a mano en el .pbix
+- `LB_Reboses`, `LB_Agua`, `LB_Tanques`: histórico + captura de la Power App desde `InicioPrueba` (Periodo = "Prueba 2027").
+  Las fuentes de la Power App son `Reboses`, `Calidad_Agua` y `Calidad_Crudo` (fiscalizados).
+- `LB_Diario`: valor diario por punto y variable (BSW, emulsión, agua libre, G&A, SST, remoción DAF).
+- `LB_Bandas`: por punto y variable, con todos los días históricos.
+  Incluye P10, P25, P50, P75, P90, media, desviación, % de días en KPI y el peor día.
+- `LB_Alertas`: cada día de prueba frente a su banda. Los niveles son:
+  - **3 Crítico:** fuera de KPI y peor que el histórico, o 3 días seguidos peor que el histórico.
+  - **2 Alerta:** fuera de KPI, o por encima del P90 (por debajo del P10 en remoción).
+  - **1 Similar:** dentro de P10–P90.
+  - **0 Mejor:** mejor que el 90 % de los días históricos.
 
-Use esta opción si prefiere conservar el .pbix actual.
+  También trae el **día histórico más parecido** (por valor y cambio diario) y lo que pasó al día siguiente.
 
-1. Abra **Transformar datos**.
-2. Para cada archivo `.m`, en este orden: **Nueva fuente › Consulta en blanco › Editor avanzado**. Pegue el contenido y renombre la consulta con el nombre del archivo, sin `.m`.
-   1. `Archivo Linea Base`
-   2. `InicioPrueba`
-   3. `LB_Reboses`
-   4. `LB_Agua`
-   5. `LB_AguaDiario`
-   6. `LB_Tanques`
-   7. `LB_Skim`
-   8. `LB_Quimica2020`
-   9. `LB_Resumen`
-3. Repita lo mismo con los `.m` de `consultas_nuevas`.
-4. **Cerrar y aplicar.**
+## Parámetros
 
-## Cómo funciona la comparación
+- `RutaLineaBase`: ruta del Excel de línea base.
+- `InicioPrueba`: 1-ene-2027. Para ver las alertas funcionando con datos actuales, póngalo en 1-oct-2026.
+- En `LB_Agua`, la lista `TrenesVertimiento = {"TREN 15"}` define los trenes de vertimiento.
 
-- `LB_Reboses` y `LB_Agua` juntan la historia (2020 marzo, 2022 Alberta, 2026) con lo capturado en la Power App desde `InicioPrueba` (1-ene-2027). Lo capturado aparece en Periodo como "Prueba 2027".
-- Colores por periodo: ámbar = 2020, gris = 2022 Alberta, negro = 2026, rojo = prueba.
-- El selector **Mes del año** compara el mismo mes en cada periodo.
-- **Para ver la página funcionando antes de 2027:** en Transformar datos › `InicioPrueba` ponga 1-oct-2026 y actualice.
-- En `LB_Agua`, la lista `TrenesVertimiento = {"TREN 15"}` define qué trenes van a vertimiento (KPI G&A 1 ppm).
-- En `tNivelesFWKO` y `tNivelesTratadores` faltan los volúmenes útiles (bbl): editar el registro `Volumenes` al inicio de cada consulta.
+## Pegar a mano en un .pbix existente (opcional)
 
-## Regenerar
+**Transformar datos › Nueva fuente › Consulta en blanco › Editor avanzado.** Pegue cada `.m` con su mismo nombre, en este orden:
 
-```
-python3 generador/make_pbit.py <pbix_con_modelo> <pbix_informe> powerbi/consultas_nuevas powerbi/consultas_linea_base linea_base/Linea_Base_Rubiales.xlsx salida.pbit
-```
+1. `RutaLineaBase`
+2. `Archivo Linea Base`
+3. `InicioPrueba`
+4. `LB_Reboses`
+5. `LB_Agua`
+6. `LB_Tanques`
+7. `LB_AguaDiario`
+8. `LB_Skim`
+9. `LB_Quimica2020`
+10. `LB_Resumen`
+11. `LB_Diario`
+12. `LB_Bandas`
+13. `LB_Alertas`
+
+Las medidas están en `generador/lb_measures.py` y las relaciones son `LB_Diario[Clave]` y `LB_Alertas[Clave]` → `LB_Bandas[Clave]`.
+Con la plantilla .pbit esto ya viene hecho.
