@@ -1,42 +1,50 @@
-# Línea base en el Power BI: 2 páginas nuevas
+# Línea base y consultas nuevas en el Power BI
 
-El pbix ya trae las páginas **Línea base · Crudo** y **Línea base · Agua**, con botones en la barra de navegación.
-Hasta crear las tablas de abajo, esas páginas muestran "campo faltante"; el resto del informe funciona igual.
+## Opción A (recomendada): plantilla con todo incorporado
 
-## Pasos (una sola vez, en Power BI Desktop, sin instalar nada)
+`powerbi/Tablero_Diario_Rubiales_SCADA_con_consultas.pbit` trae el informe completo y las consultas nuevas ya cargadas en Power Query:
 
-1. Copie `linea_base/Linea_Base_Rubiales.xlsx` a una carpeta fija del equipo (por ejemplo `C:\Rubiales\linea_base\`).
-2. **Inicio › Transformar datos** (abre Power Query).
-3. Para cada archivo `.m` de esta carpeta, en este orden:
-   **Nueva fuente › Consulta en blanco**, luego **Editor avanzado**. Pegue el contenido completo y presione **Listo**.
-   Después renombre la consulta con el nombre exacto del archivo, sin `.m`.
-   1. `RutaLineaBase`: ponga entre comillas la ruta real del Excel.
-   2. `InicioPrueba`: fecha desde la cual la captura de la Power App se muestra como "Prueba <año>". Viene con 1-ene-2027.
-   3. `LB_Reboses`: usa además la consulta `Reboses` que ya existe.
-   4. `LB_Agua`: usa además `Calidad_Agua`. Al inicio está la lista `TrenesVertimiento = {"TREN 15"}`; ajústela si cambian los trenes de vertimiento.
-   5. `LB_AguaDiario`, `LB_Tanques`, `LB_Skim`, `LB_Quimica2020`, `LB_Resumen`.
+- `tNivelesFWKO`, `tNivelesTratadores`, `tNovedades` y Retrolavados con Lado filtro y Producto remojo.
+- `LB_Reboses`, `LB_Agua`, `LB_AguaDiario`, `LB_Tanques`, `LB_Skim`, `LB_Quimica2020`, `LB_Resumen`.
+- Los parámetros `Archivo Linea Base` e `InicioPrueba`.
+
+Pasos:
+
+1. Suba `linea_base/Linea_Base_Rubiales.xlsx` a cualquier carpeta del SharePoint **ReporteDiarioCampoRubiales**, el mismo sitio del Excel del reporte diario. La consulta lo busca por nombre.
+2. Doble clic en el `.pbit`. Power BI pide iniciar sesión en SharePoint (cuenta de la organización) y carga todas las tablas.
+3. **Archivo › Guardar como** `Tablero_Diario_Rubiales_SCADA.pbix`. Desde ahí se usa como siempre.
+
+Si alguna tabla de la Power App todavía no existe en el Excel (por ejemplo `tNivelesFWKO`), la consulta devuelve la tabla vacía y no falla.
+
+## Opción B: pegar las consultas a mano en el .pbix
+
+Use esta opción si prefiere conservar el .pbix actual.
+
+1. Abra **Transformar datos**.
+2. Para cada archivo `.m`, en este orden: **Nueva fuente › Consulta en blanco › Editor avanzado**. Pegue el contenido y renombre la consulta con el nombre del archivo, sin `.m`.
+   1. `Archivo Linea Base`
+   2. `InicioPrueba`
+   3. `LB_Reboses`
+   4. `LB_Agua`
+   5. `LB_AguaDiario`
+   6. `LB_Tanques`
+   7. `LB_Skim`
+   8. `LB_Quimica2020`
+   9. `LB_Resumen`
+3. Repita lo mismo con los `.m` de `consultas_nuevas`.
 4. **Cerrar y aplicar.**
-
-Los nombres de tablas y columnas deben quedar exactamente así; los visuales ya están conectados a ellos.
 
 ## Cómo funciona la comparación
 
-- `LB_Reboses` y `LB_Agua` juntan la historia (2020 marzo, 2022 Alberta, 2026) con lo que se capture en la Power App desde `InicioPrueba`.
-- Lo capturado aparece en la columna **Periodo** como "Prueba 2027".
-- Todas las gráficas usan Periodo como serie:
-  - ámbar = 2020
-  - gris = 2022 Alberta
-  - negro = 2026
-  - rojo = prueba 2027
-- El selector **Mes del año** permite comparar el mismo mes en cada periodo.
-- **Para ver la página funcionando antes de 2027:** cambie `InicioPrueba` a `#date(2026, 10, 1)` y actualice. La captura actual aparecerá como "Prueba 2026".
+- `LB_Reboses` y `LB_Agua` juntan la historia (2020 marzo, 2022 Alberta, 2026) con lo capturado en la Power App desde `InicioPrueba` (1-ene-2027). Lo capturado aparece en Periodo como "Prueba 2027".
+- Colores por periodo: ámbar = 2020, gris = 2022 Alberta, negro = 2026, rojo = prueba.
+- El selector **Mes del año** compara el mismo mes en cada periodo.
+- **Para ver la página funcionando antes de 2027:** en Transformar datos › `InicioPrueba` ponga 1-oct-2026 y actualice.
+- En `LB_Agua`, la lista `TrenesVertimiento = {"TREN 15"}` define qué trenes van a vertimiento (KPI G&A 1 ppm).
+- En `tNivelesFWKO` y `tNivelesTratadores` faltan los volúmenes útiles (bbl): editar el registro `Volumenes` al inicio de cada consulta.
 
-## Actualizar la línea base con datos nuevos (por ejemplo, Agua 2026)
-
-En una terminal con Python, desde `linea_base/generador`:
+## Regenerar
 
 ```
-python3 etl.py <carpeta_excel> <salida>
+python3 generador/make_pbit.py <pbix_con_modelo> <pbix_informe> powerbi/consultas_nuevas powerbi/consultas_linea_base linea_base/Linea_Base_Rubiales.xlsx salida.pbit
 ```
-
-Reemplace el Excel y en Power BI presione **Actualizar**.

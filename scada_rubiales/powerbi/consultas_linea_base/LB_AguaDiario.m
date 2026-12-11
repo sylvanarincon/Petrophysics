@@ -1,6 +1,6 @@
 // Agua diaria 2022: G&A y SST promedio de inyección y vertimiento, volúmenes de agua y producción de crudo
 let
-    Libro = Excel.Workbook(File.Contents(RutaLineaBase), null, true),
+    Libro = Excel.Workbook(#"Archivo Linea Base", null, true),
     H = Table.PromoteHeaders(Libro{[Item = "hAguaDiario", Kind = "Sheet"]}[Data], [PromoteAllScalars = true]),
     Num = (v) => if v = null then null else if v is number then v else try Number.From(Text.Replace(Text.From(v), ",", "."), "en-US") otherwise null,
     Fec = (v) => if v is date then v else if v is datetime then Date.From(v) else if v is number then Date.From(v) else try Date.From(v) otherwise null,

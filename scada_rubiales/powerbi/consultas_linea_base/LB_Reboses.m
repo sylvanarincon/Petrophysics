@@ -1,6 +1,6 @@
 // BSW de rebose: línea base (2022 Alberta, 2026) + captura de la prueba (tabla Reboses de la Power App desde InicioPrueba)
 let
-    Libro = Excel.Workbook(File.Contents(RutaLineaBase), null, true),
+    Libro = Excel.Workbook(#"Archivo Linea Base", null, true),
     H = Table.PromoteHeaders(Libro{[Item = "hReboses", Kind = "Sheet"]}[Data], [PromoteAllScalars = true]),
     Num = (v) => if v = null then null else if v is number then v else try Number.From(Text.Replace(Text.From(v), ",", "."), "en-US") otherwise null,
     Fec = (v) => if v is date then v else if v is datetime then Date.From(v) else if v is number then Date.From(v) else try Date.From(v) otherwise null,

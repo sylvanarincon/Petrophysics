@@ -1,6 +1,6 @@
 // Tabla de línea base: n, media, P10, P50, P90, máximo y % dentro de KPI por equipo y periodo
 let
-    Libro = Excel.Workbook(File.Contents(RutaLineaBase), null, true),
+    Libro = Excel.Workbook(#"Archivo Linea Base", null, true),
     H = Table.PromoteHeaders(Libro{[Item = "LineaBase", Kind = "Sheet"]}[Data], [PromoteAllScalars = true]),
     Num = (v) => if v = null then null else if v is number then v else try Number.From(Text.Replace(Text.From(v), ",", "."), "en-US") otherwise null,
     Fec = (v) => if v is date then v else if v is datetime then Date.From(v) else if v is number then Date.From(v) else try Date.From(v) otherwise null,
