@@ -12,9 +12,13 @@ let
     Cols = {"Periodo", "Fecha", "Hora", "Equipo", "Agua_pct", "Emulsion_pct", "Solidos_pct", "BSW_pct"},
     Hist = Table.FromRecords(Table.TransformRows(H, each [Periodo = Text.From([Periodo]), Fecha = Fec([Fecha]), Hora = HoraTxt([Hora]), Equipo = NomEq([Equipo]),
         Agua_pct = Num([Agua_pct]), Emulsion_pct = Num([Emulsion_pct]), Solidos_pct = Num([Solidos_pct]), BSW_pct = Num([BSW_total_pct])]), Cols),
+    // Periodo de cada fila del reporte: desde InicioPrueba = «Prueba <año>»; antes = periodo histórico (2020 marzo, 2022 Alberta, 2026…)
+    PerVivo = (f) => if f >= InicioPrueba then "Prueba " & Text.From(Date.Year(f)) else if Date.Year(f) = 2022 then "2022 Alberta"
+        else if Date.Year(f) = 2020 then "2020 marzo" else Text.From(Date.Year(f)),
+    FechasHist = List.Buffer(List.Distinct(Hist[Fecha])),
     Vivo0 = try Table.Buffer(Reboses_Reporte) otherwise #table({"Fecha", "Hora", "Equipo", "BSW"}, {}),
-    VivoF = Table.SelectRows(Vivo0, each Fec([Fecha]) <> null and Fec([Fecha]) >= InicioPrueba),
-    Vivo = Table.FromRecords(Table.TransformRows(VivoF, each [Periodo = "Prueba " & Text.From(Date.Year(Fec([Fecha]))), Fecha = Fec([Fecha]), Hora = HoraTxt([Hora]),
+    VivoF = Table.SelectRows(Vivo0, each Fec([Fecha]) <> null and not List.Contains(FechasHist, Fec([Fecha]))),
+    Vivo = Table.FromRecords(Table.TransformRows(VivoF, each [Periodo = PerVivo(Fec([Fecha])), Fecha = Fec([Fecha]), Hora = HoraTxt([Hora]),
         Equipo = NomEq([Equipo]), Agua_pct = Num(Record.FieldOrDefault(_, "% Agua")), Emulsion_pct = Num(Record.FieldOrDefault(_, "Emulsión")),
         Solidos_pct = Num(Record.FieldOrDefault(_, "Sólidos")), BSW_pct = Num([BSW])]), Cols),
     Todo = Table.SelectRows(Table.Combine({Hist, Vivo}), each [BSW_pct] <> null and [Equipo] <> null and [Fecha] <> null),

@@ -70,6 +70,12 @@ Con la plantilla .pbit esto ya viene hecho.
 - Ninguno trae una selección guardada: al abrir se ve todo el periodo; elija el día o el rango.
 - *Hora del reporte* solo lista las horas que tienen lecturas en las fechas elegidas (como se reporta: 02, 08, 14 y 20 h en reboses; la hora de captura en la Power App).
 
+**Periodos 2020 · 2022 · 2026 en las hojas «Histórico y prueba»**
+- 2020 marzo y 2022 Alberta salen del Excel de línea base; 2026 de la hoja hReboses (crudo) y del reporte de la Power App antes de `InicioPrueba` (agua oct–nov 2026 y fiscalizaciones). Desde `InicioPrueba` los datos se marcan como «Prueba <año>».
+- Agua 2026 antes de octubre: el archivo Agua_2.xlsx llegó truncado y no se pudo leer; si se vuelve a enviar, se agrega a la hoja hAguaTrenes.
+- Estas hojas también tienen el encabezado Fecha · Hora del reporte · Fase (LB_* relacionadas con Calendario y Hora_Dia).
+- Se eliminaron las hojas originales desde «Crudo · Resumen» hasta «Retrolavados · Dosis y eficiencia».
+
 **El histórico va dentro del mismo SCADA** (consultas `*_Historico.m`):
 - `Reboses` = Power App + hoja `hReboses` (2022 Alberta y 2026). `Calidad_Agua` = Power App + `hAguaTrenes` (2020 y 2022). `Calidad_Crudo` = Power App + `hTanquesPuntoAPunto`.
 - Las filas del Excel de línea base solo se agregan en las fechas que la Power App no tiene (no se duplican).

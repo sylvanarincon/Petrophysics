@@ -12,15 +12,19 @@ let
     Hist = Table.FromRecords(Table.TransformRows(H, each [Periodo = Text.From([Periodo]), Fecha = Fec([Fecha]), Hora = HoraTxt([Hora]), Tren = Text.From([Tren]),
         Punto = Text.From([Punto]), Etapa = Etq(Text.From([Etapa])), GYA_ppm = Num([GYA_ppm]), SST_ppm = Num([SST_ppm])]), Cols),
     // Punto de muestra de la Power App: "ENTRADA TREN 16", "SALIDA TREN 16", "FILTRO A TREN 16"
+    // Periodo de cada fila del reporte: desde InicioPrueba = «Prueba <año>»; antes = periodo histórico (2020 marzo, 2022 Alberta, 2026…)
+    PerVivo = (f) => if f >= InicioPrueba then "Prueba " & Text.From(Date.Year(f)) else if Date.Year(f) = 2022 then "2022 Alberta"
+        else if Date.Year(f) = 2020 then "2020 marzo" else Text.From(Date.Year(f)),
+    FechasHist = List.Buffer(List.Distinct(Hist[Fecha])),
     Vivo0 = try Table.Buffer(Calidad_Agua_Reporte) otherwise #table({"Fecha", "Hora", "Punto de muestra", "O/W [ppm]", "TSS [ppm]"}, {}),
-    VivoF = Table.SelectRows(Vivo0, each Fec([Fecha]) <> null and Fec([Fecha]) >= InicioPrueba and [#"Punto de muestra"] <> null
+    VivoF = Table.SelectRows(Vivo0, each Fec([Fecha]) <> null and not List.Contains(FechasHist, Fec([Fecha])) and [#"Punto de muestra"] <> null
         and Text.Contains(Text.Upper(Text.From([#"Punto de muestra"])), "TREN")),
     Parse = (p) => let u = Text.Upper(Text.Trim(Text.From(p))), n = Text.AfterDelimiter(u, "TREN "),
             tren = "TREN " & Text.PadStart(Text.Trim(n), 2, "0"),
             et = if Text.StartsWith(u, "ENTRADA") then "1 Entrada DAF" else if Text.StartsWith(u, "SALIDA") then "2 Salida DAF" else if Text.StartsWith(u, "FILTRO") then "3 Filtros" else null,
             pt = if Text.StartsWith(u, "FILTRO") then "Filtro " & Text.Middle(u, 7, 1) else if Text.StartsWith(u, "ENTRADA") then "Entrada" else if Text.StartsWith(u, "SALIDA") then "Salida" else null
         in [Tren = tren, Etapa = et, Punto = pt],
-    Vivo = Table.FromRecords(Table.TransformRows(VivoF, each let p = Parse([#"Punto de muestra"]) in [Periodo = "Prueba " & Text.From(Date.Year(Fec([Fecha]))),
+    Vivo = Table.FromRecords(Table.TransformRows(VivoF, each let p = Parse([#"Punto de muestra"]) in [Periodo = PerVivo(Fec([Fecha])),
         Fecha = Fec([Fecha]), Hora = HoraTxt([Hora]), Tren = p[Tren], Punto = p[Punto], Etapa = p[Etapa],
         GYA_ppm = Num(Record.FieldOrDefault(_, "O/W [ppm]")), SST_ppm = Num(Record.FieldOrDefault(_, "TSS [ppm]"))]), Cols),
     Todo = Table.SelectRows(Table.Combine({Hist, Vivo}), each [Etapa] <> null and [Fecha] <> null and ([GYA_ppm] <> null or [SST_ppm] <> null)),

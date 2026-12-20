@@ -10,9 +10,13 @@ let
     Hist = Table.FromRecords(Table.TransformRows(H, each [Periodo = Text.From([Periodo]), Tanque = Text.From([Tanque]), Inicio_recibo = FH([Inicio_recibo]),
         Inicio_drenado = FH([Inicio_drenado]), A_punto = FH([A_punto]), Fecha = Fec([Fecha]), Horas_drenado_a_punto = Num([Horas_drenado_a_punto]),
         Horas_recibo_a_punto = Num([Horas_recibo_a_punto]), Temperatura_F = Num([Temperatura_F]), BSW_fiscal_pct = Num([BSW_fiscal_pct])]), Cols),
+    // Periodo de cada fila del reporte: desde InicioPrueba = «Prueba <año>»; antes = periodo histórico (2020 marzo, 2022 Alberta, 2026…)
+    PerVivo = (f) => if f >= InicioPrueba then "Prueba " & Text.From(Date.Year(f)) else if Date.Year(f) = 2022 then "2022 Alberta"
+        else if Date.Year(f) = 2020 then "2020 marzo" else Text.From(Date.Year(f)),
+    FechasHist = List.Buffer(List.Distinct(Hist[Fecha])),
     Vivo0 = try Table.Buffer(Calidad_Crudo_Reporte) otherwise #table({"Fecha", "Punto de muestra", "Estado"}, {}),
-    VivoF = Table.SelectRows(Vivo0, each Fec([Fecha]) <> null and Fec([Fecha]) >= InicioPrueba and Record.FieldOrDefault(_, "Estado") = "Fiscalizado"),
-    Vivo = Table.FromRecords(Table.TransformRows(VivoF, each [Periodo = "Prueba " & Text.From(Date.Year(Fec([Fecha]))), Tanque = Text.From([#"Punto de muestra"]),
+    VivoF = Table.SelectRows(Vivo0, each Fec([Fecha]) <> null and not List.Contains(FechasHist, Fec([Fecha])) and Record.FieldOrDefault(_, "Estado") = "Fiscalizado"),
+    Vivo = Table.FromRecords(Table.TransformRows(VivoF, each [Periodo = PerVivo(Fec([Fecha])), Tanque = Text.From([#"Punto de muestra"]),
         Inicio_recibo = FH(Record.FieldOrDefault(_, "Inicia recibo")), Inicio_drenado = FH(Record.FieldOrDefault(_, "Cierra recibo")),
         A_punto = FH(Record.FieldOrDefault(_, "Fiscalizado")), Fecha = Fec([Fecha]), Horas_drenado_a_punto = Num(Record.FieldOrDefault(_, "Tiempo puesta a punto [h]")),
         Horas_recibo_a_punto = let a = FH(Record.FieldOrDefault(_, "Inicia recibo")), b = FH(Record.FieldOrDefault(_, "Fiscalizado")) in if a = null or b = null then null else Duration.TotalHours(b - a),

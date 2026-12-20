@@ -79,7 +79,7 @@ MEASURES += [
     ("Dim_Equipo", "Eq color alerta", "CALCULATE ( [Color mensaje alerta], TREATAS ( VALUES ( Dim_Equipo[Equipo] ), LB_Alertas[Equipo base] ) )", None),
     ("Hora_Dia", "Lecturas en la hora",
      "VAR _n = COUNTROWS ( Reboses ) + COUNTROWS ( Calidad_Agua ) + COUNTROWS ( Calidad_Crudo ) + COUNTROWS ( tNivelesFWKO ) + COUNTROWS ( tNivelesTratadores )\n"
-     "    + COUNTROWS ( tInterfasesTanques ) + COUNTROWS ( tPerfilCrudo ) + COUNTROWS ( tInterfasesSkim ) + COUNTROWS ( tPerfilSkim )\nRETURN IF ( _n > 0, _n )", "0"),
+     "    + COUNTROWS ( tInterfasesTanques ) + COUNTROWS ( tPerfilCrudo ) + COUNTROWS ( tInterfasesSkim ) + COUNTROWS ( tPerfilSkim )\n    + COUNTROWS ( LB_Reboses ) + COUNTROWS ( LB_Agua )\nRETURN IF ( _n > 0, _n )", "0"),
     ("Dim_Equipo", "Página detalle equipo",
      'VAR _t = SELECTEDVALUE ( Dim_Equipo[Tipo] )\nRETURN\n    SWITCH ( TRUE (),\n'
      '        _t IN { "FWKO", "Tratador" }, "%s",\n        _t IN { "TK cabeza", "TK almacenamiento" }, "%s",\n'

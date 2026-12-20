@@ -8,6 +8,8 @@
 - Calendario arranca en la fecha más antigua del histórico de línea base (2020) para poder elegir cualquier día.
 Lo usa make_pbit.py; to_schema() registra las tablas/columnas nuevas en data/_schema.csv para validar referencias."""
 
+LB_HORA = ["LB_Reboses", "LB_Agua"]          # hora en texto «HH:mm»
+LB_FECHA = ["LB_Reboses", "LB_Agua", "LB_Tanques", "LB_Diario", "LB_AguaDiario", "LB_Skim", "LB_Quimica2020"]
 HORA_TABLES = ["Calidad_Agua", "Calidad_Crudo", "Reboses", "tNivelesFWKO", "tNivelesTratadores", "tInterfasesTanques", "tPerfilCrudo",
                "tInterfasesSkim", "tPerfilSkim"]
 
@@ -41,7 +43,10 @@ CALC_COLUMNS = [(t, "Hora del día", hora_col(t), "dateTime", "hh:nn") for t in 
     ("Dim_Muestras_Agua", "Equipo base",
      'VAR _e = Dim_Muestras_Agua[Equipo muestra]\nRETURN\n    IF ( LEFT ( _e, 7 ) = "FILTRO ", MID ( _e, 10, 20 ), _e )', "string", None)] + [
     (t, "Equipo base", f'VAR _p = {t}[Punto]\nVAR _i = SEARCH ( " · ", _p, 1, 0 )\nRETURN\n    IF ( _i > 0, LEFT ( _p, _i - 1 ), _p )', "string", None)
-    for t in ("LB_Diario", "LB_Alertas", "LB_Bandas")]
+    for t in ("LB_Diario", "LB_Alertas", "LB_Bandas")] + [
+    (t, "Hora del día", f'VAR _h = {t}[Hora]\nVAR _n = IFERROR ( VALUE ( LEFT ( _h, 2 ) ), BLANK () )\nVAR _m = IFERROR ( VALUE ( MID ( _h, 4, 2 ) ), 0 )\n'
+     'RETURN\n    IF ( ISBLANK ( _n ), BLANK (), TIME ( MOD ( _n + IF ( _m >= 30, 1, 0 ), 24 ), 0, 0 ) )', "dateTime", "hh:nn")
+    for t in LB_HORA]
 
 _r = lambda a, b, c, d: (a, b, c, d)
 RELATIONSHIPS = [_r(t, "Hora del día", "Hora_Dia", "Hora") for t in HORA_TABLES] + [
@@ -49,7 +54,8 @@ RELATIONSHIPS = [_r(t, "Hora del día", "Hora_Dia", "Hora") for t in HORA_TABLES
     _r("tNivelesFWKO", "Equipo", "Dim_Equipo", "Equipo"), _r("tNivelesTratadores", "Equipo", "Dim_Equipo", "Equipo"),
     _r("Tanque", "Tanque", "Dim_Equipo", "Equipo"), _r("Reboses", "Equipo base", "Dim_Equipo", "Equipo"),
     _r("Dim_Muestras_Agua", "Equipo base", "Dim_Equipo", "Equipo"), _r("LB_Diario", "Equipo base", "Dim_Equipo", "Equipo"),
-    _r("LB_Alertas", "Fecha", "Calendario", "Fecha"), _r("LB_Alertas", "Equipo base", "Dim_Equipo", "Equipo")]
+    _r("LB_Alertas", "Fecha", "Calendario", "Fecha"), *[_r(t, "Fecha", "Calendario", "Fecha") for t in LB_FECHA],
+    *[_r(t, "Hora del día", "Hora_Dia", "Hora") for t in LB_HORA], _r("LB_Alertas", "Equipo base", "Dim_Equipo", "Equipo")]
 
 CALENDARIO_OLD = "COALESCE ( MIN ( Reboses[Fecha] ), TODAY () ) ) )"
 CALENDARIO_NEW = "MIN ( COALESCE ( MIN ( Reboses[Fecha] ), TODAY () ), COALESCE ( MIN ( LB_Diario[Fecha] ), TODAY () ) ) ) )"

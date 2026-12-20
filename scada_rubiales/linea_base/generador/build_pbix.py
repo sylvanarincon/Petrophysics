@@ -100,7 +100,7 @@ for name in list(files):
         ref = v["query"]["queryState"]["Values"]["projections"][0]["queryRef"]
     except (KeyError, IndexError):
         continue
-    if ref not in SYNC or name.split("/")[3].startswith(("lb0",)):
+    if ref not in SYNC:
         continue
     v.get("objects", {}).pop("general", None)
     for d in v.get("objects", {}).get("data", []):
@@ -110,6 +110,17 @@ for name in list(files):
     nsync += 1
 print("selectores sincronizados:", nsync)
 pages_json = json.loads(files[P + "pages.json"])
+# Se eliminan las hojas originales («Crudo · Resumen» en adelante): su contenido ya está en las pantallas SCADA y en las hojas 2–10
+BORRAR = ["e2f3a4b5c6d7e8f9a0b1", "d1e2f3a4b5c6d7e8f9a0", "a3b4c5d6e7f8a9b0c1d2", "b4c5d6e7f8a9b0c1d2e3", "f2a3b4c5d6e7f8a9b0c1", "a1b2c3d4e5f6a7b8c9d0",
+          "pf01perfilescrudo001", "pf02tendenciasdren01", "pf03perfilesskim0001", "ag01resumenagua00001", "ag02dosificacion0001", "ag03calidadvariable1",
+          "ag04multivariable001", "rt01resumenretro0001", "rt02diferencialpres1", "rt03dosiseficiencia1"]
+for n in list(files):
+    if any(n.startswith(P + b + "/") for b in BORRAR):
+        del files[n]
+order = [n for n in order if n in files]
+pages_json["pageOrder"] = [p for p in pages_json["pageOrder"] if p not in BORRAR]
+refs = [n for n in files if n.startswith(P) and any(b.encode() in files[n] for b in BORRAR)]
+print("hojas eliminadas:", len(BORRAR), "· referencias que quedan:", refs)
 nuevas = scada_ids + h_ids[:1] + new_sections + lb_ids + h_ids[1:]
 pages_json["pageOrder"] = nuevas + [p for p in pages_json["pageOrder"] if p not in nuevas]
 pages_json["activePageName"] = scada_ids[0]
