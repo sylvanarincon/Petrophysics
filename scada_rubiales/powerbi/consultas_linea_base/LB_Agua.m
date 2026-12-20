@@ -2,7 +2,7 @@
 let
     TrenesVertimiento = {"TREN 15"},   // trenes cuyo filtrado va a vertimiento (KPI G&A 1 ppm); el resto es inyección (5 ppm)
     Libro = Excel.Workbook(#"Archivo Linea Base", null, true),
-    H = Table.PromoteHeaders(Libro{[Item = "hAguaTrenes", Kind = "Sheet"]}[Data], [PromoteAllScalars = true]),
+    H = QuitarDummy(Table.PromoteHeaders(Libro{[Item = "hAguaTrenes", Kind = "Sheet"]}[Data], [PromoteAllScalars = true])),
     Num = (v) => if v = null then null else if v is number then v else try Number.From(Text.Replace(Text.From(v), ",", "."), "en-US") otherwise null,
     Fec = (v) => if v is date then v else if v is datetime then Date.From(v) else if v is number then Date.From(v) else try Date.From(v) otherwise null,
     HoraTxt = (v) => if v is time then Time.ToText(v, "HH:mm") else if v is datetime then DateTime.ToText(v, "HH:mm")

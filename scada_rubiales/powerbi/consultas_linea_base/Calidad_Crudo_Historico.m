@@ -7,7 +7,7 @@ let
         #"Novedades Operativas" = text, Comentarios = text, #"BSW cliente" = number, FechaHora = datetime], {}),
     Leer = () => let
         Libro = Excel.Workbook(#"Archivo Linea Base", null, true),
-        H = Table.PromoteHeaders(Libro{[Item = "hTanquesPuntoAPunto", Kind = "Sheet"]}[Data], [PromoteAllScalars = true]),
+        H = QuitarDummy(Table.PromoteHeaders(Libro{[Item = "hTanquesPuntoAPunto", Kind = "Sheet"]}[Data], [PromoteAllScalars = true])),
         Num = (v) => if v = null then null else if v is number then v else try Number.From(Text.Replace(Text.From(v), ",", "."), "en-US") otherwise null,
         FH = (v) => if v is datetime then v else if v is date then DateTime.From(v) else if v is number then DateTime.From(v) else try DateTime.From(v) otherwise null,
         Filas = Table.SelectRows(H, each FH([A_punto]) <> null and [Tanque] <> null),

@@ -7,7 +7,7 @@ let
         NTU = number, #"TSS [ppm]" = number, #"Cumple pH" = text, #"Cumple G&A" = text, #"Cumple turbidez" = text, #"Cumple SST" = text, FechaHora = datetime], {}),
     Leer = () => let
         Libro = Excel.Workbook(#"Archivo Linea Base", null, true),
-        H = Table.PromoteHeaders(Libro{[Item = "hAguaTrenes", Kind = "Sheet"]}[Data], [PromoteAllScalars = true]),
+        H = QuitarDummy(Table.PromoteHeaders(Libro{[Item = "hAguaTrenes", Kind = "Sheet"]}[Data], [PromoteAllScalars = true])),
         Num = (v) => if v = null then null else if v is number then v else try Number.From(Text.Replace(Text.From(v), ",", "."), "en-US") otherwise null,
         Fec = (v) => if v is date then v else if v is datetime then Date.From(v) else if v is number then Date.From(v) else try Date.From(v) otherwise null,
         Hor = (v) => if v is time then v else if v is datetime then DateTime.Time(v) else if v is number then Time.From(v - Number.RoundDown(v)) else if v = null then null else try Time.From(Text.Start(Text.Trim(Text.From(v)), 5)) otherwise null,
@@ -29,7 +29,7 @@ let
         Num = (v) => if v = null then null else if v is number then v else try Number.From(Text.Replace(Text.From(v), ",", "."), "en-US") otherwise null,
         FH = (v) => if v is datetime then v else if v is date then DateTime.From(v) else if v is number then DateTime.From(v) else try DateTime.From(v) otherwise null,
         Cum = (v, k) => if v = null then null else if v <= k then "Cumple" else "No cumple",
-        P = try Table.PromoteHeaders(Libro{[Item = "hAguaPiscina", Kind = "Sheet"]}[Data], [PromoteAllScalars = true]) otherwise #table({"FechaHora"}, {}),
+        P = try QuitarDummy(Table.PromoteHeaders(Libro{[Item = "hAguaPiscina", Kind = "Sheet"]}[Data], [PromoteAllScalars = true])) otherwise #table({"FechaHora"}, {}),
         P1 = Table.FromRecords(Table.TransformRows(Table.SelectRows(P, each FH([FechaHora]) <> null), each let t = FH([FechaHora]), g = Num([GYA_ppm]), n = Num([NTU]) in
             [Fecha = DateTime.Date(t), Hora = DateTime.Time(t), #"Punto de muestra" = Text.From([Punto]), Grupo = "PISCINAS", #"Tipo de agua" = "Inyección", pH = null,
              #"O/W [ppm]" = g, NTU = n, #"TSS [ppm]" = null, #"Cumple pH" = null, #"Cumple G&A" = Cum(g, 5), #"Cumple turbidez" = Cum(n, 50), #"Cumple SST" = null,

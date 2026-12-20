@@ -10,14 +10,23 @@
 El Excel de línea base se lee desde su computador, sin SharePoint ni credenciales.
 Los datos de la prueba siguen saliendo del Excel de la Power App (consulta `Archivo Excel`).
 
-## Páginas nuevas (al final, y en la barra de navegación)
+## Hoja de histórico (después de «SCADA histórico»)
 
-| Página | Hoja del Excel | Qué compara |
-|---|---|---|
-| Histórico y prueba · Crudo | hReboses, LineaBase | BSW, agua libre, emulsión y sólidos por FWKO, TK cabeza y tratador; mismo calendario; % en KPI; mes y hora |
-| Histórico y prueba · Agua | hAguaTrenes, hAguaDiario, LineaBase | G&A y SST por etapa y tren, remoción DAF, filtros, mismo calendario, carga de agua vs calidad |
-| Histórico y prueba · Tanques, skims y química | hTanquesPuntoAPunto, hSkimNata, hQuimica2020 | Puesta a punto y BSW fiscal (histórico y prueba), nata de skims, dosis 2020 |
-| Alertas de comportamiento | todas | Cada día de prueba de cada punto frente a su histórico, con el día histórico más parecido |
+Una sola hoja, **Histórico y prueba · Agua y crudo**, reemplaza las 4 hojas anteriores de línea base. Todos sus selectores filtran agua y crudo a la vez:
+Fecha · Hora · Fase (encabezado, sincronizados con el resto del informe), Periodo (`Dim_Periodo`), Área, Grupo, Punto y Variable (`LB_Bandas`).
+
+| Sección | Qué muestra |
+|---|---|
+| Tarjetas | Días con datos fuera de KPI en 2022 Alberta, 2026 y prueba; % de días-punto en KPI; alertas de la prueba; último día de prueba |
+| Alertas · días fuera de parámetros | Puntos fuera de KPI por día (2022, 2026, prueba), matriz punto × periodo y tabla de cada día fuera de KPI (`LB_Diario[Estado KPI]`) |
+| Crudo | BSW diario de FWKO, TK cabeza y tratadores en el mismo calendario y mediana por equipo y periodo |
+| Agua | G&A y SST de salida de filtros (trenes 16–18), G&A y NTU de la piscina 0005, medianas por tren y remoción DAF |
+| Prueba frente al histórico | Tendencia del punto elegido vs banda P10–P90, multivariable del punto, mapa de alertas y tabla con el día histórico similar |
+
+**Datos dummy de la prueba (1–10 de enero de 2027).** `linea_base/generador/dummy2027.py` agrega filas con Periodo «Prueba 2027» y Fuente «DUMMY» a hReboses,
+hAguaTrenes, hAguaPiscina y hTanquesPuntoAPunto, con eventos fuera de parámetros a propósito (FWKO 3 del 4 al 6, ET-0101 el 8, TK cabeza 1 el 9,
+filtros del tren 16 del 5 al 7, piscina 0005 el 3 y el 9, TK-203 el 7). La función `QuitarDummy` los quita sola en cuanto la Power App tenga la primera captura
+desde `InicioPrueba`; también se pueden borrar del Excel (filas con Periodo «Prueba 2027»).
 
 ## Tablas (consultas)
 
@@ -76,7 +85,7 @@ Con la plantilla .pbit esto ya viene hecho.
   Sale de la hoja PROMEDIOS ANALISTAS de Agua_2.xlsx: G&A (columnas verdes = PARAMETROS D y E) y NTU (columnas azules = PARAMETROS ES y ET);
   cada lectura es el promedio de los dos analistas. La genera `linea_base/generador/agua2026.py Agua_2.xlsx Linea_Base_Rubiales.xlsx`.
   Entra a Calidad_Agua (punto PISCINA 0005, fechas que la Power App no tiene) y a LB_Diario (variables G&A ppm, NTU, SST ppm) → bandas, alertas,
-  detalle de la piscina y la sección «Piscina 0005» de la hoja «Histórico y prueba · Agua». 2022 Alberta usa G&A/SST de inyección de hAguaDiario.
+  detalle de la piscina y la sección de agua de la hoja «Histórico y prueba · Agua y crudo». 2022 Alberta usa G&A/SST de inyección de hAguaDiario.
 - SST de piscinas 2026 (hoja SST de Agua_2): el archivo llegó cortado y esa hoja no viene dentro; cuando llegue completo se agrega a hAguaPiscina (columna SST).
 - Estas hojas también tienen el encabezado Fecha · Hora del reporte · Fase (LB_* relacionadas con Calendario y Hora_Dia).
 - Se eliminaron las hojas originales desde «Crudo · Resumen» hasta «Retrolavados · Dosis y eficiencia».

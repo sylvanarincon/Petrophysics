@@ -129,6 +129,8 @@ exprs.append({"name": "Archivo Linea Base", "kind": "m", "expression": mexpr(rea
 nocom = lambda txt: "\n".join(l for l in txt.splitlines() if not l.lstrip().startswith("//")).strip()
 exprs.append({"name": "InicioPrueba", "kind": "m", "expression": nocom(read(QLB, "InicioPrueba")), "queryGroup": "Origen",
               "annotations": [{"name": "PBI_ResultType", "value": "Date"}]})
+exprs.append({"name": "QuitarDummy", "kind": "m", "expression": mexpr(read(QLB, "QuitarDummy")), "queryGroup": "Origen",
+              "annotations": [{"name": "PBI_ResultType", "value": "Function"}]})
 
 T, D, TM, DTM, N, I = "string", "date", "time", "datetime", "double", "int64"
 
@@ -170,7 +172,7 @@ new += [new_table("LB_Tanques", [("Periodo", T), ("Tanque", T), ("Inicio_recibo"
                                  ("Horas_drenado_a_punto", N), ("Horas_recibo_a_punto", N), ("Temperatura_F", N), ("BSW_fiscal_pct", N), ("Evento", T), ("Cumple_pct", N)],
                   mexpr(read(QLB, "LB_Tanques"))),
         new_table("LB_Diario", [("Area", T), ("Grupo", T), ("Punto", T), ("Variable", T), ("Periodo", T), ("Fecha", D), ("Valor", N), ("KPI", N), ("n", I),
-                                ("Fase", T), ("Clave", T), ("Mejor si", T), ("Mes del año", I), ("Fecha comparable", D), ("Dentro_KPI_pct", N)], mexpr(read(QLB, "LB_Diario"))),
+                                ("Fase", T), ("Clave", T), ("Mejor si", T), ("Mes del año", I), ("Fecha comparable", D), ("Dentro_KPI_pct", N), ("Estado KPI", T)], mexpr(read(QLB, "LB_Diario"))),
         new_table("LB_Bandas", [("Clave", T), ("Area", T), ("Grupo", T), ("Punto", T), ("Variable", T), ("Mejor si", T), ("Dias", I), ("P10", N), ("P25", N), ("P50", N),
                                 ("P75", N), ("P90", N), ("Media", N), ("Desv", N), ("Min", N), ("Max", N), ("KPI", N), ("Pct_dias_KPI", N), ("Periodos", T),
                                 ("Fecha peor dia", D)], mexpr(read(QLB, "LB_Bandas"))),
@@ -233,7 +235,7 @@ model_ann = [a for a in ann.get((1, 1), []) if a["name"] != "PBI_ProTooling"]
 for a in model_ann:
     if a["name"] == "PBI_QueryOrder":
         order = json.loads(a["value"])
-        order += [n for n in ["RutaLineaBase", "Archivo Linea Base", "InicioPrueba"] + [f"{a}_{b}" for a in ("Reboses", "Calidad_Agua", "Calidad_Crudo") for b in ("Reporte", "Historico")] + [t["name"] for t in new] if n not in order]
+        order += [n for n in ["RutaLineaBase", "Archivo Linea Base", "InicioPrueba", "QuitarDummy"] + [f"{a}_{b}" for a in ("Reboses", "Calidad_Agua", "Calidad_Crudo") for b in ("Reporte", "Historico")] + [t["name"] for t in new] if n not in order]
         a["value"] = json.dumps(order, ensure_ascii=False)
 
 mrow = rows("select * from Model")[0]

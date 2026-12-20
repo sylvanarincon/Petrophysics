@@ -77,14 +77,16 @@ lit, solid, vid = sections.lit, sections.solid, sections.vid
 import scada_native_pages as scada_pages
 import pages5
 import pages6
-sections.NAV = [(short, p) for p, _, short in scada_pages.SCADA_PAGES] + [(short, p) for p, _, short in pages6.PAGES] + [(short, p) for p, _, short in pages2.PAGES[1:]] + [(short, p) for p, _, short in pages5.PAGES]
+import pages7
+sections.NAV = [(short, p) for p, _, short in scada_pages.SCADA_PAGES] + [(short, p) for p, _, short in pages6.PAGES] + [(short, p) for p, _, short in pages7.PAGES] + [(short, p) for p, _, short in pages2.PAGES[1:]]
 scada_ids = scada_pages.build(files, {"fecha": fecha_slicer, "fase": fase_slicer})
 new_sections = pages2.build(files, {"fecha": fecha_slicer, "fase": fase_slicer})
 import pages3
 pages3.build(files, {"fecha": fecha_slicer, "fase": fase_slicer})
 import pages4
 pages4.build(files)
-lb_ids = pages5.build(files, {"fecha": fecha_slicer, "fase": fase_slicer})
+# Las 4 hojas de línea base (pages5) se reemplazan por una sola hoja de agua y crudo (pages7); pages5 queda como librería de gráficas
+lb_ids = pages7.build(files, {"fecha": fecha_slicer, "fase": fase_slicer})
 h_ids = pages6.build(files, {"fecha": fecha_slicer, "fase": fase_slicer})
 # Fecha, hora y fase iguales en todas las hojas: mismo grupo de sincronización y sin selección guardada
 # (así todas las hojas muestran los mismos datos y cualquier fecha del histórico o de la prueba se puede elegir)
@@ -121,7 +123,7 @@ order = [n for n in order if n in files]
 pages_json["pageOrder"] = [p for p in pages_json["pageOrder"] if p not in BORRAR]
 refs = [n for n in files if n.startswith(P) and any(b.encode() in files[n] for b in BORRAR)]
 print("hojas eliminadas:", len(BORRAR), "· referencias que quedan:", refs)
-nuevas = scada_ids + h_ids[:1] + new_sections + lb_ids + h_ids[1:]
+nuevas = scada_ids + h_ids[:1] + lb_ids + new_sections + h_ids[1:]
 pages_json["pageOrder"] = nuevas + [p for p in pages_json["pageOrder"] if p not in nuevas]
 pages_json["activePageName"] = scada_ids[0]
 files[P + "pages.json"] = json.dumps(pages_json, ensure_ascii=False).encode()

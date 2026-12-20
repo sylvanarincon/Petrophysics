@@ -55,9 +55,20 @@ RELATIONSHIPS = [_r(t, "Hora del día", "Hora_Dia", "Hora") for t in HORA_TABLES
     _r("Tanque", "Tanque", "Dim_Equipo", "Equipo"), _r("Reboses", "Equipo base", "Dim_Equipo", "Equipo"),
     _r("Dim_Muestras_Agua", "Equipo base", "Dim_Equipo", "Equipo"), _r("LB_Diario", "Equipo base", "Dim_Equipo", "Equipo"),
     _r("LB_Alertas", "Fecha", "Calendario", "Fecha"), *[_r(t, "Fecha", "Calendario", "Fecha") for t in LB_FECHA],
-    *[_r(t, "Hora del día", "Hora_Dia", "Hora") for t in LB_HORA], _r("LB_Alertas", "Equipo base", "Dim_Equipo", "Equipo")]
+    *[_r(t, "Hora del día", "Hora_Dia", "Hora") for t in LB_HORA], _r("LB_Alertas", "Equipo base", "Dim_Equipo", "Equipo"),
+    _r("LB_Diario", "Periodo", "Dim_Periodo", "Periodo"), _r("LB_Alertas", "Periodo", "Dim_Periodo", "Periodo")]
 
 CALENDARIO_OLD = "COALESCE ( MIN ( Reboses[Fecha] ), TODAY () ) ) )"
+# Fase «Prueba» del calendario: desde el primer retrolavado o desde el primer día de prueba de la línea base (Periodo «Prueba …»), lo que ocurra primero
+FASE_OLD = "VAR _InicioPrueba = COALESCE ( MIN ( Retrolavados[Fecha] ), DATE ( 2100, 1, 1 ) )"
+FASE_NEW = ("VAR _InicioPrueba = MIN ( COALESCE ( MIN ( Retrolavados[Fecha] ), DATE ( 2100, 1, 1 ) ), "
+            "COALESCE ( MINX ( FILTER ( LB_Diario, LB_Diario[Fase] = \"Prueba\" ), LB_Diario[Fecha] ), DATE ( 2100, 1, 1 ) ) )")
+PERIODOS = [("2020 marzo", "Histórico"), ("2022 Alberta", "Histórico"), ("2026", "Histórico"), ("Prueba 2027", "Prueba")]
+
+
+def dim_periodo_dax():
+    rows = ", ".join('{ "%s", "%s", %d }' % (p, f, i + 1) for i, (p, f) in enumerate(PERIODOS))
+    return 'DATATABLE ( "Periodo", STRING, "Tipo de periodo", STRING, "Orden", INTEGER, { ' + rows + " } )"
 CALENDARIO_NEW = "MIN ( COALESCE ( MIN ( Reboses[Fecha] ), TODAY () ), COALESCE ( MIN ( LB_Diario[Fecha] ), TODAY () ) ) ) )"
 
 
@@ -72,7 +83,9 @@ def calc_tables():
     return [{"name": "Hora_Dia", "columns": [ccol("Hora", "dateTime", "hh:nn"), ccol("Etiqueta", "string", sort="Orden"), ccol("Orden", "int64")],
              "partitions": [{"name": "Hora_Dia", "mode": "import", "source": {"type": "calculated", "expression": HORA_DIA_DAX}}]},
             {"name": "Dim_Equipo", "columns": [ccol("Equipo", "string", sort="Orden"), ccol("Tipo", "string"), ccol("Área", "string"), ccol("Orden", "int64")],
-             "partitions": [{"name": "Dim_Equipo", "mode": "import", "source": {"type": "calculated", "expression": dim_equipo_dax()}}]}]
+             "partitions": [{"name": "Dim_Equipo", "mode": "import", "source": {"type": "calculated", "expression": dim_equipo_dax()}}]},
+            {"name": "Dim_Periodo", "columns": [ccol("Periodo", "string", sort="Orden"), ccol("Tipo de periodo", "string"), ccol("Orden", "int64")],
+             "partitions": [{"name": "Dim_Periodo", "mode": "import", "source": {"type": "calculated", "expression": dim_periodo_dax()}}]}]
 
 
 def apply(model_tables, rels, new_id):
@@ -81,6 +94,8 @@ def apply(model_tables, rels, new_id):
     cal = by["Calendario"]["partitions"][0]["source"]
     assert CALENDARIO_OLD in cal["expression"], "expresión de Calendario cambió"
     cal["expression"] = cal["expression"].replace(CALENDARIO_OLD, CALENDARIO_NEW, 1)
+    assert FASE_OLD in cal["expression"], "fase del Calendario cambió"
+    cal["expression"] = cal["expression"].replace(FASE_OLD, FASE_NEW, 1)
     for t, n, e, dt, fmt in CALC_COLUMNS:
         o = {"name": n, "type": "calculated", "expression": e, "dataType": dt, "isDataTypeInferred": True, "summarizeBy": "none"}
         if fmt: o["formatString"] = fmt
@@ -102,6 +117,7 @@ def to_schema(path):
     rows = list(csv.reader(open(path, encoding="utf-8")))
     have = {(r[0], r[1]) for r in rows}
     add = [(t, n, "x") for t, n, *_ in CALC_COLUMNS] + [("Hora_Dia", c, "x") for c in ("Hora", "Etiqueta", "Orden")] + \
-          [("Dim_Equipo", c, "x") for c in ("Equipo", "Tipo", "Área", "Orden")]
+          [("Dim_Equipo", c, "x") for c in ("Equipo", "Tipo", "Área", "Orden")] + \
+          [("Dim_Periodo", c, "x") for c in ("Periodo", "Tipo de periodo", "Orden")] + [("LB_Diario", "Estado KPI", "x")]
     rows += [list(a) for a in add if a[:2] not in have]
     csv.writer(open(path, "w", newline="", encoding="utf-8")).writerows(rows)

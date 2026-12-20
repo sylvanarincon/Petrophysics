@@ -2,7 +2,7 @@
 // En la prueba se usa "Tiempo puesta a punto [h]" (cierre de recibo → fiscalizado) como equivalente de drenado → a punto.
 let
     Libro = Excel.Workbook(#"Archivo Linea Base", null, true),
-    H = Table.PromoteHeaders(Libro{[Item = "hTanquesPuntoAPunto", Kind = "Sheet"]}[Data], [PromoteAllScalars = true]),
+    H = QuitarDummy(Table.PromoteHeaders(Libro{[Item = "hTanquesPuntoAPunto", Kind = "Sheet"]}[Data], [PromoteAllScalars = true])),
     Num = (v) => if v = null then null else if v is number then v else try Number.From(Text.Replace(Text.From(v), ",", "."), "en-US") otherwise null,
     Fec = (v) => if v is date then v else if v is datetime then Date.From(v) else if v is number then Date.From(v) else try Date.From(v) otherwise null,
     FH = (v) => if v is datetime then v else if v is date then DateTime.From(v) else if v is number then DateTime.From(v) else try DateTime.From(v) otherwise null,

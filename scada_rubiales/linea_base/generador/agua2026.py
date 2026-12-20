@@ -62,7 +62,7 @@ def main(src, dst):
             continue
         fh = base + datetime.timedelta(days=x["C"]); fh = (fh + datetime.timedelta(minutes=1)).replace(minute=0, second=0, microsecond=0)
         g = [x[c] for c in gya if c in x]; n = [x[c] for c in ntu if c in x]
-        if not g and not n:
+        if (not g and not n) or fh.year != 2026:   # solo el año 2026 (las lecturas del 31/12/2025 quedarían como periodo «2025»)
             continue
         avg = lambda l: round(sum(l) / len(l), 3) if l else None
         out.append(["2026", fh, fh.replace(hour=0), fh.strftime("%H:%M"), "PISCINA 0005", "Inyección", avg(g), avg(n),

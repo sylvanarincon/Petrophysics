@@ -4,7 +4,7 @@ let
     Vacia = #table(type table [Fecha = date, Hora = time, Equipo = text, Grupo = text, BSW = number, #"Emulsión" = number, #"Sólidos" = number, #"% Agua" = number, FechaHora = datetime], {}),
     Leer = () => let
         Libro = Excel.Workbook(#"Archivo Linea Base", null, true),
-        H = Table.PromoteHeaders(Libro{[Item = "hReboses", Kind = "Sheet"]}[Data], [PromoteAllScalars = true]),
+        H = QuitarDummy(Table.PromoteHeaders(Libro{[Item = "hReboses", Kind = "Sheet"]}[Data], [PromoteAllScalars = true])),
         Num = (v) => if v = null then null else if v is number then v else try Number.From(Text.Replace(Text.From(v), ",", "."), "en-US") otherwise null,
         Fec = (v) => if v is date then v else if v is datetime then Date.From(v) else if v is number then Date.From(v) else try Date.From(v) otherwise null,
         Hor = (v) => if v is time then v else if v is datetime then DateTime.Time(v) else if v is number then Time.From(v - Number.RoundDown(v)) else if v = null then null else try Time.From(Text.Start(Text.Trim(Text.From(v)), 5)) otherwise null,

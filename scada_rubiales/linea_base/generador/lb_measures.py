@@ -86,6 +86,15 @@ MEASURES += [
      '        _t IN { "Skim", "Tren", "Piscina" }, "%s",\n        BLANK () )' % (PAGINAS_DETALLE["fwko"], PAGINAS_DETALLE["tanque"], PAGINAS_DETALLE["agua"]), None),
     ("Dim_Equipo", "Texto botón detalle",
      'VAR _e = SELECTEDVALUE ( Dim_Equipo[Equipo] )\nRETURN IF ( ISBLANK ( _e ), "Elija un equipo", "Ver gráficas de " & _e & "  ▸" )', None),
+    # ------------------------------------------------------------ hoja única «Histórico y prueba · Agua y crudo»: días fuera de parámetros
+    ("LB_Diario", "Puntos fuera de KPI", 'CALCULATE ( COUNTROWS ( LB_Diario ), LB_Diario[Estado KPI] = "Fuera de KPI" )', "0"),
+    ("LB_Diario", "Días con datos fuera de KPI",
+     'COUNTROWS ( FILTER ( VALUES ( LB_Diario[Fecha] ), CALCULATE ( COUNTROWS ( LB_Diario ), LB_Diario[Estado KPI] = "Fuera de KPI" ) > 0 ) ) + 0', "0"),
+    ("LB_Diario", "Días fuera de KPI 2022", 'CALCULATE ( [Días con datos fuera de KPI], LB_Diario[Periodo] = "2022 Alberta" )', "0"),
+    ("LB_Diario", "Días fuera de KPI 2026", 'CALCULATE ( [Días con datos fuera de KPI], LB_Diario[Periodo] = "2026" )', "0"),
+    ("LB_Diario", "Días fuera de KPI prueba", 'CALCULATE ( [Días con datos fuera de KPI], LB_Diario[Fase] = "Prueba" )', "0"),
+    ("LB_Diario", "% dentro de KPI", "AVERAGE ( LB_Diario[Dentro_KPI_pct] )", "0.0"),
+    ("LB_Diario", "Color fuera de KPI", 'IF ( CALCULATE ( COUNTROWS ( LB_Diario ), LB_Diario[Estado KPI] = "Fuera de KPI" ) > 0, "#F4B6B6", "#FFFFFF" )', None),
 ]
 
 if __name__ == "__main__":

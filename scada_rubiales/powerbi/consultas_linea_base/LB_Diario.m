@@ -58,7 +58,9 @@ let
     // Misma fecha en un año común (2000) para superponer periodos sobre el calendario
     Comp = Table.AddColumn(Mes, "Fecha comparable", each #date(2000, Date.Month([Fecha]), Date.Day([Fecha])), type date),
     Dentro = Table.AddColumn(Comp, "Dentro_KPI_pct", each if [KPI] = null then null else if [Valor] <= [KPI] then 100 else 0, type nullable number),
-    Tipos = Table.TransformColumnTypes(Dentro, {{"Area", type text}, {"Grupo", type text}, {"Punto", type text}, {"Variable", type text}, {"Periodo", type text},
+    // Fuera de parámetros: el valor diario supera el KPI del punto (sirve para las alertas de 2022, 2026 y de la prueba)
+    Estado = Table.AddColumn(Dentro, "Estado KPI", each if [KPI] = null then "Sin KPI" else if [Valor] <= [KPI] then "Dentro de KPI" else "Fuera de KPI", type text),
+    Tipos = Table.TransformColumnTypes(Estado, {{"Area", type text}, {"Grupo", type text}, {"Punto", type text}, {"Variable", type text}, {"Periodo", type text},
         {"Fecha", type date}, {"Valor", type number}, {"KPI", type number}, {"n", Int64.Type}})
 in
     Tipos
