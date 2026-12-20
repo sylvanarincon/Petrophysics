@@ -60,3 +60,36 @@ Los datos de la prueba siguen saliendo del Excel de la Power App (consulta `Arch
 
 Las medidas están en `generador/lb_measures.py` y las relaciones son `LB_Diario[Clave]` y `LB_Alertas[Clave]` → `LB_Bandas[Clave]`.
 Con la plantilla .pbit esto ya viene hecho.
+
+## SCADA histórico y Detalle de equipo (ya incluidos en la plantilla .pbit)
+
+**Página «SCADA histórico · Sistema completo»** (botón *SCADA hist.* en la barra de navegación)
+- Es el mismo diagrama de la planta (crudo y agua). Las tarjetas muestran el día y la hora que se elijan.
+- Selectores: fecha (rango o un solo día), año, mes, día, hora del reporte y fase.
+- Recuadro de alerta con el mensaje automático. Ejemplo: «⚠ 1 crítica y 2 alertas · 05/03/2027 · TK CABEZA 1 · BSW % = 0,90 → Crítico… Igual que 19/10/2022 (2022 Alberta, 0,88); al día siguiente pasó a 1,10 (empeoró)».
+- Mapa del sistema: punto × variable, coloreado frente a la banda histórica P10–P90 y el KPI.
+- Tendencia del punto elegido frente a la banda, tabla de alertas y gráficas por hora del reporte.
+
+**Página «Detalle de equipo»** (obtención de detalles)
+- Cómo abrirla: en SCADA planta, crudo, agua o histórico, haga clic en un equipo de la tabla «Equipos» y pulse **Ver gráfica del equipo**. También funciona con clic derecho > *Obtener detalles* > *Detalle de equipo*.
+- Muestra el equipo hora por hora (si elige un solo día) y día por día en el rango:
+  - interfases, emulsión y temperatura (Power App);
+  - BSW de salida;
+  - O/W, SST y NTU del agua;
+  - nivel, colchón y perfil del tanque;
+  - su histórico de 2020, 2022 y 2026 con sus alertas.
+
+**Cambios del modelo** (`generador/model_ext.py`)
+- `Hora_Dia`: tabla calculada de 24 h. Todas las tablas con hora tienen una columna calculada «Hora del día» (hora redondeada) relacionada con ella. Así, el selector de hora filtra todo.
+- `Dim_Equipo`: tabla calculada con los FWKO, tratadores, tanques, skims, trenes y piscinas. Se relaciona con:
+  - tNivelesFWKO, tNivelesTratadores, Tanque, LB_Diario y LB_Alertas;
+  - Reboses, por la columna calculada «Equipo base» (REBOSE FWKO 1 → FWKO 1);
+  - Dim_Muestras_Agua, por «Equipo base» (FILTRO A TREN 15 → TREN 15).
+- Otras relaciones nuevas:
+  - `tNivelesFWKO` y `tNivelesTratadores` → Calendario;
+  - `LB_Alertas[Fecha]` → Calendario: las alertas siguen al selector de fecha.
+- El Calendario empieza en la fecha más antigua de la línea base (2020).
+
+**Alertas por correo:** Power BI no envía correos desde una página.
+- En el servicio de Power BI, ancle la tarjeta «Días-punto críticos» de la página SCADA histórico a un panel y use *Administrar alertas* (avisa cuando sea > 0).
+- Si quiere el texto completo del mensaje, cree un flujo de Power Automate con el desencadenador de alertas de datos de Power BI.
