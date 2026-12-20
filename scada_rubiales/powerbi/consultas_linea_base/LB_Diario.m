@@ -34,8 +34,23 @@ let
         {"Sal", each List.Max(Table.SelectRows(_, each [Etapa] = "2 Salida DAF")[GYA]), type nullable number}}),
     RR = Table.TransformRows(GT, (r) => [Area = "Agua", Grupo = r[Uso], Punto = r[Tren] & " · DAF", Variable = "Remoción G&A DAF %", Periodo = r[Periodo], Fecha = r[Fecha],
         Valor = if r[Ent] <> null and r[Ent] > 0 and r[Sal] <> null then 100 * (1 - r[Sal] / r[Ent]) else null, KPI = null, n = 1]),
+    // Piscina 0005 (inyección): G&A, NTU y SST diarios · 2022 Alberta (hAguaDiario), 2026 (hAguaPiscina) y reporte de la Power App (Calidad_Agua)
+    PerP = (f) => if f >= InicioPrueba then "Prueba " & Text.From(Date.Year(f)) else if Date.Year(f) = 2022 then "2022 Alberta"
+        else if Date.Year(f) = 2020 then "2020 marzo" else Text.From(Date.Year(f)),
+    PH = try Table.SelectRows(Calidad_Agua_Historico, each [#"Punto de muestra"] = "PISCINA 0005")
+        otherwise #table({"Fecha", "O/W [ppm]", "NTU", "TSS [ppm]"}, {}),
+    FechasPH = List.Buffer(List.Distinct(PH[Fecha])),
+    PV = try Table.SelectRows(Calidad_Agua_Reporte, each [#"Punto de muestra"] = "PISCINA 0005" and [Fecha] <> null and not List.Contains(FechasPH, [Fecha]))
+        otherwise #table({"Fecha", "O/W [ppm]", "NTU", "TSS [ppm]"}, {}),
+    PT = Table.SelectColumns(Table.Combine({PH, PV}), {"Fecha", "O/W [ppm]", "NTU", "TSS [ppm]"}, MissingField.UseNull),
+    GP = Table.Group(PT, {"Fecha"}, {{"GYA", each Med([#"O/W [ppm]"]), type nullable number}, {"NTU", each Med([NTU]), type nullable number},
+        {"SST", each Med([#"TSS [ppm]"]), type nullable number}, {"n", each Table.RowCount(_), Int64.Type}}),
+    PR = List.Combine(Table.TransformRows(GP, (r) => {
+        [Area = "Agua", Grupo = "Inyección", Punto = "PISCINA 0005", Variable = "G&A ppm", Periodo = PerP(r[Fecha]), Fecha = r[Fecha], Valor = r[GYA], KPI = 5, n = r[n]],
+        [Area = "Agua", Grupo = "Inyección", Punto = "PISCINA 0005", Variable = "NTU", Periodo = PerP(r[Fecha]), Fecha = r[Fecha], Valor = r[NTU], KPI = 50, n = r[n]],
+        [Area = "Agua", Grupo = "Inyección", Punto = "PISCINA 0005", Variable = "SST ppm", Periodo = PerP(r[Fecha]), Fecha = r[Fecha], Valor = r[SST], KPI = 5, n = r[n]]})),
     Cols = {"Area", "Grupo", "Punto", "Variable", "Periodo", "Fecha", "Valor", "KPI", "n"},
-    Todo = Table.SelectRows(Table.FromRecords(CR & AR & RR, Cols), each [Valor] <> null and [Fecha] <> null),
+    Todo = Table.SelectRows(Table.FromRecords(CR & AR & RR & PR, Cols), each [Valor] <> null and [Fecha] <> null),
     Fase = Table.AddColumn(Todo, "Fase", each if Text.StartsWith([Periodo], "Prueba") then "Prueba" else "Histórico", type text),
     Clave = Table.AddColumn(Fase, "Clave", each [Area] & " | " & [Punto] & " | " & [Variable], type text),
     Mejor = Table.AddColumn(Clave, "Mejor si", each if Text.StartsWith([Variable], "Remoción") then "Mayor" else "Menor", type text),

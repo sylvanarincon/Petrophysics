@@ -151,6 +151,20 @@ def build(files, tpl):
                 "Promedio diario de los trenes de inyección por día y mes · la prueba se compara con las mismas fechas de años anteriores")
     y, _ = row(pg, y, [ov("G&A salida filtros · inyección (ppm)", [(DI, "Variable", ["G&A ppm"]), (DI, "Grupo", ["Inyección"]), (DI, "Punto", FIL)], "G&A ppm", "ovg", 1, [(5, "KPI 5", RED)]),
                        ov("SST salida filtros · inyección (ppm)", [(DI, "Variable", ["SST ppm"]), (DI, "Grupo", ["Inyección"]), (DI, "Punto", FIL)], "SST ppm", "ovs", 1, [(5, "KPI 5", RED)])], h=300)
+    PZ = lambda var: [(DI, "Area", ["Agua"]), (DI, "Punto", ["PISCINA 0005"]), (DI, "Variable", [var])]
+    y = section(pg, y, "Piscina 0005 · agua de inyección: G&A y NTU (2022 Alberta, 2026 y prueba)",
+                "2026 = promedio de los dos analistas (hoja PROMEDIOS ANALISTAS de Agua_2) · 2022 = hAguaDiario · prueba = Calidad_Agua de la Power App")
+    y, _ = row(pg, y, [ov("Piscina 0005 · G&A diario (ppm)", PZ("G&A ppm"), "G&A ppm", "pzg", 1, [(5, "KPI 5", RED)]),
+                       ov("Piscina 0005 · NTU diario", PZ("NTU"), "NTU", "pzn", 1, [(50, "KPI 50", RED)]),
+                       ov("Piscina 0005 · SST diario (ppm)", PZ("SST ppm"), "SST ppm", "pzs", 1, [(5, "KPI 5", RED)])], h=300)
+    y, _ = row(pg, y, [(pchart("clusteredColumnChart", "Piscina 0005 · G&A mediana diaria por periodo (ppm)", DI, (C(DI, "Periodo"), "Periodo"), AG(DI, "Valor", MED), "G&A ppm",
+                               [(5, "KPI 5", RED)], labels=True), "pzgm", 1, fc(*PZ("G&A ppm"))),
+                       (pchart("clusteredColumnChart", "Piscina 0005 · NTU mediana diaria por periodo", DI, (C(DI, "Periodo"), "Periodo"), AG(DI, "Valor", MED), "NTU",
+                               [(50, "KPI 50", RED)], labels=True), "pznm", 1, fc(*PZ("NTU"))),
+                       (pchart("lineChart", "Piscina 0005 · G&A por fecha (ppm)", DI, (C(DI, "Fecha"), "Fecha"), AG(DI, "Valor", AVG), "G&A ppm",
+                               [(5, "KPI 5", RED)]), "pzgf", 1, fc(*PZ("G&A ppm"))),
+                       (pchart("lineChart", "Piscina 0005 · NTU por fecha", DI, (C(DI, "Fecha"), "Fecha"), AG(DI, "Valor", AVG), "NTU",
+                               [(50, "KPI 50", RED)]), "pznf", 1, fc(*PZ("NTU")))], h=300)
     y, _ = row(pg, y, [(pchart("lineChart", "G&A salida filtros por hora de muestra · mediana ppm", A, (C(A, "Hora"), "Hora"), AG(A, "GYA_ppm", MED), "G&A ppm", LV), "hg", 1, FF),
                        (pchart("lineChart", "SST salida filtros por hora de muestra · mediana ppm", A, (C(A, "Hora"), "Hora"), AG(A, "SST_ppm", MED), "SST ppm", [(5, "KPI 5", RED)]), "hs", 1, FF)], h=260)
     AD = "LB_AguaDiario"

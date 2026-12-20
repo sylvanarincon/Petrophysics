@@ -72,7 +72,12 @@ Con la plantilla .pbit esto ya viene hecho.
 
 **Periodos 2020 · 2022 · 2026 en las hojas «Histórico y prueba»**
 - 2020 marzo y 2022 Alberta salen del Excel de línea base; 2026 de la hoja hReboses (crudo) y del reporte de la Power App antes de `InicioPrueba` (agua oct–nov 2026 y fiscalizaciones). Desde `InicioPrueba` los datos se marcan como «Prueba <año>».
-- Agua 2026 antes de octubre: el archivo Agua_2.xlsx llegó truncado y no se pudo leer; si se vuelve a enviar, se agrega a la hoja hAguaTrenes.
+- Agua 2026 · piscina 0005 (inyección): hoja hAguaPiscina del Excel de línea base, 1547 lecturas del 31/12/2025 al 21/11/2026.
+  Sale de la hoja PROMEDIOS ANALISTAS de Agua_2.xlsx: G&A (columnas verdes = PARAMETROS D y E) y NTU (columnas azules = PARAMETROS ES y ET);
+  cada lectura es el promedio de los dos analistas. La genera `linea_base/generador/agua2026.py Agua_2.xlsx Linea_Base_Rubiales.xlsx`.
+  Entra a Calidad_Agua (punto PISCINA 0005, fechas que la Power App no tiene) y a LB_Diario (variables G&A ppm, NTU, SST ppm) → bandas, alertas,
+  detalle de la piscina y la sección «Piscina 0005» de la hoja «Histórico y prueba · Agua». 2022 Alberta usa G&A/SST de inyección de hAguaDiario.
+- SST de piscinas 2026 (hoja SST de Agua_2): el archivo llegó cortado y esa hoja no viene dentro; cuando llegue completo se agrega a hAguaPiscina (columna SST).
 - Estas hojas también tienen el encabezado Fecha · Hora del reporte · Fase (LB_* relacionadas con Calendario y Hora_Dia).
 - Se eliminaron las hojas originales desde «Crudo · Resumen» hasta «Retrolavados · Dosis y eficiencia».
 
