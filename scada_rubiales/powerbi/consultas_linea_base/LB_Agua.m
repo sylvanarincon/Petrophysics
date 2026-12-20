@@ -12,7 +12,7 @@ let
     Hist = Table.FromRecords(Table.TransformRows(H, each [Periodo = Text.From([Periodo]), Fecha = Fec([Fecha]), Hora = HoraTxt([Hora]), Tren = Text.From([Tren]),
         Punto = Text.From([Punto]), Etapa = Etq(Text.From([Etapa])), GYA_ppm = Num([GYA_ppm]), SST_ppm = Num([SST_ppm])]), Cols),
     // Punto de muestra de la Power App: "ENTRADA TREN 16", "SALIDA TREN 16", "FILTRO A TREN 16"
-    Vivo0 = try Table.Buffer(Calidad_Agua) otherwise #table({"Fecha", "Hora", "Punto de muestra", "O/W [ppm]", "TSS [ppm]"}, {}),
+    Vivo0 = try Table.Buffer(Calidad_Agua_Reporte) otherwise #table({"Fecha", "Hora", "Punto de muestra", "O/W [ppm]", "TSS [ppm]"}, {}),
     VivoF = Table.SelectRows(Vivo0, each Fec([Fecha]) <> null and Fec([Fecha]) >= InicioPrueba and [#"Punto de muestra"] <> null
         and Text.Contains(Text.Upper(Text.From([#"Punto de muestra"])), "TREN")),
     Parse = (p) => let u = Text.Upper(Text.Trim(Text.From(p))), n = Text.AfterDelimiter(u, "TREN "),

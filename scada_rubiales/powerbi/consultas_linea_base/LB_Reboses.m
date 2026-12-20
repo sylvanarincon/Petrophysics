@@ -12,7 +12,7 @@ let
     Cols = {"Periodo", "Fecha", "Hora", "Equipo", "Agua_pct", "Emulsion_pct", "Solidos_pct", "BSW_pct"},
     Hist = Table.FromRecords(Table.TransformRows(H, each [Periodo = Text.From([Periodo]), Fecha = Fec([Fecha]), Hora = HoraTxt([Hora]), Equipo = NomEq([Equipo]),
         Agua_pct = Num([Agua_pct]), Emulsion_pct = Num([Emulsion_pct]), Solidos_pct = Num([Solidos_pct]), BSW_pct = Num([BSW_total_pct])]), Cols),
-    Vivo0 = try Table.Buffer(Reboses) otherwise #table({"Fecha", "Hora", "Equipo", "BSW"}, {}),
+    Vivo0 = try Table.Buffer(Reboses_Reporte) otherwise #table({"Fecha", "Hora", "Equipo", "BSW"}, {}),
     VivoF = Table.SelectRows(Vivo0, each Fec([Fecha]) <> null and Fec([Fecha]) >= InicioPrueba),
     Vivo = Table.FromRecords(Table.TransformRows(VivoF, each [Periodo = "Prueba " & Text.From(Date.Year(Fec([Fecha]))), Fecha = Fec([Fecha]), Hora = HoraTxt([Hora]),
         Equipo = NomEq([Equipo]), Agua_pct = Num(Record.FieldOrDefault(_, "% Agua")), Emulsion_pct = Num(Record.FieldOrDefault(_, "Emulsión")),

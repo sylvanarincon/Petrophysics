@@ -86,6 +86,29 @@ import pages4
 pages4.build(files)
 lb_ids = pages5.build(files, {"fecha": fecha_slicer, "fase": fase_slicer})
 h_ids = pages6.build(files, {"fecha": fecha_slicer, "fase": fase_slicer})
+# Fecha, hora y fase iguales en todas las hojas: mismo grupo de sincronización y sin selección guardada
+# (así todas las hojas muestran los mismos datos y cualquier fecha del histórico o de la prueba se puede elegir)
+SYNC = {"Calendario.Fecha": "SlFecha", "Calendario.Fase": "SlFase", "Hora_Dia.Etiqueta": "SlHora"}
+nsync = 0
+for name in list(files):
+    if not (name.startswith(P) and name.endswith("visual.json")):
+        continue
+    j = json.loads(files[name]); v = j.get("visual", {})
+    if v.get("visualType") != "slicer":
+        continue
+    try:
+        ref = v["query"]["queryState"]["Values"]["projections"][0]["queryRef"]
+    except (KeyError, IndexError):
+        continue
+    if ref not in SYNC or name.split("/")[3].startswith(("lb0",)):
+        continue
+    v.get("objects", {}).pop("general", None)
+    for d in v.get("objects", {}).get("data", []):
+        d.get("properties", {}).pop("startDate", None); d.get("properties", {}).pop("endDate", None)
+    v["syncGroup"] = {"groupName": SYNC[ref], "fieldChanges": True, "filterChanges": True}
+    files[name] = json.dumps(j, ensure_ascii=False).encode()
+    nsync += 1
+print("selectores sincronizados:", nsync)
 pages_json = json.loads(files[P + "pages.json"])
 nuevas = scada_ids + h_ids[:1] + new_sections + lb_ids + h_ids[1:]
 pages_json["pageOrder"] = nuevas + [p for p in pages_json["pageOrder"] if p not in nuevas]

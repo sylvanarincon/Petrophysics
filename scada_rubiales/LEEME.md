@@ -6,7 +6,7 @@ El tablero usa la paleta corporativa de Halliburton: rojo `#CC0000`, negro `#231
 
 | Archivo | Para qué |
 |---|---|
-| `powerbi/Tablero_Diario_Rubiales_SCADA.pbix` | El informe de Power BI: Reporte diario, 5 pantallas SCADA, 9 páginas de gráficas y tus 16 hojas originales. **No se sube a GitHub** porque contiene los datos del modelo. |
+| `powerbi/Tablero_Diario_Rubiales_SCADA_con_consultas.pbit` | **El archivo que se abre.** Plantilla con todo el modelo (consultas, histórico, medidas) y el informe: Reporte diario, pantallas SCADA, SCADA histórico, 3 hojas de detalle por equipo, línea base y tus hojas originales. Al abrirla se guarda como `.pbix`. |
 | `Tablero_Rubiales.html` | Vista previa sin Power BI (doble clic). Permite hacer clic sobre un equipo del diagrama. |
 | `powerbi/Tema_Halliburton_Rubiales.json` | Tema corporativo (ya viene aplicado en el .pbix) |
 | `powerbi/opcional_medidas_svg/` | Versión anterior con medidas SVG (requiere Tabular Editor). **Ya no hace falta.** |
@@ -19,7 +19,8 @@ El modelo lee `Reporte Tratamiento Quimico Rubiales.xlsm` desde el SharePoint `h
 
 ## Power BI: pasos
 
-1. Abre `Tablero_Diario_Rubiales_SCADA.pbix`. Abre en **Reporte diario**.
+1. Abre `Tablero_Diario_Rubiales_SCADA_con_consultas.pbit` (no un .pbix viejo). Confirma la ruta del Excel de línea base, inicia sesión y luego **Archivo › Guardar como** `.pbix`.
+   - Arriba de cada hoja: **Fecha · Hora del reporte · Fase**, sincronizados en todas las hojas. Detalle en `powerbi/consultas_linea_base/LEEME_consultas.md`.
 2. Si pide credenciales, inicia sesión con tu cuenta de Halliburton y pulsa **Inicio › Actualizar**.
 3. Las páginas SCADA y algunas hojas son **altas**: baja con la rueda del ratón para ver alertas, tiempos de residencia y gráficas.
 4. Si algo no abre o se ve vacío, mándame una captura del mensaje.

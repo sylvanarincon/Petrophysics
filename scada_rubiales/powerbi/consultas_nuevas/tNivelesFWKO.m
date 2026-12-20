@@ -39,6 +39,10 @@ let
     ConVol = Table.AddColumn(ConEspesor, "Volumen_util_bbl", each if [Equipo] = null then null else Record.FieldOrDefault(Volumenes, [Equipo], null), type nullable number),
     // Tiempo de residencia = volumen útil ÷ caudal de entrada × 24 h (solo con el equipo en servicio)
     ConTR = Table.AddColumn(ConVol, "Tiempo_residencia_h", each if [Volumen_util_bbl] = null or [Caudal_entrada_BPD] = null or [Caudal_entrada_BPD] <= 0
-        or Text.Upper([En_servicio] ?? "SÍ") = "NO" then null else [Volumen_util_bbl] / [Caudal_entrada_BPD] * 24, type nullable number)
+        or Text.Upper([En_servicio] ?? "SÍ") = "NO" then null else [Volumen_util_bbl] / [Caudal_entrada_BPD] * 24, type nullable number),
+    // Table.ReplaceValue deja las columnas como "any" (Power BI las carga como texto y los promedios fallan): se fijan los tipos al final
+    Final = Table.TransformColumnTypes(ConTR, {{"Fecha", type date}, {"Hora", type time}, {"FechaHora", type datetime}, {"Nivel_total_mm", type number},
+        {"Int_crudo_emulsion_mm", type number}, {"Int_emulsion_agua_mm", type number}, {"Espesor_emulsion_mm", type number}, {"Temperatura_F", type number},
+        {"Caudal_entrada_BPD", type number}, {"Volumen_util_bbl", type number}, {"Tiempo_residencia_h", type number}})
 in
-    ConTR
+    Final

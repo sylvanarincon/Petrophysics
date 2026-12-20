@@ -206,6 +206,22 @@ for t in model_tables:
         for n in ("Lado filtro", "Producto remojo"):
             if n not in have:
                 t["columns"].append(col(n, T))
+# Histórico en el mismo SCADA: la consulta original pasa a «<tabla>_Reporte» y la tabla = reporte + línea base (solo fechas que el reporte no tiene)
+for name in ("Reboses", "Calidad_Agua", "Calidad_Crudo"):
+    t = next(t for t in model_tables if t["name"] == name)
+    part = t["partitions"][0]
+    exprs.append({"name": name + "_Reporte", "kind": "m", "expression": part["source"]["expression"], "queryGroup": "Origen",
+                  "annotations": [{"name": "PBI_ResultType", "value": "Table"}]})
+    exprs.append({"name": name + "_Historico", "kind": "m", "expression": mexpr(read(QLB, name + "_Historico")), "queryGroup": "Origen",
+                  "annotations": [{"name": "PBI_ResultType", "value": "Table"}]})
+    part["source"]["expression"] = f"""let
+    Reporte = {name}_Reporte,
+    Historico = {name}_Historico,
+    FechasReporte = List.Buffer(List.Distinct(Table.Column(Reporte, "Fecha"))),
+    SoloNuevas = Table.SelectRows(Historico, each not List.Contains(FechasReporte, [Fecha])),
+    Todo = Table.Combine({{Reporte, SoloNuevas}})
+in
+    Todo"""
 model_tables += new
 # SCADA histórico y detalle de equipo: Hora_Dia, Dim_Equipo, columnas «Hora del día», relaciones nuevas, calendario desde 2020
 import model_ext
@@ -217,7 +233,7 @@ model_ann = [a for a in ann.get((1, 1), []) if a["name"] != "PBI_ProTooling"]
 for a in model_ann:
     if a["name"] == "PBI_QueryOrder":
         order = json.loads(a["value"])
-        order += [n for n in ["RutaLineaBase", "Archivo Linea Base", "InicioPrueba"] + [t["name"] for t in new] if n not in order]
+        order += [n for n in ["RutaLineaBase", "Archivo Linea Base", "InicioPrueba"] + [f"{a}_{b}" for a in ("Reboses", "Calidad_Agua", "Calidad_Crudo") for b in ("Reporte", "Historico")] + [t["name"] for t in new] if n not in order]
         a["value"] = json.dumps(order, ensure_ascii=False)
 
 mrow = rows("select * from Model")[0]

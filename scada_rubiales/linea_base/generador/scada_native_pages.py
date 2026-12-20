@@ -325,6 +325,29 @@ def water_bullets(pg, y, tag):
 TPL = {}
 
 
+def crudo_covers():
+    """Gráficas nativas que tapan los paneles internos del diagrama de crudo (perfil de BSW y resumen de alarmas)."""
+    return ([
+        (820, 700, 520, 186, chart("clusteredColumnChart", "Perfil de deshidratación · BSW % por etapa (escala log)", (C("Etapas_Crudo", "Etapa"), "Etapa"), [(M("BSW etapa %"), "BSW")],
+                                   log=True, legend=False, sort=(C("Etapas_Crudo", "Orden"), "Ascending"), colors=1, extra=reflines(BSWL)), "perf")] +
+        alarm_panel(1356, 700, 228, 186, "RESUMEN DE ALARMAS", [("Puntos en alerta", "Puntos con stock bajo", ("max", 0.5, 0.1)), ("Tanques Fondo Fuera Limite", "Tanques fondo > límite", ("max", 0.5, 0.1)),
+                                                                ("Alertas Drenaje", "Drenando emulsión", ("max", 0.5, 0.1)), ("BSW fiscalizado %", "BSW fiscalizado %", ("max", 0.5, 0.4), 2)], "al"))
+
+
+def agua_covers():
+    """Gráficas nativas que tapan los paneles internos del diagrama de agua (remoción, retrolavados y alarmas)."""
+    return ([
+        (20, 640, 760, 230, chart("clusteredColumnChart", "Remoción de aceite en agua · O/W ppm por etapa (escala log)", (C("Dim_Muestras_Agua", "Grupo"), "Etapa"),
+                                  [(M("O/W promedio ppm"), "O/W")], log=True, legend=False, sort=(C("Dim_Muestras_Agua", "Orden grupo"), "Ascending"),
+                                  extra=reflines((5, "Límite inyección 5 ppm", RED))), "rem"),
+        (800, 640, 420, 230, chart("clusteredBarChart", "Retrolavados de filtros · ΔP antes vs después (psi)", (C("Retrolavados", "Tren"), "Tren"),
+                                   [(M("ΔP antes promedio psi"), "Antes"), (M("ΔP después promedio psi"), "Después")], labels=False, colors=3,
+                                   sort=(C("Retrolavados", "Tren"), "Ascending")), "retp")] +
+        alarm_panel(1240, 640, 344, 230, "RESUMEN DE ALARMAS", [("Puntos en alerta (agua)", "Puntos con stock bajo", ("max", 0.5, 0.1)), ("Iny G&A valor", "G&A piscina 0005", ("max", 5, 4), 1),
+                                                                ("Iny SST valor", "SST piscina 0005", ("max", 5, 4), 1), ("Iny turbidez valor", "NTU piscina 0005", ("max", 50, 40), 1),
+                                                                ("N° retrolavados", "Retrolavados", None), ("Recuperación ΔP %", "Recuperación ΔP", ("min", 0.85, 0.9), 2)], "al"))
+
+
 def finish(pg, height, slicer_names, card_names):
     pg.save([(a, b) for a in slicer_names for b in card_names], height=max(1080, int(height + 20)))
     import pages6
@@ -390,11 +413,7 @@ def build(files, tpl):
     pid, name, _ = SCADA_PAGES[2]
     pg = Page(files, pid, name)
     S.header(pg, files, "SCADA · Deshidratación de crudo", "Valores en vivo sobre el diagrama · debajo: alertas, tiempos de residencia y análisis por equipo, tanque y punto de inyección", tpl)
-    cards, y = diagram(files, pg, "crudo", screens.crudo, covers=[
-        (820, 700, 520, 186, chart("clusteredColumnChart", "Perfil de deshidratación · BSW % por etapa (escala log)", (C("Etapas_Crudo", "Etapa"), "Etapa"), [(M("BSW etapa %"), "BSW")],
-                                   log=True, legend=False, sort=(C("Etapas_Crudo", "Orden"), "Ascending"), colors=1, extra=reflines(BSWL)), "perf")] +
-        alarm_panel(1356, 700, 228, 186, "RESUMEN DE ALARMAS", [("Puntos en alerta", "Puntos con stock bajo", ("max", 0.5, 0.1)), ("Tanques Fondo Fuera Limite", "Tanques fondo > límite", ("max", 0.5, 0.1)),
-                                                                ("Alertas Drenaje", "Drenando emulsión", ("max", 0.5, 0.1)), ("BSW fiscalizado %", "BSW fiscalizado %", ("max", 0.5, 0.4), 2)], "al"))
+    cards, y = diagram(files, pg, "crudo", screens.crudo, covers=crudo_covers())
     import pages6, model_ext
     y, _ = pages6.selector(pg, y + 10, model_ext.TIPOS_CRUDO, "cr")
     y = section(pg, y + 10, "Alertas de BSW contra KPI", "FWKO → TK cabeza 1: rojo > 25 % (no debe entrar a TK cabeza), ámbar > 20 % · TK cabeza ≤ 8 % · tratadores ≤ 1,5 % · fiscalizado ≤ 0,5 %")
@@ -452,16 +471,7 @@ def build(files, tpl):
     pid, name, _ = SCADA_PAGES[3]
     pg = Page(files, pid, name)
     S.header(pg, files, "SCADA · Tratamiento de agua", "FWKO → skim → flotación → filtros → piscina 0005 (0002 y 0004 fuera de servicio) · KPI inyección G&A ≤ 5, SST ≤ 5, NTU ≤ 50", tpl)
-    cards, y = diagram(files, pg, "agua", screens.agua, covers=[
-        (20, 640, 760, 230, chart("clusteredColumnChart", "Remoción de aceite en agua · O/W ppm por etapa (escala log)", (C("Dim_Muestras_Agua", "Grupo"), "Etapa"),
-                                  [(M("O/W promedio ppm"), "O/W")], log=True, legend=False, sort=(C("Dim_Muestras_Agua", "Orden grupo"), "Ascending"),
-                                  extra=reflines((5, "Límite inyección 5 ppm", RED))), "rem"),
-        (800, 640, 420, 230, chart("clusteredBarChart", "Retrolavados de filtros · ΔP antes vs después (psi)", (C("Retrolavados", "Tren"), "Tren"),
-                                   [(M("ΔP antes promedio psi"), "Antes"), (M("ΔP después promedio psi"), "Después")], labels=False, colors=3,
-                                   sort=(C("Retrolavados", "Tren"), "Ascending")), "retp")] +
-        alarm_panel(1240, 640, 344, 230, "RESUMEN DE ALARMAS", [("Puntos en alerta (agua)", "Puntos con stock bajo", ("max", 0.5, 0.1)), ("Iny G&A valor", "G&A piscina 0005", ("max", 5, 4), 1),
-                                                                ("Iny SST valor", "SST piscina 0005", ("max", 5, 4), 1), ("Iny turbidez valor", "NTU piscina 0005", ("max", 50, 40), 1),
-                                                                ("N° retrolavados", "Retrolavados", None), ("Recuperación ΔP %", "Recuperación ΔP", ("min", 0.85, 0.9), 2)], "al"))
+    cards, y = diagram(files, pg, "agua", screens.agua, covers=agua_covers())
     import pages6, model_ext
     y, _ = pages6.selector(pg, y + 10, model_ext.TIPOS_AGUA, "ag")
     y = section(pg, y + 10, "KPI de inyección (piscina 0005) y remoción", "Rojo fuera de KPI · ámbar ≥ 80 % del límite")

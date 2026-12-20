@@ -44,7 +44,8 @@ RETURN
             "✔ Sin alertas: los " & _n & " valores de prueba de estas fechas están dentro del rango histórico o mejor",
             "⚠ " & _c & " críticas y " & _a & " alertas fuera del rango histórico · " & _txt ) )"""
 _EQ = lambda col: f"COALESCE ( AVERAGE ( tNivelesFWKO[{col}] ), AVERAGE ( tNivelesTratadores[{col}] ) )"
-_EQB = lambda col: f"CALCULATE ( MIN ( LB_Bandas[{col}] ), TREATAS ( VALUES ( Dim_Equipo[Equipo] ), LB_Bandas[Punto] ) )"
+_EQB = lambda col: f"CALCULATE ( MIN ( LB_Bandas[{col}] ), TREATAS ( VALUES ( Dim_Equipo[Equipo] ), LB_Bandas[Equipo base] ) )"
+PAGINAS_DETALLE = {"fwko": "Detalle FWKO y tratador", "tanque": "Detalle de tanque", "agua": "Detalle de agua · skim, tren y piscina"}
 MEASURES += [
     ("LB_Diario", "LB valor día", "CALCULATE ( AVERAGE ( LB_Diario[Valor] ), TREATAS ( VALUES ( Calendario[Fecha] ), LB_Diario[Fecha] ) )", "0.00"),
     ("LB_Diario", "Color LB día", _COLOR.format(c3='"#F4B6B6"', c2='"#FCE3B0"', c0='"#CDEBD0"', c1='"#FFFFFF"'), None),
@@ -71,11 +72,20 @@ MEASURES += [
     ("Dim_Equipo", "Eq LB KPI", _EQB("KPI"), "0.00"),
     ("Dim_Equipo", "Eq LB prueba", 'CALCULATE ( AVERAGE ( LB_Diario[Valor] ), LB_Diario[Fase] = "Prueba", TREATAS ( VALUES ( LB_Bandas[Variable] ), LB_Diario[Variable] ) )', "0.00"),
     ("Dim_Equipo", "Eq alertas",
-     "CALCULATE ( COUNTROWS ( LB_Alertas ), TREATAS ( VALUES ( Dim_Equipo[Equipo] ), LB_Alertas[Punto] ), LB_Alertas[Nivel] >= 2 ) + 0", "0"),
+     "CALCULATE ( COUNTROWS ( LB_Alertas ), TREATAS ( VALUES ( Dim_Equipo[Equipo] ), LB_Alertas[Equipo base] ), LB_Alertas[Nivel] >= 2 ) + 0", "0"),
     ("Dim_Equipo", "Eq estado",
      'VAR _a = [Eq alertas]\nRETURN IF ( _a > 0, "⚠ " & _a & " alertas vs histórico", "✔ sin alertas" )', None),
-    ("Dim_Equipo", "Eq mensaje alerta", "CALCULATE ( [Mensaje alerta histórica], TREATAS ( VALUES ( Dim_Equipo[Equipo] ), LB_Alertas[Punto] ) )", None),
-    ("Dim_Equipo", "Eq color alerta", "CALCULATE ( [Color mensaje alerta], TREATAS ( VALUES ( Dim_Equipo[Equipo] ), LB_Alertas[Punto] ) )", None),
+    ("Dim_Equipo", "Eq mensaje alerta", "CALCULATE ( [Mensaje alerta histórica], TREATAS ( VALUES ( Dim_Equipo[Equipo] ), LB_Alertas[Equipo base] ) )", None),
+    ("Dim_Equipo", "Eq color alerta", "CALCULATE ( [Color mensaje alerta], TREATAS ( VALUES ( Dim_Equipo[Equipo] ), LB_Alertas[Equipo base] ) )", None),
+    ("Hora_Dia", "Lecturas en la hora",
+     "VAR _n = COUNTROWS ( Reboses ) + COUNTROWS ( Calidad_Agua ) + COUNTROWS ( Calidad_Crudo ) + COUNTROWS ( tNivelesFWKO ) + COUNTROWS ( tNivelesTratadores )\n"
+     "    + COUNTROWS ( tInterfasesTanques ) + COUNTROWS ( tPerfilCrudo ) + COUNTROWS ( tInterfasesSkim ) + COUNTROWS ( tPerfilSkim )\nRETURN IF ( _n > 0, _n )", "0"),
+    ("Dim_Equipo", "Página detalle equipo",
+     'VAR _t = SELECTEDVALUE ( Dim_Equipo[Tipo] )\nRETURN\n    SWITCH ( TRUE (),\n'
+     '        _t IN { "FWKO", "Tratador" }, "%s",\n        _t IN { "TK cabeza", "TK almacenamiento" }, "%s",\n'
+     '        _t IN { "Skim", "Tren", "Piscina" }, "%s",\n        BLANK () )' % (PAGINAS_DETALLE["fwko"], PAGINAS_DETALLE["tanque"], PAGINAS_DETALLE["agua"]), None),
+    ("Dim_Equipo", "Texto botón detalle",
+     'VAR _e = SELECTEDVALUE ( Dim_Equipo[Equipo] )\nRETURN IF ( ISBLANK ( _e ), "Elija un equipo", "Ver gráficas de " & _e & "  ▸" )', None),
 ]
 
 if __name__ == "__main__":

@@ -10,7 +10,7 @@ let
     Hist = Table.FromRecords(Table.TransformRows(H, each [Periodo = Text.From([Periodo]), Tanque = Text.From([Tanque]), Inicio_recibo = FH([Inicio_recibo]),
         Inicio_drenado = FH([Inicio_drenado]), A_punto = FH([A_punto]), Fecha = Fec([Fecha]), Horas_drenado_a_punto = Num([Horas_drenado_a_punto]),
         Horas_recibo_a_punto = Num([Horas_recibo_a_punto]), Temperatura_F = Num([Temperatura_F]), BSW_fiscal_pct = Num([BSW_fiscal_pct])]), Cols),
-    Vivo0 = try Table.Buffer(Calidad_Crudo) otherwise #table({"Fecha", "Punto de muestra", "Estado"}, {}),
+    Vivo0 = try Table.Buffer(Calidad_Crudo_Reporte) otherwise #table({"Fecha", "Punto de muestra", "Estado"}, {}),
     VivoF = Table.SelectRows(Vivo0, each Fec([Fecha]) <> null and Fec([Fecha]) >= InicioPrueba and Record.FieldOrDefault(_, "Estado") = "Fiscalizado"),
     Vivo = Table.FromRecords(Table.TransformRows(VivoF, each [Periodo = "Prueba " & Text.From(Date.Year(Fec([Fecha]))), Tanque = Text.From([#"Punto de muestra"]),
         Inicio_recibo = FH(Record.FieldOrDefault(_, "Inicia recibo")), Inicio_drenado = FH(Record.FieldOrDefault(_, "Cierra recibo")),

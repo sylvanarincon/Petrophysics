@@ -39,15 +39,17 @@ CALC_COLUMNS = [(t, "Hora del día", hora_col(t), "dateTime", "hh:nn") for t in 
     ("Reboses", "Equipo base",
      'VAR _b = SUBSTITUTE ( Reboses[Equipo], "REBOSE ", "" )\nRETURN\n    IF ( LEFT ( _b, 12 ) = "TRATADOR ET ", "ET-" & MID ( _b, 13, 10 ), _b )', "string", None),
     ("Dim_Muestras_Agua", "Equipo base",
-     'VAR _e = Dim_Muestras_Agua[Equipo muestra]\nRETURN\n    IF ( LEFT ( _e, 7 ) = "FILTRO ", MID ( _e, 10, 20 ), _e )', "string", None)]
+     'VAR _e = Dim_Muestras_Agua[Equipo muestra]\nRETURN\n    IF ( LEFT ( _e, 7 ) = "FILTRO ", MID ( _e, 10, 20 ), _e )', "string", None)] + [
+    (t, "Equipo base", f'VAR _p = {t}[Punto]\nVAR _i = SEARCH ( " · ", _p, 1, 0 )\nRETURN\n    IF ( _i > 0, LEFT ( _p, _i - 1 ), _p )', "string", None)
+    for t in ("LB_Diario", "LB_Alertas", "LB_Bandas")]
 
 _r = lambda a, b, c, d: (a, b, c, d)
 RELATIONSHIPS = [_r(t, "Hora del día", "Hora_Dia", "Hora") for t in HORA_TABLES] + [
     _r("tNivelesFWKO", "Fecha", "Calendario", "Fecha"), _r("tNivelesTratadores", "Fecha", "Calendario", "Fecha"),
     _r("tNivelesFWKO", "Equipo", "Dim_Equipo", "Equipo"), _r("tNivelesTratadores", "Equipo", "Dim_Equipo", "Equipo"),
     _r("Tanque", "Tanque", "Dim_Equipo", "Equipo"), _r("Reboses", "Equipo base", "Dim_Equipo", "Equipo"),
-    _r("Dim_Muestras_Agua", "Equipo base", "Dim_Equipo", "Equipo"), _r("LB_Diario", "Punto", "Dim_Equipo", "Equipo"),
-    _r("LB_Alertas", "Fecha", "Calendario", "Fecha"), _r("LB_Alertas", "Punto", "Dim_Equipo", "Equipo")]
+    _r("Dim_Muestras_Agua", "Equipo base", "Dim_Equipo", "Equipo"), _r("LB_Diario", "Equipo base", "Dim_Equipo", "Equipo"),
+    _r("LB_Alertas", "Fecha", "Calendario", "Fecha"), _r("LB_Alertas", "Equipo base", "Dim_Equipo", "Equipo")]
 
 CALENDARIO_OLD = "COALESCE ( MIN ( Reboses[Fecha] ), TODAY () ) ) )"
 CALENDARIO_NEW = "MIN ( COALESCE ( MIN ( Reboses[Fecha] ), TODAY () ), COALESCE ( MIN ( LB_Diario[Fecha] ), TODAY () ) ) ) )"
