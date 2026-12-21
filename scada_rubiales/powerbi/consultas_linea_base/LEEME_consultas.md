@@ -13,7 +13,9 @@ Los datos de la prueba siguen saliendo del Excel de la Power App (consulta `Arch
 ## Hoja de histórico (después de «SCADA histórico»)
 
 Una sola hoja, **Histórico y prueba · Agua y crudo**, reemplaza las 4 hojas anteriores de línea base. Todos sus selectores filtran agua y crudo a la vez:
-Fecha · Hora · Fase (encabezado, sincronizados con el resto del informe), Periodo (`Dim_Periodo`), Área, Grupo, Punto y Variable (`LB_Bandas`).
+Fecha · Hora (sincronizados con el resto del informe), Periodo (`Dim_Periodo`), Tipo de equipo y Equipo (`Dim_Equipo`) y Variable (`Dim_Variable`).
+La misma fila de selectores se repite al inicio de cada sección (y en las secciones de gráficas del «SCADA histórico»), sincronizada: lo que se elige en una fila
+cambia en todas. Incluye una sección «Por hora del día» (BSW de rebose, G&A y SST de filtros, G&A y NTU de la piscina 0005 por hora del reporte).
 
 | Sección | Qué muestra |
 |---|---|

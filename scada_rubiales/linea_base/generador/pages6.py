@@ -177,7 +177,9 @@ def build_hist(files):
     y = section(pg, y + 10, "Tratamiento de agua · FWKO → skim → flotación → filtros → piscinas", "Mismo SCADA de agua con los datos de las fechas y horas elegidas")
     c3, y = diagram(files, pg, "hagua", screens.agua, y=y, covers=agua_covers())
 
-    y = section(pg, y + 10, "Comportamiento por hora del reporte (fechas elegidas)",
+    y += 10
+    y = S.local_slicers(pg, files, TPL, y, S.EQUIPO_SLICERS, "hsh")
+    y = section(pg, y, "Comportamiento por hora del reporte (fechas elegidas)",
                 "Eje = hora del reporte · con un solo día elegido se ve cómo se comportó la planta durante ese día")
     y, _ = row(pg, y, [(hour_chart("lineChart", "BSW de rebose por hora (%, log) · FWKO, TK cabeza y tratadores", [(M("BSW rebose %"), "BSW")],
                                    series=(C("Reboses", "Equipo base"), "Equipo"), log=True, extra=reflines(BSWL, (25, "Máx. FWKO 25 %", AMBER))), "hbsw", 1),
@@ -189,12 +191,14 @@ def build_hist(files):
                                    series=(C("Tanque", "Tanque"), "Tanque"), extra=reflines((1.5, "Máx. 1,5 ft", RED))), "hcol", 1),
                        (hour_chart("lineChart", "Perfil de TK por hora: BSW tope, medio y fondo (%)", [(M("BSW Tope"), "Tope"), (M("BSW Medio"), "Medio"), (M("BSW Fondo"), "Fondo")],
                                    extra=reflines(BSWL), colors=1), "hper", 1)], h=320)
+    y = S.local_slicers(pg, files, TPL, y, S.EQUIPO_SLICERS, "hsd")
     y = section(pg, y, "Día por día · rango de fechas elegido", "Tendencia diaria de todo el sistema")
     y, _ = row(pg, y, [(day_chart("lineChart", "BSW a lo largo del sistema por día (%, log) · KPI 0,5 %", [(M("Valor serie calidad crudo"), "BSW")],
                                   series=(C("Serie_Calidad_Crudo", "Serie"), "Etapa"), log=True, extra=reflines(BSWL)), "dbsw", 1),
                        (day_chart("lineChart", "O/W por etapa y día (ppm, log)", [(M("O/W promedio ppm"), "O/W")], series=(C("Dim_Muestras_Agua", "Grupo"), "Etapa"),
                                   log=True, extra=reflines((5, "KPI iny 5", RED), (1, "KPI vert 1", AMBER))), "dow", 1)], h=320)
 
+    y = S.local_slicers(pg, files, TPL, y, S.LB_SLICERS, "hsb")
     y = section(pg, y, "Sistema completo frente al histórico",
                 "Valor promedio de cada punto en las fechas elegidas · rojo crítico (fuera de KPI y peor que el P90 histórico) · ámbar alerta · blanco similar (P10–P90) · verde mejor")
     mx = {"visualType": "pivotTable",
@@ -214,6 +218,7 @@ def build_hist(files):
                 (M("LB P50"), "P50 hist."), (M("LB P90"), "P90 hist."), (M("LB KPI"), "KPI"), (M("Estado LB día"), "Estado")],
                colors=[(M("Estado LB día"), M("Color LB día"))], sort=(C(BA, "Punto"), "Ascending"))
     y, _ = row(pg, y, [(mx, "mapa", 1), (bt, "banda", 1)], h=440)
+    y = S.local_slicers(pg, files, TPL, y, S.LB_SLICERS, "hsa")
     y = section(pg, y, "Alertas de la prueba y comportamiento histórico similar",
                 "Se generan solas con cada captura: punto fuera del rango histórico o del KPI → nivel, racha de días y el día histórico más parecido con lo que pasó al día siguiente")
     y, _ = row(pg, y, [(alerts_table("Alertas día a día en las fechas elegidas (más reciente primero)"), "alertas", 1)], h=380)

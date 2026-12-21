@@ -23,12 +23,7 @@ def build(files, tpl):
     pg = S.Page(files, pid, name)
     y = header(pg, "Histórico y prueba · Agua y crudo (2020, 2022 Alberta, 2026 y prueba de campo)",
                "Valor diario de cada punto frente a su KPI y a su banda histórica · alertas de los días fuera de parámetros en 2022, 2026 y en la prueba")
-    w = (1880 - 4 * 12) // 5
-    sl = []
-    for i, (f, head, single) in enumerate([(C(DP, "Periodo"), "Periodo", False), (C(BA, "Area"), "Área (agua o crudo)", False),
-                                           (C(BA, "Grupo"), "Grupo", False), (C(BA, "Punto"), "Punto / equipo", False), (C(BA, "Variable"), "Variable", False)]):
-        sl.append(pg.add(slicer(tpl["fase"], f, head, single), 20 + i * (w + 12), y, w, 62, f"ups{i}"))
-    y += 74
+    y = S.local_slicers(pg, files, tpl, y, S.LB_SLICERS, "ups")
     y = note(pg, y, "Cómo leer esta hoja",
              LEYENDA + " Fecha, hora y fase del encabezado, y Periodo, Área, Grupo, Punto y Variable filtran TODA la hoja (agua y crudo). "
              "Fuera de KPI = el valor diario del punto supera su KPI (BSW FWKO 25 %, TK cabeza 8 %, tratadores 1,5 %; G&A filtros inyección 5 ppm, vertimiento 1 ppm; "
@@ -60,6 +55,7 @@ def build(files, tpl):
                           "fktab", 3, fc((DI, "Estado KPI", ["Fuera de KPI"])))], h=420)
 
     # ------------------------------------------------------------ 2 · crudo
+    y = S.local_slicers(pg, files, tpl, y, S.LB_SLICERS, "us2")
     y = section(pg, y, "Crudo · BSW diario en el mismo calendario", "Cada línea es un periodo sobre el mismo día y mes · línea punteada = KPI")
     y, _ = row(pg, y, [ov(f"{lab} · BSW % diario", [(DI, "Area", ["Crudo"]), (DI, "Grupo", [g]), (DI, "Variable", ["BSW %"])], "BSW %", "uc" + g[:3], 1, [k])
                        for g, lab, k in P5.GRUPOS], h=300)
@@ -67,6 +63,7 @@ def build(files, tpl):
                         "um" + g[:3], 1, fc((DI, "Area", ["Crudo"]), (DI, "Grupo", [g]), (DI, "Variable", ["BSW %"]))) for g, lab, k in P5.GRUPOS], h=300)
 
     # ------------------------------------------------------------ 3 · agua
+    y = S.local_slicers(pg, files, tpl, y, S.LB_SLICERS, "us3")
     y = section(pg, y, "Agua · salida de filtros y piscina 0005 en el mismo calendario",
                 "Trenes de inyección (16–18) y piscina 0005 · G&A, SST y NTU diarios · línea punteada = KPI")
     PZ = lambda v: [(DI, "Area", ["Agua"]), (DI, "Punto", ["PISCINA 0005"]), (DI, "Variable", [v])]
@@ -82,7 +79,21 @@ def build(files, tpl):
                        (pchart("clusteredColumnChart", "Remoción de G&A en flotación DAF por tren · mediana %", DI, (C(DI, "Punto"), "Tren"), AG(DI, "Valor", MED), "% remoción",
                                labels=True), "uar", 2, fc((DI, "Variable", ["Remoción G&A DAF %"])))], h=300)
 
+    # ------------------------------------------------------------ 3b · por hora del día
+    y = S.local_slicers(pg, files, tpl, y, S.LB_SLICERS, "us4")
+    y = section(pg, y, "Por hora del día · histórico y prueba",
+                "Mediana de cada hora del reporte por periodo · elija equipo, fecha u hora arriba para ver un punto en detalle")
+    RB, AGU, CA = "LB_Reboses", "LB_Agua", "Calidad_Agua"
+    HR = lambda e: (C(e, "Hora"), "Hora")
+    FF = fc((AGU, "Etapa", ["3 Filtros"]))
+    y, _ = row(pg, y, [(pchart("lineChart", "BSW de rebose por hora · mediana % (FWKO, TK cabeza, tratadores)", RB, HR(RB), AG(RB, "BSW_pct", MED), "BSW %"), "uhb", 1),
+                       (pchart("lineChart", "G&A salida de filtros por hora · mediana ppm", AGU, HR(AGU), AG(AGU, "GYA_ppm", MED), "G&A ppm", [(5, "KPI 5", RED)]), "uhg", 1, FF),
+                       (pchart("lineChart", "SST salida de filtros por hora · mediana ppm", AGU, HR(AGU), AG(AGU, "SST_ppm", MED), "SST ppm", [(5, "KPI 5", RED)]), "uhs", 1, FF),
+                       (chart("lineChart", "Piscina 0005 por hora · G&A (ppm) y NTU", (C(CA, "Hora del día"), "Hora"), [(AG(CA, "O/W [ppm]", AVG), "G&A ppm"), (AG(CA, "NTU", AVG), "NTU")],
+                              labels=False, extra=reflines((5, "KPI G&A 5", RED), (50, "KPI NTU 50", AMBER))), "uhp", 1, fc((CA, "Punto de muestra", ["PISCINA 0005"])))], h=300)
+
     # ------------------------------------------------------------ 4 · prueba frente al histórico
+    y = S.local_slicers(pg, files, tpl, y, S.LB_SLICERS, "us5")
     y = section(pg, y, "Prueba de campo frente al histórico · alertas y comportamiento similar",
                 "Elija un Punto y una Variable arriba para ver su tendencia frente a la banda histórica (P10–P90) · multivariable = todas las variables del punto")
     tr = chart("lineChart", "Prueba vs banda histórica del punto y variable elegidos", (C(DI, "Fecha"), "Fecha"),

@@ -479,3 +479,38 @@ def build(files, slicers):
                  title="Perfil vertical de O/W en skim tanks por nivel (ppm)"), 1176, 874, 724, 186, "skim")
     pg.save()
     return [p for p, _ in SECTIONS]
+
+
+def sync_slicer(pg, files, tpl, key, x, y, w, h, field, text, group, single=False):
+    """Selector de lista desplegable sincronizado (mismo grupo en todas las filas de selectores de la hoja y entre hojas)."""
+    c = copy.deepcopy(tpl)
+    pg.z += 100
+    c["name"] = vid(pg.pid, key)
+    c["position"] = {"x": x, "y": y, "z": pg.z, "height": h, "width": w, "tabOrder": pg.z}
+    o = c["visual"]["objects"]
+    o.pop("general", None)
+    ent, col = field
+    c["visual"]["query"] = {"queryState": {"Values": {"projections": [proj(C(ent, col), col, True)]}}}
+    o["header"][0]["properties"]["text"] = s(text)
+    o["selection"] = [{"properties": {"singleSelect": lit("true" if single else "false"), "selectAllCheckboxEnabled": lit("false" if single else "true")}}]
+    c.pop("filterConfig", None)
+    c["visual"]["syncGroup"] = {"groupName": group, "fieldChanges": True, "filterChanges": True}
+    files[P + f"{pg.pid}/visuals/{c['name']}/visual.json"] = json.dumps(c, ensure_ascii=False).encode()
+    return c["name"]
+
+
+# Selectores de equipo, periodo y variable de las hojas de histórico (sincronizados entre sí; no tocan las páginas de detalle)
+EQUIPO_SLICERS = [(("Dim_Equipo", "Tipo"), "Tipo de equipo", "SlTipoHist"), (("Dim_Equipo", "Equipo"), "Equipo / punto", "SlEquipoHist")]
+LB_SLICERS = [(("Dim_Periodo", "Periodo"), "Periodo", "SlPeriodo")] + EQUIPO_SLICERS + [(("Dim_Variable", "Variable"), "Variable", "SlVariable")]
+
+
+def local_slicers(pg, files, tpl, y, extra, key, h=66):
+    """Fila de selectores al inicio de una sección: Fecha y Hora (mismo grupo que el encabezado) + extra [((tabla, columna), texto, grupo)].
+    Así cada sección tiene a la vista sus selectores sin subir al encabezado. Devuelve la y siguiente."""
+    names = [header_slicer(pg, files, tpl["fecha"], key + "f", 20, y, 470, h),
+             header_slicer(pg, files, tpl["fase"], key + "h", 502, y, 220, h, ("Hora_Dia", "Etiqueta"), "Hora del reporte")]
+    if extra:
+        x0 = 734; w = (1900 - x0 - 12 * (len(extra) - 1)) // len(extra)
+        for i, (f, text, group) in enumerate(extra):
+            names.append(sync_slicer(pg, files, tpl["fase"], f"{key}x{i}", x0 + i * (w + 12), y, w, h, f, text, group))
+    return y + h + 12

@@ -56,7 +56,10 @@ RELATIONSHIPS = [_r(t, "Hora del día", "Hora_Dia", "Hora") for t in HORA_TABLES
     _r("Dim_Muestras_Agua", "Equipo base", "Dim_Equipo", "Equipo"), _r("LB_Diario", "Equipo base", "Dim_Equipo", "Equipo"),
     _r("LB_Alertas", "Fecha", "Calendario", "Fecha"), *[_r(t, "Fecha", "Calendario", "Fecha") for t in LB_FECHA],
     *[_r(t, "Hora del día", "Hora_Dia", "Hora") for t in LB_HORA], _r("LB_Alertas", "Equipo base", "Dim_Equipo", "Equipo"),
-    _r("LB_Diario", "Periodo", "Dim_Periodo", "Periodo"), _r("LB_Alertas", "Periodo", "Dim_Periodo", "Periodo")]
+    _r("LB_Diario", "Periodo", "Dim_Periodo", "Periodo"), _r("LB_Alertas", "Periodo", "Dim_Periodo", "Periodo"),
+    _r("LB_Diario", "Variable", "Dim_Variable", "Variable"), _r("LB_Alertas", "Variable", "Dim_Variable", "Variable"),
+    _r("LB_Reboses", "Equipo", "Dim_Equipo", "Equipo"), _r("LB_Agua", "Tren", "Dim_Equipo", "Equipo"),
+    _r("LB_Reboses", "Periodo", "Dim_Periodo", "Periodo"), _r("LB_Agua", "Periodo", "Dim_Periodo", "Periodo")]
 
 CALENDARIO_OLD = "COALESCE ( MIN ( Reboses[Fecha] ), TODAY () ) ) )"
 # Fase «Prueba» del calendario: desde el primer retrolavado o desde el primer día de prueba de la línea base (Periodo «Prueba …»), lo que ocurra primero
@@ -64,6 +67,15 @@ FASE_OLD = "VAR _InicioPrueba = COALESCE ( MIN ( Retrolavados[Fecha] ), DATE ( 2
 FASE_NEW = ("VAR _InicioPrueba = MIN ( COALESCE ( MIN ( Retrolavados[Fecha] ), DATE ( 2100, 1, 1 ) ), "
             "COALESCE ( MINX ( FILTER ( LB_Diario, LB_Diario[Fase] = \"Prueba\" ), LB_Diario[Fecha] ), DATE ( 2100, 1, 1 ) ) )")
 PERIODOS = [("2020 marzo", "Histórico"), ("2022 Alberta", "Histórico"), ("2026", "Histórico"), ("Prueba 2027", "Prueba")]
+
+
+VARIABLES = [("BSW %", "Crudo"), ("Emulsión %", "Crudo"), ("Agua libre %", "Crudo"), ("G&A ppm", "Agua"), ("SST ppm", "Agua"), ("NTU", "Agua"),
+             ("Remoción G&A DAF %", "Agua")]
+
+
+def dim_variable_dax():
+    rows = ", ".join('{ "%s", "%s", %d }' % (v, a, i + 1) for i, (v, a) in enumerate(VARIABLES))
+    return 'DATATABLE ( "Variable", STRING, "Área variable", STRING, "Orden", INTEGER, { ' + rows + " } )"
 
 
 def dim_periodo_dax():
@@ -85,7 +97,9 @@ def calc_tables():
             {"name": "Dim_Equipo", "columns": [ccol("Equipo", "string", sort="Orden"), ccol("Tipo", "string"), ccol("Área", "string"), ccol("Orden", "int64")],
              "partitions": [{"name": "Dim_Equipo", "mode": "import", "source": {"type": "calculated", "expression": dim_equipo_dax()}}]},
             {"name": "Dim_Periodo", "columns": [ccol("Periodo", "string", sort="Orden"), ccol("Tipo de periodo", "string"), ccol("Orden", "int64")],
-             "partitions": [{"name": "Dim_Periodo", "mode": "import", "source": {"type": "calculated", "expression": dim_periodo_dax()}}]}]
+             "partitions": [{"name": "Dim_Periodo", "mode": "import", "source": {"type": "calculated", "expression": dim_periodo_dax()}}]},
+            {"name": "Dim_Variable", "columns": [ccol("Variable", "string", sort="Orden"), ccol("Área variable", "string"), ccol("Orden", "int64")],
+             "partitions": [{"name": "Dim_Variable", "mode": "import", "source": {"type": "calculated", "expression": dim_variable_dax()}}]}]
 
 
 def apply(model_tables, rels, new_id):
@@ -118,6 +132,7 @@ def to_schema(path):
     have = {(r[0], r[1]) for r in rows}
     add = [(t, n, "x") for t, n, *_ in CALC_COLUMNS] + [("Hora_Dia", c, "x") for c in ("Hora", "Etiqueta", "Orden")] + \
           [("Dim_Equipo", c, "x") for c in ("Equipo", "Tipo", "Área", "Orden")] + \
-          [("Dim_Periodo", c, "x") for c in ("Periodo", "Tipo de periodo", "Orden")] + [("LB_Diario", "Estado KPI", "x")]
+          [("Dim_Periodo", c, "x") for c in ("Periodo", "Tipo de periodo", "Orden")] + \
+          [("Dim_Variable", c, "x") for c in ("Variable", "Área variable", "Orden")] + [("LB_Diario", "Estado KPI", "x")]
     rows += [list(a) for a in add if a[:2] not in have]
     csv.writer(open(path, "w", newline="", encoding="utf-8")).writerows(rows)
