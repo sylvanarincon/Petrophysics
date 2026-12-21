@@ -49,8 +49,15 @@ let
         [Area = "Agua", Grupo = "Inyección", Punto = "PISCINA 0005", Variable = "G&A ppm", Periodo = PerP(r[Fecha]), Fecha = r[Fecha], Valor = r[GYA], KPI = 5, n = r[n]],
         [Area = "Agua", Grupo = "Inyección", Punto = "PISCINA 0005", Variable = "NTU", Periodo = PerP(r[Fecha]), Fecha = r[Fecha], Valor = r[NTU], KPI = 50, n = r[n]],
         [Area = "Agua", Grupo = "Inyección", Punto = "PISCINA 0005", Variable = "SST ppm", Periodo = PerP(r[Fecha]), Fecha = r[Fecha], Valor = r[SST], KPI = 5, n = r[n]]})),
+    // Tanques de almacenamiento (TK-103/203/303): BSW fiscalizado (KPI 0,5 %) y horas de drenado a punto (KPI 12 h) por día
+    T = try Table.SelectRows(LB_Tanques, each [Fecha] <> null and [Tanque] <> null) otherwise #table({"Periodo", "Fecha", "Tanque", "BSW_fiscal_pct", "Horas_drenado_a_punto"}, {}),
+    GTK = Table.Group(T, {"Periodo", "Fecha", "Tanque"}, {{"BSW", each Med([BSW_fiscal_pct]), type nullable number},
+        {"Hr", each Med([Horas_drenado_a_punto]), type nullable number}, {"n", each Table.RowCount(_), Int64.Type}}),
+    TR = List.Combine(Table.TransformRows(GTK, (r) => {
+        [Area = "Crudo", Grupo = "TK almacenamiento", Punto = r[Tanque], Variable = "BSW fiscal %", Periodo = r[Periodo], Fecha = r[Fecha], Valor = r[BSW], KPI = 0.5, n = r[n]],
+        [Area = "Crudo", Grupo = "TK almacenamiento", Punto = r[Tanque], Variable = "Horas a punto h", Periodo = r[Periodo], Fecha = r[Fecha], Valor = r[Hr], KPI = 12, n = r[n]]})),
     Cols = {"Area", "Grupo", "Punto", "Variable", "Periodo", "Fecha", "Valor", "KPI", "n"},
-    Todo = Table.SelectRows(Table.FromRecords(CR & AR & RR & PR, Cols), each [Valor] <> null and [Fecha] <> null),
+    Todo = Table.SelectRows(Table.FromRecords(CR & AR & RR & PR & TR, Cols), each [Valor] <> null and [Fecha] <> null),
     Fase = Table.AddColumn(Todo, "Fase", each if Text.StartsWith([Periodo], "Prueba") then "Prueba" else "Histórico", type text),
     Clave = Table.AddColumn(Fase, "Clave", each [Area] & " | " & [Punto] & " | " & [Variable], type text),
     Mejor = Table.AddColumn(Clave, "Mejor si", each if Text.StartsWith([Variable], "Remoción") then "Mayor" else "Menor", type text),

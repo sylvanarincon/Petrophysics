@@ -16,7 +16,7 @@ HORA_TABLES = ["Calidad_Agua", "Calidad_Crudo", "Reboses", "tNivelesFWKO", "tNiv
 EQUIPOS = ([(f"FWKO {i}", "FWKO", "Crudo y agua") for i in range(1, 6)] +
            [(e, "Tratador", "Crudo") for e in ["ET-0001", "ET-0101", "ET-0201", "ET-0301", "ET-0401", "ET-0501"]] +
            [("TK CABEZA 1", "TK cabeza", "Crudo"), ("TK CABEZA 2", "TK cabeza", "Crudo")] +
-           [(t, "TK almacenamiento", "Crudo") for t in ["TK-103", "TK-203", "TK-303"]] +
+           [(t, "TK almacenamiento", "Crudo") for t in ["TK-103", "TK-203", "TK-303", "TK-0002"]] +
            [(f"SKIM {i}", "Skim", "Agua") for i in range(1, 5)] +
            [(f"TREN {i}", "Tren", "Agua") for i in range(14, 24)] +
            [(p, "Piscina", "Agua") for p in ["PISCINA 0002", "PISCINA 0004", "PISCINA 0005"]])
@@ -59,7 +59,8 @@ RELATIONSHIPS = [_r(t, "Hora del día", "Hora_Dia", "Hora") for t in HORA_TABLES
     _r("LB_Diario", "Periodo", "Dim_Periodo", "Periodo"), _r("LB_Alertas", "Periodo", "Dim_Periodo", "Periodo"),
     _r("LB_Diario", "Variable", "Dim_Variable", "Variable"), _r("LB_Alertas", "Variable", "Dim_Variable", "Variable"),
     _r("LB_Reboses", "Equipo", "Dim_Equipo", "Equipo"), _r("LB_Agua", "Tren", "Dim_Equipo", "Equipo"),
-    _r("LB_Reboses", "Periodo", "Dim_Periodo", "Periodo"), _r("LB_Agua", "Periodo", "Dim_Periodo", "Periodo")]
+    _r("LB_Reboses", "Periodo", "Dim_Periodo", "Periodo"), _r("LB_Agua", "Periodo", "Dim_Periodo", "Periodo"),
+    _r("LB_Tanques", "Tanque", "Dim_Equipo", "Equipo"), _r("LB_Tanques", "Periodo", "Dim_Periodo", "Periodo")]
 
 CALENDARIO_OLD = "COALESCE ( MIN ( Reboses[Fecha] ), TODAY () ) ) )"
 # Fase «Prueba» del calendario: desde el primer retrolavado o desde el primer día de prueba de la línea base (Periodo «Prueba …»), lo que ocurra primero
@@ -69,7 +70,7 @@ FASE_NEW = ("VAR _InicioPrueba = MIN ( COALESCE ( MIN ( Retrolavados[Fecha] ), D
 PERIODOS = [("2020 marzo", "Histórico"), ("2022 Alberta", "Histórico"), ("2026", "Histórico"), ("Prueba 2027", "Prueba")]
 
 
-VARIABLES = [("BSW %", "Crudo"), ("Emulsión %", "Crudo"), ("Agua libre %", "Crudo"), ("G&A ppm", "Agua"), ("SST ppm", "Agua"), ("NTU", "Agua"),
+VARIABLES = [("BSW %", "Crudo"), ("Emulsión %", "Crudo"), ("Agua libre %", "Crudo"), ("BSW fiscal %", "Crudo"), ("Horas a punto h", "Crudo"), ("G&A ppm", "Agua"), ("SST ppm", "Agua"), ("NTU", "Agua"),
              ("Remoción G&A DAF %", "Agua")]
 
 

@@ -21,7 +21,7 @@ cambia en todas. Incluye una sección «Por hora del día» (BSW de rebose, G&A 
 |---|---|
 | Tarjetas | Días con datos fuera de KPI en 2022 Alberta, 2026 y prueba; % de días-punto en KPI; alertas de la prueba; último día de prueba |
 | Alertas · días fuera de parámetros | Puntos fuera de KPI por día (2022, 2026, prueba), matriz punto × periodo y tabla de cada día fuera de KPI (`LB_Diario[Estado KPI]`) |
-| Crudo | BSW diario de FWKO, TK cabeza y tratadores en el mismo calendario y mediana por equipo y periodo |
+| Crudo | BSW diario de FWKO, TK cabeza y tratadores en el mismo calendario y mediana por equipo y periodo; tanques de almacenamiento TK-103/203/303: BSW fiscalizado (≤ 0,5 %) y horas de drenado a punto (≤ 12 h) desde LB_Tanques |
 | Agua | G&A y SST de salida de filtros (trenes 16–18), G&A y NTU de la piscina 0005, medianas por tren y remoción DAF |
 | Prueba frente al histórico | Tendencia del punto elegido vs banda P10–P90, multivariable del punto, mapa de alertas y tabla con el día histórico similar |
 

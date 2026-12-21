@@ -21,7 +21,10 @@ let
         A_punto = FH(Record.FieldOrDefault(_, "Fiscalizado")), Fecha = Fec([Fecha]), Horas_drenado_a_punto = Num(Record.FieldOrDefault(_, "Tiempo puesta a punto [h]")),
         Horas_recibo_a_punto = let a = FH(Record.FieldOrDefault(_, "Inicia recibo")), b = FH(Record.FieldOrDefault(_, "Fiscalizado")) in if a = null or b = null then null else Duration.TotalHours(b - a),
         Temperatura_F = Num(Record.FieldOrDefault(_, "Temperatura")), BSW_fiscal_pct = Num(Record.FieldOrDefault(_, "BSW"))]), Cols),
-    Todo = Table.Combine({Hist, Vivo}),
+    // Mismo nombre que Dim_Equipo: «TK 103», «TK-0103», «tk103» → «TK-103» (TK-103/203/303); el resto queda en mayúsculas
+    NomTK = (t) => if t = null then null else let u = Text.Upper(Text.Trim(Text.From(t))), d = Text.Select(u, {"0".."9"}),
+            n = if d = "" then null else Number.From(d) in if Text.StartsWith(u, "TK") and List.Contains({103, 203, 303}, n) then "TK-" & Text.From(n) else u,
+    Todo = Table.TransformColumns(Table.Combine({Hist, Vivo}), {{"Tanque", NomTK, type text}}),
     Evento = Table.AddColumn(Todo, "Evento", each [Tanque] & " · " & (if [A_punto] = null then Date.ToText([Fecha], "dd/MM/yyyy") else DateTime.ToText([A_punto], "dd/MM/yyyy HH:mm")), type text),
     Cumple = Table.AddColumn(Evento, "Cumple_pct", each if [Horas_drenado_a_punto] = null or [BSW_fiscal_pct] = null then null
         else if [Horas_drenado_a_punto] <= 12 and [BSW_fiscal_pct] <= 0.5 then 100 else 0, type number),

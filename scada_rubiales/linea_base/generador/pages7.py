@@ -27,7 +27,7 @@ def build(files, tpl):
     y = note(pg, y, "Cómo leer esta hoja",
              LEYENDA + " Fecha, hora y fase del encabezado, y Periodo, Área, Grupo, Punto y Variable filtran TODA la hoja (agua y crudo). "
              "Fuera de KPI = el valor diario del punto supera su KPI (BSW FWKO 25 %, TK cabeza 8 %, tratadores 1,5 %; G&A filtros inyección 5 ppm, vertimiento 1 ppm; "
-             "SST 5 ppm; NTU 50). Los datos de enero 2027 son DUMMY hasta que se capture la prueba real en la Power App: en ese momento desaparecen solos.",
+             "SST 5 ppm; NTU 50; BSW fiscalizado 0,5 %; drenado a punto 12 h). Los datos de enero 2027 son DUMMY hasta que se capture la prueba real en la Power App: en ese momento desaparecen solos.",
              h=78, key="upnota")
     y, cards = row(pg, y, [(kcard("Días fuera de KPI 2022", "Días con datos fuera de KPI · 2022 Alberta", None, 0), "k1", 1),
                            (kcard("Días fuera de KPI 2026", "Días con datos fuera de KPI · 2026", None, 0), "k2", 1),
@@ -61,6 +61,15 @@ def build(files, tpl):
                        for g, lab, k in P5.GRUPOS], h=300)
     y, _ = row(pg, y, [(pchart("clusteredColumnChart", f"{lab} · BSW mediana diaria por equipo", DI, (C(DI, "Punto"), "Equipo"), AG(DI, "Valor", MED), "BSW %", [k], labels=True),
                         "um" + g[:3], 1, fc((DI, "Area", ["Crudo"]), (DI, "Grupo", [g]), (DI, "Variable", ["BSW %"]))) for g, lab, k in P5.GRUPOS], h=300)
+    TKF = lambda v: [(DI, "Grupo", ["TK almacenamiento"]), (DI, "Variable", [v])]
+    y = section(pg, y, "Crudo · tanques de almacenamiento TK-103 · 203 · 303 (fiscalización)",
+                "BSW fiscalizado (KPI ≤ 0,5 %) y horas de drenado a punto (KPI ≤ 12 h) · 2022 Alberta, 2026 (Power App) y prueba")
+    y, _ = row(pg, y, [ov("TK almacenamiento · BSW fiscalizado % diario", TKF("BSW fiscal %"), "BSW %", "utkb", 1, [(0.5, "KPI 0,5 %", RED)]),
+                       ov("TK almacenamiento · horas de drenado a punto", TKF("Horas a punto h"), "h", "utkh", 1, [(12, "KPI 12 h", RED)]),
+                       (pchart("clusteredColumnChart", "BSW fiscalizado · mediana por tanque y periodo (%)", DI, (C(DI, "Punto"), "Tanque"), AG(DI, "Valor", MED), "BSW %",
+                               [(0.5, "KPI 0,5 %", RED)], labels=True), "utkm", 1, fc(*TKF("BSW fiscal %"))),
+                       (pchart("clusteredColumnChart", "Horas a punto · mediana por tanque y periodo (h)", DI, (C(DI, "Punto"), "Tanque"), AG(DI, "Valor", MED), "h",
+                               [(12, "KPI 12 h", RED)], labels=True), "utkn", 1, fc(*TKF("Horas a punto h")))], h=300)
 
     # ------------------------------------------------------------ 3 · agua
     y = S.local_slicers(pg, files, tpl, y, S.LB_SLICERS, "us3")
